@@ -10,6 +10,36 @@ paths:
       summary: Shutdown
       tags:
       - Admin
+  /e-prescription-kim-sender:
+    post:
+      summary: Send KIM email with prescription
+      parameters:
+      - description: IP of the target Konnektor (can be skipped for single-tenancy)
+        name: x-konnektor
+        in: query
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/fhir+json:
+            schema:
+              $ref: "#/components/schemas/Bundle"
+        required: true
+      responses:
+        "200":
+          description: KIM email was sent
+          content:
+            text/plain: {}
+        "400":
+          description: Some parameter is invalid
+        "404":
+          description: KIM address not found
+        "500":
+          description: Internal server error
+        "503":
+          description: Error while sending  KIM email
+      tags:
+      - E Prescription Kim Sender
   /entitlements:
     post:
       summary: Set entitlement for Patient
@@ -26,9 +56,21 @@ paths:
         in: query
         schema:
           type: string
+      requestBody:
+        description: "Optional ReadVSDResponse XML (gematik VSDService v5.2 schema).\
+          \ When provided, it is stored locally and used instead of calling readVSD\
+          \ on the Konnektor"
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
       responses:
         "200":
           description: Entitlement was successfully set
+          content:
+            application/json:
+              schema: {}
         "204":
           description: "Entitlement is expired or empty, unable to set it due to error"
         "400":
@@ -211,6 +253,9 @@ paths:
       responses:
         "200":
           description: epa4all HealthInfo response
+          content:
+            application/json:
+              schema: {}
         "500":
           description: Internal server error
       tags:
@@ -242,6 +287,28 @@ paths:
           description: Internal server error
       tags:
       - Konnektor
+  /popp/token:
+    post:
+      summary: Set entitlement for KVNR using PNW
+      requestBody:
+        content:
+          '*/*':
+            schema:
+              type: string
+        required: true
+      responses:
+        "200":
+          description: The patient entitlement was successfully created
+          content:
+            '*/*': {}
+        "400":
+          description: x-insurantid is invalid
+        "409":
+          description: ePA error
+        "500":
+          description: Internal server error
+      tags:
+      - Po PP
   /prescription:
     post:
       summary: Send KIM email with prescription
@@ -267,12 +334,124 @@ paths:
       responses:
         "200":
           description: KIM email was sent
+          content:
+            text/plain: {}
         "400":
           description: Some parameter is invalid
         "500":
           description: Internal server error
+        "503":
+          description: Error while sending  KIM email
       tags:
-      - Prescription
+      - Equipment Prescription
+  /render/v1/eml/pdf:
+    get:
+      summary: Render eML (medication list) as PDF
+      parameters:
+      - description: Patient KVNR (FHIR compatible)
+        name: subject
+        in: query
+        schema:
+          type: string
+      - description: Patient KVNR
+        name: x-insurantid
+        required: true
+        in: query
+        schema:
+          type: string
+          pattern: \S
+      - description: IP of the target Konnektor (can be skipped for single-tenancy)
+        name: x-konnektor
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: eML PDF rendered successfully
+          content:
+            application/pdf: {}
+        "400":
+          description: x-insurantid is missing
+        "404":
+          description: Patient is not found in any ePA
+        "429":
+          description: duplicated call
+        "500":
+          description: Internal server error
+      tags:
+      - Medication Render
+  /render/v1/eml/xhtml:
+    get:
+      summary: Render eML (medication list) as XHTML
+      parameters:
+      - description: Patient KVNR (FHIR compatible)
+        name: subject
+        in: query
+        schema:
+          type: string
+      - description: Patient KVNR
+        name: x-insurantid
+        required: true
+        in: query
+        schema:
+          type: string
+          pattern: \S
+      - description: IP of the target Konnektor (can be skipped for single-tenancy)
+        name: x-konnektor
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: eML XHTML rendered successfully
+          content:
+            text/html: {}
+        "400":
+          description: x-insurantid is missing
+        "404":
+          description: Patient is not found in any ePA
+        "429":
+          description: duplicated call
+        "500":
+          description: Internal server error
+      tags:
+      - Medication Render
+  /render/v1/emp/pdf:
+    get:
+      summary: Render eMP (medication plan) as PDF
+      parameters:
+      - description: Patient KVNR (FHIR compatible)
+        name: subject
+        in: query
+        schema:
+          type: string
+      - description: Patient KVNR
+        name: x-insurantid
+        required: true
+        in: query
+        schema:
+          type: string
+          pattern: \S
+      - description: IP of the target Konnektor (can be skipped for single-tenancy)
+        name: x-konnektor
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: eMP PDF rendered successfully
+          content:
+            application/pdf: {}
+        "400":
+          description: x-insurantid is missing
+        "404":
+          description: Patient is not found in any ePA
+        "429":
+          description: duplicated call
+        "500":
+          description: Internal server error
+      tags:
+      - Medication Render
   /telematik/id:
     get:
       summary: Return telematikId for given SMC-B card
@@ -292,6 +471,8 @@ paths:
       responses:
         "200":
           description: TelematikId string value
+          content:
+            text/plain: {}
         "400":
           description: Some parameter is invalid
         "500":
@@ -367,6 +548,9 @@ paths:
       responses:
         "200":
           description: VAU sessions reload status JSON
+          content:
+            application/json:
+              schema: {}
         "500":
           description: Internal server error
       tags:
@@ -441,6 +625,8 @@ paths:
       responses:
         "200":
           description: The patient entitlement was successfully created
+          content:
+            '*/*': {}
         "400":
           description: x-insurantid is invalid
         "409":
@@ -485,6 +671,9 @@ paths:
       responses:
         "200":
           description: OK
+          content:
+            application/json:
+              schema: {}
       summary: Put
       tags:
       - File Server Resource
@@ -505,6 +694,9 @@ paths:
       responses:
         "200":
           description: OK
+          content:
+            application/json:
+              schema: {}
       summary: Post
       tags:
       - File Server Resource
@@ -512,6 +704,9 @@ paths:
       responses:
         "200":
           description: OK
+          content:
+            application/json:
+              schema: {}
       summary: Options
       tags:
       - File Server Resource
@@ -519,6 +714,9 @@ paths:
       responses:
         "200":
           description: OK
+          content:
+            application/json:
+              schema: {}
       summary: Get
       tags:
       - File Server Resource
@@ -526,6 +724,9 @@ paths:
       responses:
         "200":
           description: OK
+          content:
+            application/json:
+              schema: {}
       summary: Delete
       tags:
       - File Server Resource
@@ -740,7 +941,7 @@ paths:
         schema:
           type: string
       - description: https://de.wikipedia.org/wiki/Lebenslange_Arztnummer
-        example: 605095502
+        example: "605095502"
         in: header
         name: Author-Lanr
         schema:
@@ -888,12 +1089,15 @@ paths:
                 type: string
         "500":
           description: Internal server error
+        "400":
+          description: Bad Request
       tags:
       - Upload
   /xds-document/uploadAll:
     get:
-      summary: Upload all documents of the patient from webdav KVNR medication folders
-        to the XDS registry
+      summary: "[Deprecated] Upload all documents of the patient from webdav KVNR\
+        \ medication folders to the XDS registry"
+      deprecated: true
       parameters:
       - description: Patient KVNR
         name: kvnr
@@ -911,16 +1115,8 @@ paths:
         schema:
           type: string
       responses:
-        "200":
-          description: Task uuid array
-          content:
-            text/plain:
-              schema:
-                type: array
-                items:
-                  type: string
-        "500":
-          description: Internal server error
+        "410":
+          description: Deprecated
       tags:
       - Upload All
   /{adminPath}:
@@ -947,6 +1143,9 @@ paths:
       responses:
         "200":
           description: Refresh status
+          content:
+            application/json:
+              schema: {}
         "429":
           description: duplicated call
         "500":
@@ -1001,6 +1200,8 @@ paths:
       responses:
         "200":
           description: FHIR request was successfully forwarded
+          content:
+            '*/*': {}
         "400":
           description: x-insurantid is missed
         "404":
@@ -1048,6 +1249,8 @@ paths:
       responses:
         "200":
           description: FHIR request was successfully forwarded
+          content:
+            '*/*': {}
         "400":
           description: x-insurantid is missed
         "404":
@@ -1060,81 +1263,968 @@ paths:
       - Fhir
 components:
   schemas:
-    ProductMiscellaneous:
+    Address:
       type: object
       properties:
-        productVendorName:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        id:
+          $ref: "#/components/schemas/StringType"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
           type: string
-          xml:
-            name: ProductVendorName
-        productName:
-          type: string
-          xml:
-            name: ProductName
-    CardVersion:
+        use:
+          $ref: "#/components/schemas/EnumerationAddressUse"
+        type:
+          $ref: "#/components/schemas/EnumerationAddressType"
+        text:
+          $ref: "#/components/schemas/StringType"
+        line:
+          type: array
+          items:
+            $ref: "#/components/schemas/StringType"
+        city:
+          $ref: "#/components/schemas/StringType"
+        district:
+          $ref: "#/components/schemas/StringType"
+        state:
+          $ref: "#/components/schemas/StringType"
+        postalCode:
+          $ref: "#/components/schemas/StringType"
+        country:
+          $ref: "#/components/schemas/StringType"
+        period:
+          $ref: "#/components/schemas/Period"
+        useElement:
+          $ref: "#/components/schemas/EnumerationAddressUse"
+        typeElement:
+          $ref: "#/components/schemas/EnumerationAddressType"
+        textElement:
+          $ref: "#/components/schemas/StringType"
+        cityElement:
+          $ref: "#/components/schemas/StringType"
+        districtElement:
+          $ref: "#/components/schemas/StringType"
+        stateElement:
+          $ref: "#/components/schemas/StringType"
+        postalCodeElement:
+          $ref: "#/components/schemas/StringType"
+        countryElement:
+          $ref: "#/components/schemas/StringType"
+        empty:
+          type: boolean
+    AddressType:
+      type: string
+      enum:
+      - POSTAL
+      - PHYSICAL
+      - BOTH
+      - "NULL"
+    AddressUse:
+      type: string
+      enum:
+      - HOME
+      - WORK
+      - TEMP
+      - OLD
+      - BILLING
+      - "NULL"
+    AdhocQueryResponse:
       type: object
       properties:
-        atrVersion:
-          $ref: "#/components/schemas/VersionInfoType"
+        responseSlotList:
+          $ref: "#/components/schemas/SlotListType"
           type: object
           xml:
-            name: ATRVersion
-        objectSystemVersion:
-          $ref: "#/components/schemas/VersionInfoType"
+            name: ResponseSlotList
+        registryErrorList:
+          $ref: "#/components/schemas/RegistryErrorList"
           type: object
           xml:
-            name: ObjectSystemVersion
-        dataStructureVersion:
-          $ref: "#/components/schemas/VersionInfoType"
+            name: RegistryErrorList
+        registryObjectList:
+          $ref: "#/components/schemas/RegistryObjectListType"
           type: object
           xml:
-            name: DataStructureVersion
-        cardPTPersVersion:
-          $ref: "#/components/schemas/VersionInfoType"
-          type: object
+            name: RegistryObjectList
+        status:
+          type: string
           xml:
-            name: CardPTPersVersion
-        loggingVersion:
-          $ref: "#/components/schemas/VersionInfoType"
-          type: object
+            attribute: true
+        requestId:
+          type: string
           xml:
-            name: LoggingVersion
-        cosVersion:
-          $ref: "#/components/schemas/VersionInfoType"
-          type: object
+            attribute: true
+        startIndex:
+          type: integer
           xml:
-            name: COSVersion
-        gdoVersion:
-          $ref: "#/components/schemas/VersionInfoType"
-          type: object
+            attribute: true
+        totalResultCount:
+          type: integer
           xml:
-            name: GDOVersion
-        keyInfoVersion:
-          $ref: "#/components/schemas/VersionInfoType"
-          type: object
-          xml:
-            name: KeyInfoVersion
-    KonnektorUserConfig:
+            attribute: true
+    Base64BinaryType:
       type: object
-      xml:
-        name: KonnektorConfig
       properties:
-        clientCertificate:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
           type: string
-        clientSystemId:
+        myCoercedValue:
           type: string
-        cardlinkServerURL:
+          format: binary
+          items:
+            type: integer
+            format: int8
+        myStringValue:
           type: string
-        workplaceId:
+        primitive:
+          type: boolean
+        myValue:
           type: string
-        mandantId:
+          format: binary
+        valueAsString:
           type: string
-        connectorBaseURL:
+        value:
           type: string
-        userId:
+          format: binary
+        empty:
+          type: boolean
+    BaseCalendar:
+      type: object
+      properties:
+        name:
           type: string
-        version:
+        eras:
+          type: array
+          items:
+            $ref: "#/components/schemas/Era"
+        calendarDate:
+          $ref: "#/components/schemas/CalendarDate"
+    BaseDateTimeType:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
           type: string
+        valueAsString:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/Date"
+        myStringValue:
+          type: string
+        value:
+          $ref: "#/components/schemas/Date"
+        empty:
+          type: boolean
+        primitive:
+          type: boolean
+        myFractionalSeconds:
+          type: string
+        myPrecision:
+          $ref: "#/components/schemas/TemporalPrecisionEnum"
+        myTimeZone:
+          $ref: "#/components/schemas/TimeZone"
+        myTimeZoneZulu:
+          type: boolean
+        day:
+          type: integer
+          format: int32
+        defaultPrecisionForDatatype:
+          $ref: "#/components/schemas/TemporalPrecisionEnum"
+        hour:
+          type: integer
+          format: int32
+        millis:
+          type: integer
+          format: int32
+        minute:
+          type: integer
+          format: int32
+        month:
+          type: integer
+          format: int32
+        secondsMilli:
+          type: number
+          format: float
+        nanos:
+          type: integer
+          format: int64
+        precision:
+          $ref: "#/components/schemas/TemporalPrecisionEnum"
+        second:
+          type: integer
+          format: int32
+        timeZone:
+          $ref: "#/components/schemas/TimeZone"
+        valueAsCalendar:
+          $ref: "#/components/schemas/GregorianCalendar"
+        year:
+          type: integer
+          format: int32
+        timeZoneZulu:
+          type: boolean
+        today:
+          type: boolean
+        valueAsV3String:
+          type: string
+        dateTime:
+          type: boolean
+        highEdge:
+          $ref: "#/components/schemas/BaseDateTimeType"
+    BooleanType:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          type: boolean
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          type: boolean
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+    Bundle:
+      type: object
+      properties:
+        idElement:
+          $ref: "#/components/schemas/IIdType"
+        structureFhirVersionEnum:
+          $ref: "#/components/schemas/FhirVersionEnum"
+        deleted:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        resource:
+          type: boolean
+        meta:
+          $ref: "#/components/schemas/IBaseMetaType"
+        id:
+          $ref: "#/components/schemas/IdType"
+        implicitRules:
+          $ref: "#/components/schemas/UriType"
+        language:
+          $ref: "#/components/schemas/CodeType"
+        idPart:
+          type: string
+        implicitRulesElement:
+          $ref: "#/components/schemas/UriType"
+        languageElement:
+          $ref: "#/components/schemas/CodeType"
+        idBase:
+          type: string
+        identifier:
+          $ref: "#/components/schemas/Identifier"
+        type:
+          $ref: "#/components/schemas/EnumerationBundleType"
+        timestamp:
+          $ref: "#/components/schemas/InstantType"
+        total:
+          $ref: "#/components/schemas/UnsignedIntType"
+        link:
+          type: array
+          items:
+            $ref: "#/components/schemas/BundleLinkComponent"
+        entry:
+          type: array
+          items:
+            $ref: "#/components/schemas/BundleEntryComponent"
+        signature:
+          $ref: "#/components/schemas/Signature"
+        typeElement:
+          $ref: "#/components/schemas/EnumerationBundleType"
+        timestampElement:
+          $ref: "#/components/schemas/InstantType"
+        totalElement:
+          $ref: "#/components/schemas/UnsignedIntType"
+        linkFirstRep:
+          $ref: "#/components/schemas/BundleLinkComponent"
+        entryFirstRep:
+          $ref: "#/components/schemas/BundleEntryComponent"
+        empty:
+          type: boolean
+        resourceType:
+          $ref: "#/components/schemas/ResourceType"
+    BundleEntryComponent:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        modifierExtension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        modifierExtensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        link:
+          type: array
+          items:
+            $ref: "#/components/schemas/BundleLinkComponent"
+        fullUrl:
+          $ref: "#/components/schemas/UriType"
+        resource:
+          $ref: "#/components/schemas/Resource"
+        search:
+          $ref: "#/components/schemas/BundleEntrySearchComponent"
+        request:
+          $ref: "#/components/schemas/BundleEntryRequestComponent"
+        response:
+          $ref: "#/components/schemas/BundleEntryResponseComponent"
+        linkFirstRep:
+          $ref: "#/components/schemas/BundleLinkComponent"
+        fullUrlElement:
+          $ref: "#/components/schemas/UriType"
+        empty:
+          type: boolean
+    BundleEntryRequestComponent:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        modifierExtension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        modifierExtensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        method:
+          $ref: "#/components/schemas/EnumerationHTTPVerb"
+        url:
+          $ref: "#/components/schemas/UriType"
+        ifNoneMatch:
+          $ref: "#/components/schemas/StringType"
+        ifModifiedSince:
+          $ref: "#/components/schemas/InstantType"
+        ifMatch:
+          $ref: "#/components/schemas/StringType"
+        ifNoneExist:
+          $ref: "#/components/schemas/StringType"
+        methodElement:
+          $ref: "#/components/schemas/EnumerationHTTPVerb"
+        urlElement:
+          $ref: "#/components/schemas/UriType"
+        ifNoneMatchElement:
+          $ref: "#/components/schemas/StringType"
+        ifModifiedSinceElement:
+          $ref: "#/components/schemas/InstantType"
+        ifMatchElement:
+          $ref: "#/components/schemas/StringType"
+        ifNoneExistElement:
+          $ref: "#/components/schemas/StringType"
+        empty:
+          type: boolean
+    BundleEntryResponseComponent:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        modifierExtension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        modifierExtensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        status:
+          $ref: "#/components/schemas/StringType"
+        location:
+          $ref: "#/components/schemas/UriType"
+        etag:
+          $ref: "#/components/schemas/StringType"
+        lastModified:
+          $ref: "#/components/schemas/InstantType"
+        outcome:
+          $ref: "#/components/schemas/Resource"
+        statusElement:
+          $ref: "#/components/schemas/StringType"
+        locationElement:
+          $ref: "#/components/schemas/UriType"
+        etagElement:
+          $ref: "#/components/schemas/StringType"
+        lastModifiedElement:
+          $ref: "#/components/schemas/InstantType"
+        empty:
+          type: boolean
+    BundleEntrySearchComponent:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        modifierExtension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        modifierExtensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        mode:
+          $ref: "#/components/schemas/EnumerationSearchEntryMode"
+        score:
+          $ref: "#/components/schemas/DecimalType"
+        modeElement:
+          $ref: "#/components/schemas/EnumerationSearchEntryMode"
+        scoreElement:
+          $ref: "#/components/schemas/DecimalType"
+        empty:
+          type: boolean
+    BundleLinkComponent:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        modifierExtension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        modifierExtensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        relation:
+          $ref: "#/components/schemas/StringType"
+        url:
+          $ref: "#/components/schemas/UriType"
+        relationElement:
+          $ref: "#/components/schemas/StringType"
+        urlElement:
+          $ref: "#/components/schemas/UriType"
+        empty:
+          type: boolean
+    BundleType:
+      type: string
+      enum:
+      - DOCUMENT
+      - MESSAGE
+      - TRANSACTION
+      - TRANSACTIONRESPONSE
+      - BATCH
+      - BATCHRESPONSE
+      - HISTORY
+      - SEARCHSET
+      - COLLECTION
+      - "NULL"
+    CalendarDate:
+      type: object
+      properties:
+        era:
+          $ref: "#/components/schemas/Era"
+        year:
+          type: integer
+          format: int32
+        month:
+          type: integer
+          format: int32
+        dayOfMonth:
+          type: integer
+          format: int32
+        dayOfWeek:
+          type: integer
+          format: int32
+        leapYear:
+          type: boolean
+        hours:
+          type: integer
+          format: int32
+        minutes:
+          type: integer
+          format: int32
+        seconds:
+          type: integer
+          format: int32
+        millis:
+          type: integer
+          format: int32
+        fraction:
+          type: integer
+          format: int64
+        normalized:
+          type: boolean
+        zoneinfo:
+          $ref: "#/components/schemas/TimeZone"
+        zoneOffset:
+          type: integer
+          format: int32
+        daylightSaving:
+          type: integer
+          format: int32
+        forceStandardTime:
+          type: boolean
+        locale:
+          $ref: "#/components/schemas/Locale"
+        timeOfDay:
+          type: integer
+          format: int64
+        standardTime:
+          type: boolean
+        daylightTime:
+          type: boolean
+        zone:
+          $ref: "#/components/schemas/TimeZone"
+    CanonicalType:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          type: string
+        myStringValue:
+          type: string
+        value:
+          type: string
+        valueAsString:
+          type: string
+        empty:
+          type: boolean
+        primitive:
+          type: boolean
+    CardInfoType:
+      type: object
+      properties:
+        cardHandle:
+          type: string
+          xml:
+            name: CardHandle
+        cardType:
+          $ref: "#/components/schemas/CardTypeType"
+          type: string
+          xml:
+            name: CardType
+        cardVersion:
+          $ref: "#/components/schemas/CardVersion"
+          type: object
+          xml:
+            name: CardVersion
+        iccsn:
+          type: string
+          xml:
+            name: Iccsn
+        ctId:
+          type: string
+          xml:
+            name: CtId
+        slotId:
+          type: integer
+          xml:
+            name: SlotId
+        insertTime:
+          $ref: "#/components/schemas/XMLGregorianCalendar"
+          type: object
+          xml:
+            name: InsertTime
+        cardHolderName:
+          type: string
+          xml:
+            name: CardHolderName
+        kvnr:
+          type: string
+          xml:
+            name: Kvnr
+        certificateExpirationDate:
+          $ref: "#/components/schemas/XMLGregorianCalendar"
+          type: object
+          xml:
+            name: CertificateExpirationDate
+    CardTerminalInfoType:
+      type: object
+      properties:
+        productInformation:
+          $ref: "#/components/schemas/ProductInformation"
+          type: object
+          xml:
+            name: ProductInformation
+        ctId:
+          type: string
+          xml:
+            name: CtId
+        workplaceIds:
+          $ref: "#/components/schemas/WorkplaceIds"
+          type: object
+          xml:
+            name: WorkplaceIds
+        name:
+          type: string
+          xml:
+            name: Name
+        macAddress:
+          type: string
+          xml:
+            name: MacAddress
+        ipAddress:
+          $ref: "#/components/schemas/IPAddress"
+          type: object
+          xml:
+            name: IPAddress
+        slots:
+          type: integer
+          xml:
+            name: Slots
+        isphysical:
+          type: boolean
+          xml:
+            name: IS_PHYSICAL
+        connected:
+          type: boolean
+          xml:
+            name: Connected
+    CardTerminals:
+      type: object
+      properties:
+        cardTerminal:
+          type: array
+          xml:
+            name: CardTerminal
+          items:
+            $ref: "#/components/schemas/CardTerminalInfoType"
     CardTypeType:
       type: string
       enum:
@@ -1149,170 +2239,566 @@ components:
       - UNKNOWN
       - HB_AX
       - SM_B
-    ProductVersionLocal:
+    CardVersion:
       type: object
       properties:
-        fwVersion:
-          type: string
+        cosVersion:
+          $ref: "#/components/schemas/VersionInfoType"
+          type: object
           xml:
-            name: FWVersion
-        hwVersion:
-          type: string
+            name: COSVersion
+        objectSystemVersion:
+          $ref: "#/components/schemas/VersionInfoType"
+          type: object
           xml:
-            name: HWVersion
-    ValueListType:
+            name: ObjectSystemVersion
+        cardPTPersVersion:
+          $ref: "#/components/schemas/VersionInfoType"
+          type: object
+          xml:
+            name: CardPTPersVersion
+        dataStructureVersion:
+          $ref: "#/components/schemas/VersionInfoType"
+          type: object
+          xml:
+            name: DataStructureVersion
+        loggingVersion:
+          $ref: "#/components/schemas/VersionInfoType"
+          type: object
+          xml:
+            name: LoggingVersion
+        atrVersion:
+          $ref: "#/components/schemas/VersionInfoType"
+          type: object
+          xml:
+            name: ATRVersion
+        gdoVersion:
+          $ref: "#/components/schemas/VersionInfoType"
+          type: object
+          xml:
+            name: GDOVersion
+        keyInfoVersion:
+          $ref: "#/components/schemas/VersionInfoType"
+          type: object
+          xml:
+            name: KeyInfoVersion
+    Cards:
       type: object
       properties:
-        value:
+        card:
           type: array
           xml:
-            name: Value
+            name: Card
+          items:
+            $ref: "#/components/schemas/CardInfoType"
+    CodeType:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
           items:
             type: string
-    WorkplaceIds:
-      type: object
-      properties:
-        workplaceId:
+        formatCommentsPost:
           type: array
-          xml:
-            name: WorkplaceId
           items:
             type: string
-    CardTerminals:
-      type: object
-      properties:
-        cardTerminal:
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
           type: array
-          xml:
-            name: CardTerminal
           items:
-            $ref: "#/components/schemas/CardTerminalInfoType"
-    EntitlementClaimsResponseType:
-      type: object
-      properties:
-        actorId:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
           type: string
-        displayName:
+        myCoercedValue:
           type: string
-        oid:
+        myStringValue:
           type: string
-        issued:
-          $ref: "#/components/schemas/EntitlementClaimsResponseTypeIssued"
-        validTo:
-          $ref: "#/components/schemas/Date"
-    ProductVersion:
-      type: object
-      properties:
-        central:
-          type: string
-          xml:
-            name: Central
-        local:
-          $ref: "#/components/schemas/ProductVersionLocal"
-          type: object
-          xml:
-            name: Local
-    SlotListType:
-      type: object
-      properties:
-        slot:
-          type: array
-          xml:
-            name: Slot
-          items:
-            $ref: "#/components/schemas/SlotType1"
-    GetCardTerminalsResponse:
-      type: object
-      properties:
-        cardTerminals:
-          $ref: "#/components/schemas/CardTerminals"
-          type: object
-          xml:
-            name: CardTerminals
-        status:
-          $ref: "#/components/schemas/Status"
-          type: object
-          xml:
-            name: Status
-    ProductTypeInformation:
-      type: object
-      properties:
-        productTypeVersion:
-          type: string
-          xml:
-            name: ProductTypeVersion
-        productType:
-          type: string
-          xml:
-            name: ProductType
-    RegistryError:
-      type: object
-      properties:
-        severity:
-          type: string
-          xml:
-            attribute: true
-        codeContext:
-          type: string
-          xml:
-            attribute: true
-        errorCode:
-          type: string
-          xml:
-            attribute: true
-        location:
-          type: string
-          xml:
-            attribute: true
         value:
           type: string
-    CardInfoType:
+        valueAsString:
+          type: string
+        empty:
+          type: boolean
+        primitive:
+          type: boolean
+        valueNotNull:
+          type: string
+        system:
+          type: string
+        version:
+          type: string
+        display:
+          type: string
+        code:
+          type: string
+    CodeableConcept:
       type: object
       properties:
-        insertTime:
-          $ref: "#/components/schemas/XMLGregorianCalendar"
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
           type: object
-          xml:
-            name: InsertTime
-        iccsn:
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        id:
+          $ref: "#/components/schemas/StringType"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
           type: string
-          xml:
-            name: Iccsn
-        ctId:
-          type: string
-          xml:
-            name: CtId
-        cardHolderName:
-          type: string
-          xml:
-            name: CardHolderName
-        cardType:
-          $ref: "#/components/schemas/CardTypeType"
-          type: string
-          xml:
-            name: CardType
-        cardHandle:
-          type: string
-          xml:
-            name: CardHandle
-        cardVersion:
-          $ref: "#/components/schemas/CardVersion"
+        coding:
+          type: array
+          items:
+            $ref: "#/components/schemas/Coding"
+        text:
+          $ref: "#/components/schemas/StringType"
+        codingFirstRep:
+          $ref: "#/components/schemas/Coding"
+        textElement:
+          $ref: "#/components/schemas/StringType"
+        empty:
+          type: boolean
+    Coding:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
           type: object
-          xml:
-            name: CardVersion
-        slotId:
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        id:
+          $ref: "#/components/schemas/StringType"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        system:
+          $ref: "#/components/schemas/UriType"
+        version:
+          $ref: "#/components/schemas/StringType"
+        code:
+          $ref: "#/components/schemas/CodeType"
+        display:
+          $ref: "#/components/schemas/StringType"
+        userSelected:
+          $ref: "#/components/schemas/BooleanType"
+        systemElement:
+          $ref: "#/components/schemas/UriType"
+        versionElement:
+          $ref: "#/components/schemas/StringType"
+        codeElement:
+          $ref: "#/components/schemas/CodeType"
+        displayElement:
+          $ref: "#/components/schemas/StringType"
+        userSelectedElement:
+          $ref: "#/components/schemas/BooleanType"
+        empty:
+          type: boolean
+    ContactPoint:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        id:
+          $ref: "#/components/schemas/StringType"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        system:
+          $ref: "#/components/schemas/EnumerationContactPointSystem"
+        value:
+          $ref: "#/components/schemas/StringType"
+        use:
+          $ref: "#/components/schemas/EnumerationContactPointUse"
+        rank:
+          $ref: "#/components/schemas/PositiveIntType"
+        period:
+          $ref: "#/components/schemas/Period"
+        systemElement:
+          $ref: "#/components/schemas/EnumerationContactPointSystem"
+        valueElement:
+          $ref: "#/components/schemas/StringType"
+        useElement:
+          $ref: "#/components/schemas/EnumerationContactPointUse"
+        rankElement:
+          $ref: "#/components/schemas/PositiveIntType"
+        empty:
+          type: boolean
+    ContactPointSystem:
+      type: string
+      enum:
+      - PHONE
+      - FAX
+      - EMAIL
+      - PAGER
+      - URL
+      - SMS
+      - OTHER
+      - "NULL"
+    ContactPointUse:
+      type: string
+      enum:
+      - HOME
+      - WORK
+      - TEMP
+      - OLD
+      - MOBILE
+      - "NULL"
+    Date:
+      type: string
+      format: date
+      examples:
+      - 2022-03-10
+    Date1:
+      type: object
+      properties:
+        era:
+          $ref: "#/components/schemas/Era"
+        year:
           type: integer
-          xml:
-            name: SlotId
-        certificateExpirationDate:
-          $ref: "#/components/schemas/XMLGregorianCalendar"
+          format: int32
+        month:
+          type: integer
+          format: int32
+        dayOfMonth:
+          type: integer
+          format: int32
+        dayOfWeek:
+          type: integer
+          format: int32
+        leapYear:
+          type: boolean
+        hours:
+          type: integer
+          format: int32
+        minutes:
+          type: integer
+          format: int32
+        seconds:
+          type: integer
+          format: int32
+        millis:
+          type: integer
+          format: int32
+        fraction:
+          type: integer
+          format: int64
+        normalized:
+          type: boolean
+        zoneinfo:
+          $ref: "#/components/schemas/TimeZone"
+        zoneOffset:
+          type: integer
+          format: int32
+        daylightSaving:
+          type: integer
+          format: int32
+        forceStandardTime:
+          type: boolean
+        locale:
+          $ref: "#/components/schemas/Locale"
+        timeOfDay:
+          type: integer
+          format: int64
+        standardTime:
+          type: boolean
+        daylightTime:
+          type: boolean
+        zone:
+          $ref: "#/components/schemas/TimeZone"
+        cachedYear:
+          type: integer
+          format: int32
+        cachedFixedDateJan1:
+          type: integer
+          format: int64
+        cachedFixedDateNextJan1:
+          type: integer
+          format: int64
+        normalizedYear:
+          type: integer
+          format: int32
+        cachedJan1:
+          type: integer
+          format: int64
+    DateTimeType:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
           type: object
-          xml:
-            name: CertificateExpirationDate
-        kvnr:
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        valueAsString:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/Date"
+        myStringValue:
+          type: string
+        value:
+          $ref: "#/components/schemas/Date"
+        empty:
+          type: boolean
+        primitive:
+          type: boolean
+        myFractionalSeconds:
+          type: string
+        myPrecision:
+          $ref: "#/components/schemas/TemporalPrecisionEnum"
+        myTimeZone:
+          $ref: "#/components/schemas/TimeZone"
+        myTimeZoneZulu:
+          type: boolean
+        day:
+          type: integer
+          format: int32
+        hour:
+          type: integer
+          format: int32
+        millis:
+          type: integer
+          format: int32
+        minute:
+          type: integer
+          format: int32
+        month:
+          type: integer
+          format: int32
+        secondsMilli:
+          type: number
+          format: float
+        nanos:
+          type: integer
+          format: int64
+        precision:
+          $ref: "#/components/schemas/TemporalPrecisionEnum"
+        second:
+          type: integer
+          format: int32
+        timeZone:
+          $ref: "#/components/schemas/TimeZone"
+        valueAsCalendar:
+          $ref: "#/components/schemas/GregorianCalendar"
+        year:
+          type: integer
+          format: int32
+        timeZoneZulu:
+          type: boolean
+        today:
+          type: boolean
+        valueAsV3String:
+          type: string
+        highEdge:
+          $ref: "#/components/schemas/BaseDateTimeType"
+        defaultPrecisionForDatatype:
+          $ref: "#/components/schemas/TemporalPrecisionEnum"
+        tzSign:
+          type: boolean
+        tzHour:
+          type: integer
+          format: int32
+        tzMin:
+          type: integer
+          format: int32
+        asV3:
+          type: string
+        dateTime:
+          type: boolean
+    DecimalType:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          type: number
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        valueAsInteger:
+          type: integer
+          format: int32
+        valueAsNumber:
+          type: number
+        value:
+          type: integer
+          format: int64
+    Detail:
+      type: object
+      properties:
+        value:
+          type: string
+        encoding:
           type: string
           xml:
-            name: Kvnr
+            attribute: true
+            name: Encoding
     DocumentResponse:
       type: object
       properties:
@@ -1328,160 +2814,156 @@ components:
           type: string
           xml:
             name: DocumentUniqueId
-        document:
+        newRepositoryUniqueId:
           type: string
           xml:
-            name: Document
-          format: binary
+            name: NewRepositoryUniqueId
         newDocumentUniqueId:
           type: string
           xml:
             name: NewDocumentUniqueId
         mimeType:
           type: string
-        newRepositoryUniqueId:
+        document:
           type: string
           xml:
-            name: NewRepositoryUniqueId
-    GetCardsResponse:
+            name: Document
+          format: binary
+    Endpoint:
       type: object
       properties:
-        cards:
-          $ref: "#/components/schemas/Cards"
+        idElement:
+          $ref: "#/components/schemas/IIdType"
+        languageElement:
+          $ref: "#/components/schemas/IPrimitiveTypeString"
+        structureFhirVersionEnum:
+          $ref: "#/components/schemas/FhirVersionEnum"
+        deleted:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
           type: object
-          xml:
-            name: Cards
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        resource:
+          type: boolean
+        id:
+          type: string
+        meta:
+          $ref: "#/components/schemas/IBaseMetaType"
+        implicitRules:
+          $ref: "#/components/schemas/UriType"
+        language:
+          $ref: "#/components/schemas/CodeType"
+        idPart:
+          type: string
+        implicitRulesElement:
+          $ref: "#/components/schemas/UriType"
+        idBase:
+          type: string
+        text:
+          $ref: "#/components/schemas/Narrative"
+        contained:
+          type: array
+          items:
+            $ref: "#/components/schemas/Resource"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        modifierExtension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        identifier:
+          type: array
+          items:
+            $ref: "#/components/schemas/Identifier"
         status:
-          $ref: "#/components/schemas/Status"
-          type: object
-          xml:
-            name: Status
-    PrescriptionDto:
-      type: object
-      properties:
-        note:
-          type: string
-        phone:
-          type: string
-        namePrefix:
-          type: string
-        equipment:
-          type: string
-        lanr:
-          type: string
-        bsnr:
-          type: string
-    RegistryErrorList:
-      type: object
-      properties:
-        registryError:
-          type: array
-          xml:
-            name: RegistryError
-          items:
-            $ref: "#/components/schemas/RegistryError"
-        highestSeverity:
-          type: string
-          xml:
-            attribute: true
-    GetEntitlements200Response:
-      type: object
-      properties:
-        data:
+          $ref: "#/components/schemas/EnumerationEndpointStatus"
+        connectionType:
+          $ref: "#/components/schemas/Coding"
+        name:
+          $ref: "#/components/schemas/StringType"
+        managingOrganization:
+          $ref: "#/components/schemas/Reference"
+        managingOrganizationTarget:
+          $ref: "#/components/schemas/Organization"
+        contact:
           type: array
           items:
-            $ref: "#/components/schemas/GetEntitlements200ResponseDataInner"
-    AdhocQueryResponse:
-      type: object
-      properties:
-        startIndex:
-          type: integer
-          xml:
-            attribute: true
-        registryErrorList:
-          $ref: "#/components/schemas/RegistryErrorList"
-          type: object
-          xml:
-            name: RegistryErrorList
-        totalResultCount:
-          type: integer
-          xml:
-            attribute: true
-        requestId:
-          type: string
-          xml:
-            attribute: true
-        registryObjectList:
-          $ref: "#/components/schemas/RegistryObjectListType"
-          type: object
-          xml:
-            name: RegistryObjectList
-        responseSlotList:
-          $ref: "#/components/schemas/SlotListType"
-          type: object
-          xml:
-            name: ResponseSlotList
-        status:
-          type: string
-          xml:
-            attribute: true
-    Cards:
-      type: object
-      properties:
-        card:
-          type: array
-          xml:
-            name: Card
-          items:
-            $ref: "#/components/schemas/CardInfoType"
-    RegistryObjectListType:
-      type: object
-      properties:
-        identifiable:
+            $ref: "#/components/schemas/ContactPoint"
+        period:
+          $ref: "#/components/schemas/Period"
+        payloadType:
           type: array
           items:
-            type: object
-            properties:
-              nil:
-                type: boolean
-              typeSubstituted:
-                type: boolean
-              globalScope:
-                type: boolean
-              scope:
-                type: object
-              name:
-                $ref: "#/components/schemas/QName"
-              declaredType:
-                type: object
-              value:
-                $ref: "#/components/schemas/IdentifiableTypeExtendsIdentifiableType"
-    Status:
-      type: object
-      properties:
-        result:
-          type: string
-          xml:
-            name: Result
-        error:
-          $ref: "#/components/schemas/Error"
-          type: object
-          xml:
-            name: Error
-    RetrieveDocumentSetResponseType:
-      type: object
-      properties:
-        registryResponse:
-          $ref: "#/components/schemas/RegistryResponseType"
-          type: object
-          xml:
-            name: RegistryResponse
-        documentResponse:
+            $ref: "#/components/schemas/CodeableConcept"
+        payloadMimeType:
           type: array
-          xml:
-            name: DocumentResponse
           items:
-            $ref: "#/components/schemas/DocumentResponse"
+            $ref: "#/components/schemas/CodeType"
+        address:
+          $ref: "#/components/schemas/UrlType"
+        header:
+          type: array
+          items:
+            $ref: "#/components/schemas/StringType"
+        identifierFirstRep:
+          $ref: "#/components/schemas/Identifier"
+        statusElement:
+          $ref: "#/components/schemas/EnumerationEndpointStatus"
+        nameElement:
+          $ref: "#/components/schemas/StringType"
+        contactFirstRep:
+          $ref: "#/components/schemas/ContactPoint"
+        payloadTypeFirstRep:
+          $ref: "#/components/schemas/CodeableConcept"
+        addressElement:
+          $ref: "#/components/schemas/UrlType"
+        empty:
+          type: boolean
+        resourceType:
+          $ref: "#/components/schemas/ResourceType"
+    EndpointStatus:
+      type: string
+      enum:
+      - ACTIVE
+      - SUSPENDED
+      - ERROR
+      - "OFF"
+      - ENTEREDINERROR
+      - TEST
+      - "NULL"
+    EntitlementClaimsResponseType:
+      type: object
+      properties:
+        actorId:
+          type: string
+        oid:
+          type: string
+        displayName:
+          type: string
+        validTo:
+          $ref: "#/components/schemas/Date"
+        issued:
+          $ref: "#/components/schemas/EntitlementClaimsResponseTypeIssued"
     EntitlementClaimsResponseTypeIssued:
       type: object
       properties:
@@ -1491,6 +2973,1287 @@ components:
           type: string
         displayName:
           type: string
+    EnumFactoryAddressType:
+      type: object
+    EnumFactoryAddressUse:
+      type: object
+    EnumFactoryBundleType:
+      type: object
+    EnumFactoryContactPointSystem:
+      type: object
+    EnumFactoryContactPointUse:
+      type: object
+    EnumFactoryEndpointStatus:
+      type: object
+    EnumFactoryHTTPVerb:
+      type: object
+    EnumFactoryIdentifierUse:
+      type: object
+    EnumFactoryNameUse:
+      type: object
+    EnumFactoryNarrativeStatus:
+      type: object
+    EnumFactorySearchEntryMode:
+      type: object
+    EnumerationAddressType:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          $ref: "#/components/schemas/AddressType"
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/AddressType"
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        myEnumFactory:
+          $ref: "#/components/schemas/EnumFactoryAddressType"
+        enumFactory:
+          $ref: "#/components/schemas/EnumFactoryAddressType"
+        system:
+          type: string
+        version:
+          type: string
+        code:
+          type: string
+        display:
+          type: string
+    EnumerationAddressUse:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          $ref: "#/components/schemas/AddressUse"
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/AddressUse"
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        myEnumFactory:
+          $ref: "#/components/schemas/EnumFactoryAddressUse"
+        enumFactory:
+          $ref: "#/components/schemas/EnumFactoryAddressUse"
+        system:
+          type: string
+        version:
+          type: string
+        code:
+          type: string
+        display:
+          type: string
+    EnumerationBundleType:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          $ref: "#/components/schemas/BundleType"
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/BundleType"
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        myEnumFactory:
+          $ref: "#/components/schemas/EnumFactoryBundleType"
+        enumFactory:
+          $ref: "#/components/schemas/EnumFactoryBundleType"
+        system:
+          type: string
+        version:
+          type: string
+        code:
+          type: string
+        display:
+          type: string
+    EnumerationContactPointSystem:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          $ref: "#/components/schemas/ContactPointSystem"
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/ContactPointSystem"
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        myEnumFactory:
+          $ref: "#/components/schemas/EnumFactoryContactPointSystem"
+        enumFactory:
+          $ref: "#/components/schemas/EnumFactoryContactPointSystem"
+        system:
+          type: string
+        version:
+          type: string
+        code:
+          type: string
+        display:
+          type: string
+    EnumerationContactPointUse:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          $ref: "#/components/schemas/ContactPointUse"
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/ContactPointUse"
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        myEnumFactory:
+          $ref: "#/components/schemas/EnumFactoryContactPointUse"
+        enumFactory:
+          $ref: "#/components/schemas/EnumFactoryContactPointUse"
+        system:
+          type: string
+        version:
+          type: string
+        code:
+          type: string
+        display:
+          type: string
+    EnumerationEndpointStatus:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          $ref: "#/components/schemas/EndpointStatus"
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/EndpointStatus"
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        myEnumFactory:
+          $ref: "#/components/schemas/EnumFactoryEndpointStatus"
+        enumFactory:
+          $ref: "#/components/schemas/EnumFactoryEndpointStatus"
+        system:
+          type: string
+        version:
+          type: string
+        code:
+          type: string
+        display:
+          type: string
+    EnumerationHTTPVerb:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          $ref: "#/components/schemas/HTTPVerb"
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/HTTPVerb"
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        myEnumFactory:
+          $ref: "#/components/schemas/EnumFactoryHTTPVerb"
+        enumFactory:
+          $ref: "#/components/schemas/EnumFactoryHTTPVerb"
+        system:
+          type: string
+        version:
+          type: string
+        code:
+          type: string
+        display:
+          type: string
+    EnumerationIdentifierUse:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          $ref: "#/components/schemas/IdentifierUse"
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/IdentifierUse"
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        myEnumFactory:
+          $ref: "#/components/schemas/EnumFactoryIdentifierUse"
+        enumFactory:
+          $ref: "#/components/schemas/EnumFactoryIdentifierUse"
+        system:
+          type: string
+        version:
+          type: string
+        code:
+          type: string
+        display:
+          type: string
+    EnumerationNameUse:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          $ref: "#/components/schemas/NameUse"
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/NameUse"
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        myEnumFactory:
+          $ref: "#/components/schemas/EnumFactoryNameUse"
+        enumFactory:
+          $ref: "#/components/schemas/EnumFactoryNameUse"
+        system:
+          type: string
+        version:
+          type: string
+        code:
+          type: string
+        display:
+          type: string
+    EnumerationNarrativeStatus:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          $ref: "#/components/schemas/NarrativeStatus"
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/NarrativeStatus"
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        myEnumFactory:
+          $ref: "#/components/schemas/EnumFactoryNarrativeStatus"
+        enumFactory:
+          $ref: "#/components/schemas/EnumFactoryNarrativeStatus"
+        system:
+          type: string
+        version:
+          type: string
+        code:
+          type: string
+        display:
+          type: string
+    EnumerationSearchEntryMode:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          $ref: "#/components/schemas/SearchEntryMode"
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/SearchEntryMode"
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        myEnumFactory:
+          $ref: "#/components/schemas/EnumFactorySearchEntryMode"
+        enumFactory:
+          $ref: "#/components/schemas/EnumFactorySearchEntryMode"
+        system:
+          type: string
+        version:
+          type: string
+        code:
+          type: string
+        display:
+          type: string
+    Era:
+      type: object
+      properties:
+        name:
+          type: string
+        abbr:
+          type: string
+        since:
+          type: integer
+          format: int64
+        sinceDate:
+          $ref: "#/components/schemas/CalendarDate"
+        localTime:
+          type: boolean
+        hash:
+          type: integer
+          format: int32
+        abbreviation:
+          type: string
+    Error:
+      type: object
+      properties:
+        messageID:
+          type: string
+          xml:
+            name: MessageID
+        timestamp:
+          $ref: "#/components/schemas/XMLGregorianCalendar"
+          type: object
+          xml:
+            name: Timestamp
+        trace:
+          type: array
+          xml:
+            name: Trace
+          items:
+            $ref: "#/components/schemas/Trace"
+    Extension:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        valueAsPrimitive:
+          $ref: "#/components/schemas/IPrimitiveTypeObject"
+        url:
+          $ref: "#/components/schemas/UriType"
+        value:
+          $ref: "#/components/schemas/Type"
+        urlElement:
+          $ref: "#/components/schemas/UriType"
+        empty:
+          type: boolean
+    FhirVersionEnum:
+      type: string
+      enum:
+      - DSTU2
+      - DSTU2_HL7ORG
+      - DSTU2_1
+      - DSTU3
+      - R4
+      - R4B
+      - R5
+    GetCardTerminalsResponse:
+      type: object
+      properties:
+        status:
+          $ref: "#/components/schemas/Status"
+          type: object
+          xml:
+            name: Status
+        cardTerminals:
+          $ref: "#/components/schemas/CardTerminals"
+          type: object
+          xml:
+            name: CardTerminals
+    GetCardsResponse:
+      type: object
+      properties:
+        status:
+          $ref: "#/components/schemas/Status"
+          type: object
+          xml:
+            name: Status
+        cards:
+          $ref: "#/components/schemas/Cards"
+          type: object
+          xml:
+            name: Cards
+    GetEntitlements200Response:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/GetEntitlements200ResponseDataInner"
+    GetEntitlements200ResponseDataInner:
+      type: object
+      properties:
+        actorId:
+          type: string
+        oid:
+          type: string
+        displayName:
+          type: string
+        validTo:
+          $ref: "#/components/schemas/Date"
+        issued:
+          $ref: "#/components/schemas/EntitlementClaimsResponseTypeIssued"
+    GregorianCalendar:
+      type: object
+      properties:
+        fields:
+          type: array
+          items:
+            type: integer
+            format: int32
+        isSet:
+          type: array
+          items:
+            type: boolean
+        time:
+          type: integer
+          format: int64
+        isTimeSet:
+          type: boolean
+        areFieldsSet:
+          type: boolean
+        lenient:
+          type: boolean
+        zone:
+          $ref: "#/components/schemas/TimeZone"
+        firstDayOfWeek:
+          type: integer
+          format: int32
+        minimalDaysInFirstWeek:
+          type: integer
+          format: int32
+        nextStamp:
+          type: integer
+          format: int32
+        serialVersionOnStream:
+          type: integer
+          format: int32
+        timeInMillis:
+          type: integer
+          format: int64
+        setStateFields:
+          type: integer
+          format: int32
+        fieldsComputed:
+          type: integer
+          format: int32
+        fieldsNormalized:
+          type: integer
+          format: int32
+        partiallyNormalized:
+          type: boolean
+        fullyNormalized:
+          type: boolean
+        zoneShared:
+          type: boolean
+        weekCountData:
+          $ref: "#/components/schemas/Locale"
+        gregorianCutover:
+          type: integer
+          format: int64
+        gregorianChange:
+          $ref: "#/components/schemas/Date"
+        calendarType:
+          type: string
+        yearOffsetInMillis:
+          type: integer
+          format: int64
+        timeZone:
+          $ref: "#/components/schemas/TimeZone"
+        weekDateSupported:
+          type: boolean
+        weekYear:
+          type: integer
+          format: int32
+        weeksInWeekYear:
+          type: integer
+          format: int32
+        normalizedCalendar:
+          $ref: "#/components/schemas/GregorianCalendar"
+        cutoverCalendarSystem:
+          $ref: "#/components/schemas/BaseCalendar"
+        invalidWeek1:
+          type: boolean
+        lastJulianDate:
+          $ref: "#/components/schemas/Date1"
+        currentFixedDate:
+          type: integer
+          format: int64
+    HTTPVerb:
+      type: string
+      enum:
+      - GET
+      - HEAD
+      - POST
+      - PUT
+      - DELETE
+      - PATCH
+      - "NULL"
+    HumanName:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        id:
+          $ref: "#/components/schemas/StringType"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        use:
+          $ref: "#/components/schemas/EnumerationNameUse"
+        text:
+          $ref: "#/components/schemas/StringType"
+        family:
+          $ref: "#/components/schemas/StringType"
+        given:
+          type: array
+          items:
+            $ref: "#/components/schemas/StringType"
+        prefix:
+          type: array
+          items:
+            $ref: "#/components/schemas/StringType"
+        suffix:
+          type: array
+          items:
+            $ref: "#/components/schemas/StringType"
+        period:
+          $ref: "#/components/schemas/Period"
+        useElement:
+          $ref: "#/components/schemas/EnumerationNameUse"
+        textElement:
+          $ref: "#/components/schemas/StringType"
+        familyElement:
+          $ref: "#/components/schemas/StringType"
+        givenAsSingleString:
+          type: string
+        prefixAsSingleString:
+          type: string
+        suffixAsSingleString:
+          type: string
+        nameAsSingleString:
+          type: string
+        empty:
+          type: boolean
+    IBaseCoding:
+      type: object
+      properties:
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        code:
+          type: string
+        display:
+          type: string
+        system:
+          type: string
+        userSelected:
+          type: boolean
+        version:
+          type: string
+    IBaseDatatype:
+      type: object
+      properties:
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+    IBaseExtensionObjectObject:
+      type: object
+      properties:
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        extension:
+          type: array
+          items: {}
+        url:
+          type: string
+        value:
+          $ref: "#/components/schemas/IBaseDatatype"
+    IBaseMetaType:
+      type: object
+      properties:
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        lastUpdated:
+          $ref: "#/components/schemas/Date"
+        profile:
+          type: array
+          items:
+            $ref: "#/components/schemas/IPrimitiveTypeString"
+        security:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseCoding"
+        tag:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseCoding"
+        versionId:
+          type: string
+    IIdType:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        baseUrl:
+          type: string
+        idPart:
+          type: string
+        idPartAsLong:
+          type: integer
+          format: int64
+        resourceType:
+          type: string
+        value:
+          type: string
+        versionIdPart:
+          type: string
+        versionIdPartAsLong:
+          type: integer
+          format: int64
+        absolute:
+          type: boolean
+        empty:
+          type: boolean
+        idPartValid:
+          type: boolean
+        idPartValidLong:
+          type: boolean
+        local:
+          type: boolean
+        versionIdPartValidLong:
+          type: boolean
+        uuid:
+          type: boolean
+    IPAddress:
+      type: object
+      properties:
+        ipv4Address:
+          type: string
+          xml:
+            name: IPV4Address
+        ipv6Address:
+          type: string
+          xml:
+            name: IPV6Address
+    IPrimitiveTypeObject:
+      type: object
+      properties:
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        valueAsString:
+          type: string
+        value: {}
+    IPrimitiveTypeString:
+      type: object
+      properties:
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        valueAsString:
+          type: string
+        value:
+          type: string
+    IdType:
+      type: object
+      properties:
+        uuid:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          type: string
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+        myBaseUrl:
+          type: string
+        myHaveComponentParts:
+          type: boolean
+        myResourceType:
+          type: string
+        myUnqualifiedId:
+          type: string
+        myUnqualifiedVersionId:
+          type: string
+        baseUrl:
+          type: string
+        idPart:
+          type: string
+        idPartAsBigDecimal:
+          type: number
+        idPartAsLong:
+          type: integer
+          format: int64
+        resourceType:
+          type: string
+        value:
+          type: string
+        valueAsString:
+          type: string
+        versionIdPart:
+          type: string
+        versionIdPartAsLong:
+          type: integer
+          format: int64
+        absolute:
+          type: boolean
+        empty:
+          type: boolean
+        idPartValid:
+          type: boolean
+        idPartValidLong:
+          type: boolean
+        local:
+          type: boolean
+        urn:
+          type: boolean
+        versionIdPartValidLong:
+          type: boolean
     IdentifiableTypeExtendsIdentifiableType:
       type: object
       properties:
@@ -1508,41 +4271,723 @@ components:
           type: string
           xml:
             attribute: true
-    QName:
+    Identifier:
       type: object
       properties:
-        localPart:
-          type: string
-        prefix:
-          type: string
-        namespaceURI:
-          type: string
-    Error:
-      type: object
-      properties:
-        trace:
+        formatCommentsPre:
           type: array
-          xml:
-            name: Trace
           items:
-            $ref: "#/components/schemas/Trace"
-        messageID:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        id:
+          $ref: "#/components/schemas/StringType"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        use:
+          $ref: "#/components/schemas/EnumerationIdentifierUse"
+        type:
+          $ref: "#/components/schemas/CodeableConcept"
+        system:
+          $ref: "#/components/schemas/UriType"
+        value:
+          $ref: "#/components/schemas/StringType"
+        period:
+          $ref: "#/components/schemas/Period"
+        assigner:
+          $ref: "#/components/schemas/Reference"
+        assignerTarget:
+          $ref: "#/components/schemas/Organization"
+        useElement:
+          $ref: "#/components/schemas/EnumerationIdentifierUse"
+        systemElement:
+          $ref: "#/components/schemas/UriType"
+        valueElement:
+          $ref: "#/components/schemas/StringType"
+        empty:
+          type: boolean
+    IdentifierUse:
+      type: string
+      enum:
+      - USUAL
+      - OFFICIAL
+      - TEMP
+      - SECONDARY
+      - OLD
+      - "NULL"
+    InstantType:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        valueAsString:
+          type: string
+        myCoercedValue:
+          $ref: "#/components/schemas/Date"
+        myStringValue:
+          type: string
+        value:
+          $ref: "#/components/schemas/Date"
+        empty:
+          type: boolean
+        primitive:
+          type: boolean
+        myFractionalSeconds:
+          type: string
+        myPrecision:
+          $ref: "#/components/schemas/TemporalPrecisionEnum"
+        myTimeZone:
+          $ref: "#/components/schemas/TimeZone"
+        myTimeZoneZulu:
+          type: boolean
+        day:
+          type: integer
+          format: int32
+        hour:
+          type: integer
+          format: int32
+        millis:
+          type: integer
+          format: int32
+        minute:
+          type: integer
+          format: int32
+        month:
+          type: integer
+          format: int32
+        secondsMilli:
+          type: number
+          format: float
+        nanos:
+          type: integer
+          format: int64
+        precision:
+          $ref: "#/components/schemas/TemporalPrecisionEnum"
+        second:
+          type: integer
+          format: int32
+        timeZone:
+          $ref: "#/components/schemas/TimeZone"
+        valueAsCalendar:
+          $ref: "#/components/schemas/GregorianCalendar"
+        year:
+          type: integer
+          format: int32
+        timeZoneZulu:
+          type: boolean
+        today:
+          type: boolean
+        valueAsV3String:
+          type: string
+        dateTime:
+          type: boolean
+        highEdge:
+          $ref: "#/components/schemas/BaseDateTimeType"
+        defaultPrecisionForDatatype:
+          $ref: "#/components/schemas/TemporalPrecisionEnum"
+    KonnektorUserConfig:
+      type: object
+      xml:
+        name: KonnektorConfig
+      properties:
+        clientCertificate:
+          type: string
+        clientSystemId:
+          type: string
+        connectorBaseURL:
+          type: string
+        mandantId:
+          type: string
+        userId:
+          type: string
+        version:
+          type: string
+        workplaceId:
+          type: string
+        cardlinkServerURL:
+          type: string
+    Locale:
+      type: object
+      properties:
+        language:
+          type: string
+        script:
+          type: string
+        country:
+          type: string
+        variant:
+          type: string
+        extensionKeys:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            format: char
+        unicodeLocaleAttributes:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+        unicodeLocaleKeys:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+        ISO3Language:
+          type: string
+        ISO3Country:
+          type: string
+        displayLanguage:
+          type: string
+        displayScript:
+          type: string
+        displayCountry:
+          type: string
+        displayVariant:
+          type: string
+        displayName:
+          type: string
+    Location:
+      type: object
+      properties:
+        line:
+          type: integer
+          format: int32
+        column:
+          type: integer
+          format: int32
+    Meta:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        id:
+          $ref: "#/components/schemas/StringType"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        versionId:
+          $ref: "#/components/schemas/IdType"
+        lastUpdated:
+          $ref: "#/components/schemas/InstantType"
+        source:
+          $ref: "#/components/schemas/UriType"
+        profile:
+          type: array
+          items:
+            $ref: "#/components/schemas/CanonicalType"
+        security:
+          type: array
+          items:
+            $ref: "#/components/schemas/Coding"
+        tag:
+          type: array
+          items:
+            $ref: "#/components/schemas/Coding"
+        versionIdElement:
+          $ref: "#/components/schemas/IdType"
+        lastUpdatedElement:
+          $ref: "#/components/schemas/InstantType"
+        sourceElement:
+          $ref: "#/components/schemas/UriType"
+        securityFirstRep:
+          $ref: "#/components/schemas/Coding"
+        tagFirstRep:
+          $ref: "#/components/schemas/Coding"
+        empty:
+          type: boolean
+    NameUse:
+      type: string
+      enum:
+      - USUAL
+      - OFFICIAL
+      - TEMP
+      - NICKNAME
+      - ANONYMOUS
+      - OLD
+      - MAIDEN
+      - "NULL"
+    Narrative:
+      type: object
+      properties:
+        divAsString:
+          type: string
+        statusAsString:
+          type: string
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        id:
+          $ref: "#/components/schemas/StringType"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        status:
+          $ref: "#/components/schemas/EnumerationNarrativeStatus"
+        div:
+          $ref: "#/components/schemas/XhtmlNode"
+        statusElement:
+          $ref: "#/components/schemas/EnumerationNarrativeStatus"
+        empty:
+          type: boolean
+    NarrativeStatus:
+      type: string
+      enum:
+      - GENERATED
+      - EXTENSIONS
+      - ADDITIONAL
+      - EMPTY
+      - "NULL"
+    NodeType:
+      type: string
+      enum:
+      - Element
+      - Text
+      - Comment
+      - DocType
+      - Document
+      - Instruction
+      - CData
+    Organization:
+      type: object
+      properties:
+        idElement:
+          $ref: "#/components/schemas/IIdType"
+        languageElement:
+          $ref: "#/components/schemas/IPrimitiveTypeString"
+        structureFhirVersionEnum:
+          $ref: "#/components/schemas/FhirVersionEnum"
+        deleted:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        resource:
+          type: boolean
+        id:
+          type: string
+        meta:
+          $ref: "#/components/schemas/IBaseMetaType"
+        implicitRules:
+          $ref: "#/components/schemas/UriType"
+        language:
+          $ref: "#/components/schemas/CodeType"
+        idPart:
+          type: string
+        implicitRulesElement:
+          $ref: "#/components/schemas/UriType"
+        idBase:
+          type: string
+        text:
+          $ref: "#/components/schemas/Narrative"
+        contained:
+          type: array
+          items:
+            $ref: "#/components/schemas/Resource"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        modifierExtension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        identifier:
+          type: array
+          items:
+            $ref: "#/components/schemas/Identifier"
+        active:
+          $ref: "#/components/schemas/BooleanType"
+        type:
+          type: array
+          items:
+            $ref: "#/components/schemas/CodeableConcept"
+        name:
+          $ref: "#/components/schemas/StringType"
+        alias:
+          type: array
+          items:
+            $ref: "#/components/schemas/StringType"
+        telecom:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContactPoint"
+        address:
+          type: array
+          items:
+            $ref: "#/components/schemas/Address"
+        partOf:
+          $ref: "#/components/schemas/Reference"
+        partOfTarget:
+          $ref: "#/components/schemas/Organization"
+        contact:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrganizationContactComponent"
+        endpoint:
+          type: array
+          items:
+            $ref: "#/components/schemas/Reference"
+        endpointTarget:
+          type: array
+          items:
+            $ref: "#/components/schemas/Endpoint"
+        identifierFirstRep:
+          $ref: "#/components/schemas/Identifier"
+        activeElement:
+          $ref: "#/components/schemas/BooleanType"
+        typeFirstRep:
+          $ref: "#/components/schemas/CodeableConcept"
+        nameElement:
+          $ref: "#/components/schemas/StringType"
+        telecomFirstRep:
+          $ref: "#/components/schemas/ContactPoint"
+        addressFirstRep:
+          $ref: "#/components/schemas/Address"
+        contactFirstRep:
+          $ref: "#/components/schemas/OrganizationContactComponent"
+        endpointFirstRep:
+          $ref: "#/components/schemas/Reference"
+        empty:
+          type: boolean
+        resourceType:
+          $ref: "#/components/schemas/ResourceType"
+    OrganizationContactComponent:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        modifierExtension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        modifierExtensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        purpose:
+          $ref: "#/components/schemas/CodeableConcept"
+        name:
+          $ref: "#/components/schemas/HumanName"
+        telecom:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContactPoint"
+        address:
+          $ref: "#/components/schemas/Address"
+        telecomFirstRep:
+          $ref: "#/components/schemas/ContactPoint"
+        empty:
+          type: boolean
+    Period:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        id:
+          $ref: "#/components/schemas/StringType"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        start:
+          $ref: "#/components/schemas/DateTimeType"
+        end:
+          $ref: "#/components/schemas/DateTimeType"
+        startElement:
+          $ref: "#/components/schemas/DateTimeType"
+        endElement:
+          $ref: "#/components/schemas/DateTimeType"
+        empty:
+          type: boolean
+    PositiveIntType:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          type: integer
+          format: int32
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          type: integer
+          format: int32
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+    PrescriptionDto:
+      type: object
+      properties:
+        equipment:
+          type: string
+        lanr:
+          type: string
+        namePrefix:
+          type: string
+        bsnr:
+          type: string
+        phone:
+          type: string
+        note:
+          type: string
+    ProductIdentification:
+      type: object
+      properties:
+        productVendorID:
           type: string
           xml:
-            name: MessageID
-        timestamp:
-          $ref: "#/components/schemas/XMLGregorianCalendar"
+            name: ProductVendorID
+        productCode:
+          type: string
+          xml:
+            name: ProductCode
+        productVersion:
+          $ref: "#/components/schemas/ProductVersion"
           type: object
           xml:
-            name: Timestamp
+            name: ProductVersion
     ProductInformation:
       type: object
       properties:
-        productMiscellaneous:
-          $ref: "#/components/schemas/ProductMiscellaneous"
+        informationDate:
+          $ref: "#/components/schemas/XMLGregorianCalendar"
           type: object
           xml:
-            name: ProductMiscellaneous
+            name: InformationDate
         productTypeInformation:
           $ref: "#/components/schemas/ProductTypeInformation"
           type: object
@@ -1553,157 +4998,504 @@ components:
           type: object
           xml:
             name: ProductIdentification
-        informationDate:
-          $ref: "#/components/schemas/XMLGregorianCalendar"
+        productMiscellaneous:
+          $ref: "#/components/schemas/ProductMiscellaneous"
           type: object
           xml:
-            name: InformationDate
-    ProductIdentification:
+            name: ProductMiscellaneous
+    ProductMiscellaneous:
       type: object
       properties:
-        productVersion:
-          $ref: "#/components/schemas/ProductVersion"
+        productVendorName:
+          type: string
+          xml:
+            name: ProductVendorName
+        productName:
+          type: string
+          xml:
+            name: ProductName
+    ProductTypeInformation:
+      type: object
+      properties:
+        productType:
+          type: string
+          xml:
+            name: ProductType
+        productTypeVersion:
+          type: string
+          xml:
+            name: ProductTypeVersion
+    ProductVersion:
+      type: object
+      properties:
+        local:
+          $ref: "#/components/schemas/ProductVersionLocal"
           type: object
           xml:
-            name: ProductVersion
-        productCode:
+            name: Local
+        central:
           type: string
           xml:
-            name: ProductCode
-        productVendorID:
-          type: string
-          xml:
-            name: ProductVendorID
-    Date:
-      type: string
-      format: date
-      examples:
-      - 2022-03-10
-    Trace:
+            name: Central
+    ProductVersionLocal:
       type: object
       properties:
-        severity:
+        hwVersion:
           type: string
           xml:
-            name: Severity
-        eventID:
+            name: HWVersion
+        fwVersion:
           type: string
           xml:
-            name: EventID
-        errorText:
+            name: FWVersion
+    QName:
+      type: object
+      properties:
+        namespaceURI:
           type: string
-          xml:
-            name: ErrorText
-        logReference:
+        localPart:
           type: string
-          xml:
-            name: LogReference
-        instance:
+        prefix:
           type: string
-          xml:
-            name: Instance
-        compType:
-          type: string
-          xml:
-            name: CompType
-        code:
-          type: integer
-          xml:
-            name: Code
-        errorType:
-          type: string
-          xml:
-            name: ErrorType
-        detail:
-          $ref: "#/components/schemas/Detail"
+    Reference:
+      type: object
+      properties:
+        referenceElement:
+          $ref: "#/components/schemas/IIdType"
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
           type: object
-          xml:
-            name: Detail
-    XMLGregorianCalendar:
-      type: object
-      properties:
-        year:
-          type: integer
-        eon:
-          type: integer
-        timezone:
-          type: integer
-          format: int32
-        fractionalSecond:
-          type: number
-        xMLSchemaType:
-          $ref: "#/components/schemas/QName"
-        millisecond:
-          type: integer
-          format: int32
-        eonAndYear:
-          type: integer
-        minute:
-          type: integer
-          format: int32
-        second:
-          type: integer
-          format: int32
-        valid:
+          additionalProperties: {}
+        primitive:
           type: boolean
-        month:
-          type: integer
-          format: int32
-        hour:
-          type: integer
-          format: int32
-        day:
-          type: integer
-          format: int32
-    CardTerminalInfoType:
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        id:
+          $ref: "#/components/schemas/StringType"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        reference:
+          $ref: "#/components/schemas/StringType"
+        type:
+          $ref: "#/components/schemas/UriType"
+        identifier:
+          $ref: "#/components/schemas/Identifier"
+        display:
+          $ref: "#/components/schemas/StringType"
+        referenceElement_:
+          $ref: "#/components/schemas/StringType"
+        typeElement:
+          $ref: "#/components/schemas/UriType"
+        displayElement:
+          $ref: "#/components/schemas/StringType"
+        empty:
+          type: boolean
+    RegistryError:
       type: object
       properties:
-        connected:
-          type: boolean
-          xml:
-            name: Connected
-        ctId:
+        value:
           type: string
-          xml:
-            name: CtId
-        macAddress:
-          type: string
-          xml:
-            name: MacAddress
-        slots:
-          type: integer
-          xml:
-            name: Slots
-        name:
-          type: string
-          xml:
-            name: Name
-        ipAddress:
-          $ref: "#/components/schemas/IPAddress"
-          type: object
-          xml:
-            name: IPAddress
-        isphysical:
-          type: boolean
-          xml:
-            name: IS_PHYSICAL
-        productInformation:
-          $ref: "#/components/schemas/ProductInformation"
-          type: object
-          xml:
-            name: ProductInformation
-        workplaceIds:
-          $ref: "#/components/schemas/WorkplaceIds"
-          type: object
-          xml:
-            name: WorkplaceIds
-    SlotType1:
-      type: object
-      properties:
-        slotType:
+        codeContext:
           type: string
           xml:
             attribute: true
+        errorCode:
+          type: string
+          xml:
+            attribute: true
+        severity:
+          type: string
+          xml:
+            attribute: true
+        location:
+          type: string
+          xml:
+            attribute: true
+    RegistryErrorList:
+      type: object
+      properties:
+        registryError:
+          type: array
+          xml:
+            name: RegistryError
+          items:
+            $ref: "#/components/schemas/RegistryError"
+        highestSeverity:
+          type: string
+          xml:
+            attribute: true
+    RegistryObjectListType:
+      type: object
+      properties:
+        identifiable:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                $ref: "#/components/schemas/QName"
+              declaredType:
+                type: object
+              scope:
+                type: object
+              value:
+                $ref: "#/components/schemas/IdentifiableTypeExtendsIdentifiableType"
+              nil:
+                type: boolean
+              globalScope:
+                type: boolean
+              typeSubstituted:
+                type: boolean
+    RegistryResponseType:
+      type: object
+      properties:
+        responseSlotList:
+          $ref: "#/components/schemas/SlotListType"
+          type: object
+          xml:
+            name: ResponseSlotList
+        registryErrorList:
+          $ref: "#/components/schemas/RegistryErrorList"
+          type: object
+          xml:
+            name: RegistryErrorList
+        status:
+          type: string
+          xml:
+            attribute: true
+        requestId:
+          type: string
+          xml:
+            attribute: true
+    Resource:
+      type: object
+      properties:
+        structureFhirVersionEnum:
+          $ref: "#/components/schemas/FhirVersionEnum"
+        deleted:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        resource:
+          type: boolean
+        id:
+          $ref: "#/components/schemas/IdType"
+        meta:
+          $ref: "#/components/schemas/Meta"
+        implicitRules:
+          $ref: "#/components/schemas/UriType"
+        language:
+          $ref: "#/components/schemas/CodeType"
+        idElement:
+          $ref: "#/components/schemas/IdType"
+        idPart:
+          type: string
+        implicitRulesElement:
+          $ref: "#/components/schemas/UriType"
+        languageElement:
+          $ref: "#/components/schemas/CodeType"
+        empty:
+          type: boolean
+        idBase:
+          type: string
+        resourceType:
+          $ref: "#/components/schemas/ResourceType"
+    ResourceType:
+      type: string
+      enum:
+      - Account
+      - ActivityDefinition
+      - AdverseEvent
+      - AllergyIntolerance
+      - Appointment
+      - AppointmentResponse
+      - AuditEvent
+      - Basic
+      - Binary
+      - BiologicallyDerivedProduct
+      - BodyStructure
+      - Bundle
+      - CapabilityStatement
+      - CarePlan
+      - CareTeam
+      - CatalogEntry
+      - ChargeItem
+      - ChargeItemDefinition
+      - Claim
+      - ClaimResponse
+      - ClinicalImpression
+      - CodeSystem
+      - Communication
+      - CommunicationRequest
+      - CompartmentDefinition
+      - Composition
+      - ConceptMap
+      - Condition
+      - Consent
+      - Contract
+      - Coverage
+      - CoverageEligibilityRequest
+      - CoverageEligibilityResponse
+      - DetectedIssue
+      - Device
+      - DeviceDefinition
+      - DeviceMetric
+      - DeviceRequest
+      - DeviceUseStatement
+      - DiagnosticReport
+      - DocumentManifest
+      - DocumentReference
+      - EffectEvidenceSynthesis
+      - Encounter
+      - Endpoint
+      - EnrollmentRequest
+      - EnrollmentResponse
+      - EpisodeOfCare
+      - EventDefinition
+      - Evidence
+      - EvidenceVariable
+      - ExampleScenario
+      - ExplanationOfBenefit
+      - FamilyMemberHistory
+      - Flag
+      - Goal
+      - GraphDefinition
+      - Group
+      - GuidanceResponse
+      - HealthcareService
+      - ImagingStudy
+      - Immunization
+      - ImmunizationEvaluation
+      - ImmunizationRecommendation
+      - ImplementationGuide
+      - InsurancePlan
+      - Invoice
+      - Library
+      - Linkage
+      - List
+      - Location
+      - Measure
+      - MeasureReport
+      - Media
+      - Medication
+      - MedicationAdministration
+      - MedicationDispense
+      - MedicationKnowledge
+      - MedicationRequest
+      - MedicationStatement
+      - MedicinalProduct
+      - MedicinalProductAuthorization
+      - MedicinalProductContraindication
+      - MedicinalProductIndication
+      - MedicinalProductIngredient
+      - MedicinalProductInteraction
+      - MedicinalProductManufactured
+      - MedicinalProductPackaged
+      - MedicinalProductPharmaceutical
+      - MedicinalProductUndesirableEffect
+      - MessageDefinition
+      - MessageHeader
+      - MolecularSequence
+      - NamingSystem
+      - NutritionOrder
+      - Observation
+      - ObservationDefinition
+      - OperationDefinition
+      - OperationOutcome
+      - Organization
+      - OrganizationAffiliation
+      - Parameters
+      - Patient
+      - PaymentNotice
+      - PaymentReconciliation
+      - Person
+      - PlanDefinition
+      - Practitioner
+      - PractitionerRole
+      - Procedure
+      - Provenance
+      - Questionnaire
+      - QuestionnaireResponse
+      - RelatedPerson
+      - RequestGroup
+      - ResearchDefinition
+      - ResearchElementDefinition
+      - ResearchStudy
+      - ResearchSubject
+      - RiskAssessment
+      - RiskEvidenceSynthesis
+      - Schedule
+      - SearchParameter
+      - ServiceRequest
+      - Slot
+      - Specimen
+      - SpecimenDefinition
+      - StructureDefinition
+      - StructureMap
+      - Subscription
+      - Substance
+      - SubstanceNucleicAcid
+      - SubstancePolymer
+      - SubstanceProtein
+      - SubstanceReferenceInformation
+      - SubstanceSourceMaterial
+      - SubstanceSpecification
+      - SupplyDelivery
+      - SupplyRequest
+      - Task
+      - TerminologyCapabilities
+      - TestReport
+      - TestScript
+      - ValueSet
+      - VerificationResult
+      - VisionPrescription
+    RetrieveDocumentSetResponseType:
+      type: object
+      properties:
+        registryResponse:
+          $ref: "#/components/schemas/RegistryResponseType"
+          type: object
+          xml:
+            name: RegistryResponse
+        documentResponse:
+          type: array
+          xml:
+            name: DocumentResponse
+          items:
+            $ref: "#/components/schemas/DocumentResponse"
+    SearchEntryMode:
+      type: string
+      enum:
+      - MATCH
+      - INCLUDE
+      - OUTCOME
+      - "NULL"
+    Signature:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        id:
+          $ref: "#/components/schemas/StringType"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        type:
+          type: array
+          items:
+            $ref: "#/components/schemas/Coding"
+        when:
+          $ref: "#/components/schemas/InstantType"
+        who:
+          $ref: "#/components/schemas/Reference"
+        whoTarget:
+          $ref: "#/components/schemas/Resource"
+        onBehalfOf:
+          $ref: "#/components/schemas/Reference"
+        onBehalfOfTarget:
+          $ref: "#/components/schemas/Resource"
+        targetFormat:
+          $ref: "#/components/schemas/CodeType"
+        sigFormat:
+          $ref: "#/components/schemas/CodeType"
+        data:
+          $ref: "#/components/schemas/Base64BinaryType"
+        typeFirstRep:
+          $ref: "#/components/schemas/Coding"
+        whenElement:
+          $ref: "#/components/schemas/InstantType"
+        targetFormatElement:
+          $ref: "#/components/schemas/CodeType"
+        sigFormatElement:
+          $ref: "#/components/schemas/CodeType"
+        dataElement:
+          $ref: "#/components/schemas/Base64BinaryType"
+        empty:
+          type: boolean
+    SlotListType:
+      type: object
+      properties:
+        slot:
+          type: array
+          xml:
+            name: Slot
+          items:
+            $ref: "#/components/schemas/SlotType1"
+    SlotType1:
+      type: object
+      properties:
         valueList:
           $ref: "#/components/schemas/ValueListType"
           type: object
@@ -1713,61 +5505,339 @@ components:
           type: string
           xml:
             attribute: true
-    IPAddress:
-      type: object
-      properties:
-        ipv6Address:
-          type: string
-          xml:
-            name: IPV6Address
-        ipv4Address:
-          type: string
-          xml:
-            name: IPV4Address
-    GetEntitlements200ResponseDataInner:
-      type: object
-      properties:
-        actorId:
-          type: string
-        displayName:
-          type: string
-        oid:
-          type: string
-        issued:
-          $ref: "#/components/schemas/EntitlementClaimsResponseTypeIssued"
-        validTo:
-          $ref: "#/components/schemas/Date"
-    Detail:
-      type: object
-      properties:
-        encoding:
+        slotType:
           type: string
           xml:
             attribute: true
-            name: Encoding
+    Status:
+      type: object
+      properties:
+        result:
+          type: string
+          xml:
+            name: Result
+        error:
+          $ref: "#/components/schemas/Error"
+          type: object
+          xml:
+            name: Error
+    StringType:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          type: string
+        myStringValue:
+          type: string
         value:
           type: string
-    RegistryResponseType:
+        valueAsString:
+          type: string
+        empty:
+          type: boolean
+        primitive:
+          type: boolean
+        valueNotNull:
+          type: string
+    TemporalPrecisionEnum:
+      type: string
+      enum:
+      - YEAR
+      - MONTH
+      - DAY
+      - MINUTE
+      - SECOND
+      - MILLI
+    TimeZone:
       type: object
       properties:
-        registryErrorList:
-          $ref: "#/components/schemas/RegistryErrorList"
-          type: object
-          xml:
-            name: RegistryErrorList
-        requestId:
+        ID:
+          type: string
+        rawOffset:
+          type: integer
+          format: int32
+        displayName:
+          type: string
+        DSTSavings:
+          type: integer
+          format: int32
+    Trace:
+      type: object
+      properties:
+        eventID:
           type: string
           xml:
-            attribute: true
-        responseSlotList:
-          $ref: "#/components/schemas/SlotListType"
-          type: object
-          xml:
-            name: ResponseSlotList
-        status:
+            name: EventID
+        instance:
           type: string
           xml:
-            attribute: true
+            name: Instance
+        logReference:
+          type: string
+          xml:
+            name: LogReference
+        compType:
+          type: string
+          xml:
+            name: CompType
+        code:
+          type: integer
+          xml:
+            name: Code
+        severity:
+          type: string
+          xml:
+            name: Severity
+        errorType:
+          type: string
+          xml:
+            name: ErrorType
+        errorText:
+          type: string
+          xml:
+            name: ErrorText
+        detail:
+          $ref: "#/components/schemas/Detail"
+          type: object
+          xml:
+            name: Detail
+    Type:
+      type: object
+      properties:
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        primitive:
+          type: boolean
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        id:
+          $ref: "#/components/schemas/StringType"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/Extension"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+    UnsignedIntType:
+      type: object
+      properties:
+        valueAsString:
+          type: string
+        value:
+          type: integer
+          format: int32
+        empty:
+          type: boolean
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          type: integer
+          format: int32
+        myStringValue:
+          type: string
+        primitive:
+          type: boolean
+    UriType:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          type: string
+        myStringValue:
+          type: string
+        value:
+          type: string
+        valueAsString:
+          type: string
+        empty:
+          type: boolean
+        primitive:
+          type: boolean
+    UrlType:
+      type: object
+      properties:
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        booleanPrimitive:
+          type: boolean
+        dateTime:
+          type: boolean
+        metadataBased:
+          type: boolean
+        resource:
+          type: boolean
+        xhtml:
+          $ref: "#/components/schemas/XhtmlNode"
+        extension:
+          type: array
+          items:
+            $ref: "#/components/schemas/IBaseExtensionObjectObject"
+        id:
+          $ref: "#/components/schemas/StringType"
+        disallowExtensions:
+          type: boolean
+        idElement:
+          $ref: "#/components/schemas/StringType"
+        extensionFirstRep:
+          $ref: "#/components/schemas/Extension"
+        idBase:
+          type: string
+        myCoercedValue:
+          type: string
+        myStringValue:
+          type: string
+        value:
+          type: string
+        valueAsString:
+          type: string
+        empty:
+          type: boolean
+        primitive:
+          type: boolean
+    ValueListType:
+      type: object
+      properties:
+        value:
+          type: array
+          xml:
+            name: Value
+          items:
+            type: string
     VersionInfoType:
       type: object
       properties:
@@ -1786,6 +5856,117 @@ components:
           xml:
             name: Revision
           format: int32
+    WorkplaceIds:
+      type: object
+      properties:
+        workplaceId:
+          type: array
+          xml:
+            name: WorkplaceId
+          items:
+            type: string
+    XMLGregorianCalendar:
+      type: object
+      properties:
+        year:
+          type: integer
+        month:
+          type: integer
+          format: int32
+        day:
+          type: integer
+          format: int32
+        timezone:
+          type: integer
+          format: int32
+        hour:
+          type: integer
+          format: int32
+        minute:
+          type: integer
+          format: int32
+        second:
+          type: integer
+          format: int32
+        millisecond:
+          type: integer
+          format: int32
+        fractionalSecond:
+          type: number
+        eon:
+          type: integer
+        eonAndYear:
+          type: integer
+        XMLSchemaType:
+          $ref: "#/components/schemas/QName"
+        valid:
+          type: boolean
+    XhtmlNode:
+      type: object
+      properties:
+        checkParaTree:
+          type: boolean
+        location:
+          $ref: "#/components/schemas/Location"
+        nodeType:
+          $ref: "#/components/schemas/NodeType"
+        name:
+          type: string
+        attributes:
+          type: object
+          additionalProperties:
+            type: string
+        childNodes:
+          $ref: "#/components/schemas/XhtmlNodeList"
+        content:
+          type: string
+        notPretty:
+          type: boolean
+        seperated:
+          type: boolean
+        emptyExpanded:
+          type: boolean
+        namedParams:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/XhtmlNode"
+        namedParamValues:
+          type: object
+          additionalProperties:
+            type: string
+        userData:
+          type: object
+          additionalProperties: {}
+        isInPara:
+          type: boolean
+        firstElement:
+          $ref: "#/components/schemas/XhtmlNode"
+        empty:
+          type: boolean
+        nsDecl:
+          type: string
+        valueAsString:
+          type: string
+        value:
+          type: string
+        formatCommentsPre:
+          type: array
+          items:
+            type: string
+        formatCommentsPost:
+          type: array
+          items:
+            type: string
+        noPretty:
+          type: boolean
+        para:
+          type: boolean
+        pathName:
+          type: string
+    XhtmlNodeList:
+      type: array
+      items:
+        $ref: "#/components/schemas/XhtmlNode"
 info:
   title: rest-server API
-  version: 1.0.0-SNAPSHOT
+  version: 2026-05-18
