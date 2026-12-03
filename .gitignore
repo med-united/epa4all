@@ -83,3 +83,9 @@ debian/debhelper-build-stamp
 debian/*.debhelper
 debian/*.substvars
 debian/files
+
+# KOB test run: generated compose override, unpacked reports, screenshots, JupyterLab autosaves
+kob/dc-kob.yml
+kob/kob-testsuite-test-report*/
+kob/*.png
+.ipynb_checkpoints/
