@@ -13,7 +13,6 @@ import de.servicehealth.epa4all.server.cetp.popp.PoppConfig;
 import de.servicehealth.epa4all.server.config.DefaultUserConfig;
 import de.servicehealth.epa4all.server.config.RuntimeConfig;
 import de.servicehealth.epa4all.server.entitlement.EntitlementService;
-import de.servicehealth.epa4all.server.epa.EpaCallGuard;
 import de.servicehealth.epa4all.server.filetracker.download.EpaFileDownloader;
 import de.servicehealth.epa4all.server.insurance.InsuranceDataService;
 import de.servicehealth.epa4all.server.ws.payload.WsCetpPayload;
@@ -65,9 +64,6 @@ public class CETPEventHandlerProvider {
     @Inject
     protected FeatureConfig featureConfig;
 
-    @Inject
-    protected EpaCallGuard epaCallGuard;
-
     public AbstractCETPEventHandler get(
         EpaFileDownloader mockDownloader,
         FeatureConfig mockFeatureConfig
@@ -81,7 +77,7 @@ public class CETPEventHandlerProvider {
                 CardlinkClient cardlinkClient = mock(CardlinkClient.class);
                 yield new CardlinkCetpHandler(
                     webSocketPayloadEvent, cetpPayloadEvent, insuranceDataService, entitlementService, downloader,
-                    konnektorClient, epaMultiService, cardlinkClient, runtimeConfig, featureCfg, epaCallGuard
+                    konnektorClient, epaMultiService, cardlinkClient, runtimeConfig, featureCfg
                 );
             }
             case Popp -> new PoppCetpHandler(

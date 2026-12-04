@@ -1,7 +1,6 @@
 package de.servicehealth.epa4all.server.filetracker;
 
 import de.servicehealth.api.epa4all.EpaMultiService;
-import de.servicehealth.epa4all.server.epa.EpaCallGuard;
 import de.servicehealth.epa4all.server.rest.EpaContext;
 import de.servicehealth.epa4all.server.xdsdocument.XDSDocumentService;
 import de.servicehealth.epa4all.xds.ebrim.StructureDefinition;
@@ -35,9 +34,6 @@ public abstract class EpaFileTracker<T extends FileAction> {
 
     @Inject
     XdsConfig xdsConfig;
-
-    @Inject
-    EpaCallGuard epaCallGuard;
 
     @Inject
     protected FolderService folderService;
@@ -81,10 +77,7 @@ public abstract class EpaFileTracker<T extends FileAction> {
             IDocumentManagementPortType documentManagementPortType = epaMultiService
                 .findEpaAPI(insurantId)
                 .getDocumentManagementPortType(taskId, xHeaders);
-            RegistryResponseType responseType = epaCallGuard.callAndRetry(
-                epaContext.getBackend(),
-                () -> handleTransfer(fileAction, documentManagementPortType)
-            );
+            RegistryResponseType responseType = handleTransfer(fileAction, documentManagementPortType);
             responseType.setRequestId(taskId);
             resultsMap.computeIfPresent(taskId, (k, prev) -> responseType);
         } catch (Exception e) {

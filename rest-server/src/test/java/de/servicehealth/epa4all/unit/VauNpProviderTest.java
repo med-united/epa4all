@@ -7,7 +7,6 @@ import de.health.service.config.api.UserRuntimeConfig;
 import de.servicehealth.api.epa4all.EpaConfig;
 import de.servicehealth.api.epa4all.EpaMultiService;
 import de.servicehealth.api.epa4all.authorization.AuthorizationSmcbAPI;
-import de.servicehealth.epa4all.server.epa.EpaCallGuard;
 import de.servicehealth.epa4all.server.idp.IdpClient;
 import de.servicehealth.epa4all.server.idp.IdpConfig;
 import de.servicehealth.epa4all.server.idp.vaunp.VauHandshake;
@@ -61,7 +60,6 @@ class VauNpProviderTest {
         vauNpProvider = new VauNpProvider(
             mock(IdpConfig.class),
             mock(IdpClient.class),
-            mock(EpaCallGuard.class),
             epaMultiService,
             mock(ManagedExecutor.class),
             konnektorClient,

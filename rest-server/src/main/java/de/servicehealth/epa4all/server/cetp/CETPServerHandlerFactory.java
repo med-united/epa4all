@@ -13,7 +13,6 @@ import de.servicehealth.epa4all.server.cetp.popp.PoppCetpHandler;
 import de.servicehealth.epa4all.server.cetp.popp.PoppConfig;
 import de.servicehealth.epa4all.server.config.RuntimeConfig;
 import de.servicehealth.epa4all.server.entitlement.EntitlementService;
-import de.servicehealth.epa4all.server.epa.EpaCallGuard;
 import de.servicehealth.epa4all.server.filetracker.download.EpaFileDownloader;
 import de.servicehealth.epa4all.server.insurance.InsuranceDataService;
 import de.servicehealth.epa4all.server.ws.payload.WsCetpPayload;
@@ -28,7 +27,6 @@ import jakarta.inject.Inject;
 public class CETPServerHandlerFactory implements CETPEventHandlerFactory {
 
     private final PoppConfig poppConfig;
-    private final EpaCallGuard epaCallGuard;
     private final FeatureConfig featureConfig;
     private final EpaMultiService epaMultiService;
     private final IKonnektorClient konnektorClient;
@@ -44,7 +42,6 @@ public class CETPServerHandlerFactory implements CETPEventHandlerFactory {
     @Inject
     public CETPServerHandlerFactory(
         PoppConfig poppConfig,
-        EpaCallGuard epaCallGuard,
         FeatureConfig featureConfig,
         EpaMultiService epaMultiService,
         IKonnektorClient konnektorClient,
@@ -58,7 +55,6 @@ public class CETPServerHandlerFactory implements CETPEventHandlerFactory {
         KonnektorDefaultConfig konnektorDefaultConfig
     ) {
         this.poppConfig = poppConfig;
-        this.epaCallGuard = epaCallGuard;
         this.featureConfig = featureConfig;
         this.epaMultiService = epaMultiService;
         this.konnektorClient = konnektorClient;
@@ -80,7 +76,7 @@ public class CETPServerHandlerFactory implements CETPEventHandlerFactory {
                 CardlinkClient cardlinkClient = cardlinkClientFactory.build(konnektorConfig);
                 yield new CardlinkCetpHandler(
                     webSocketPayloadEvent, cetpPayloadEvent, insuranceDataService, entitlementService, epaFileDownloader,
-                    konnektorClient, epaMultiService, cardlinkClient, runtimeConfig, featureConfig, epaCallGuard
+                    konnektorClient, epaMultiService, cardlinkClient, runtimeConfig, featureConfig
                 );
             }
             case Popp -> new PoppCetpHandler(

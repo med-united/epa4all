@@ -21,7 +21,6 @@ import de.servicehealth.epa4all.server.cetp.mapper.event.EventMapper;
 import de.servicehealth.epa4all.server.config.DefaultUserConfig;
 import de.servicehealth.epa4all.server.config.RuntimeConfig;
 import de.servicehealth.epa4all.server.entitlement.EntitlementService;
-import de.servicehealth.epa4all.server.epa.EpaCallGuard;
 import de.servicehealth.epa4all.server.filetracker.FolderService;
 import de.servicehealth.epa4all.server.filetracker.download.EpaFileDownloader;
 import de.servicehealth.epa4all.server.idp.vaunp.VauNpProvider;
@@ -62,9 +61,6 @@ public abstract class AbstractVsdTest extends AbstractWebdavIT {
 
     @Inject
     protected EventMapper eventMapper;
-
-    @Inject
-    protected EpaCallGuard epaCallGuard;
 
     @Inject
     protected WebdavConfig webdavConfig;
@@ -169,7 +165,7 @@ public abstract class AbstractVsdTest extends AbstractWebdavIT {
 
         CardlinkCetpHandler cetpServerHandler = new CardlinkCetpHandler(
             webSocketPayloadEvent, cetpPayloadEvent, insuranceDataService, entitlementService, epaFileDownloader,
-            konnektorClient, epaMultiService, cardlinkClient, runtimeConfig, featureConfig, epaCallGuard
+            konnektorClient, epaMultiService, cardlinkClient, runtimeConfig, featureConfig
         );
         EmbeddedChannel channel = new EmbeddedChannel(cetpServerHandler);
 

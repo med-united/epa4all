@@ -10,7 +10,6 @@ import de.servicehealth.api.epa4all.EpaMultiService;
 import de.servicehealth.epa4all.server.FeatureConfig;
 import de.servicehealth.epa4all.server.config.RuntimeConfig;
 import de.servicehealth.epa4all.server.entitlement.EntitlementService;
-import de.servicehealth.epa4all.server.epa.EpaCallGuard;
 import de.servicehealth.epa4all.server.filetracker.download.EpaFileDownloader;
 import de.servicehealth.epa4all.server.filetracker.download.FileDownload;
 import de.servicehealth.epa4all.server.insurance.InsuranceData;
@@ -65,7 +64,6 @@ public class CardlinkCetpHandler extends AbstractCETPEventHandler {
     private final CardlinkClient cardlinkClient;
     private final RuntimeConfig runtimeConfig;
     private final FeatureConfig featureConfig;
-    private final EpaCallGuard epaCallGuard;
 
     public CardlinkCetpHandler(
         Event<WsTelematikPayload> webSocketPayloadEvent,
@@ -77,8 +75,7 @@ public class CardlinkCetpHandler extends AbstractCETPEventHandler {
         EpaMultiService epaMultiService,
         CardlinkClient cardlinkClient,
         RuntimeConfig runtimeConfig,
-        FeatureConfig featureConfig,
-        EpaCallGuard epaCallGuard
+        FeatureConfig featureConfig
     ) {
         this.webSocketPayloadEvent = webSocketPayloadEvent;
         this.cetpPayloadEvent = cetpPayloadEvent;
@@ -90,7 +87,6 @@ public class CardlinkCetpHandler extends AbstractCETPEventHandler {
         this.cardlinkClient = cardlinkClient;
         this.runtimeConfig = runtimeConfig;
         this.featureConfig = featureConfig;
-        this.epaCallGuard = epaCallGuard;
     }
 
     @Override
@@ -161,9 +157,7 @@ public class CardlinkCetpHandler extends AbstractCETPEventHandler {
                     EpaAPI epaApi = epaMultiService.findEpaAPI(insurantId);
                     String backend = epaApi.getBackend();
                     Map<String, String> xHeaders = prepareXHeaders(epaApi, insurantId, konnektorHost, workplaceId);
-                    try (Response response = epaCallGuard.callAndRetry(backend, () ->
-                        epaApi.getRenderProxy().getEmlPdf(xHeaders)
-                    )) {
+                    try (Response response = epaApi.getRenderProxy().getEmlPdf(xHeaders)) {
                         byte[] bytes = response.readEntity(byte[].class);
                         EpaContext epaContext = new EpaContext(insurantId, backend, entitlementExpiry, insuranceData, Map.of());
                         handleDownloadResponse(bytes, ctId, telematikId, epaContext, insurantId);
