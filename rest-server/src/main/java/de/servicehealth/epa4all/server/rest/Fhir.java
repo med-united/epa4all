@@ -1,9 +1,7 @@
 package de.servicehealth.epa4all.server.rest;
 
 import de.servicehealth.api.epa4all.EpaAPI;
-import de.servicehealth.epa4all.server.epa.EpaCallGuard;
 import jakarta.enterprise.context.RequestScoped;
-import jakarta.inject.Inject;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
@@ -34,9 +32,6 @@ import static org.eclipse.microprofile.openapi.annotations.enums.ParameterIn.PAT
 @RequestScoped
 @Path("{fhirPath: fhir/.*}")
 public class Fhir extends AbstractResource {
-
-    @Inject
-    EpaCallGuard epaCallGuard;
 
     @APIResponses({
         @APIResponse(responseCode = "200", description = "FHIR request was successfully forwarded"),
@@ -72,12 +67,12 @@ public class Fhir extends AbstractResource {
         @Parameter(name = "ui5", description = "Flag of partial updates (JSON Patch) usage, true/false")
         @QueryParam("ui5") String ui5
     ) throws Exception {
-        String backend = epaMultiService.findEpaAPI(xInsurantId).getBackend();
+        epaMultiService.findEpaAPI(xInsurantId);
         String query = uriInfo.getRequestUri().getQuery();
         Integer hash = Objects.hash(fhirPath, query, xInsurantId);
-        return deduplicatedCall(fhirPath, query, hash, () -> epaCallGuard.callAndRetry(backend, () ->
+        return deduplicatedCall(fhirPath, query, hash, () ->
             forward(true, Boolean.parseBoolean(ui5), fhirPath, uriInfo, httpHeaders, xInsurantId, subject, null)
-        ));
+        );
     }
 
     @APIResponses({
@@ -116,12 +111,12 @@ public class Fhir extends AbstractResource {
         @Parameter(description = "Payload to submit to ePA", example = "xml/pdf")
         byte[] body
     ) throws Exception {
-        String backend = epaMultiService.findEpaAPI(xInsurantId).getBackend();
+        epaMultiService.findEpaAPI(xInsurantId);
         String query = uriInfo.getRequestUri().getQuery();
         Integer hash = Objects.hash(fhirPath, query, xInsurantId);
-        return deduplicatedCall(fhirPath, query, hash, () -> epaCallGuard.callAndRetry(backend, () ->
+        return deduplicatedCall(fhirPath, query, hash, () ->
             forward(false, Boolean.parseBoolean(ui5), fhirPath, uriInfo, httpHeaders, xInsurantId, subject, body)
-        ));
+        );
     }
 
     private Response forward(

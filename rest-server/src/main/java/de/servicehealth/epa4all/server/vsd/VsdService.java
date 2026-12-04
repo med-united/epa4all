@@ -9,7 +9,6 @@ import de.health.service.cetp.IKonnektorClient;
 import de.health.service.cetp.domain.cardterminal.EgkHandle;
 import de.health.service.cetp.domain.fault.CetpFault;
 import de.health.service.config.api.UserRuntimeConfig;
-import de.servicehealth.epa4all.server.epa.EpaCallGuard;
 import de.servicehealth.epa4all.server.filetracker.FileEvent;
 import de.servicehealth.epa4all.server.filetracker.FileEventSender;
 import de.servicehealth.epa4all.server.filetracker.FolderService;
@@ -44,7 +43,6 @@ public class VsdService {
     private final IKonnektorClient konnektorClient;
     private final FileEventSender fileEventSender;
     private final FolderService folderService;
-    private final EpaCallGuard epaCallGuard;
     private final VsdConfig vsdConfig;
 
     @Inject
@@ -53,14 +51,12 @@ public class VsdService {
         IKonnektorClient konnektorClient,
         FileEventSender fileEventSender,
         FolderService folderService,
-        EpaCallGuard epaCallGuard,
         VsdConfig vsdConfig
     ) {
         this.multiKonnektorService = multiKonnektorService;
         this.konnektorClient = konnektorClient;
         this.fileEventSender = fileEventSender;
         this.folderService = folderService;
-        this.epaCallGuard = epaCallGuard;
         this.vsdConfig = vsdConfig;
     }
 
@@ -77,9 +73,7 @@ public class VsdService {
             context.setUserId(UUID.randomUUID().toString());
         }
         ReadVSD readVSD = prepareReadVSDRequest(context, egkHandle.cardHandle(), smcbHandle);
-        ReadVSDResponse readVSDResponse = epaCallGuard.callAndRetry(() ->
-            servicePorts.getVSDServicePortType().readVSD(readVSD)
-        );
+        ReadVSDResponse readVSDResponse = servicePorts.getVSDServicePortType().readVSD(readVSD);
         String insurantId = extractInsurantId(readVSDResponse, fallbackKvnr);
         if (insurantId == null || insurantId.isEmpty()) {
             throw new CetpFault("Unable to get insurantId");

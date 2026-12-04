@@ -10,7 +10,6 @@ import de.servicehealth.api.epa4all.EpaAPI;
 import de.servicehealth.api.epa4all.EpaMultiService;
 import de.servicehealth.api.epa4all.authorization.AuthorizationSmcbAPI;
 import de.servicehealth.epa4all.server.config.RuntimeConfig;
-import de.servicehealth.epa4all.server.epa.EpaCallGuard;
 import de.servicehealth.epa4all.server.idp.IdpClient;
 import de.servicehealth.epa4all.server.idp.IdpConfig;
 import de.servicehealth.logging.LogField;
@@ -70,7 +69,6 @@ public class VauNpProvider extends StartableService {
 
     private final IdpConfig idpConfig;
     private final IdpClient idpClient;
-    private final EpaCallGuard epaCallGuard;
     private final EpaMultiService epaMultiService;
     private final ManagedExecutor managedExecutor;
     private final IKonnektorClient konnektorClient;
@@ -82,7 +80,6 @@ public class VauNpProvider extends StartableService {
     public VauNpProvider(
         IdpConfig idpConfig,
         IdpClient idpClient,
-        EpaCallGuard epaCallGuard,
         EpaMultiService epaMultiService,
         ManagedExecutor managedExecutor,
         IKonnektorClient konnektorClient,
@@ -92,7 +89,6 @@ public class VauNpProvider extends StartableService {
     ) {
         this.idpConfig = idpConfig;
         this.idpClient = idpClient;
-        this.epaCallGuard = epaCallGuard;
         this.vauHandshake = vauHandshake;
         this.epaMultiService = epaMultiService;
         this.managedExecutor = managedExecutor;
@@ -149,8 +145,6 @@ public class VauNpProvider extends StartableService {
                     try {
                         EpaAPI epaAPI = e.getValue();
                         VauFacade vauFacade = epaAPI.getVauFacade();
-                        epaCallGuard.setBlocked(backend, vauFacade.getSessionClients().isEmpty());
-
                         long start = System.currentTimeMillis();
                         List<Future<?>> futures = new ArrayList<>();
                         konnektorsConfigs.get().forEach((konnektorWorkplace, konnektorConfig) -> {
@@ -193,7 +187,6 @@ public class VauNpProvider extends StartableService {
                         ));
                         vauErrors.addAll(vauFacade.getErrors());
                     } finally {
-                        epaCallGuard.setBlocked(backend, false);
                         reloadMap.get(backend).release();
                     }
                 } else {

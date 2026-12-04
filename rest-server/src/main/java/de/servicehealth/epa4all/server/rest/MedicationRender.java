@@ -1,9 +1,7 @@
 package de.servicehealth.epa4all.server.rest;
 
 import de.servicehealth.api.epa4all.EpaAPI;
-import de.servicehealth.epa4all.server.epa.EpaCallGuard;
 import jakarta.enterprise.context.RequestScoped;
-import jakarta.inject.Inject;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -28,9 +26,6 @@ import static jakarta.ws.rs.core.MediaType.TEXT_HTML;
 @RequestScoped
 @Path("render/v1")
 public class MedicationRender extends AbstractResource {
-
-    @Inject
-    EpaCallGuard epaCallGuard;
 
     @APIResponses({
         @APIResponse(responseCode = "200", description = "eMP PDF rendered successfully"),
@@ -100,9 +95,9 @@ public class MedicationRender extends AbstractResource {
 
     private Response render(String renderPath, String xInsurantId, String subject, RenderType type) throws Exception {
         String insurantId = subject != null ? subject : xInsurantId;
-        String backend = epaMultiService.findEpaAPI(insurantId).getBackend();
+        epaMultiService.findEpaAPI(insurantId);
         Integer hash = Objects.hash(renderPath, insurantId);
-        return deduplicatedCall(renderPath, null, hash, () -> epaCallGuard.callAndRetry(backend, () -> {
+        return deduplicatedCall(renderPath, null, hash, () -> {
             EpaContext epaContext = prepareEpaContext(insurantId);
             return resultMdcEx(epaContext.getMdcMap(), () -> {
                 EpaAPI epaAPI = epaMultiService.findEpaAPI(epaContext.getInsurantId());
@@ -112,7 +107,7 @@ public class MedicationRender extends AbstractResource {
                     case EML_XHTML -> epaAPI.getRenderProxy().getEmlXhtml(epaContext.getXHeaders());
                 };
             });
-        }));
+        });
     }
 
     private enum RenderType { EMP_PDF, EML_PDF, EML_XHTML }

@@ -1,7 +1,6 @@
 package de.servicehealth.epa4all.server.rest.xds;
 
 import de.servicehealth.epa4all.server.bulk.BulkTransfer;
-import de.servicehealth.epa4all.server.epa.EpaCallGuard;
 import de.servicehealth.epa4all.server.filetracker.FileAction;
 import de.servicehealth.epa4all.server.filetracker.download.EpaFileDownloader;
 import de.servicehealth.epa4all.server.rest.AbstractResource;
@@ -33,9 +32,6 @@ public abstract class XdsResource extends AbstractResource {
     @Inject
     BulkTransfer bulkTransfer;
 
-    @Inject
-    EpaCallGuard epaCallGuard;
-
 
     protected AdhocQueryResponse getAdhocQueryResponse(String kvnr, EpaContext epaContext) throws Exception {
         Map<String, String> xHeaders = epaContext.getXHeaders();
@@ -43,9 +39,6 @@ public abstract class XdsResource extends AbstractResource {
             .findEpaAPI(epaContext.getInsurantId())
             .getDocumentManagementPortType(UUID.randomUUID().toString(), xHeaders);
         AdhocQueryRequest request = xdsDocumentService.get().prepareAdhocQueryRequest(kvnr);
-        return epaCallGuard.callAndRetry(
-            epaContext.getBackend(),
-            () -> documentManagementPortType.documentRegistryRegistryStoredQuery(request)
-        );
+        return documentManagementPortType.documentRegistryRegistryStoredQuery(request);
     }
 }
