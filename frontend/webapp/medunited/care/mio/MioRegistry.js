@@ -10,7 +10,8 @@ sap.ui.define([
 
 	const LIBRARIES = [
 		"medunited/mio/vaccination/MioDescriptor",
-		"medunited/mio/childsrecord/MioDescriptor"
+		"medunited/mio/childsrecord/MioDescriptor",
+		"medunited/mio/mothersrecord/MioDescriptor"
 	];
 
 	/** Text of an XML document in the encoding its declaration names (NFD, DPE, eMP and CDA are often ISO-8859-15). */

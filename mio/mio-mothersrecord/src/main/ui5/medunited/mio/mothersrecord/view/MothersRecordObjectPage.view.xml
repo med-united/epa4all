@@ -1,0 +1,476 @@
+<!--
+  Object Page of the KBV MIO Mutterpass 1.0.0 / 1.1.0 (mio/mio-mothersrecord/SPEC.md, chapters 3 to 5).
+  Model "mio" is the FHIR XML document itself (XMLModel). Every fachliche section shows the section of the Composition
+  with the same title (/entry/0 is the Composition); its rows are the references of that section, resolved by
+  formatters. The Gravidogramm, the patient and the persons bind to the resources of the Bundle.
+  In the create mode ({view>/editMode}) the same document, filled from templates/, is edited: one Gravidogramm entry
+  with its findings; patient, practitioner and organization are prefilled from the context and editable.
+-->
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	xmlns:uxap="sap.uxap"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:layout="sap.ui.layout"
+	controllerName="medunited.mio.mothersrecord.controller.MothersRecordObjectPage"
+	height="100%">
+	<uxap:ObjectPageLayout
+		id="mothersRecordObjectPage"
+		upperCaseAnchorBar="false"
+		useIconTabBar="false"
+		showFooter="{view>/editMode}"
+		headerContentPinnable="true"
+		toggleHeaderOnTitleClick="true">
+
+		<uxap:headerTitle>
+			<uxap:ObjectPageDynamicHeaderTitle>
+				<uxap:heading>
+					<Title text="{= ${view>/editMode} ? ${mioI18n>createTitle} : ${mioI18n>title} }" wrapping="true" />
+				</uxap:heading>
+				<uxap:expandedContent>
+					<HBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/meta/profile/@value', operator: 'Contains', value1: 'Patient_Mother'}], templateShareable: false}">
+						<Text text="{mio>resource/Patient/name/given/@value} {mio>resource/Patient/name/family/@value} · {path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtDate'} · {mio>resource/Patient/identifier/value/@value}" />
+					</HBox>
+				</uxap:expandedContent>
+				<uxap:snappedContent>
+					<HBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/meta/profile/@value', operator: 'Contains', value1: 'Patient_Mother'}], templateShareable: false}">
+						<Text text="{mio>resource/Patient/name/given/@value} {mio>resource/Patient/name/family/@value}" />
+					</HBox>
+				</uxap:snappedContent>
+				<uxap:navigationActions>
+					<ObjectStatus text="{path: 'mio>/type/@value', formatter: '.fmtVersion'}" state="Information" inverted="true"
+						visible="{= !${view>/editMode} &amp;&amp; !${view>/error} }" />
+				</uxap:navigationActions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+
+		<uxap:headerContent>
+			<MessageStrip text="{mioCommonI18n>errorTitle}: {view>/error}" type="Error" showIcon="true" visible="{= !!${view>/error} }" class="sapUiSmallMarginBottom" />
+			<MessageStrip text="{mioI18n>createHint}" type="Information" showIcon="true" visible="{view>/editMode}" />
+			<FlexBox wrap="Wrap" alignItems="Start" visible="{= !${view>/error} &amp;&amp; !${view>/editMode} }">
+				<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/meta/profile/@value', operator: 'Contains', value1: 'Patient_Mother'}], templateShareable: false}" class="sapUiMediumMarginEnd">
+					<VBox>
+						<ObjectAttribute title="{mioI18n>patientKvnr}" text="{mio>resource/Patient/identifier/value/@value}" />
+						<ObjectAttribute title="{mioI18n>patientAge}" text="{path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtAge'}" />
+					</VBox>
+				</VBox>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyDeliveryDate}" />
+					<ObjectStatus text="{path: 'mio>/type/@value', formatter: '.fmtDeliveryDate'}" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyGravidaPara}" />
+					<ObjectStatus text="{path: 'mio>/type/@value', formatter: '.fmtGravidaPara'}" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyLastChartEntry}" />
+					<ObjectStatus text="{path: 'mio>/type/@value', formatter: '.fmtLastChartEntry'}" />
+				</layout:VerticalLayout>
+				<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Composition/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+					<VBox>
+						<ObjectAttribute title="{mioI18n>documentDate}" text="{path: 'mio>resource/Composition/date/@value', formatter: '.fmtDate'}" />
+						<ObjectAttribute title="{mioI18n>documentAuthor}" text="{path: 'mio>resource/Composition/author/reference/@value', formatter: '.fmtReference'}" />
+					</VBox>
+				</VBox>
+			</FlexBox>
+		</uxap:headerContent>
+
+		<uxap:sections>
+			<!-- 1 Termine (Encounter_Arrival_Maternity_Hospital, Appointment_Pregnancy) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionAppointments}"
+				visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}, {value: 'Termine'}], formatter: '.fmtHasSection'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionAppointments}" showTitle="false">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry/0/resource/Composition/section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Termine'}], templateShareable: false}">
+								<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionTree" type="XML" />
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 2 Terminbestimmung -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionDateDetermination}"
+				visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}, {value: 'Terminbestimmung'}], formatter: '.fmtHasSection'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionDateDetermination}" showTitle="false">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry/0/resource/Composition/section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Terminbestimmung'}], templateShareable: false}">
+								<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionTree" type="XML" />
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 3 Anamnese und allgemeine Befunde (Katalog A, Gravida, Para, ...) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionAnamnesis}"
+				visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}, {value: 'Anamnese und allgemeine Befunde'}], formatter: '.fmtHasSection'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionAnamnesis}" showTitle="false">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry/0/resource/Composition/section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Anamnese und allgemeine Befunde'}], templateShareable: false}">
+								<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionTree" type="XML" />
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 4 Besondere Befunde (Katalog B, Gestationsdiabetes) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionSpecialFindings}"
+				visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}, {value: 'Besondere Befunde'}], formatter: '.fmtHasSection'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionSpecialFindings}" showTitle="false">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry/0/resource/Composition/section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Besondere Befunde'}], templateShareable: false}">
+								<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionTree" type="XML" />
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 5 Beratung der Schwangeren, Anti-D-Prophylaxe -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionCounselling}"
+				visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}, {value: 'Beratung der Schwangeren|Anti-D-Prophylaxe'}], formatter: '.fmtHasSection'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>subSectionCounselling}"
+						visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}, {value: 'Beratung der Schwangeren'}], formatter: '.fmtHasSection'}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry/0/resource/Composition/section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Beratung der Schwangeren'}], templateShareable: false}">
+								<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionTree" type="XML" />
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>subSectionAntiD}"
+						visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}, {value: 'Anti-D-Prophylaxe'}], formatter: '.fmtHasSection'}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry/0/resource/Composition/section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Anti-D-Prophylaxe'}], templateShareable: false}">
+								<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionTree" type="XML" />
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 6 Laboruntersuchungen und Rötelnschutz -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionLaboratory}"
+				visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}, {value: 'Untersuchungen>Laboruntersuchungen und Rötelnschutz'}], formatter: '.fmtHasSection'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionLaboratory}" showTitle="false">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry/0/resource/Composition/section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Untersuchungen'}], templateShareable: false}">
+								<VBox items="{path: 'mio>section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Laboruntersuchungen und Rötelnschutz'}], templateShareable: false}">
+									<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionTree" type="XML" />
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 7 Gravidogramm: display (ClinicalImpression_Pregnancy_Chart_Entry with its findings) and create mode -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionChart}"
+				visible="{= ${view>/editMode} || ${parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}], formatter: '.fmtHasChartEntries'} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionChart}" showTitle="false">
+						<uxap:blocks>
+							<Table visible="{= !${view>/editMode} }" popinLayout="GridSmall" growing="true" growingThreshold="40" sticky="ColumnHeaders" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/ClinicalImpression/meta/profile/@value', operator: 'Contains', value1: 'Pregnancy_Chart_Entry'}],
+									sorter: {path: 'resource/ClinicalImpression/effectiveDateTime/@value'}, templateShareable: false}">
+								<columns>
+									<Column width="7rem"><Text text="{mioI18n>colDate}" /></Column>
+									<Column width="7rem"><Text text="{mioI18n>colGestationalAge}" /></Column>
+									<Column><Text text="{mioI18n>colChartFindings}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colRisk}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colNote}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{path: 'mio>resource/ClinicalImpression/effectiveDateTime/@value', formatter: '.fmtDate'}" />
+											<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtGestationalAge'}" />
+											<VBox items="{path: 'mio>resource/ClinicalImpression/investigation/item', templateShareable: false}">
+												<Text text="{path: 'mio>reference/@value', formatter: '.fmtEntryText'}" />
+											</VBox>
+											<Text text="{parts: [{path: 'mio>fullUrl/@value'}, {value: 'finding'}], formatter: '.fmtConcept'}" />
+											<Text text="{mio>resource/ClinicalImpression/note/text/@value}" maxLines="4" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+							<VBox visible="{view>/editMode}" width="100%"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/ClinicalImpression/meta/profile/@value', operator: 'Contains', value1: 'Pregnancy_Chart_Entry'}], templateShareable: false}">
+								<form:SimpleForm editable="true" layout="ResponsiveGridLayout" columnsM="2" columnsL="2" columnsXL="2" labelSpanL="4" labelSpanM="4">
+									<Label text="{mioI18n>examinationDate}" required="true" />
+									<DatePicker value="{mio>resource/ClinicalImpression/effectiveDateTime/@value}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>gestationalWeek}" required="true" />
+									<VBox items="{path: 'mio>resource/ClinicalImpression/effectiveDateTime/extension', filters: [{path: '@url', operator: 'EQ', value1: 'https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_MR_Pregnancy_Week_And_Day'}], templateShareable: false}">
+										<VBox items="{path: 'mio>extension', filters: [{path: '@url', operator: 'EQ', value1: 'schwangerschaftszeitpunkt'}], templateShareable: false}">
+											<VBox items="{path: 'mio>extension', filters: [{path: '@url', operator: 'EQ', value1: 'schwangerschaftswoche'}], templateShareable: false}">
+												<Input value="{mio>valueQuantity/value/@value}" type="Number" width="8rem" placeholder="{mioI18n>placeholderWeek}" description="{mio>valueQuantity/unit/@value}" fieldGroupIds="mioRequired" />
+											</VBox>
+										</VBox>
+									</VBox>
+									<Label text="{mioI18n>gestationalDays}" required="true" />
+									<VBox items="{path: 'mio>resource/ClinicalImpression/effectiveDateTime/extension', filters: [{path: '@url', operator: 'EQ', value1: 'https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_MR_Pregnancy_Week_And_Day'}], templateShareable: false}">
+										<VBox items="{path: 'mio>extension', filters: [{path: '@url', operator: 'EQ', value1: 'schwangerschaftszeitpunkt'}], templateShareable: false}">
+											<VBox items="{path: 'mio>extension', filters: [{path: '@url', operator: 'EQ', value1: 'ergaenzendeTage'}], templateShareable: false}">
+												<Input value="{mio>valueQuantity/value/@value}" type="Number" width="8rem" placeholder="{mioI18n>placeholderDays}" description="{mio>valueQuantity/unit/@value}" fieldGroupIds="mioRequired" />
+											</VBox>
+										</VBox>
+									</VBox>
+									<Label text="{mioI18n>specialFindings}" />
+									<MultiComboBox width="100%" selectionFinish=".onSpecialFindingsChange"
+										selectedKeys="{path: 'mio>fullUrl/@value', formatter: '.fmtFindingKeys', mode: 'OneWay'}"
+										items="{path: 'terminology>/specialFindings', templateShareable: false}">
+										<core:Item key="{terminology>code}" text="{terminology>german}" />
+									</MultiComboBox>
+									<Label text="{mioI18n>chartNote}" />
+									<TextArea value="{mio>resource/ClinicalImpression/note/text/@value}" rows="2" width="100%" />
+								</form:SimpleForm>
+							</VBox>
+							<Table visible="{view>/editMode}" popinLayout="GridSmall" headerText="{mioI18n>chartFindings}" class="sapUiSmallMarginTop"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/Observation/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<columns>
+									<Column width="40%"><Text text="{mioI18n>colFinding}" /></Column>
+									<Column><Text text="{mioI18n>colResult}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Middle">
+										<cells>
+											<Label text="{path: 'mio>fullUrl/@value', formatter: '.fmtEntryTitle'}" wrapping="true" />
+											<HBox alignItems="Center">
+												<Input value="{mio>resource/Observation/valueString/@value}" width="20rem"
+													visible="{= ${path: 'mio>fullUrl/@value', formatter: '.fmtValueKind'} === 'string' }" />
+												<Input value="{mio>resource/Observation/valueQuantity/value/@value}" width="8rem" type="Number"
+													description="{mio>resource/Observation/valueQuantity/unit/@value}"
+													visible="{= ${path: 'mio>fullUrl/@value', formatter: '.fmtValueKind'} === 'quantity' }" />
+												<HBox items="{path: 'mio>resource/Observation/component', templateShareable: false}">
+													<Input value="{mio>valueQuantity/value/@value}" width="10rem" type="Number" class="sapUiTinyMarginEnd"
+														placeholder="{mio>code/text/@value}" tooltip="{mio>code/text/@value}" description="{mio>valueQuantity/unit/@value}" />
+												</HBox>
+											</HBox>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 8 Ultraschall (I., II., III. Screening, weitere Untersuchungen) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionUltrasound}"
+				visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}, {value: 'Untersuchungen>Ultraschall'}], formatter: '.fmtHasSection'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionUltrasound}" showTitle="false">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry/0/resource/Composition/section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Untersuchungen'}], templateShareable: false}">
+								<VBox items="{path: 'mio>section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Ultraschall'}], templateShareable: false}">
+									<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionTree" type="XML" />
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 9 Cardiotokografie (1.0.0: "Cardiotokographie") -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionCardiotocography}"
+				visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}, {value: 'Untersuchungen>Cardiotokografie|Cardiotokographie'}], formatter: '.fmtHasSection'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionCardiotocography}" showTitle="false">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry/0/resource/Composition/section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Untersuchungen'}], templateShareable: false}">
+								<VBox items="{path: 'mio>section', filters: [{path: 'title/@value', operator: 'StartsWith', value1: 'Cardiotoko'}], templateShareable: false}">
+									<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionTree" type="XML" />
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 10 Abschluss-Untersuchung/Epikrise (Schwangerschaft, Geburt, Wochenbett) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionDischarge}"
+				visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}, {value: 'Untersuchungen>Abschluss-Untersuchung/Epikrise'}], formatter: '.fmtHasSection'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionDischarge}" showTitle="false">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry/0/resource/Composition/section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Untersuchungen'}], templateShareable: false}">
+								<VBox items="{path: 'mio>section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Abschluss-Untersuchung/Epikrise'}], templateShareable: false}">
+									<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionTree" type="XML" />
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 11 Stationäre Behandlung -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionInpatient}"
+				visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}, {value: 'Stationäre Behandlung'}], formatter: '.fmtHasSection'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionInpatient}" showTitle="false">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry/0/resource/Composition/section', filters: [{path: 'title/@value', operator: 'EQ', value1: 'Stationäre Behandlung'}], templateShareable: false}">
+								<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionTree" type="XML" />
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 12 Patientin (Patient_Mother) and Kinder (Patient_Child) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionPatient}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionPatient}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/meta/profile/@value', operator: 'Contains', value1: 'Patient_Mother'}], templateShareable: false}">
+								<form:SimpleForm editable="{view>/editMode}" layout="ResponsiveGridLayout" columnsM="2" columnsL="2" columnsXL="2" labelSpanL="4" labelSpanM="4">
+									<Label text="{mioI18n>patientName}" visible="{= !${view>/editMode} }" />
+									<Text text="{mio>resource/Patient/name/prefix/@value} {mio>resource/Patient/name/given/@value} {mio>resource/Patient/name/family/@value}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>namePrefix}" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/name/prefix/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>nameGiven}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/name/given/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>nameFamily}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/name/family/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>patientBirthDate}" required="{view>/editMode}" />
+									<Text text="{path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtDate'}" visible="{= !${view>/editMode} }" />
+									<DatePicker value="{mio>resource/Patient/birthDate/@value}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy"
+										visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>patientGender}" visible="{= ${view>/editMode} || !!${mio>resource/Patient/gender/@value} }" />
+									<Text text="{path: 'mio>resource/Patient/gender/@value', formatter: '.fmtGender'}" visible="{= !${view>/editMode} &amp;&amp; !!${mio>resource/Patient/gender/@value} }" />
+									<Select selectedKey="{mio>resource/Patient/gender/@value}" forceSelection="false" visible="{view>/editMode}">
+										<core:Item key="" text="" />
+										<core:Item key="female" text="{mioCommonI18n>gender_female}" />
+										<core:Item key="male" text="{mioCommonI18n>gender_male}" />
+										<core:Item key="other" text="{mioCommonI18n>gender_other}" />
+										<core:Item key="unknown" text="{mioCommonI18n>gender_unknown}" />
+									</Select>
+									<Label text="{mioI18n>patientKvnr}" required="{view>/editMode}" />
+									<Text text="{mio>resource/Patient/identifier/value/@value}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Patient/identifier/value/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>address}" visible="{= !${view>/editMode} }" />
+									<Text text="{mio>resource/Patient/address/line/@value} {mio>resource/Patient/address/postalCode/@value} {mio>resource/Patient/address/city/@value}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>street}" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/address/line/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>postalCode}" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/address/postalCode/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>city}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/address/city/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>subSectionChildren}"
+						visible="{parts: [{path: 'view>/editMode'}, {path: 'view>/error'}, {path: 'mio>/type/@value'}], formatter: '.fmtHasChildren'}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/meta/profile/@value', operator: 'Contains', value1: 'Patient_Child'}], templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colChild}" /></Column>
+									<Column><Text text="{mioI18n>colGender}" /></Column>
+									<Column><Text text="{mioI18n>colBirthDate}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colDeceased}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem>
+										<cells>
+											<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtEntryTitle'}" />
+											<Text text="{path: 'mio>resource/Patient/gender/@value', formatter: '.fmtGender'}" />
+											<Text text="{path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtDate'}" />
+											<Text text="{path: 'mio>resource/Patient/deceasedBoolean/@value', formatter: '.fmtBoolean'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 13 Beteiligte Personen (Stempelinformationen: Practitioner, Organization) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionPersons}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>titlePerson}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Practitioner/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<form:SimpleForm editable="{view>/editMode}" layout="ResponsiveGridLayout" columnsM="2" columnsL="2" columnsXL="2" labelSpanL="4" labelSpanM="4">
+									<Label text="{mioI18n>patientName}" visible="{= !${view>/editMode} }" />
+									<Text text="{mio>resource/Practitioner/name/prefix/@value} {mio>resource/Practitioner/name/given/@value} {mio>resource/Practitioner/name/family/@value}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>namePrefix}" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Practitioner/name/prefix/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>nameGiven}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Practitioner/name/given/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>nameFamily}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Practitioner/name/family/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>identifier}" visible="{= !${view>/editMode} }" />
+									<VBox items="{path: 'mio>resource/Practitioner/identifier', templateShareable: false}" visible="{= !${view>/editMode} }">
+										<Text text="{path: 'mio>system/@value', formatter: '.fmtIdentifierType'} {mio>value/@value}" />
+									</VBox>
+									<Label text="{mioI18n>identifierEfn}" visible="{view>/editMode}" />
+									<VBox visible="{view>/editMode}" items="{path: 'mio>resource/Practitioner/identifier', filters: [{path: 'system/@value', operator: 'EQ', value1: 'http://fhir.de/NamingSystem/bundesaerztekammer/efn'}], templateShareable: false}">
+										<Input value="{mio>value/@value}" />
+									</VBox>
+									<Label text="{mioI18n>identifierIk}" visible="{view>/editMode}" />
+									<VBox visible="{view>/editMode}" items="{path: 'mio>resource/Practitioner/identifier', filters: [{path: 'system/@value', operator: 'EQ', value1: 'http://fhir.de/NamingSystem/arge-ik/iknr'}], templateShareable: false}">
+										<Input value="{mio>value/@value}" />
+									</VBox>
+									<Label text="{mioI18n>qualification}" />
+									<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtQualification'}" visible="{= !${view>/editMode} }" />
+									<ComboBox visible="{view>/editMode}" width="100%" selectionChange=".onQualificationChange"
+										selectedKey="{parts: ['mio>resource/Practitioner/qualification/code/coding/system/@value', 'mio>resource/Practitioner/qualification/code/coding/code/@value'], formatter: '.fmtCodingKey', mode: 'OneWay'}"
+										items="{path: 'terminology>/qualifications', templateShareable: false}">
+										<core:Item key="{terminology>system}|{terminology>code}" text="{= ${terminology>german} || ${terminology>display} }" />
+									</ComboBox>
+									<Label text="{mioI18n>phone}" />
+									<Text text="{mio>resource/Practitioner/telecom/value/@value}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Practitioner/telecom/value/@value}" visible="{view>/editMode}" type="Tel" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleOrganization}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Organization/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<form:SimpleForm editable="{view>/editMode}" layout="ResponsiveGridLayout" columnsM="2" columnsL="2" columnsXL="2" labelSpanL="4" labelSpanM="4">
+									<Label text="{mioI18n>organizationName}" required="{view>/editMode}" />
+									<Text text="{mio>resource/Organization/name/@value}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Organization/name/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>identifier}" visible="{= !${view>/editMode} &amp;&amp; !!${mio>resource/Organization/identifier/value/@value} }" />
+									<VBox items="{path: 'mio>resource/Organization/identifier', templateShareable: false}" visible="{= !${view>/editMode} }">
+										<Text text="{path: 'mio>system/@value', formatter: '.fmtIdentifierType'} {mio>value/@value}" />
+									</VBox>
+									<Label text="{mioI18n>address}" visible="{= !${view>/editMode} }" />
+									<Text text="{mio>resource/Organization/address/line/@value} {mio>resource/Organization/address/postalCode/@value} {mio>resource/Organization/address/city/@value}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>street}" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Organization/address/line/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>postalCode}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Organization/address/postalCode/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>city}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Organization/address/city/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>phone}" />
+									<Text text="{mio>resource/Organization/telecom/value/@value}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Organization/telecom/value/@value}" visible="{view>/editMode}" type="Tel" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 14 Quelldokument (shared) -->
+			<core:Fragment fragmentName="medunited.mio.common.view.SourceSection" type="XML" />
+		</uxap:sections>
+
+		<uxap:footer>
+			<core:Fragment fragmentName="medunited.mio.common.view.CreateFooter" type="XML" />
+		</uxap:footer>
+	</uxap:ObjectPageLayout>
+</mvc:View>

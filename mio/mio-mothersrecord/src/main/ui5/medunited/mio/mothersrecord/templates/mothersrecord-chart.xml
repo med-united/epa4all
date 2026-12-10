@@ -1,0 +1,871 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Template of a new Mutterpass document (KBV MIO Mutterpass 1.1.0) with one Gravidogramm entry (Vorsorgeuntersuchung):
+  ClinicalImpression_Pregnancy_Chart_Entry and the twelve Gravidogramm findings it may reference.
+  Filled by FhirXml.fill() with the context of the create mode (mio/SPECIFICATION.md 5.6, FHIR names 5.7).
+  Before the upload beforeSave() removes the findings without a value, sets the date of the examination on the
+  Encounter and every Observation and splits the street of the addresses; FhirXml.prune() removes empty values.
+  Practitioner.identifier allows LANR, EFN and Hebammen-IK only (closed slicing), not the Telematik-ID of the eHBA.
+  The findings follow the columns of the paper Mutterpass. No comments below: they would end up in the document.
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="{{uuid:bundle}}"/>
+  <meta>
+    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Bundle|1.1.0"/>
+  </meta>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:uuid:{{uuid:bundle}}"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="{{now}}"/>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:composition}}"/>
+    <resource>
+      <Composition>
+        <id value="{{uuid:composition}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Composition|1.1.0"/>
+        </meta>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_MR_Comments">
+          <extension url="hinweiseSchwangere">
+            <valueString value="Schwangerschaft und Geburt sind natürliche Vorgänge und stellen keine Krankheit dar. Manchmal können sie allerdings mit einem erhöhten Risiko für Mutter und Kind belastet sein. Eine sorgfältige Schwangerschaftsbetreuung hilft, einen großen Teil dieser Risiken zu vermeiden oder rechtzeitig zu erkennen, um Gefahren abzuwenden. Voraussetzung dafür ist jedoch Ihre regelmäßige Teilnahme an den Vorsorgeuntersuchungen! Die in Ihrem Mutterpass aufgeführten Untersuchungen dienen der Gesunderhaltung von Mutter und Kind und entsprechen langjähriger geburtshilflicher Erfahrung und modernen medizinischen Erkenntnissen. Dieser Mutterpass enthält die während der Schwangerschaft erhobenen wichtigen Befunde. Er wird Ihnen nach jeder Vorsorgeuntersuchung wieder mitgegeben. Die Angaben im Mutterpass dienen der Information von Arzt und Hebamme sowie Ihrer und Ihres Kindes Sicherheit. Der Mutterpass ist Ihr persönliches Dokument. Sie allein entscheiden darüber, wem er zugänglich gemacht werden soll. Andere (z. B. Arbeitgeber, Behörden) dürfen eine Einsichtnahme nicht verlangen. Bitte: ● Nutzen Sie die Ihnen gebotenen Möglichkeiten, um sich und Ihrem Kind Sicherheit zu verschaffen! ● Vergessen Sie nicht, dieses Heft zu jeder ärztlichen Untersuchung während der Schwangerschaft, zur Entbindung und zur Untersuchung des Kindes mitzubringen! ● Lassen Sie sich helfen, wenn Sie Sorgen haben! ● Beraten Sie sich mit Ihrem Arzt und befolgen Sie seine Ratschläge!"/>
+          </extension>
+          <extension url="hinweiseMutter">
+            <valueString value="Nach Schwangerschaft und Geburt beginnt für Sie zwar wieder der Alltag mit neuen Aufgaben, beachten Sie aber bitte Folgendes: ● Gehen Sie etwa 6–8 Wochen nach der Entbindung zur Nachuntersuchung ● Nutzen Sie alle Kinder-Früherkennungsuntersuchungen (U2 – U9) beim Kinder- oder Hausarzt"/>
+          </extension>
+          <extension url="aufbewahrungshinweis">
+            <valueString value="Während der Schwangerschaft sollten Sie Ihren Mutterpass immer bei sich haben und zu jeder ärztlichen Untersuchung mitbringen, insbesondere auch zur Entbindung. Ihr Mutterpass gehört zu den Dokumenten, die Sie immer sorgfältig aufbewahren sollten."/>
+          </extension>
+        </extension>
+        <status value="final"/>
+        <type>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="736377005"/>
+            <display value="Maternity care plan (record artifact)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Mutterpasseintrag"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:{{uuid:encounter}}"/>
+        </encounter>
+        <date value="{{now}}"/>
+        <author>
+          <reference value="urn:uuid:{{uuid:practitioner}}"/>
+        </author>
+        <title value="Mutterpasseintrag"/>
+        <section>
+          <title value="Stempelinformationen des Arztes/der Klinik/der mitbetreuenden Hebamme"/>
+          <entry>
+            <reference value="urn:uuid:{{uuid:practitioner}}"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:{{uuid:organization}}"/>
+          </entry>
+        </section>
+        <section>
+          <title value="Untersuchungen"/>
+          <section>
+            <title value="Gravidogramm"/>
+            <entry>
+              <reference value="urn:uuid:{{uuid:chartEntry}}"/>
+            </entry>
+          </section>
+        </section>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:patient}}"/>
+    <resource>
+      <Patient>
+        <id value="{{uuid:patient}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Patient_Mother|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="GKV"/>
+              <display value="Gesetzliche Krankenversicherung"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/gkv/kvid-10"/>
+          <value value="{{patient.identifier.kvid10}}"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="{{patient.name.family}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="{{patient.name.family}}"/>
+            </extension>
+          </family>
+          <given value="{{patient.name.given}}"/>
+          <prefix value="{{patient.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <gender value="{{patient.gender}}"/>
+        <birthDate value="{{patient.birthDate}}"/>
+        <address>
+          <type value="both"/>
+          <line value="{{patient.address.line}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+              <valueString value=""/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+              <valueString value=""/>
+            </extension>
+          </line>
+          <city value="{{patient.address.city}}"/>
+          <postalCode value="{{patient.address.postalCode}}"/>
+          <country value="D"/>
+        </address>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:practitioner}}"/>
+    <resource>
+      <Practitioner>
+        <id value="{{uuid:practitioner}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Practitioner|1.1.0"/>
+        </meta>
+        <identifier>
+          <use value="official"/>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="DN"/>
+              <display value="Medical License number"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/bundesaerztekammer/efn"/>
+          <value value=""/>
+        </identifier>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="XX"/>
+              <display value="Organisations-ID"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/arge-ik/iknr"/>
+          <value value=""/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="{{practitioner.name.family}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="{{practitioner.name.family}}"/>
+            </extension>
+          </family>
+          <given value="{{practitioner.name.given}}"/>
+          <prefix value="{{practitioner.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <telecom>
+          <system value="phone"/>
+          <value value=""/>
+        </telecom>
+        <qualification>
+          <code>
+            <coding>
+              <system value=""/>
+              <code value=""/>
+              <display value=""/>
+            </coding>
+          </code>
+        </qualification>
+      </Practitioner>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:organization}}"/>
+    <resource>
+      <Organization>
+        <id value="{{uuid:organization}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Organization|1.1.0"/>
+        </meta>
+        <name value="{{organization.name}}"/>
+        <telecom>
+          <system value="phone"/>
+          <value value=""/>
+        </telecom>
+        <address>
+          <type value="both"/>
+          <line value="{{organization.address.line}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+              <valueString value=""/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+              <valueString value=""/>
+            </extension>
+          </line>
+          <city value="{{organization.address.city}}"/>
+          <postalCode value="{{organization.address.postalCode}}"/>
+          <country value="D"/>
+        </address>
+      </Organization>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:encounter}}"/>
+    <resource>
+      <Encounter>
+        <id value="{{uuid:encounter}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Encounter_General|1.1.0"/>
+        </meta>
+        <status value="finished"/>
+        <class>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+          <version value="2.0.0"/>
+          <code value="AMB"/>
+          <display value="ambulatory"/>
+        </class>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </subject>
+        <participant>
+          <individual>
+            <reference value="urn:uuid:{{uuid:practitioner}}"/>
+          </individual>
+        </participant>
+        <period>
+          <start value="{{today}}"/>
+        </period>
+        <serviceProvider>
+          <reference value="urn:uuid:{{uuid:organization}}"/>
+        </serviceProvider>
+      </Encounter>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:chartEntry}}"/>
+    <resource>
+      <ClinicalImpression>
+        <id value="{{uuid:chartEntry}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_ClinicalImpression_Pregnancy_Chart_Entry|1.1.0"/>
+        </meta>
+        <status value="completed"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="773433004"/>
+            <display value="Obstetric antenatal care plan (record artifact)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Gravidogramm"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:{{uuid:encounter}}"/>
+        </encounter>
+        <effectiveDateTime value="{{today}}">
+          <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_MR_Pregnancy_Week_And_Day">
+            <extension url="schwangerschaftszeitpunkt">
+              <extension url="schwangerschaftswoche">
+                <valueQuantity>
+                  <value value=""/>
+                  <unit value="Wochen"/>
+                  <system value="http://unitsofmeasure.org"/>
+                  <code value="wk"/>
+                </valueQuantity>
+              </extension>
+              <extension url="ergaenzendeTage">
+                <valueQuantity>
+                  <value value=""/>
+                  <unit value="Tage"/>
+                  <system value="http://unitsofmeasure.org"/>
+                  <code value="d"/>
+                </valueQuantity>
+              </extension>
+              <extension url="korrektur">
+                <valueBoolean value="false"/>
+              </extension>
+              <extension url="kode">
+                <valueCodeableConcept>
+                  <coding>
+                    <system value="http://snomed.info/sct"/>
+                    <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+                    <code value="1156738004"/>
+                    <display value="Fetal gestational age in weeks and days (observable entity)">
+                      <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                        <extension url="content">
+                          <valueString value="Schwangerschaftswoche+Tage"/>
+                        </extension>
+                      </extension>
+                    </display>
+                  </coding>
+                </valueCodeableConcept>
+              </extension>
+            </extension>
+          </extension>
+        </effectiveDateTime>
+        <assessor>
+          <reference value="urn:uuid:{{uuid:practitioner}}"/>
+        </assessor>
+        <investigation>
+          <code>
+            <text value="Gravidogrameintrag"/>
+          </code>
+          <item><reference value="urn:uuid:{{uuid:fundusHeight}}"/></item>
+          <item><reference value="urn:uuid:{{uuid:childPosition}}"/></item>
+          <item><reference value="urn:uuid:{{uuid:heartSounds}}"/></item>
+          <item><reference value="urn:uuid:{{uuid:childMovement}}"/></item>
+          <item><reference value="urn:uuid:{{uuid:edema}}"/></item>
+          <item><reference value="urn:uuid:{{uuid:varicosis}}"/></item>
+          <item><reference value="urn:uuid:{{uuid:weight}}"/></item>
+          <item><reference value="urn:uuid:{{uuid:bloodPressure}}"/></item>
+          <item><reference value="urn:uuid:{{uuid:urine}}"/></item>
+          <item><reference value="urn:uuid:{{uuid:urineProtein}}"/></item>
+          <item><reference value="urn:uuid:{{uuid:urineSugar}}"/></item>
+          <item><reference value="urn:uuid:{{uuid:vaginalExamination}}"/></item>
+        </investigation>
+        <note>
+          <text value=""/>
+        </note>
+      </ClinicalImpression>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:fundusHeight}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:fundusHeight}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Observation_Fundus_Height|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="364265003"/>
+            <display value="Height of gravid uterus (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Fundusstand/Symphyse-Fundusabstand"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject><reference value="urn:uuid:{{uuid:patient}}"/></subject>
+        <encounter><reference value="urn:uuid:{{uuid:encounter}}"/></encounter>
+        <effectiveDateTime value="{{today}}"/>
+        <performer><reference value="urn:uuid:{{uuid:practitioner}}"/></performer>
+        <valueString value=""/>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:childPosition}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:childPosition}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Observation_Child_Position|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="364607000"/>
+            <display value="Position of fetus (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Kindslage"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject><reference value="urn:uuid:{{uuid:patient}}"/></subject>
+        <encounter><reference value="urn:uuid:{{uuid:encounter}}"/></encounter>
+        <effectiveDateTime value="{{today}}"/>
+        <performer><reference value="urn:uuid:{{uuid:practitioner}}"/></performer>
+        <valueString value=""/>
+        <bodySite>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="364599001"/>
+            <display value="Fetal observable (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Angaben zum Fötus/Kind"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </bodySite>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:heartSounds}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:heartSounds}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Observation_Heart_Sounds_Child|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="364620002"/>
+            <display value="Fetal heart feature (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Herztöne"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject><reference value="urn:uuid:{{uuid:patient}}"/></subject>
+        <encounter><reference value="urn:uuid:{{uuid:encounter}}"/></encounter>
+        <effectiveDateTime value="{{today}}"/>
+        <performer><reference value="urn:uuid:{{uuid:practitioner}}"/></performer>
+        <valueString value=""/>
+        <bodySite>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="364599001"/>
+            <display value="Fetal observable (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Angaben zum Fötus/Kind"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </bodySite>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:childMovement}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:childMovement}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Observation_Child_Movement|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="249040004"/>
+            <display value="Fetal movement activity (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Kindsbewegung"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject><reference value="urn:uuid:{{uuid:patient}}"/></subject>
+        <encounter><reference value="urn:uuid:{{uuid:encounter}}"/></encounter>
+        <effectiveDateTime value="{{today}}"/>
+        <performer><reference value="urn:uuid:{{uuid:practitioner}}"/></performer>
+        <valueString value=""/>
+        <bodySite>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="364599001"/>
+            <display value="Fetal observable (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Angaben zum Fötus/Kind"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </bodySite>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:edema}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:edema}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Observation_Edema|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="423484008"/>
+            <display value="Grade of edema (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Ödeme"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject><reference value="urn:uuid:{{uuid:patient}}"/></subject>
+        <encounter><reference value="urn:uuid:{{uuid:encounter}}"/></encounter>
+        <effectiveDateTime value="{{today}}"/>
+        <performer><reference value="urn:uuid:{{uuid:practitioner}}"/></performer>
+        <valueString value=""/>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:varicosis}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:varicosis}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Observation_Varicosis|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="364102005"/>
+            <display value="Varicose vein feature (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Varikosis"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject><reference value="urn:uuid:{{uuid:patient}}"/></subject>
+        <encounter><reference value="urn:uuid:{{uuid:encounter}}"/></encounter>
+        <effectiveDateTime value="{{today}}"/>
+        <performer><reference value="urn:uuid:{{uuid:practitioner}}"/></performer>
+        <valueString value=""/>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:weight}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:weight}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Observation_Weight_Mother|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="27113001"/>
+            <display value="Body weight (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Körpergewicht"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.71"/>
+            <code value="29463-7"/>
+            <display value="Body weight">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Körpergewicht"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject><reference value="urn:uuid:{{uuid:patient}}"/></subject>
+        <encounter><reference value="urn:uuid:{{uuid:encounter}}"/></encounter>
+        <effectiveDateTime value="{{today}}"/>
+        <performer><reference value="urn:uuid:{{uuid:practitioner}}"/></performer>
+        <valueQuantity>
+          <value value=""/>
+          <unit value="kg"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="kg"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:bloodPressure}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:bloodPressure}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Observation_Blood_Pressure|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="75367002"/>
+            <display value="Blood pressure (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Blutdruck"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.71"/>
+            <code value="85354-9"/>
+            <display value="Blood pressure panel with all children optional">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Blutdruck"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject><reference value="urn:uuid:{{uuid:patient}}"/></subject>
+        <encounter><reference value="urn:uuid:{{uuid:encounter}}"/></encounter>
+        <effectiveDateTime value="{{today}}"/>
+        <performer><reference value="urn:uuid:{{uuid:practitioner}}"/></performer>
+        <component>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+              <code value="271649006"/>
+              <display value="Systolic blood pressure (observable entity)">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="Systolischer Blutdruckwert"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+            <coding>
+              <system value="http://loinc.org"/>
+              <version value="2.71"/>
+              <code value="8480-6"/>
+              <display value="Systolic blood pressure">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="Systolischer Blutdruckwert"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+            <text value="Systolischer Blutdruckwert"/>
+          </code>
+          <valueQuantity>
+            <value value=""/>
+            <unit value="mmHg"/>
+            <system value="http://unitsofmeasure.org"/>
+            <code value="mm[Hg]"/>
+          </valueQuantity>
+        </component>
+        <component>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+              <code value="271650006"/>
+              <display value="Diastolic blood pressure (observable entity)">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="Diastolischer Blutdruckwert"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+            <coding>
+              <system value="http://loinc.org"/>
+              <version value="2.71"/>
+              <code value="8462-4"/>
+              <display value="Diastolic blood pressure">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="Diastolischer Blutdruckwert"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+            <text value="Diastolischer Blutdruckwert"/>
+          </code>
+          <valueQuantity>
+            <value value=""/>
+            <unit value="mmHg"/>
+            <system value="http://unitsofmeasure.org"/>
+            <code value="mm[Hg]"/>
+          </valueQuantity>
+        </component>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:urine}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:urine}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Observation_Urine|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="364687002"/>
+            <display value="Urine observable (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Urin"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject><reference value="urn:uuid:{{uuid:patient}}"/></subject>
+        <encounter><reference value="urn:uuid:{{uuid:encounter}}"/></encounter>
+        <effectiveDateTime value="{{today}}"/>
+        <performer><reference value="urn:uuid:{{uuid:practitioner}}"/></performer>
+        <valueString value=""/>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:urineProtein}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:urineProtein}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Observation_Urine_Protein|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="171247004"/>
+            <display value="Urine screening for protein (procedure)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Eiweiß"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject><reference value="urn:uuid:{{uuid:patient}}"/></subject>
+        <encounter><reference value="urn:uuid:{{uuid:encounter}}"/></encounter>
+        <effectiveDateTime value="{{today}}"/>
+        <performer><reference value="urn:uuid:{{uuid:practitioner}}"/></performer>
+        <valueString value=""/>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:urineSugar}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:urineSugar}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Observation_Urine_Sugar|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="268556000"/>
+            <display value="Urine screening for glucose (procedure)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Zucker"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject><reference value="urn:uuid:{{uuid:patient}}"/></subject>
+        <encounter><reference value="urn:uuid:{{uuid:encounter}}"/></encounter>
+        <effectiveDateTime value="{{today}}"/>
+        <performer><reference value="urn:uuid:{{uuid:practitioner}}"/></performer>
+        <valueString value=""/>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:vaginalExamination}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:vaginalExamination}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_MR_Observation_Vaginal_Examination|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="113023007+51597003"/>
+            <display value="Examination of vagina (procedure)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Vaginale Untersuchung"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject><reference value="urn:uuid:{{uuid:patient}}"/></subject>
+        <encounter><reference value="urn:uuid:{{uuid:encounter}}"/></encounter>
+        <effectiveDateTime value="{{today}}"/>
+        <performer><reference value="urn:uuid:{{uuid:practitioner}}"/></performer>
+        <valueString value=""/>
+      </Observation>
+    </resource>
+  </entry>
+</Bundle>

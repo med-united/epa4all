@@ -1,0 +1,17 @@
+<!-- One risk of Katalog B (KBV_VS_MIO_MR_Special_Findings), filled with an entry of terminology.json/specialFindings. -->
+<finding xmlns="http://hl7.org/fhir">
+  <itemCodeableConcept>
+    <coding>
+      <system value="{{system}}"/>
+      <version value="{{version}}"/>
+      <code value="{{code}}"/>
+      <display value="{{display}}">
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+          <extension url="content">
+            <valueString value="{{german}}"/>
+          </extension>
+        </extension>
+      </display>
+    </coding>
+  </itemCodeableConcept>
+</finding>

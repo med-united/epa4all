@@ -1,0 +1,520 @@
+{
+ "source": "kbv.mio.mutterpass 1.1.0 (ValueSets KBV_VS_MIO_MR_Special_Findings, KBV_VS_MIO_MR_Practitioner_Function; ConceptMaps Special_Findings_German, Practitioner_Function_German)",
+ "specialFindings": [
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "27624003",
+   "display": "Chronic disease (disorder)",
+   "german": "(27) Behandlungsbedürftige Allgemeinerkrankungen"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "710814002",
+   "display": "Long-term current use of drug therapy (situation)",
+   "german": "(28) Dauermedikation"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "66214007",
+   "display": "Substance abuse (disorder)",
+   "german": "(29) Abusus"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "271596009",
+   "display": "Mental distress (finding)",
+   "german": "(30) Besondere psychische Belastung"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "161152002",
+   "display": "Social problem (finding)",
+   "german": "(31) Besondere soziale Belastung"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "723665008",
+   "display": "Vaginal bleeding complicating early pregnancy (disorder)",
+   "german": "(32) Blutungen vor der 28. SSW"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "427139004",
+   "display": "Third trimester bleeding (disorder)",
+   "german": "(33) Blutungen nach der 28. SSW"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "36813001",
+   "display": "Placenta previa (disorder)",
+   "german": "(34) Placenta praevia"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "16356006",
+   "display": "Multiple pregnancy (disorder)",
+   "german": "(35) Mehrlingsschwangerschaft"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "86203003",
+   "display": "Polyhydramnios (disorder)",
+   "german": "(36) Hydramnion"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "59566000",
+   "display": "Oligohydramnios (disorder)",
+   "german": "(37) Oligohydramnie"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "237238006",
+   "display": "Pregnancy with uncertain dates (finding)",
+   "german": "(38) Terminunklarheit"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "237292005",
+   "display": "Placental insufficiency (disorder)",
+   "german": "(39) Placenta-Insuffizienz"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "17382005",
+   "display": "Cervical incompetence (disorder)",
+   "german": "(40) Isthmozervikale Insuffizienz"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "6383007",
+   "display": "Premature labor (finding)",
+   "german": "(41) Vorzeitige Wehentätigkeit"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "199246003",
+   "display": "Anemia during pregnancy - baby not yet delivered (disorder)",
+   "german": "(42) Anämie"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "307534009",
+   "display": "Urinary tract infection in pregnancy (disorder)",
+   "german": "(43) Harnwegsinfekt"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "165775009",
+   "display": "Indirect Coombs test positive (finding)",
+   "german": "(44) Indirekter Coombstest positiv"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "47200007:418775008=312404004",
+   "display": "High risk pregnancy (finding) : Finding method (attribute) = Antenatal blood tests (procedure)",
+   "german": "(45) Risiko aus anderen serologischen Befunden"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "82771000119102",
+   "display": "Hypertension complicating pregnancy (disorder)",
+   "german": "(46) Hypertonie (Blutdruck über 140/90)"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "29738008",
+   "display": "Proteinuria (finding)",
+   "german": "(47) Pathologische Eiweißausscheidung"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "698632006:263502005=371924009",
+   "display": "Pregnancy induced edema (disorder) : Clinical course (attribute) = Moderate to severe (qualifier value)",
+   "german": "(48) Mittelgradige - schwere Ödeme"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "45007003",
+   "display": "Low blood pressure (disorder)",
+   "german": "(49) Hypotonie"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "11687002",
+   "display": "Gestational diabetes mellitus (disorder)",
+   "german": "(50) Gestationsdiabetes"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "289365005",
+   "display": "Finding of malposition of fetus (finding)",
+   "german": "(51) Einstellungsanomalie"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "118185001",
+   "display": "Finding related to pregnancy (finding)",
+   "german": "(52) Andere Besonderheiten"
+  }
+ ],
+ "qualifications": [
+  {
+   "system": "urn:oid:1.2.276.0.76.5.493",
+   "code": "1",
+   "display": "Arzt in Facharztausbildung"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "code": "309343006",
+   "display": "Physician (occupation)",
+   "german": "Arzt/ Ärztin"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "2",
+   "display": "Arzthilfe, Praxisorganisation, -verwaltung"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "544",
+   "display": "FA Allgemeinchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "010",
+   "display": "FA Allgemeinmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "020",
+   "display": "FA Anästhesiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "210",
+   "display": "FA Arbeitsmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "030",
+   "display": "FA Augenheilkunde"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "050",
+   "display": "FA Frauenheilkunde und Geburtshilfe"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "511",
+   "display": "FA Gefäßchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "060",
+   "display": "FA Hals-, Nasen-, Ohrenheilkunde"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "070",
+   "display": "FA Haut- und Geschlechtskrankheiten"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "313",
+   "display": "FA Herzchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "314",
+   "display": "FA Humangenetik"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "080",
+   "display": "FA Innere Medizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "521",
+   "display": "FA Innere Medizin und (SP) Angiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "522",
+   "display": "FA Innere Medizin und (SP) Endokrinologie und Diabetologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "523",
+   "display": "FA Innere Medizin und (SP) Gastroenterologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "524",
+   "display": "FA Innere Medizin und (SP) Hämatologie und Onkologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "525",
+   "display": "FA Innere Medizin und (SP) Kardiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "526",
+   "display": "FA Innere Medizin und (SP) Nephrologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "527",
+   "display": "FA Innere Medizin und (SP) Pneumologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "528",
+   "display": "FA Innere Medizin und (SP) Rheumatologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "341",
+   "display": "FA Kinder-und Jugendmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "281",
+   "display": "FA Klinische Pharmakologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "110",
+   "display": "FA Laboratoriumsmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "532",
+   "display": "FA Mikrobiologie, Virologie und Infektionsepidemiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "140",
+   "display": "FA Nervenheilkunde"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "150",
+   "display": "FA Neurochirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "142",
+   "display": "FA Neurologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "271",
+   "display": "FA Neuropathologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "220",
+   "display": "FA Nuklearmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "160",
+   "display": "FA Orthopädie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "512",
+   "display": "FA Orthopädie und Unfallchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "170",
+   "display": "FA Pathologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "180",
+   "display": "FA Pharmakologie und Toxikologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "330",
+   "display": "FA Physikalische und Rehabilitative Medizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "542",
+   "display": "FA Plastische und Ästhetische Chirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "147",
+   "display": "FA Psychiatrie und Psychotherapie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "534",
+   "display": "FA Psychosomatische Medizin und Psychotherapie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "535",
+   "display": "FA Radiologie (neue (M-)WBO)"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "291",
+   "display": "FA Strahlentherapie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "513",
+   "display": "FA Thoraxchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "303",
+   "display": "FA Transfusionsmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "200",
+   "display": "FA Urologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "514",
+   "display": "FA Visceralchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "230",
+   "display": "FA Öffentliches Gesundheitswesen"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "41",
+   "display": "Hebamme / Entbindungspfleger"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "33",
+   "display": "Kranken-, Altenpflege, Geburtshilfe"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "4",
+   "display": "Medizinischer Fachangestellter"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "88",
+   "display": "Notfallsanitäter"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "179",
+   "display": "Physician Assistant"
+  },
+  {
+   "system": "urn:oid:1.2.276.0.76.5.493",
+   "code": "3",
+   "display": "Praktischer Arzt"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "143",
+   "display": "Psychotherapeutisch tätiger Arzt"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "89",
+   "display": "Rettungsassistent"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "86",
+   "display": "Rettungsdienst"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "91",
+   "display": "Rettungssanitäter"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "516",
+   "display": "SP Gynäkologische Endokrinologie und Reproduktionsmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "515",
+   "display": "SP Gynäkologische Onkologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "091",
+   "display": "SP Kinderkardiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "093",
+   "display": "SP Neonatologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "197",
+   "display": "SP Neuroradiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "161",
+   "display": "SP Rheumatologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "517",
+   "display": "SP Spezielle Geburtshilfe und Perinatalmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "171",
+   "display": "TG Neuropathologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "192",
+   "display": "TG Neuroradiologie"
+  }
+ ]
+}

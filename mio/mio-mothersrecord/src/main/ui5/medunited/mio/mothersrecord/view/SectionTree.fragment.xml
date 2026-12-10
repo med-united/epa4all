@@ -1,0 +1,28 @@
+<!--
+  A Composition section with its subsections (binding context: the section element): its entries, then up to three
+  levels of subsections, each with its title and entries. Deepest use: Abschluss-Untersuchung/Epikrise › Geburt ›
+  Angaben zum Kind › Apgar-Score.
+-->
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+	<VBox>
+		<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionEntries" type="XML" />
+		<VBox items="{path: 'mio>section', templateShareable: false}">
+			<VBox class="sapUiSmallMarginTop">
+				<Title text="{mio>title/@value}" level="H4" class="sapUiTinyMarginBottom" />
+				<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionEntries" type="XML" />
+				<VBox items="{path: 'mio>section', templateShareable: false}" class="sapUiSmallMarginBegin">
+					<VBox class="sapUiSmallMarginTop">
+						<Title text="{mio>title/@value}" level="H5" class="sapUiTinyMarginBottom" />
+						<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionEntries" type="XML" />
+						<VBox items="{path: 'mio>section', templateShareable: false}" class="sapUiSmallMarginBegin">
+							<VBox class="sapUiSmallMarginTop">
+								<Title text="{mio>title/@value}" level="H6" class="sapUiTinyMarginBottom" />
+								<core:Fragment fragmentName="medunited.mio.mothersrecord.view.SectionEntries" type="XML" />
+							</VBox>
+						</VBox>
+					</VBox>
+				</VBox>
+			</VBox>
+		</VBox>
+	</VBox>
+</core:FragmentDefinition>
