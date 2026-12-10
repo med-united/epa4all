@@ -42,6 +42,7 @@
         <module>mio-dmp-hi</module>
         <module>mio-dmp-khk</module>
         <module>mio-dmp-ost</module>
+        <module>mio-dmp-rheuma</module>
     </modules>
 
     <properties>
