@@ -34,6 +34,7 @@
         <module>mio-medical-image</module>
         <module>mio-dmp-dm2</module>
         <module>mio-dmp-asthma</module>
+        <module>mio-dmp-brk</module>
     </modules>
 
     <properties>

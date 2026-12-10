@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Origin: produced by the create mode of medunited.mio.dmpbrk (DmpBrkObjectPage, startCreate -> onMioSave -> submit) in headless
+  Chrome on 2026-12-10, driven like a user (scratchpad script, see SPEC.md "Beispieldaten"); context as in the frontend preview:
+  test patient X110485291, test eHBA/SMC-B data; DMP-Fallnummer, BSNR, LANR, phone and findings entered in the form
+  (Erstdokumentation, enrolment because of a primary tumour). The document id is a random UUID of the create mode.
+  All persons are fictitious.
+-->
+<levelone xmlns="urn::hl7-org/cda" xmlns:sciphox="urn::sciphox-org/sciphox">
+	<clinical_document_header>
+		<id EX="77bc3c9c-d5c5-499d-8e55-e091f35f011b" RT="123456700"/>
+		<set_id EX="77bc3c9c-d5c5-499d-8e55-e091f35f011b" RT="123456700"/>
+		<version_nbr V="1"/>
+		<document_type_cd V="DMP_BRK_EE" S="1.2.276.0.76.5.100" SN="KBV" DN="Erst-Dokumentation Brustkrebs"/>
+		<service_tmr V="2026-12-10"/>
+		<origination_dttm V="2026-12-10"/>
+		<provider>
+			<provider.type_cd V="PRF"/>
+			<person>
+				<id EX="123456700" RT="BSNR"/>
+				<id EX="123456701" RT="LANR"/>
+				<person_name>
+					<nm>
+						<GIV V="Hans"/>
+						<FAM V="Topp-Glücklich"/>
+						<PFX V="Dr. med." QUAL="AC"/>
+					</nm>
+				</person_name>
+				<addr>
+					<STR V="Musterstr."/>
+					<HNR V="1"/>
+					<ZIP V="64283"/>
+					<CTY V="Darmstadt"/>
+				</addr>
+				<telecom V="tel:06151 1234567" USE="WP"/>
+			</person>
+		</provider>
+		<patient>
+			<patient.type_cd V="PATSBJ"/>
+			<person>
+				<id EX="4711" RT="123456700"/>
+				<person_name>
+					<nm>
+						<GIV V="Erika"/>
+						<FAM V="Musterfrau-Test"/>
+					</nm>
+				</person_name>
+				<addr>
+					<STR V="Teststraße"/>
+					<HNR V="1"/>
+					<ZIP V="10117"/>
+					<CTY V="Berlin"/>
+				</addr>
+			</person>
+			<birth_dttm V="1987-11-23"/>
+			<administrative_gender_cd V="F"/>
+			<local_header ignore="all" descriptor="sciphox">
+				<sciphox:sciphox-ssu type="insurance" country="de" version="v3">
+					<sciphox:GesetzlicheKrankenversicherung>
+						<sciphox:Kostentraegerbezeichnung V="Test GKV-SV"/>
+						<sciphox:Kostentraegerkennung V="109500969"/>
+						<sciphox:KostentraegerAbrechnungsbereich V="00" S="2.16.840.1.113883.3.7.1.16"/>
+						<sciphox:Versichertennummer V="X110485291"/>
+						<sciphox:Versichertenart V="1" S="2.16.840.1.113883.3.7.1.1"/>
+						<sciphox:BesonderePersonengruppe V="00" S="1.2.276.0.76.5.222"/>
+						<sciphox:DMP_Kennzeichnung V="02" S="1.2.276.0.76.5.223"/>
+					</sciphox:GesetzlicheKrankenversicherung>
+				</sciphox:sciphox-ssu>
+			</local_header>
+		</patient>
+		<local_header ignore="all" descriptor="sciphox">
+			<sciphox:sciphox-ssu type="software" country="de" version="v1">
+				<sciphox:Software>
+					<!-- epa4all has no KBV-Prüfnummer: placeholder matching the schema pattern (see SPEC.md, Offene Punkte) -->
+					<sciphox:id EX="X/101/0001/00/000" RT="KBV-Prüfnummer"/>
+					<sciphox:SoftwareName V="epa4all"/>
+					<sciphox:SoftwareVersion V="1.0"/>
+					<sciphox:SoftwareTyp V="PVS"/>
+					<sciphox:Kontakt>
+						<sciphox:Kontakttyp V="SOFTV" S="1.2.276.0.76.3.1.1.5.2.3" DN="Softwareverantwortlicher"/>
+						<organization.nm V="epa4all"/>
+						<addr>
+							<CTY V="Berlin"/>
+						</addr>
+						<telecom V="http://github.com/med-united/epa4all" USE="WP"/>
+					</sciphox:Kontakt>
+					<sciphox:Software>
+						<sciphox:SoftwareName V="XSD_BK"/>
+						<sciphox:SoftwareVersion V="4.25"/>
+						<sciphox:SoftwareTyp V="XSD"/>
+					</sciphox:Software>
+				</sciphox:Software>
+			</sciphox:sciphox-ssu>
+		</local_header>
+	</clinical_document_header>
+	<body>
+		<section>
+			<paragraph>
+				<caption>
+					<caption_cd DN="Einschreibung"/>
+				</caption>
+				<content>
+					<local_markup ignore="all" descriptor="sciphox">
+						<sciphox:sciphox-ssu type="observation" country="de" version="v1">
+							<sciphox:Beobachtungen>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Primärtumor Datum der histologischen Sicherung"/>
+									<sciphox:Zeitpunkt_dttm V="2026-11-02"/>
+								</sciphox:Beobachtung>
+							</sciphox:Beobachtungen>
+						</sciphox:sciphox-ssu>
+					</local_markup>
+				</content>
+			</paragraph>
+			<paragraph>
+				<caption>
+					<caption_cd DN="Anamnese und Behandlungsstatus des Primärtumors/kontralateralen Brustkrebses"/>
+				</caption>
+				<content>
+					<local_markup ignore="all" descriptor="sciphox">
+						<sciphox:sciphox-ssu type="observation" country="de" version="v1">
+							<sciphox:Beobachtungen>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Operative Therapie"/>
+									<sciphox:Ergebnistext V="BET"/>
+									<sciphox:Ergebnistext V="Sentinel-Lymphknoten-Biopsie"/>
+								</sciphox:Beobachtung>
+							</sciphox:Beobachtungen>
+						</sciphox:sciphox-ssu>
+					</local_markup>
+				</content>
+			</paragraph>
+			<paragraph>
+				<caption>
+					<caption_cd DN="Aktueller Befundstatus des Primärtumors/kontralateralen Brustkrebses"/>
+				</caption>
+				<content>
+					<local_markup ignore="all" descriptor="sciphox">
+						<sciphox:sciphox-ssu type="observation" country="de" version="v1">
+							<sciphox:Beobachtungen>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="TNM-Klassifizierung"/>
+									<sciphox:Ergebnistext V="(p) Pathologisch (postoperativ)"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="T"/>
+									<sciphox:Ergebnistext V="1"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="N"/>
+									<sciphox:Ergebnistext V="0"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="M"/>
+									<sciphox:Ergebnistext V="0"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Hormonrezeptorstatus Östrogen und/oder Progesteron (gemäß Immunreaktiver Score [IRS])"/>
+									<sciphox:Ergebnistext V="Positiv"/>
+								</sciphox:Beobachtung>
+							</sciphox:Beobachtungen>
+						</sciphox:sciphox-ssu>
+					</local_markup>
+				</content>
+			</paragraph>
+			<paragraph>
+				<caption>
+					<caption_cd DN="Behandlung des Primärtumors/kontralateralen Brustkrebses"/>
+				</caption>
+				<content>
+					<local_markup ignore="all" descriptor="sciphox">
+						<sciphox:sciphox-ssu type="observation" country="de" version="v1">
+							<sciphox:Beobachtungen>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Aktuelle adjuvante endokrine Therapie"/>
+									<sciphox:Ergebnistext V="Tamoxifen"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Nebenwirkungen der aktuellen adjuvanten endokrinen Therapie"/>
+									<sciphox:Ergebnistext V="nicht belastend"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Fortführung der adjuvanten endokrinen Therapie"/>
+									<sciphox:Ergebnistext V="Aktuell andauernd, seit weniger als 5 Jahren"/>
+								</sciphox:Beobachtung>
+							</sciphox:Beobachtungen>
+						</sciphox:sciphox-ssu>
+					</local_markup>
+				</content>
+			</paragraph>
+			<paragraph>
+				<caption>
+					<caption_cd DN="Sonstige Befunde"/>
+				</caption>
+				<content>
+					<local_markup ignore="all" descriptor="sciphox">
+						<sciphox:sciphox-ssu type="observation" country="de" version="v1">
+							<sciphox:Beobachtungen>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Symptomatisches Lymphödem"/>
+									<sciphox:Ergebnistext V="Nein"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Empfehlung zu regelmäßigem körperlichen Training abgegeben"/>
+									<sciphox:Ergebnistext V="Ja"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Z. n. besonders kardiotoxischer Tumortherapie"/>
+									<sciphox:Ergebnistext V="Nein"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Körpergröße"/>
+									<sciphox:Ergebniswert V="1.68" U="m"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Körpergewicht"/>
+									<sciphox:Ergebniswert V="064" U="kg"/>
+								</sciphox:Beobachtung>
+							</sciphox:Beobachtungen>
+						</sciphox:sciphox-ssu>
+					</local_markup>
+				</content>
+			</paragraph>
+			<paragraph>
+				<caption>
+					<caption_cd DN="Behandlungsplanung"/>
+				</caption>
+				<content>
+					<local_markup ignore="all" descriptor="sciphox">
+						<sciphox:sciphox-ssu type="observation" country="de" version="v1">
+							<sciphox:Beobachtungen>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Dokumentationsintervall"/>
+									<sciphox:Ergebnistext V="Halbjährlich oder häufiger"/>
+								</sciphox:Beobachtung>
+							</sciphox:Beobachtungen>
+						</sciphox:sciphox-ssu>
+					</local_markup>
+				</content>
+			</paragraph>
+		</section>
+	</body>
+</levelone>

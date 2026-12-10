@@ -1,0 +1,476 @@
+{
+	"source": "KBV Schnittstelle eDMP Brustkrebs V4.25 (Schnittstelle_Brustkrebs_V4.25.zip)",
+	"documentTypes": [
+		{
+			"code": "DMP_BRK_EE",
+			"display": "Erst-Dokumentation Brustkrebs",
+			"kind": "EE"
+		},
+		{
+			"code": "DMP_BRK_EF",
+			"display": "Folge-Dokumentation Brustkrebs",
+			"kind": "EF"
+		}
+	],
+	"paragraphs": [
+		{
+			"caption": "Einschreibung",
+			"parameters": [
+				{
+					"parameter": "Primärtumor Datum der histologischen Sicherung",
+					"kind": "date",
+					"required": false
+				},
+				{
+					"parameter": "Kontralateraler Brustkrebs Datum der histologischen Sicherung",
+					"kind": "date",
+					"required": false
+				},
+				{
+					"parameter": "Lokoregionäres Rezidiv Datum der histologischen Sicherung",
+					"kind": "date",
+					"required": false
+				},
+				{
+					"parameter": "Fernmetastasen Datum der diagnostischen Sicherung von Fernmetastasen",
+					"kind": "date",
+					"required": false
+				}
+			],
+			"documentKinds": [
+				"EE"
+			]
+		},
+		{
+			"caption": "Einschreibung erfolgte wegen",
+			"parameters": [
+				{
+					"parameter": "Einschreibung erfolgte wegen",
+					"kind": "text",
+					"values": [
+						"Primärtumors",
+						"Kontralateralen Brustkrebses",
+						"Lokoregionären Rezidivs",
+						"Fernmetastasen"
+					],
+					"required": true
+				}
+			],
+			"documentKinds": [
+				"EF"
+			]
+		},
+		{
+			"caption": "Anamnese und Behandlungsstatus des Primärtumors/kontralateralen Brustkrebses",
+			"parameters": [
+				{
+					"parameter": "Operative Therapie",
+					"kind": "text",
+					"values": [
+						"BET",
+						"Mastektomie",
+						"Sentinel-Lymphknoten-Biopsie",
+						"Axilläre Lymphonodektomie",
+						"Anderes Vorgehen",
+						"OP geplant",
+						"OP nicht geplant"
+					],
+					"multiple": true,
+					"required": false
+				}
+			],
+			"documentKinds": [
+				"EE"
+			],
+			"optional": true
+		},
+		{
+			"caption": "Aktueller Befundstatus des Primärtumors/kontralateralen Brustkrebses",
+			"parameters": [
+				{
+					"parameter": "TNM-Klassifizierung",
+					"kind": "text",
+					"values": [
+						"(p) Pathologisch (postoperativ)",
+						"(c) Klinisch",
+						"(yp) Pathologisch (postoperativ) nach neoadjuvanter Therapie"
+					],
+					"required": false
+				},
+				{
+					"parameter": "T",
+					"kind": "text",
+					"values": [
+						"Tis",
+						"0",
+						"1",
+						"2",
+						"3",
+						"4",
+						"X"
+					],
+					"required": false
+				},
+				{
+					"parameter": "N",
+					"kind": "text",
+					"values": [
+						"0",
+						"1",
+						"2",
+						"3",
+						"X"
+					],
+					"required": false
+				},
+				{
+					"parameter": "M",
+					"kind": "text",
+					"values": [
+						"0",
+						"1"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Hormonrezeptorstatus Östrogen und/oder Progesteron (gemäß Immunreaktiver Score [IRS])",
+					"kind": "text",
+					"values": [
+						"Positiv",
+						"Negativ",
+						"Unbekannt"
+					],
+					"required": false
+				}
+			],
+			"documentKinds": [
+				"EE"
+			],
+			"optional": true
+		},
+		{
+			"caption": "Behandlung des Primärtumors/kontralateralen Brustkrebses",
+			"parameters": [
+				{
+					"parameter": "Aktuelle adjuvante endokrine Therapie",
+					"kind": "text",
+					"values": [
+						"Aromataseinhibitoren",
+						"Tamoxifen",
+						"Andere",
+						"Endokrine Therapie geplant",
+						"Keine"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Nebenwirkungen der aktuellen adjuvanten endokrinen Therapie",
+					"kind": "text",
+					"values": [
+						"Nein",
+						"nicht belastend",
+						"mäßig belastend",
+						"stark belastend",
+						"nicht erfragt"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Fortführung der adjuvanten endokrinen Therapie",
+					"kind": "text",
+					"values": [
+						"Vor dem abgeschlossenen 5. Jahr abgebrochen",
+						"Regulär nach 5 Jahren abgeschlossen",
+						"Aktuell andauernd, seit weniger als 5 Jahren",
+						"Aktuell andauernd, Fortführung über 5 Jahre hinaus",
+						"Keine endokrine Therapie durchgeführt"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Bei Patientinnen unter adjuvanter Therapie mit Aromataseinhibitoren, sofern die Absicht für eine spezifische medikamentöse Therapie einer Osteoporose besteht: DXA-Befund",
+					"kind": "text",
+					"values": [
+						"Auffällig",
+						"Unauffällig",
+						"Unbekannt"
+					],
+					"required": false
+				}
+			],
+			"documentKinds": [
+				"EE"
+			],
+			"optional": true
+		},
+		{
+			"caption": "Behandlungsstatus nach operativer Therapie des Primärtumors/kontralateralen Brustkrebses (adjuvante Therapie)",
+			"parameters": [
+				{
+					"parameter": "Aktuelle adjuvante endokrine Therapie",
+					"kind": "text",
+					"values": [
+						"Aromataseinhibitoren",
+						"Tamoxifen",
+						"Andere",
+						"Endokrine Therapie geplant",
+						"Keine"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Nebenwirkungen der aktuellen adjuvanten endokrinen Therapie",
+					"kind": "text",
+					"values": [
+						"Nein",
+						"nicht belastend",
+						"mäßig belastend",
+						"stark belastend",
+						"nicht erfragt"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Fortführung der adjuvanten endokrinen Therapie seit der letzten Dokumentation",
+					"kind": "text",
+					"values": [
+						"Vor dem abgeschlossenen 5. Jahr abgebrochen",
+						"Regulär nach 5 Jahren abgeschlossen",
+						"Aktuell andauernd, seit weniger als 5 Jahren",
+						"Aktuell andauernd, Fortführung über 5 Jahre hinaus",
+						"Keine endokrine Therapie durchgeführt"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Bei Patientinnen unter adjuvanter Therapie mit Aromataseinhibitoren, sofern die Absicht für eine spezifische medikamentöse Therapie einer Osteoporose besteht: DXA-Befund",
+					"kind": "text",
+					"values": [
+						"Auffällig",
+						"Unauffällig",
+						"Unbekannt"
+					],
+					"required": false
+				}
+			],
+			"documentKinds": [
+				"EF"
+			],
+			"optional": true
+		},
+		{
+			"caption": "Seit der letzten Dokumentation neu aufgetretene Ereignisse",
+			"parameters": [
+				{
+					"parameter": "Lokoregionäres Rezidiv (Datum der histologischen Sicherung)",
+					"kind": "dateText",
+					"values": [
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Kontralateraler Brustkrebs (Datum der histologischen Sicherung)",
+					"kind": "dateText",
+					"values": [
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Lokalisation von Fernmetastasen (Datum der diagnostischen Sicherung)",
+					"kind": "dateText",
+					"values": [
+						"Nein",
+						"viszeral",
+						"ZNS",
+						"Knochen",
+						"Andere"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Bioptische Sicherung der viszeralen Metastasen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"geplant"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Symptomatisches Lymphödem",
+					"kind": "text",
+					"values": [
+						"Ja, Kompressionsarmstrumpftherapie erforderlich",
+						"Ja, keine Kompressionsarmstrumpftherapie erforderlich",
+						"Nein"
+					],
+					"required": true
+				}
+			],
+			"documentKinds": [
+				"EF"
+			]
+		},
+		{
+			"caption": "Befunde und Therapie von Fernmetastasen",
+			"parameters": [
+				{
+					"parameter": "Lokalisation von Fernmetastasen",
+					"kind": "text",
+					"values": [
+						"Knochen",
+						"viszeral",
+						"ZNS",
+						"Andere"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Therapie bei Knochenmetastasen (Bisphosphonate)",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Therapie bei Knochenmetastasen (Denosumab)",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": false
+				}
+			],
+			"documentKinds": [
+				"EE"
+			],
+			"optional": true
+		},
+		{
+			"caption": "Behandlung bei fortgeschrittener Erkrankung (lokoregionäres Rezidiv/Fernmetastasen)",
+			"parameters": [
+				{
+					"parameter": "Therapie bei Knochenmetastasen (Bisphosphonate)",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Therapie bei Knochenmetastasen (Denosumab)",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": false
+				}
+			],
+			"documentKinds": [
+				"EF"
+			],
+			"optional": true
+		},
+		{
+			"caption": "Sonstige Befunde",
+			"parameters": [
+				{
+					"parameter": "Symptomatisches Lymphödem",
+					"kind": "text",
+					"values": [
+						"Ja, Kompressionsarmstrumpftherapie erforderlich",
+						"Ja, keine Kompressionsarmstrumpftherapie erforderlich",
+						"Nein"
+					],
+					"required": true,
+					"documentKinds": [
+						"EE"
+					]
+				},
+				{
+					"parameter": "Empfehlung zu regelmäßigem körperlichen Training abgegeben",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Z. n. besonders kardiotoxischer Tumortherapie",
+					"kind": "text",
+					"values": [
+						"Anthrazykline (Doxorubicin, Epirubicin)",
+						"Anti-HER2-Substanzen",
+						"linksthorakale Bestrahlung",
+						"Unbekannt",
+						"Nein"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Körpergröße",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "m",
+							"decimals": 2,
+							"min": 0,
+							"max": 2.5
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Körpergewicht",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "kg",
+							"decimals": 0,
+							"min": 0,
+							"max": 300,
+							"pad": 3
+						}
+					],
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Behandlungsplanung",
+			"parameters": [
+				{
+					"parameter": "Dokumentationsintervall",
+					"kind": "text",
+					"values": [
+						"Halbjährlich oder häufiger",
+						"Jährlich"
+					],
+					"required": true
+				}
+			]
+		}
+	]
+}
