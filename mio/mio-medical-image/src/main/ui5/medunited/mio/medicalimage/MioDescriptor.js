@@ -28,6 +28,11 @@ sap.ui.define([
 		mimeType: "application/pdf",
 		mimeTypes: MIME_TYPES,
 		binary: true,
+		/**
+		 * The IG deliberately prescribes no typeCode, the ePA registry requires one: the uploading system chooses it
+		 * (TypeCodeClassification header). BILD = Ergebnisse bildgebender Diagnostik.
+		 */
+		typeCode: { code: "BILD", displayName: "Ergebnisse bildgebender Diagnostik" },
 		/** 25 MB: the size limit of documents in the ePA für alle (gematik information for practices) */
 		maxSize: 25 * 1024 * 1024,
 		viewName: "medunited.mio.medicalimage.view.MedicalImageObjectPage",
