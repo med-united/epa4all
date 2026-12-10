@@ -253,7 +253,8 @@ sap.ui.define([
 		_markRequired: function () {
 			let bMissing = false;
 			this.getView().getControlsByFieldGroupId("mioRequired").forEach(function (oControl) {
-				if (!oControl.getDomRef() || !oControl.setValueState) {
+				// only input controls: an opened ComboBox list adds inner controls (ValueStateHeader) to the field group
+				if (!oControl.getDomRef() || !oControl.isA(["sap.m.InputBase", "sap.m.Select"])) {
 					return;
 				}
 				const vValue = oControl.isA("sap.m.MultiComboBox") ? oControl.getSelectedKeys() :

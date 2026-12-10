@@ -759,9 +759,14 @@ sap.ui.define([
                     }
                 };
                 oBusyDialog.open();
+                const mHeaders = { "Content-Type": sMimeType, "Lang-Code": "de-DE", "File-Name": sFileName };
+                if (oDescriptor.typeCode) {
+                    // IGs without typeCode (medizinische Bilder): the library chooses it
+                    mHeaders.TypeCodeClassification = `nodeRepresentation=${oDescriptor.typeCode.code}; name=${oDescriptor.typeCode.displayName}`;
+                }
                 fetch(`../xds-document/upload?kvnr=${encodeURIComponent(sKvnr)}&ig=${encodeURIComponent(MioRegistry.igFor(oDescriptor, vContent))}`, {
                     method: "POST",
-                    headers: { "Content-Type": sMimeType, "Lang-Code": "de-DE", "File-Name": sFileName },
+                    headers: mHeaders,
                     body: vContent
                 })
                     .then((response) => {

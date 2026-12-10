@@ -21,6 +21,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import static de.servicehealth.epa4all.xds.CodingScheme.FacilityTypeCodeClassification;
+import static de.servicehealth.epa4all.xds.CodingScheme.TypeCodeClassification;
 import static de.servicehealth.epa4all.xds.CodingScheme.PracticeSettingClassification;
 import static de.servicehealth.epa4all.xds.XDSUtils.createLocalizedString;
 
@@ -72,13 +73,11 @@ public class StableDocumentEntryBuilder extends ExtrinsicObjectTypeBuilder<Stabl
         classificationTypes.add(preparePracticeSetting(customCodingSchemes, practiceSetting));
 
         folderDefinitions.stream()
-            .filter(fd -> fd.getValue() instanceof List)
+            .filter(fd -> fd.getName().equals("documentEntry.mimeType") && fd.getValue() instanceof List)
             .findFirst()
             .ifPresent(fd -> {
-                if (fd.getName().equals("documentEntry.mimeType")) {
-                    List<String> list = (List<String>) fd.getValue();
-                    mimeType = list.stream().filter(m -> m.equals(contentType)).findFirst().orElse(list.getFirst());
-                }
+                List<String> list = (List<String>) fd.getValue();
+                mimeType = list.stream().filter(m -> m.equals(contentType)).findFirst().orElse(list.getFirst());
             });
 
         Set<String> mandatoryClassificationTypes = Set.of(
@@ -89,7 +88,8 @@ public class StableDocumentEntryBuilder extends ExtrinsicObjectTypeBuilder<Stabl
             .filter(fd -> mandatoryClassificationTypes.stream().noneMatch(fd.getName()::contains))
             .forEach(fd -> {
                 String name = fd.getName();
-                Object obj = fd.getValue();
+                // a list of event codes is a choice (e.g. the modalities of medical images), not versions of one code
+                Object obj = name.equals("documentEntry.eventCodeList") ? fd.getValue() : currentCode(fd.getValue());
                 if (obj instanceof Map map) {
                     String codeSystem = (String) map.get("codeSystem");
 
@@ -102,11 +102,11 @@ public class StableDocumentEntryBuilder extends ExtrinsicObjectTypeBuilder<Stabl
                         ? customCodingScheme.get().getNodeRepresentationOrDefault(code)
                         : code;
                     
+                    // the classification name is the short displayName: the registry rejects long LocalizedStrings,
+                    // e.g. the description of classCode DUR ("value range or content length violation")
+                    String text = (String) map.get("displayName");
                     List descList = (List) map.get("desc");
-                    String text;
-                    if (descList == null || descList.isEmpty()) {
-                        text = (String) map.get("displayName");
-                    } else {
+                    if (text == null && descList != null && !descList.isEmpty()) {
                         Map descMap = (Map) descList.getFirst();
                         text = (String) descMap.get("#text");
                     }
@@ -137,7 +137,61 @@ public class StableDocumentEntryBuilder extends ExtrinsicObjectTypeBuilder<Stabl
                 }
             });
 
+        // Some IGs (Notfalldatensatz, medizinische Bilder) deliberately prescribe no typeCode, but the registry
+        // requires one: the uploading system then chooses it and sends it as TypeCodeClassification header.
+        boolean igHasTypeCode = folderDefinitions.stream().anyMatch(fd -> fd.getName().equals("documentEntry.typeCode"));
+        if (!igHasTypeCode) {
+            customCodingSchemes.stream()
+                .filter(cs -> cs.getCodingScheme() == TypeCodeClassification)
+                .findFirst()
+                .ifPresent(cs -> classificationBuilders.stream()
+                    .filter(cb -> cb.getName().equals("documentEntry.typeCode"))
+                    .forEach(b -> classificationTypes.add(
+                        b
+                            .withMimeType(mimeType)
+                            .withClassifiedObject(documentId)
+                            .withNodeRepresentation(cs.getNodeRepresentationOrDefault(null))
+                            .withCodingScheme(TypeCodeClassification.getCode())
+                            .withLocalizedString(createLocalizedString(languageCode, cs.getNameOrDefault(null)))
+                            .build()
+                    )));
+        }
+
+        // Without a formatCode in the IG (medizinische Bilder) the registry still needs one: mimeTypeSufficient.
+        boolean igHasFormatCode = folderDefinitions.stream().anyMatch(fd -> fd.getName().equals("documentEntry.formatCode"));
+        if (!igHasFormatCode) {
+            classificationBuilders.stream()
+                .filter(cb -> cb.getName().equals("documentEntry.formatCode"))
+                .forEach(b -> classificationTypes.add(
+                    b
+                        .withMimeType(mimeType)
+                        .withClassifiedObject(documentId)
+                        .withNodeRepresentation(null)
+                        .withCodingScheme(null)
+                        .withLocalizedString(createLocalizedString(languageCode, "Format aus MIME-Type"))
+                        .build()
+                ));
+        }
+
         return withClassifications(classificationTypes.toArray(ClassificationType[]::new));
+    }
+
+    /**
+     * Some IGs list several codes for one classification, e.g. the Zahnbonusheft typeCode PATD (deprecated since
+     * 2023-01-01) and ABRE. Exactly one is registered: the first code that is not deprecated today.
+     */
+    static Object currentCode(Object value) {
+        if (!(value instanceof List<?> list) || list.isEmpty() || !(list.getFirst() instanceof Map)) {
+            return value;
+        }
+        String today = java.time.LocalDate.now().toString();
+        for (Object v : list) {
+            if (v instanceof Map<?, ?> m
+                && (!(m.get("deprecatedFrom") instanceof String from) || from.compareTo(today) > 0)) {
+                return v;
+            }
+        }
+        return list.getLast();
     }
 
     private ClassificationType preparePracticeSetting(

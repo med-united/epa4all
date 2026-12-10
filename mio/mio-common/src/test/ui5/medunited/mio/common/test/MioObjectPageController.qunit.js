@@ -31,4 +31,24 @@ sap.ui.define([
 		assert.strictEqual(oController.fmtCodingKey("https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO", "010"), "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO|010");
 		assert.strictEqual(oController.fmtCodingKey("http://x", ""), "");
 	});
+
+	QUnit.module("MioObjectPageController required fields");
+
+	QUnit.test("_markRequired ignores controls without a value, e.g. the ValueStateHeader of an opened ComboBox", function (assert) {
+		const aStates = [];
+		function control(sType, vValue) {
+			return {
+				getDomRef: () => ({}),
+				isA: (vTypes) => [].concat(vTypes).indexOf(sType) >= 0 || (sType === "sap.m.Input" && [].concat(vTypes).indexOf("sap.m.InputBase") >= 0),
+				getValue: () => vValue,
+				setValueState: (sState) => aStates.push(sType + ":" + sState)
+			};
+		}
+		const oHeader = { getDomRef: () => ({}), isA: () => false, setValueState: () => assert.ok(false, "header must be skipped") };
+		const oThis = {
+			getView: () => ({ getControlsByFieldGroupId: () => [control("sap.m.Input", ""), oHeader, control("sap.m.Input", "x")] })
+		};
+		assert.strictEqual(oController._markRequired.call(oThis), true, "the empty input is reported");
+		assert.deepEqual(aStates, ["sap.m.Input:Error", "sap.m.Input:None"]);
+	});
 });
