@@ -1,0 +1,37 @@
+{
+	"_version": "1.21.0",
+	"sap.app": {
+		"id": "medunited.mio.medicalimage",
+		"type": "library",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"title": "Medizinische Bilder",
+		"description": "Object Page for medical images of the ePA IG medical-image (JPEG, PNG, TIFF, PDF)"
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"supportedThemes": []
+	},
+	"sap.ui5": {
+		"dependencies": {
+			"minUI5Version": "1.120.0",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.uxap": {},
+				"sap.ui.layout": {},
+				"sap.ui.unified": {},
+				"sap.ui.codeeditor": {},
+				"medunited.mio.common": {}
+			}
+		},
+		"library": {
+			"i18n": "i18n/i18n.properties",
+			"css": false
+		}
+	},
+	"medunited.mio": {
+		"descriptor": "medunited/mio/medicalimage/MioDescriptor"
+	}
+}

@@ -31,6 +31,7 @@
         <module>mio-nfd</module>
         <module>mio-dpe</module>
         <module>mio-emp</module>
+        <module>mio-medical-image</module>
     </modules>
 
     <properties>

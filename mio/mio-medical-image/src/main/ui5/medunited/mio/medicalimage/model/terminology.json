@@ -1,0 +1,141 @@
+{
+	"igVersion": "3.0.0",
+	"classCode": {
+		"code": "BIL",
+		"system": "1.3.6.1.4.1.19376.3.276.1.5.8",
+		"display": "Bilddaten"
+	},
+	"modalities": [
+		{
+			"code": "BDUS",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Ultrasound Bone Densitometry"
+		},
+		{
+			"code": "BMD",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Bone Mineral Densitometry"
+		},
+		{
+			"code": "CR",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Computed Radiography"
+		},
+		{
+			"code": "CT",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Computed Tomography"
+		},
+		{
+			"code": "DX",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Digital Radiography"
+		},
+		{
+			"code": "ES",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Endoscopy"
+		},
+		{
+			"code": "GM",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "General Microscopy"
+		},
+		{
+			"code": "IO",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Intra-oral Radiography"
+		},
+		{
+			"code": "IVOCT",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Intravascular Optical Coherence Tomography"
+		},
+		{
+			"code": "IVUS",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Intravascular Ultrasound"
+		},
+		{
+			"code": "MG",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Mammography"
+		},
+		{
+			"code": "MR",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Magnetic Resonance"
+		},
+		{
+			"code": "NM",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Nuclear Medicine"
+		},
+		{
+			"code": "OCT",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Optical Coherence Tomography"
+		},
+		{
+			"code": "OP",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Ophthalmic Photography"
+		},
+		{
+			"code": "OPT",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Ophthalmic Tomography"
+		},
+		{
+			"code": "OPTENF",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Ophthalmic Tomography En Face"
+		},
+		{
+			"code": "PT",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Positron Emission Tomography"
+		},
+		{
+			"code": "PX",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Panoramic X-Ray"
+		},
+		{
+			"code": "RF",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Radiofluoroscopy"
+		},
+		{
+			"code": "RG",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Radiographic Imaging"
+		},
+		{
+			"code": "SM",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Slide Microscopy"
+		},
+		{
+			"code": "US",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "Ultrasound"
+		},
+		{
+			"code": "XA",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "X-Ray Angiography"
+		},
+		{
+			"code": "XC",
+			"system": "1.2.840.10008.2.16.4",
+			"display": "External-camera Photography"
+		}
+	],
+	"mimeTypes": [
+		"image/jpeg",
+		"image/png",
+		"image/tiff",
+		"application/pdf"
+	]
+}
