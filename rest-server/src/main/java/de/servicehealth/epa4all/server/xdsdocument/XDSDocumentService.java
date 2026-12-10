@@ -72,7 +72,9 @@ public class XDSDocumentService {
         String languageCode,
         String authorVsdFirstName,
         String authorVsdLastName,
-        String authorVsdTitle
+        String authorVsdTitle,
+        String dynamicFolderCode,
+        String dynamicFolderDisplayName
     ) {
         Document document = new Document();
         document.setValue(documentBytes);
@@ -101,6 +103,7 @@ public class XDSDocumentService {
             languageCode,
             kvnr
         );
+        provideAndRegisterDocumentBuilder.withDynamicFolder(dynamicFolderCode, dynamicFolderDisplayName);
         return provideAndRegisterDocumentBuilder.build();
     }
 }

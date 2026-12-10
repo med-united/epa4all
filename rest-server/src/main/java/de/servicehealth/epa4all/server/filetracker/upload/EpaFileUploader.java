@@ -8,6 +8,8 @@ import de.servicehealth.epa4all.xds.ebrim.StructureDefinition;
 import ihe.iti.xds_b._2007.IDocumentManagementPortType;
 import ihe.iti.xds_b._2007.ProvideAndRegisterDocumentSetRequestType;
 import jakarta.enterprise.context.ApplicationScoped;
+
+import java.util.Map;
 import oasis.names.tc.ebxml_regrep.xsd.rs._3.RegistryResponseType;
 
 @ApplicationScoped
@@ -37,6 +39,9 @@ public class EpaFileUploader extends EpaFileTracker<FileUpload> {
     ) {
         String kvnr = fileUpload.getKvnr();
         UCPersoenlicheVersichertendatenXML.Versicherter.Person person = getPerson(epaContext, kvnr);
+        @SuppressWarnings("unchecked")
+        Map<String, Object> folder = structureDefinition.getMetadata() != null
+            && structureDefinition.getMetadata().getValue() instanceof Map<?, ?> map ? (Map<String, Object>) map : Map.of();
         return xdsDocumentService.get().prepareDocumentSetRequest(
             structureDefinition.getElements().getFirst().getMetadata(),
             fileUpload.getDocumentBytes(),
@@ -58,7 +63,9 @@ public class EpaFileUploader extends EpaFileTracker<FileUpload> {
             fileUpload.getLanguageCode(),
             person.getVorname(),
             person.getNachname(),
-            person.getTitel()
+            person.getTitel(),
+            (String) folder.get("code"),
+            (String) folder.get("displayName")
         );
     }
 

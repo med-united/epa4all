@@ -8,6 +8,8 @@ import oasis.names.tc.ebxml_regrep.xsd.rim._3.RegistryObjectListType;
 import oasis.names.tc.ebxml_regrep.xsd.rim._3.RegistryPackageType;
 
 import javax.xml.namespace.QName;
+import java.util.ArrayList;
+import java.util.List;
 
 public class RegistryObjectListTypeBuilder {
 
@@ -16,6 +18,14 @@ public class RegistryObjectListTypeBuilder {
     private RegistryPackageType registryPackageType;
     private ExtrinsicObjectType extrinsicObjectType;
     private AssociationType1 associationType1;
+    private final List<RegistryPackageType> folders = new ArrayList<>();
+    private final List<AssociationType1> additionalAssociations = new ArrayList<>();
+
+    public RegistryObjectListTypeBuilder withFolder(RegistryPackageType folder, AssociationType1... associations) {
+        folders.add(folder);
+        additionalAssociations.addAll(List.of(associations));
+        return this;
+    }
 
     public RegistryObjectListTypeBuilder withRegistryPackageType(RegistryPackageType registryPackageType) {
         this.registryPackageType = registryPackageType;
@@ -50,6 +60,8 @@ public class RegistryObjectListTypeBuilder {
         addIdentifiable(registryObjectListType, RegistryPackageType.class, registryPackageType, "RegistryPackage");
         addIdentifiable(registryObjectListType, ExtrinsicObjectType.class, extrinsicObjectType, "ExtrinsicObject");
         addIdentifiable(registryObjectListType, AssociationType1.class, associationType1, "Association");
+        folders.forEach(folder -> addIdentifiable(registryObjectListType, RegistryPackageType.class, folder, "RegistryPackage"));
+        additionalAssociations.forEach(association -> addIdentifiable(registryObjectListType, AssociationType1.class, association, "Association"));
 
         return registryObjectListType;
     }
