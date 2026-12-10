@@ -2,4 +2,32 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     controllerName="medunited.care.SharedBlocks.document.DocumentBlockController">
+    <!-- Collapsed: the five latest documents of the current patient; "Mehr anzeigen" shows all of them -->
+    <Table id="documentTableCollapsed"
+           items="{ path: 'documents>/items', length: 5 }"
+           busy="{documents>/busy}"
+           busyIndicatorDelay="0"
+           autoPopinMode="true"
+           noDataText="{ parts: ['i18n>documentsNoData', 'i18n>documentsLoadError', 'documents>/error'], formatter: '.formatter.formatDocumentsNoData' }">
+        <columns>
+            <Column importance="High">
+                <Text text="{i18n>columnLabelDocumentName}" />
+            </Column>
+            <Column importance="Low">
+                <Text text="{i18n>columnLabelDocumentFolder}" />
+            </Column>
+            <Column importance="Medium">
+                <Text text="{i18n>columnLabelDocumentLastModifiedDate}" />
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem type="Navigation" press="onDocumentItemPress">
+                <cells>
+                    <Text text="{documents>name}" tooltip="{documents>path}" />
+                    <Text text="{documents>folder}" />
+                    <Text text="{ path: 'documents>lastModified', formatter: '.formatter.formatDocumentDate' }" />
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
 </mvc:View>

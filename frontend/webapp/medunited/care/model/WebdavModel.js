@@ -37,19 +37,102 @@ sap.ui.define([
 			.then(o => o.text())
 			.then(xml => me.setXML(xml) );
         },
-		loadFolderForContext: function(sPath, sFileWithPath) {
-			const me = this;
-			fetch(this.sServiceUrl+sFileWithPath, {
-                "method": "PROPFIND",
-                "headers": {
-                    "Depth": "Infinity"
-                }
-            })
-			.then(o => o.text())
-			.then(str => new window.DOMParser().parseFromString(str, "text/xml"))
-			.then(xml => {
-				me._addImportNode(sPath, xml);
-			});
+		/**
+		 * Lists all documents (files, no folders) below the folder of exactly one patient.
+		 *
+		 * The folder is requested with PROPFIND Depth: infinity and read page by page
+		 * (X-Offset/X-Limit) until X-Total-Count is reached. Every entry whose href does not lie
+		 * below /webdav/{telematikId}/{kvnr}/ is dropped, so the result can never contain
+		 * documents of another patient.
+		 *
+		 * @param {string} sKvnr KVNR of the patient, i.e. the name of the patient folder
+		 * @returns {Promise<object[]>} documents sorted by last modification, newest first
+		 */
+		loadPatientDocuments: function(sKvnr) {
+			if (!sKvnr) {
+				return Promise.resolve([]);
+			}
+			const sFolderUrl = this.sServiceUrl + "/" + encodeURIComponent(sKvnr);
+			const sFolderPath = this._decodePath(new URL(sFolderUrl + "/", window.location.href).pathname);
+			const iPageSize = 500;
+			const aDocuments = [];
+			const loadPage = (iOffset) => fetch(sFolderUrl, {
+					"method": "PROPFIND",
+					"headers": {
+						"Depth": "infinity",
+						"X-Offset": String(iOffset),
+						"X-Limit": String(iPageSize),
+						"X-Sort-By": "Latest"
+					}
+				})
+				.then(oResponse => {
+					// 204: folder is empty, 404: there is no folder for this patient (yet)
+					if (oResponse.status === 204 || oResponse.status === 404) {
+						return { xml: "", total: 0 };
+					}
+					if (!oResponse.ok) {
+						throw new Error("PROPFIND " + sFolderUrl + " lieferte HTTP " + oResponse.status);
+					}
+					const iTotal = parseInt(oResponse.headers.get("X-Total-Count"), 10) || 0;
+					return oResponse.text().then(sXml => ({ xml: sXml, total: iTotal }));
+				})
+				.then(({ xml, total }) => {
+					const iResponses = xml ? this._collectPatientDocuments(xml, sFolderPath, aDocuments) : 0;
+					if (iResponses > 0 && iOffset + iResponses < total) {
+						return loadPage(iOffset + iResponses);
+					}
+					return aDocuments;
+				});
+			return loadPage(0).then(aResult => aResult.sort((a, b) => b.lastModified - a.lastModified));
+		},
+		_collectPatientDocuments: function(sXml, sFolderPath, aDocuments) {
+			const oDocument = this.oDomParser.parseFromString(sXml, "application/xml");
+			const aResponses = oDocument.getElementsByTagNameNS("DAV:", "response");
+			const getText = (oParent, sName) => {
+				const oNode = oParent && oParent.getElementsByTagNameNS("DAV:", sName)[0];
+				return oNode ? oNode.textContent : "";
+			};
+			for (const oResponse of aResponses) {
+				const sHref = getText(oResponse, "href");
+				if (!sHref) {
+					continue;
+				}
+				const oUrl = new URL(sHref, window.location.href);
+				const sPath = this._decodePath(oUrl.pathname);
+				// only accept entries that lie strictly below the folder of the requested patient
+				if (!sPath.startsWith(sFolderPath) || sPath.length === sFolderPath.length) {
+					continue;
+				}
+				const oOkProp = Array.from(oResponse.getElementsByTagNameNS("DAV:", "propstat"))
+					.filter(oPropStat => / 200 /.test(getText(oPropStat, "status") + " "))
+					.map(oPropStat => oPropStat.getElementsByTagNameNS("DAV:", "prop")[0])[0];
+				if (!oOkProp || oOkProp.getElementsByTagNameNS("DAV:", "collection").length > 0) {
+					// folders are not documents
+					continue;
+				}
+				const sRelativePath = sPath.substring(sFolderPath.length);
+				const aParts = sRelativePath.split("/");
+				const sLastModified = getText(oResponse, "responsedescription");
+				const iContentLength = parseInt(getText(oOkProp, "getcontentlength"), 10);
+				aDocuments.push({
+					name: getText(oOkProp, "displayname") || aParts[aParts.length - 1],
+					folder: aParts.slice(0, -1).join("/"),
+					path: sRelativePath,
+					href: oUrl.pathname,
+					contentType: getText(oOkProp, "getcontenttype"),
+					contentLength: isNaN(iContentLength) ? null : iContentLength,
+					creationDate: Date.parse(getText(oOkProp, "creationdate")) || null,
+					lastModified: parseInt(sLastModified, 10) || Date.parse(getText(oOkProp, "getlastmodified")) || 0
+				});
+			}
+			return aResponses.length;
+		},
+		_decodePath: function(sPath) {
+			try {
+				return decodeURIComponent(sPath);
+			} catch (e) {
+				return sPath;
+			}
 		},
 		loadFileForContext: function(sPath, sFileWithPath) {
 			const me = this;

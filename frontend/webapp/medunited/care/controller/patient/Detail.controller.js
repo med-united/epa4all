@@ -7,8 +7,9 @@ sap.ui.define([
 	"sap/base/security/URLListValidator",
 	"sap/ui/core/mvc/XMLView",
 	'medunited/care/utils/PropertyExtractor',
-	"medunited/care/mio/MioRegistry"
-], function (AbstractDetailController, Formatter, MessageBox, MessageToast, Fragment, URLListValidator, XMLView, PropertyExtractor, MioRegistry) {
+	"medunited/care/mio/MioRegistry",
+	"sap/ui/model/json/JSONModel"
+], function (AbstractDetailController, Formatter, MessageBox, MessageToast, Fragment, URLListValidator, XMLView, PropertyExtractor, MioRegistry, JSONModel) {
 	"use strict";
 
 	return AbstractDetailController.extend("medunited.care.controller.patient.Detail", {
@@ -21,6 +22,16 @@ sap.ui.define([
 				groupId: "patientDetails"
 			};
 		},
+		onInit: function () {
+			AbstractDetailController.prototype.onInit.apply(this, arguments);
+			// Documents of the patient that is shown right now. The document block views inherit this model.
+			this.getView().setModel(new JSONModel(this._emptyDocuments("")), "documents");
+			this._iDocumentsRequest = 0;
+			this._iPatientMatch = 0;
+		},
+		_emptyDocuments: function (sKvnr) {
+			return { kvnr: sKvnr, items: [], busy: false, error: "" };
+		},
 		_onMatched: function (oEvent) {
 			AbstractDetailController.prototype._onMatched.apply(this, arguments);
 			
@@ -28,17 +39,15 @@ sap.ui.define([
 			const iPatientModelOffest = parseInt(oEvent.getParameter("arguments").patient);
 			const sDocument = oEvent.getParameter("arguments").document;
 			const sModelPath = "/response/"+iPatientModelOffest;
-			const sXPath = "/D:multistatus/D:response["+(iPatientModelOffest+1)+"]";
-			const sPatientId = oWebdavModel.getProperty(sModelPath+"/propstat/prop/displayname");
-			this.sWebDavPath = "/"+sPatientId;
-			this.sXPath = sXPath;
-			this.sModelPath = sModelPath+"/multistatus";
 			
 			this.getView().bindElement(sModelPath);
-			oWebdavModel.loadFolderForContext(sModelPath, this.sWebDavPath);
-			oWebdavModel.loadFileForContext(sModelPath, this.sWebDavPath+"/local/PersoenlicheVersichertendaten.xml");
-			oWebdavModel.loadFileForContext(sModelPath, this.sWebDavPath+"/local/AllgemeineVersicherungsdaten.xml");
-			oWebdavModel.loadFileForContext(sModelPath, this.sWebDavPath+"/local/GeschuetzteVersichertendaten.xml");
+			this._whenPatientIdAvailable(sModelPath, (sPatientId) => {
+				this.sWebDavPath = "/"+sPatientId;
+				this._loadPatientDocuments(sPatientId);
+				oWebdavModel.loadFileForContext(sModelPath, this.sWebDavPath+"/local/PersoenlicheVersichertendaten.xml");
+				oWebdavModel.loadFileForContext(sModelPath, this.sWebDavPath+"/local/AllgemeineVersicherungsdaten.xml");
+				oWebdavModel.loadFileForContext(sModelPath, this.sWebDavPath+"/local/GeschuetzteVersichertendaten.xml");
+			});
 			if(sDocument) {
 				this._showDocument(decodeURIComponent(sDocument));
 			}
@@ -130,15 +139,69 @@ sap.ui.define([
 				});
 			return this.getMedicationPlanXml(oPatient, aMedicationStatementForPatient, optionSelected);
 		},
-		onDocumentViewInit: function(oEvent) {
-			const oView = oEvent.getParameter("view");
-			if(oView.getViewName() == "medunited.care.SharedBlocks.document.DocumentBlockExpanded") {
-				const oBinding = oView.byId("documentTableExpanded").getBinding("items");
-				oBinding.sWebDavPath = this.sWebDavPath;
-				oBinding.sModelPath = this.sModelPath;
-				oBinding.sXPath = this.sXPath;
-				oBinding.checkUpdate(true);
+		/**
+		 * Calls fnCallback with the KVNR of the patient at sModelPath. If the patient list is not
+		 * loaded yet (e.g. when the detail page is opened directly), waits for the next model update.
+		 * A callback of an earlier route match is dropped as soon as another patient is selected.
+		 */
+		_whenPatientIdAvailable: function (sModelPath, fnCallback) {
+			const oWebdavModel = this.getView().getModel();
+			const iMatch = ++this._iPatientMatch;
+			const fnGetPatientId = () => {
+				try {
+					return oWebdavModel.getProperty(sModelPath+"/propstat/prop/displayname");
+				} catch (e) {
+					return undefined;
+				}
+			};
+			const fnTry = () => {
+				if (iMatch !== this._iPatientMatch) {
+					return;
+				}
+				const sPatientId = fnGetPatientId();
+				if (sPatientId) {
+					fnCallback(sPatientId);
+				} else {
+					oWebdavModel.callAfterUpdate(fnTry);
+				}
+			};
+			// until the patient is known, show no documents instead of those of the previous patient
+			const oDocumentsModel = this.getView().getModel("documents");
+			if (!fnGetPatientId() || oDocumentsModel.getProperty("/kvnr") !== fnGetPatientId()) {
+				this._iDocumentsRequest++;
+				oDocumentsModel.setData(this._emptyDocuments(""));
 			}
+			fnTry();
+		},
+		/**
+		 * Loads the document list of exactly this patient into the "documents" model.
+		 * Responses that arrive after another patient was selected are ignored.
+		 */
+		_loadPatientDocuments: function (sPatientId) {
+			const oDocumentsModel = this.getView().getModel("documents");
+			const iRequest = ++this._iDocumentsRequest;
+			if (oDocumentsModel.getProperty("/kvnr") === sPatientId) {
+				// same patient again (e.g. document opened or uploaded): keep the list while refreshing
+				oDocumentsModel.setProperty("/busy", true);
+			} else {
+				const oData = this._emptyDocuments(sPatientId);
+				oData.busy = true;
+				oDocumentsModel.setData(oData);
+			}
+			this.getView().getModel().loadPatientDocuments(sPatientId)
+				.then((aItems) => {
+					if (iRequest !== this._iDocumentsRequest) {
+						return;
+					}
+					oDocumentsModel.setData({ kvnr: sPatientId, items: aItems, busy: false, error: "" });
+				})
+				.catch((oError) => {
+					if (iRequest !== this._iDocumentsRequest) {
+						return;
+					}
+					console.error("Loading documents of patient " + sPatientId + " failed", oError);
+					oDocumentsModel.setData({ kvnr: sPatientId, items: [], busy: false, error: oError.message || String(oError) });
+				});
 		},
 		getMedicationPlanXml: function (oPatient, aMedicationStatementForPatient, optionSelected) {
 			//https://update.kbv.de/ita-update/Verordnungen/Arzneimittel/BMP/EXT_ITA_VGEX_BMP_Anlage3_mitAend.pdf
