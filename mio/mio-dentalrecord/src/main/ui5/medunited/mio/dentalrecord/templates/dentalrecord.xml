@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Template of a new Zahnbonusheft document (KBV MIO ZAEB 1.1.0, one "Bonushefteintrag"), filled by FhirXml.fill()
+  with the context of the create mode (mio/SPECIFICATION.md 5.6, FHIR names 5.7). Empty values are removed on save
+  (FhirXml.prune()). The observations are added from dental-check-up-entry.xml and gapless-documentation-entry.xml
+  (at most one of each, at least one). The profile has no Practitioner: the author is the dental practice (SMC-B).
+  Bundle.meta.lastUpdated and Patient.gender are not allowed by the profiles.
+  Organization.identifier is 1..1: beforeSave keeps the KZV-Abrechnungsnummer if given, otherwise the Telematik-ID.
+  Address lines get streetName/houseNumber in beforeSave.
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="{{uuid:bundle}}"/>
+  <meta>
+    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Bundle|1.1.0"/>
+  </meta>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:uuid:{{uuid:bundle}}"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="{{now}}"/>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:composition}}"/>
+    <resource>
+      <Composition>
+        <id value="{{uuid:composition}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Composition|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <type>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="371525003"/>
+            <display value="Clinical procedure report (record artifact)"/>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </subject>
+        <date value="{{now}}"/>
+        <author>
+          <reference value="urn:uuid:{{uuid:organization}}"/>
+        </author>
+        <title value="Bonushefteintrag"/>
+        <section/>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:patient}}"/>
+    <resource>
+      <Patient>
+        <id value="{{uuid:patient}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Patient|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="GKV"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/gkv/kvid-10"/>
+          <value value="{{patient.identifier.kvid10}}"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="{{patient.name.family}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="{{patient.name.family}}"/>
+            </extension>
+          </family>
+          <given value="{{patient.name.given}}"/>
+          <prefix value="{{patient.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <birthDate value="{{patient.birthDate}}"/>
+        <address>
+          <type value="both"/>
+          <line value="{{patient.address.line}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+              <valueString value=""/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+              <valueString value=""/>
+            </extension>
+          </line>
+          <city value="{{patient.address.city}}"/>
+          <postalCode value="{{patient.address.postalCode}}"/>
+          <country value="D"/>
+        </address>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:organization}}"/>
+    <resource>
+      <Organization>
+        <id value="{{uuid:organization}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Organization|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="KZVA"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/kzbv/kzvabrechnungsnummer"/>
+          <value value=""/>
+        </identifier>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="PRN"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="{{organization.identifier.telematikId}}"/>
+        </identifier>
+        <name value="{{organization.name}}"/>
+        <telecom>
+          <system value="phone"/>
+          <value value=""/>
+        </telecom>
+        <address>
+          <type value="both"/>
+          <line value="{{organization.address.line}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+              <valueString value=""/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+              <valueString value=""/>
+            </extension>
+          </line>
+          <city value="{{organization.address.city}}"/>
+          <postalCode value="{{organization.address.postalCode}}"/>
+          <country value="D"/>
+        </address>
+      </Organization>
+    </resource>
+  </entry>
+</Bundle>

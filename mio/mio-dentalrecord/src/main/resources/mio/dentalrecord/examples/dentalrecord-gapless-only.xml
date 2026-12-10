@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Grundlage: KBV kbv.mio.zaeb 1.1.0, package/examples/KBV_PR_MIO_ZAEB_Bundle_Example.json und KBV_PR_MIO_ZAEB_Observation_Gapless_Documentation_Example.json; Variante nur mit der Übertragung aus dem Papier-Zahnbonusheft (lückenlos seit 2012, Jahresangabe), ohne Vorsorgeuntersuchung; Patientin fiktiv (Testversicherte X110485291) -->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="2e7f1c3a-9b8d-4e6f-a5c4-3b2a1d0e9f71"/>
+  <meta>
+    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Bundle|1.1.0"/>
+  </meta>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:uuid:2e7f1c3a-9b8d-4e6f-a5c4-3b2a1d0e9f71"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="2024-03-05T09:00:00+01:00"/>
+  <entry>
+    <fullUrl value="urn:uuid:5a4b3c2d-1e0f-4a9b-8c7d-6e5f4a3b2c72"/>
+    <resource>
+      <Composition>
+        <id value="5a4b3c2d-1e0f-4a9b-8c7d-6e5f4a3b2c72"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Composition|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <type>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="371525003"/>
+            <display value="Clinical procedure report (record artifact)"/>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:8f7e6d5c-4b3a-4c2d-9e1f-0a9b8c7d6e73"/>
+        </subject>
+        <date value="2024-03-05T09:00:00+01:00"/>
+        <author>
+          <reference value="urn:uuid:c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e74"/>
+        </author>
+        <title value="Bonushefteintrag"/>
+        <section>
+          <entry>
+            <reference value="urn:uuid:e5f6a7b8-c9d0-4e1f-8a2b-3c4d5e6f7a75"/>
+          </entry>
+        </section>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:8f7e6d5c-4b3a-4c2d-9e1f-0a9b8c7d6e73"/>
+    <resource>
+      <Patient>
+        <id value="8f7e6d5c-4b3a-4c2d-9e1f-0a9b8c7d6e73"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Patient|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="GKV"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/gkv/kvid-10"/>
+          <value value="X110485291"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="Musterfrau-Test">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="Musterfrau-Test"/>
+            </extension>
+          </family>
+          <given value="Erika"/>
+        </name>
+        <birthDate value="1987-11-23"/>
+        <address>
+          <type value="both"/>
+          <city value="Berlin"/>
+          <postalCode value="10787"/>
+          <country value="DE"/>
+        </address>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e74"/>
+    <resource>
+      <Organization>
+        <id value="c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e74"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Organization|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="KZVA"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/kzbv/kzvabrechnungsnummer"/>
+          <value value="123456789"/>
+        </identifier>
+        <name value="Dr. med. Hans Topp-Glücklich"/>
+        <address>
+          <type value="both"/>
+          <line value="Musterweg 1">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+              <valueString value="Musterweg"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+              <valueString value="1"/>
+            </extension>
+          </line>
+          <city value="Berlin"/>
+          <postalCode value="10787"/>
+          <country value="DE"/>
+        </address>
+      </Organization>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:e5f6a7b8-c9d0-4e1f-8a2b-3c4d5e6f7a75"/>
+    <resource>
+      <Observation>
+        <id value="e5f6a7b8-c9d0-4e1f-8a2b-3c4d5e6f7a75"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Observation_Gapless_Documentation|1.1.0"/>
+        </meta>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_ZAEB_Disclaimer">
+          <valueString value="Die Vertragsparteien sind sich einig, dass der Zahnarzt im Nachhinein für eine falsche Jahresangabe nicht haftbar gemacht werden kann, wenn die Krankenkasse bei der Prüfung eines Heil- und Kostenplanes keinen Bonus oder eine andere Bonusstufe feststellt."/>
+        </extension>
+        <status value="final"/>
+        <code>
+          <text value="Datum, seit dem eine lückenlose Dokumentation in dem Papier-Zahnbonusheft nachweislich vorliegt."/>
+        </code>
+        <subject>
+          <reference value="urn:uuid:8f7e6d5c-4b3a-4c2d-9e1f-0a9b8c7d6e73"/>
+        </subject>
+        <valueDateTime value="2012"/>
+      </Observation>
+    </resource>
+  </entry>
+</Bundle>

@@ -1,0 +1,27 @@
+<!--
+  Template of the transfer from the paper Zahnbonusheft (KBV_PR_MIO_ZAEB_Observation_Gapless_Documentation):
+  date since when the paper booklet proves a gapless documentation. Filled by FhirXml.fill() with { patient }
+  (fullUrl), appended to the Bundle and referenced from Composition.section. Disclaimer and code.text are fixed.
+-->
+<entry xmlns="http://hl7.org/fhir">
+  <fullUrl value="urn:uuid:{{uuid:observation}}"/>
+  <resource>
+    <Observation>
+      <id value="{{uuid:observation}}"/>
+      <meta>
+        <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Observation_Gapless_Documentation|1.1.0"/>
+      </meta>
+      <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_ZAEB_Disclaimer">
+        <valueString value="Die Vertragsparteien sind sich einig, dass der Zahnarzt im Nachhinein für eine falsche Jahresangabe nicht haftbar gemacht werden kann, wenn die Krankenkasse bei der Prüfung eines Heil- und Kostenplanes keinen Bonus oder eine andere Bonusstufe feststellt."/>
+      </extension>
+      <status value="final"/>
+      <code>
+        <text value="Datum, seit dem eine lückenlose Dokumentation in dem Papier-Zahnbonusheft nachweislich vorliegt."/>
+      </code>
+      <subject>
+        <reference value="{{patient}}"/>
+      </subject>
+      <valueDateTime value=""/>
+    </Observation>
+  </resource>
+</entry>

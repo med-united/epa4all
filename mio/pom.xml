@@ -23,6 +23,7 @@
         <module>mio-vaccination</module>
         <module>mio-childsrecord</module>
         <module>mio-mothersrecord</module>
+        <module>mio-dentalrecord</module>
     </modules>
 
     <properties>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Grundlage: KBV kbv.mio.zaeb 1.1.0, package/examples/KBV_PR_MIO_ZAEB_Bundle_Example.json und KBV_PR_MIO_ZAEB_Observation_Dental_Check_Up_Example.json; reduziert auf die Pflichtangaben, nur eine Vorsorgeuntersuchung (ohne lückenlose Dokumentation), Datum 20.11.2025; Patientin fiktiv (Testversicherte X110485291) -->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="6f0e5a8e-3c1b-4f7e-9a51-1d2b7c9e4a10"/>
+  <meta>
+    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Bundle|1.1.0"/>
+  </meta>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:uuid:6f0e5a8e-3c1b-4f7e-9a51-1d2b7c9e4a10"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="2025-11-20T10:15:00+01:00"/>
+  <entry>
+    <fullUrl value="urn:uuid:b3d4c1e2-7a8f-4b6c-9d0e-2f1a3b4c5d61"/>
+    <resource>
+      <Composition>
+        <id value="b3d4c1e2-7a8f-4b6c-9d0e-2f1a3b4c5d61"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Composition|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <type>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="371525003"/>
+            <display value="Clinical procedure report (record artifact)"/>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:0c9b8a7d-6e5f-4a3b-8c2d-1e0f9a8b7c62"/>
+        </subject>
+        <date value="2025-11-20T10:15:00+01:00"/>
+        <author>
+          <reference value="urn:uuid:d1e2f3a4-b5c6-4d7e-8f90-a1b2c3d4e563"/>
+        </author>
+        <title value="Bonushefteintrag"/>
+        <section>
+          <entry>
+            <reference value="urn:uuid:9a8b7c6d-5e4f-4a3b-9c2d-1e0f2a3b4c64"/>
+          </entry>
+        </section>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:0c9b8a7d-6e5f-4a3b-8c2d-1e0f9a8b7c62"/>
+    <resource>
+      <Patient>
+        <id value="0c9b8a7d-6e5f-4a3b-8c2d-1e0f9a8b7c62"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Patient|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="GKV"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/gkv/kvid-10"/>
+          <value value="X110485291"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="Musterfrau-Test">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="Musterfrau-Test"/>
+            </extension>
+          </family>
+          <given value="Erika"/>
+        </name>
+        <birthDate value="1987-11-23"/>
+        <address>
+          <type value="both"/>
+          <city value="Berlin"/>
+          <postalCode value="10787"/>
+          <country value="DE"/>
+        </address>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:d1e2f3a4-b5c6-4d7e-8f90-a1b2c3d4e563"/>
+    <resource>
+      <Organization>
+        <id value="d1e2f3a4-b5c6-4d7e-8f90-a1b2c3d4e563"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Organization|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="KZVA"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/kzbv/kzvabrechnungsnummer"/>
+          <value value="123456789"/>
+        </identifier>
+        <name value="Dr. med. Hans Topp-Glücklich"/>
+        <address>
+          <type value="both"/>
+          <line value="Musterweg 1">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+              <valueString value="Musterweg"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+              <valueString value="1"/>
+            </extension>
+          </line>
+          <city value="Berlin"/>
+          <postalCode value="10787"/>
+          <country value="DE"/>
+        </address>
+      </Organization>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:9a8b7c6d-5e4f-4a3b-9c2d-1e0f2a3b4c64"/>
+    <resource>
+      <Observation>
+        <id value="9a8b7c6d-5e4f-4a3b-9c2d-1e0f2a3b4c64"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_ZAEB_Observation_Dental_Check_Up|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="63963009"/>
+            <display value="Dental prophylaxis, adult (procedure)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Zahnärztliche Untersuchung (Erwachsen)"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:0c9b8a7d-6e5f-4a3b-8c2d-1e0f9a8b7c62"/>
+        </subject>
+        <effectiveDateTime value="2025-11-20"/>
+        <valueBoolean value="true"/>
+      </Observation>
+    </resource>
+  </entry>
+</Bundle>
