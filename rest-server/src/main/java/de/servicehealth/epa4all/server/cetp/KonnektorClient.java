@@ -407,6 +407,59 @@ public class KonnektorClient implements IKonnektorClient {
         }
     }
 
+    /** Card terminal operations are not bound to a user session; the Konnektor rejects an unknown UserId. */
+    private static ContextType contextWithoutUser(ContextType context) {
+        ContextType copy = new ContextType();
+        copy.setMandantId(context.getMandantId());
+        copy.setClientSystemId(context.getClientSystemId());
+        copy.setWorkplaceId(context.getWorkplaceId());
+        return copy;
+    }
+
+    /** CardTerminalService#EjectCard 1:1, by slot or card handle. */
+    public EjectCardResponse ejectCard(
+        UserRuntimeConfig runtimeConfig, String ctId, BigInteger slotId, String cardHandle, BigInteger timeOut
+    ) throws CetpFault {
+        IKonnektorAPI servicePorts = multiKonnektorService.getServicePorts(runtimeConfig.getUserConfigurations());
+        EjectCard request = new EjectCard();
+        request.setContext(contextWithoutUser(servicePorts.getContextType()));
+        if (cardHandle != null) {
+            request.setCardHandle(cardHandle);
+        } else {
+            Slot slot = new Slot();
+            slot.setCtId(ctId);
+            slot.setSlotId(slotId);
+            request.setSlot(slot);
+        }
+        request.setTimeOut(timeOut);
+        try {
+            return servicePorts.getCardTerminalService().ejectCard(request);
+        } catch (Exception e) {
+            throw new CetpFault(e.getMessage());
+        }
+    }
+
+    /** CardTerminalService#RequestCard 1:1. */
+    public RequestCardResponse requestCard(
+        UserRuntimeConfig runtimeConfig, String ctId, BigInteger slotId, CardTypeType cardType, String displayMsg, BigInteger timeOut
+    ) throws CetpFault {
+        IKonnektorAPI servicePorts = multiKonnektorService.getServicePorts(runtimeConfig.getUserConfigurations());
+        Slot slot = new Slot();
+        slot.setCtId(ctId);
+        slot.setSlotId(slotId);
+        RequestCard request = new RequestCard();
+        request.setContext(contextWithoutUser(servicePorts.getContextType()));
+        request.setSlot(slot);
+        request.setCardType(cardType);
+        request.setDisplayMsg(displayMsg);
+        request.setTimeOut(timeOut);
+        try {
+            return servicePorts.getCardTerminalService().requestCard(request);
+        } catch (Exception e) {
+            throw new CetpFault(e.getMessage());
+        }
+    }
+
     @Override
     public X509Certificate getHbaX509Certificate(UserRuntimeConfig runtimeConfig, String hbaHandle) throws CetpFault {
         IKonnektorAPI servicePorts = multiKonnektorService.getServicePorts(runtimeConfig.getUserConfigurations());
