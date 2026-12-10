@@ -6,8 +6,9 @@ sap.ui.define([
 	"sap/ui/core/Fragment",
 	"sap/base/security/URLListValidator",
 	"sap/ui/core/mvc/XMLView",
-	'medunited/care/utils/PropertyExtractor'
-], function (AbstractDetailController, Formatter, MessageBox, MessageToast, Fragment, URLListValidator, XMLView, PropertyExtractor) {
+	'medunited/care/utils/PropertyExtractor',
+	"medunited/care/mio/MioRegistry"
+], function (AbstractDetailController, Formatter, MessageBox, MessageToast, Fragment, URLListValidator, XMLView, PropertyExtractor, MioRegistry) {
 	"use strict";
 
 	return AbstractDetailController.extend("medunited.care.controller.patient.Detail", {
@@ -39,48 +40,60 @@ sap.ui.define([
 			oWebdavModel.loadFileForContext(sModelPath, this.sWebDavPath+"/local/AllgemeineVersicherungsdaten.xml");
 			oWebdavModel.loadFileForContext(sModelPath, this.sWebDavPath+"/local/GeschuetzteVersichertendaten.xml");
 			if(sDocument) {
-				const me = this;
-				const sDecodedDocument = decodeURIComponent(sDocument);
-				const oFlexibleColumnLayout = me.getOwnerComponent().getRootControl().byId("fcl");
-				this.getOwnerComponent().runAsOwner(() => {
-					let sViewer;
-					if(sDecodedDocument.indexOf("vaccination") != -1) {
-						sViewer = "VaccinationEditor";
-					} else if(sDecodedDocument.indexOf("pdf") != -1 && !sDecodedDocument.endsWith(".xml")) {
-						sViewer = "PdfViewer";
-					} else if(sDecodedDocument.endsWith(".xml")) {
-						sViewer = "CodeViewer";
-					} else {
-						sViewer = "HtmlViewer";
-					}
-											
-					oFlexibleColumnLayout.getEndColumnPages()[0].setBusy(true);
-					XMLView.create({
-					    viewName: "medunited.care.view.patient.viewer."+sViewer
-					}).then((oView) => {
-						if(sViewer == "PdfViewer") {							
-							oView.byId("pdf").setSource(sDecodedDocument);
-						} else if(sViewer == "CodeViewer") {
-							me.fetchDocument(sDecodedDocument).then((text) => {
-								oView.byId("code").setValue(text);
-							});
-						} else if(sViewer == "VaccinationEditor") {
-							me.fetchDocument(sDecodedDocument).then((text) => {
-								oView.byId("codeEditorView").byId("code").setValue(text);
-								oView.getController().setXML(text);
-							});
-						} else {
-							fetch(sDecodedDocument)
-								.then(o => o.text())
-								.then((text) => oView.byId("html").setContent(text));
-						}
-						
-						oFlexibleColumnLayout.removeAllEndColumnPages();
-					    oFlexibleColumnLayout.addEndColumnPage(oView);
-						
-					});
-				});
+				this._showDocument(decodeURIComponent(sDocument));
 			}
+		},
+		/**
+		 * Shows a document in the end column. Structured documents (MIO, eDMP, ...) are shown by
+		 * their library from mio/mio-* (see mio/SPECIFICATION.md, 5.4), everything else by the
+		 * generic PDF, XML and HTML viewers.
+		 */
+		_showDocument: function (sDecodedDocument) {
+			const oFlexibleColumnLayout = this.getOwnerComponent().getRootControl().byId("fcl");
+			const showInEndColumn = (oView) => {
+				oFlexibleColumnLayout.removeAllEndColumnPages();
+				oFlexibleColumnLayout.addEndColumnPage(oView);
+			};
+			const bPdf = sDecodedDocument.indexOf("pdf") != -1 && !sDecodedDocument.endsWith(".xml");
+			oFlexibleColumnLayout.getEndColumnPages()[0]?.setBusy(true);
+
+			const pMio = fetch(sDecodedDocument)
+				.then((oResponse) => oResponse.ok ? oResponse.arrayBuffer() : null)
+				.then((oBuffer) => oBuffer ? MioRegistry.detectContent(oBuffer, sDecodedDocument) : null)
+				.catch(() => null);
+
+			pMio.then((oMio) => this.getOwnerComponent().runAsOwner(() => {
+				if (oMio) {
+					MioRegistry.createView(oMio.descriptor, oMio.content, { fileName: sDecodedDocument })
+						.then(showInEndColumn)
+						.catch((oError) => MessageBox.error("Dokument kann nicht angezeigt werden: " + oError.message));
+					return;
+				}
+				let sViewer;
+				if (bPdf) {
+					sViewer = "PdfViewer";
+				} else if (sDecodedDocument.endsWith(".xml")) {
+					sViewer = "CodeViewer";
+				} else {
+					sViewer = "HtmlViewer";
+				}
+				XMLView.create({
+					viewName: "medunited.care.view.patient.viewer." + sViewer
+				}).then((oView) => {
+					if (sViewer == "PdfViewer") {
+						oView.byId("pdf").setSource(sDecodedDocument);
+					} else if (sViewer == "CodeViewer") {
+						this.fetchDocument(sDecodedDocument).then((text) => {
+							oView.byId("code").setValue(text);
+						});
+					} else {
+						fetch(sDecodedDocument)
+							.then(o => o.text())
+							.then((text) => oView.byId("html").setContent(text));
+					}
+					showInEndColumn(oView);
+				});
+			}));
 		},
 		fetchDocument: function(sDecodedDocument) {
 			const decoderIso = new TextDecoder('iso-8859-15');
@@ -593,7 +606,174 @@ sap.ui.define([
         	}
         },
         onCloseUploadDialog: function () {
-        	this.byId("uploadDialog").close();
+        	this.byId("uploadDialog")?.close();
+        },
+        /**
+         * "Neues Dokument": opens the Object Page of a MIO library in the create mode for this patient
+         * (mio/SPECIFICATION.md, chapter 5.5). With several creatable MIOs an ActionSheet offers them.
+         */
+        onCreateMioDocument: function (oEvent) {
+            const oSource = oEvent.getSource();
+            MioRegistry.getCreatableDescriptors().then((aDescriptors) => {
+                if (!aDescriptors.length) {
+                    MessageToast.show("Keine MIO-Library zum Anlegen verfügbar.");
+                } else if (aDescriptors.length === 1) {
+                    this._createMioDocument(aDescriptors[0]);
+                } else {
+                    sap.ui.require(["sap/m/ActionSheet", "sap/m/Button"], (ActionSheet, Button) => {
+                        const oSheet = new ActionSheet({
+                            buttons: aDescriptors.map((oDescriptor) => new Button({
+                                text: oDescriptor.createTitle || oDescriptor.title,
+                                press: () => this._createMioDocument(oDescriptor)
+                            })),
+                            afterClose: () => oSheet.destroy()
+                        });
+                        this.getView().addDependent(oSheet);
+                        oSheet.openBy(oSource);
+                    });
+                }
+            });
+        },
+        _createMioDocument: function (oDescriptor) {
+            const oFlexibleColumnLayout = this.getOwnerComponent().getRootControl().byId("fcl");
+            const oLayoutModel = this.getOwnerComponent().getModel("Layout");
+            const oView = this.getView();
+            oView.setBusy(true);
+            this._loadMioContext()
+                .then((mContext) => new Promise((resolve, reject) => this.getOwnerComponent().runAsOwner(() => {
+                    MioRegistry.createNewView(oDescriptor, Object.assign(mContext, {
+                        submit: (vContent, mOptions) => this._uploadMioDocument(vContent, oDescriptor, mContext.patient.identifier.kvid10, mOptions),
+                        cancel: () => {
+                            oFlexibleColumnLayout.removeAllEndColumnPages();
+                            oLayoutModel.setProperty("/layout", "TwoColumnsMidExpanded");
+                        }
+                    })).then(resolve, reject);
+                })))
+                .then((oMioView) => {
+                    oFlexibleColumnLayout.removeAllEndColumnPages();
+                    oFlexibleColumnLayout.addEndColumnPage(oMioView);
+                    oLayoutModel.setProperty("/layout", "ThreeColumnsEndExpanded");
+                })
+                .catch((oError) => MessageBox.error("Dokument kann nicht angelegt werden: " + oError.message))
+                .finally(() => oView.setBusy(false));
+        },
+        /**
+         * Context of the create mode (mio/SPECIFICATION.md 5.6, FHIR names 5.7): patient from the VSD,
+         * practitioner from the eHBA, organization from the SMC-B, both via event/cards and
+         * certificate/readcardcertificate (Konnektor operations 1:1). The MIO libraries do not call the server.
+         */
+        _loadMioContext: function () {
+            return MioRegistry.loadContext({
+                patient: this._getPatientContext(),
+                coverage: this._getCoverageContext(),
+                cardsUrl: (sCardType) => "../event/cards?cardType=" + encodeURIComponent(sCardType),
+                certificateUrl: (sCardHandle) => "../certificate/readcardcertificate?certRef=C.AUT&cardHandle=" + encodeURIComponent(sCardHandle),
+                hbaIccsn: localStorage.getItem("hbaIccsn"),
+                smcbIccsn: localStorage.getItem("iccsn")
+            });
+        },
+        /** Patient from the VSD (PersoenlicheVersichertendaten), FHIR names. */
+        _getPatientContext: function () {
+            const oContext = this.getView().getBindingContext();
+            const sBase = "vsdm:UC_PersoenlicheVersichertendatenXML/vsdm:Versicherter/";
+            const get = (sPath) => {
+                try {
+                    const vValue = oContext && oContext.getProperty(sBase + sPath);
+                    return typeof vValue === "string" ? vValue.trim() : "";
+                } catch (e) {
+                    return "";
+                }
+            };
+            const sBirthDate = get("vsdm:Person/vsdm:Geburtsdatum"); // YYYYMMDD
+            const sAddress = "vsdm:Person/vsdm:StrassenAdresse/";
+            return {
+                identifier: { kvid10: oContext?.getProperty("propstat/prop/displayname") || get("vsdm:Versicherten_ID") },
+                name: {
+                    given: get("vsdm:Person/vsdm:Vorname"),
+                    family: get("vsdm:Person/vsdm:Nachname"),
+                    prefix: get("vsdm:Person/vsdm:Titel")
+                },
+                birthDate: /^\d{8}$/.test(sBirthDate)
+                    ? sBirthDate.slice(0, 4) + "-" + sBirthDate.slice(4, 6) + "-" + sBirthDate.slice(6, 8) : "",
+                gender: { M: "male", W: "female", D: "other", X: "unknown" }[get("vsdm:Person/vsdm:Geschlecht")] || "",
+                address: {
+                    line: [get(sAddress + "vsdm:Strasse"), get(sAddress + "vsdm:Hausnummer")].filter(Boolean).join(" "),
+                    postalCode: get(sAddress + "vsdm:Postleitzahl"),
+                    city: get(sAddress + "vsdm:Ort"),
+                    country: get(sAddress + "vsdm:Land/vsdm:Wohnsitzlaendercode")
+                }
+            };
+        },
+        /**
+         * Payor from the VSD (AllgemeineVersicherungsdaten, GeschuetzteVersichertendaten), FHIR Coverage names;
+         * the German KVK/VSD fields the eDMP need (versichertenart, wop, besonderePersonengruppe, dmpKennzeichen)
+         * keep the VSD element names.
+         */
+        _getCoverageContext: function () {
+            const oContext = this.getView().getBindingContext();
+            const get = (sPath) => {
+                try {
+                    const vValue = oContext && oContext.getProperty(sPath);
+                    return typeof vValue === "string" ? vValue.trim() : "";
+                } catch (e) {
+                    return "";
+                }
+            };
+            const toDate = (s) => /^\d{8}$/.test(s) ? s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8) : "";
+            const sInsured = "vsdm:UC_AllgemeineVersicherungsdatenXML/vsdm:Versicherter/";
+            const sProtected = "vsdm:UC_GeschuetzteVersichertendatenXML/";
+            const sPayor = sInsured + "vsdm:Versicherungsschutz/vsdm:Kostentraeger/";
+            const sGkv = sInsured + "vsdm:Zusatzinfos/vsdm:ZusatzinfosGKV/";
+            const sIknr = get(sPayor + "vsdm:Kostentraegerkennung");
+            const sVersichertenart = get(sGkv + "vsdm:Versichertenart");
+            return {
+                type: sIknr ? (sVersichertenart ? "GKV" : "PKV") : "",
+                payor: { identifier: { iknr: sIknr }, display: get(sPayor + "vsdm:Name") },
+                period: {
+                    start: toDate(get(sInsured + "vsdm:Versicherungsschutz/vsdm:Beginn")),
+                    end: toDate(get(sInsured + "vsdm:Versicherungsschutz/vsdm:Ende"))
+                },
+                versichertenart: sVersichertenart,
+                wop: get(sGkv + "vsdm:Zusatzinfos_Abrechnung_GKV/vsdm:WOP"),
+                besonderePersonengruppe: get(sProtected + "vsdm:Besondere_Personengruppe"),
+                dmpKennzeichen: get(sProtected + "vsdm:DMP_Kennzeichnung")
+            };
+        },
+        /**
+         * Uploads a created MIO document like the upload dialog does (POST /xds-document/upload, then
+         * polling the task). Resolves on success; rejects without message on failure, because
+         * _pollUploadTask has already shown it.
+         */
+        _uploadMioDocument: function (vContent, oDescriptor, sKvnr, mOptions) {
+            mOptions = mOptions || {};
+            return new Promise((resolve, reject) => {
+                const sFileName = mOptions.fileName
+                    || oDescriptor.id + "_" + new Date().toISOString().replace(/[:.]/g, "-") + ".xml";
+                const sMimeType = mOptions.mimeType || (vContent instanceof Blob && vContent.type) || oDescriptor.mimeType;
+                const oBusyDialog = new sap.m.BusyDialog({ text: "Dokument wird hochgeladen..." });
+                let bSucceeded = false;
+                const oBusy = {
+                    close: () => {
+                        oBusyDialog.close();
+                        setTimeout(() => bSucceeded ? resolve() : reject(new Error("")), 0);
+                    }
+                };
+                oBusyDialog.open();
+                fetch(`../xds-document/upload?kvnr=${encodeURIComponent(sKvnr)}&ig=${encodeURIComponent(MioRegistry.igFor(oDescriptor, vContent))}`, {
+                    method: "POST",
+                    headers: { "Content-Type": sMimeType, "Lang-Code": "de-DE", "File-Name": sFileName },
+                    body: vContent
+                })
+                    .then((response) => {
+                        if (!response.ok) throw new Error(`Fehler beim Hochladen (${response.status})`);
+                        return response.text();
+                    })
+                    .then((taskId) => this._pollUploadTask(taskId, sFileName, oBusy, 0, () => { bSucceeded = true; }))
+                    .catch((error) => {
+                        oBusyDialog.close();
+                        reject(new Error(`Fehler beim Hochladen: ${error.message}`));
+                    });
+            });
         },
         onSelectIGValue: function (oEvent) {
             const sSelectedKey = oEvent.getSource().getSelectedKey();
@@ -616,12 +796,16 @@ sap.ui.define([
             oBusyDialog.open();
 
             const headers = new Headers();
-            headers.append("Content-Type", file.type || "application/octet-stream");
             headers.append("Lang-Code", "de-DE");
             headers.append("File-Name", file.name);
 
             const reader = new FileReader();
             reader.onload = () => {
+              // Browsers send text/xml for .xml files; the IG of a MIO requires its own MIME type
+              // (e.g. application/fhir+xml), which the MIO library declares.
+              MioRegistry.findByIg(igValue).catch(() => null).then((oDescriptor) => {
+                const bXml = /xml$/i.test(file.type) || /\.xml$/i.test(file.name);
+                headers.set("Content-Type", oDescriptor && bXml ? oDescriptor.mimeType : (file.type || "application/octet-stream"));
                 fetch(`../xds-document/upload?kvnr=${encodeURIComponent(sPatientId)}&ig=${encodeURIComponent(igValue)}`, {
                     method: "POST",
                     headers: headers,
@@ -636,6 +820,7 @@ sap.ui.define([
                         oBusyDialog.close();
                         MessageBox.error(`Fehler beim Hochladen: ${error.message}`);
                     });
+              });
             };
 
             reader.onerror = () => {
@@ -677,11 +862,14 @@ sap.ui.define([
 
             fileInput.click();
         },
-        _pollUploadTask: function (taskId, fileName, oBusyDialog, retry = 0) {
+        _pollUploadTask: function (taskId, fileName, oBusyDialog, retry = 0, fnOnSuccess) {
             const maxRetries = 60;
             const delay = 1000;
 
             const finalizeSuccessFlow = () => {
+                if (fnOnSuccess) {
+                    fnOnSuccess();
+                }
                 oBusyDialog.close();
 
                 MessageToast.show(`Datei erfolgreich hochgeladen: ${fileName}`, {
@@ -725,7 +913,7 @@ sap.ui.define([
                     if (normalizedStatus === "InProgress") {
                         if (retry < maxRetries) {
                             setTimeout(() => {
-                                this._pollUploadTask(taskId, fileName, oBusyDialog, retry + 1);
+                                this._pollUploadTask(taskId, fileName, oBusyDialog, retry + 1, fnOnSuccess);
                             }, delay);
                         } else {
                             oBusyDialog.close();

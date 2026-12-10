@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictitious test data for mio-preview.html (EventService#GetCards, answer of GET event/cards?cardType=SMC-B). -->
+<GetCardsResponse xmlns="http://ws.gematik.de/conn/EventService/v7.2" xmlns:CONN="http://ws.gematik.de/conn/ConnectorCommon/v5.0" xmlns:CARD="http://ws.gematik.de/conn/CardService/v8.1" xmlns:CARDCMN="http://ws.gematik.de/conn/CardServiceCommon/v2.0">
+  <CONN:Status><CONN:Result>OK</CONN:Result></CONN:Status>
+  <CARD:Cards>
+    <CARD:Card>
+      <CONN:CardHandle>SMCB-TEST-1</CONN:CardHandle>
+      <CARDCMN:CardType>SMC-B</CARDCMN:CardType>
+      <CARDCMN:Iccsn>80276001011699900002</CARDCMN:Iccsn>
+      <CARDCMN:CtId>CT-TEST</CARDCMN:CtId>
+      <CARDCMN:SlotId>1</CARDCMN:SlotId>
+      <CARD:CardHolderName>Praxis Dr. med. Hans Topp-Glücklich</CARD:CardHolderName>
+    </CARD:Card>
+  </CARD:Cards>
+</GetCardsResponse>

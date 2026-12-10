@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>de.servicehealth.epa4all</groupId>
+        <artifactId>epa4all</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>mio</artifactId>
+    <packaging>pom</packaging>
+    <description>
+        One module per structured ePA document (KBV MIO, eDMP, eArztbrief, NFD, ...) as listed in
+        gematik/ePA-XDS-Document src/implementation_guides. Each module ships example documents and a
+        UI5 library (Object Page floorplan) that the patient detail page of the frontend loads.
+        See SPECIFICATION.md.
+    </description>
+
+    <modules>
+        <module>mio-common</module>
+    </modules>
+
+    <properties>
+        <!-- Same target as frontend/pom.xml: the folder rest-server serves under /frontend/* -->
+        <frontend.out.path>${project.basedir}/../../rest-server/frontend</frontend.out.path>
+        <hapi-fhir.version>7.6.1</hapi-fhir.version>
+        <!-- same OpenUI5 as frontend/pom.xml; on the test classpath for the QUnit tests (AbstractUi5QUnitTest) -->
+        <openui5.version>1.136.11</openui5.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>ca.uhn.hapi.fhir</groupId>
+                <artifactId>hapi-fhir-structures-r4</artifactId>
+                <version>${hapi-fhir.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>de.servicehealth.epa4all</groupId>
+                <artifactId>mio-common</artifactId>
+                <version>${revision}</version>
+                <type>test-jar</type>
+            </dependency>
+            <dependency>
+                <groupId>org.webjars</groupId>
+                <artifactId>openui5</artifactId>
+                <version>${openui5.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>de.servicehealth.epa4all</groupId>
+                <artifactId>api-xds</artifactId>
+                <version>${revision}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- QUnit tests become dynamic JUnit tests: report them under their QUnit names -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <configuration>
+                        <statelessTestsetReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5Xml30StatelessReporter">
+                            <usePhrasedTestCaseMethodName>true</usePhrasedTestCaseMethodName>
+                        </statelessTestsetReporter>
+                        <consoleOutputReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5ConsoleOutputReporter">
+                            <usePhrasedFileName>false</usePhrasedFileName>
+                        </consoleOutputReporter>
+                        <statelessTestsetInfoReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5StatelessTestsetInfoReporter">
+                            <usePhrasedClassNameInRunning>true</usePhrasedClassNameInRunning>
+                        </statelessTestsetInfoReporter>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>3.2.0</version>
+                    <executions>
+                        <!-- Copies the module's UI5 library (src/main/ui5/medunited/mio/<name>/...)
+                             next to the frontend so it is served as /frontend/medunited/mio/<name>/ -->
+                        <execution>
+                            <id>copy-ui5-library</id>
+                            <phase>process-resources</phase>
+                            <goals>
+                                <goal>copy-resources</goal>
+                            </goals>
+                            <configuration>
+                                <outputDirectory>${frontend.out.path}</outputDirectory>
+                                <resources>
+                                    <resource>
+                                        <directory>src/main/ui5</directory>
+                                        <includes>
+                                            <include>**/*</include>
+                                        </includes>
+                                    </resource>
+                                </resources>
+                            </configuration>
+                        </execution>
+                        <!-- Example documents, served as /frontend/medunited/mio/<name>/examples/ for the
+                             preview page (frontend/webapp/mio-preview.html) and for manual uploads -->
+                        <execution>
+                            <id>copy-examples</id>
+                            <phase>process-resources</phase>
+                            <goals>
+                                <goal>copy-resources</goal>
+                            </goals>
+                            <configuration>
+                                <outputDirectory>${frontend.out.path}/medunited/mio</outputDirectory>
+                                <resources>
+                                    <resource>
+                                        <directory>src/main/resources/mio</directory>
+                                        <includes>
+                                            <include>*/examples/**</include>
+                                        </includes>
+                                    </resource>
+                                </resources>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

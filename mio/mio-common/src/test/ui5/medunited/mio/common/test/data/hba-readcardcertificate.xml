@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictitious, self-signed test certificate (C.AUT) for mio-preview.html (CertificateService#ReadCardCertificate). -->
+<ReadCardCertificateResponse xmlns="http://ws.gematik.de/conn/CertificateService/v6.0" xmlns:CONN="http://ws.gematik.de/conn/ConnectorCommon/v5.0" xmlns:CERTCMN="http://ws.gematik.de/conn/CertificateServiceCommon/v2.0" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#">
+  <CONN:Status><CONN:Result>OK</CONN:Result></CONN:Status>
+  <CERTCMN:X509DataInfoList>
+    <CERTCMN:X509DataInfo>
+      <CERTCMN:CertRef>C.AUT</CERTCMN:CertRef>
+      <CERTCMN:X509Data>
+        <CERTCMN:X509Certificate>MIICSzCCAfKgAwIBAgIUd9C1atEdQZ1zFLpjjvKCuWzSjqAwCgYIKoZIzj0EAwIwcjELMAkGA1UEBhMCREUxETAPBgNVBAwMCERyLiBtZWQuMQ0wCwYDVQQqDARIYW5zMRgwFgYDVQQEDA9Ub3BwLUdsw7xja2xpY2gxJzAlBgNVBAMMHkhhbnMgVG9wcC1HbMO8Y2tsaWNoIFRFU1QtT05MWTAeFw0yNjEyMTAxOTM1NTVaFw0zNjEyMDcxOTM1NTVaMHIxCzAJBgNVBAYTAkRFMREwDwYDVQQMDAhEci4gbWVkLjENMAsGA1UEKgwESGFuczEYMBYGA1UEBAwPVG9wcC1HbMO8Y2tsaWNoMScwJQYDVQQDDB5IYW5zIFRvcHAtR2zDvGNrbGljaCBURVNULU9OTFkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ3t4v106khS17lBck6pdVp9/iX5GixVubSo1PA3nWnwi8Fe7wZz5Osdj7dfLef//FJT5tpFwLR5Ul4QUQlaD/Wo2YwZDBDBgUrJAgDAwQ6MDgwNjA0MDIwMDAGDARBcnp0MAkGByqCFABMBB4TGzEtMjAwMTQ2MDAwMDAwMDAwMDAwMDAtVEVTVDAdBgNVHQ4EFgQUcFlGvsBeoWLkN24YcdL7YjRVI64wCgYIKoZIzj0EAwIDRwAwRAIgZmLVW83Fs3yXOUME3jPfgXkb60HfYcSzk5e0r3RIlJgCIDMq8V+D6OOJASzHlnTi0NpBcGsPFZChp9SryxApW49l</CERTCMN:X509Certificate>
+      </CERTCMN:X509Data>
+    </CERTCMN:X509DataInfo>
+  </CERTCMN:X509DataInfoList>
+</ReadCardCertificateResponse>

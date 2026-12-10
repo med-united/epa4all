@@ -75,6 +75,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
+import de.gematik.ws.conn.certificateservice.v6.CryptType;
 import static de.gematik.ws.conn.certificateservice.v6.CryptType.ECC;
 import static de.gematik.ws.conn.certificateservice.v6.CryptType.RSA;
 import static de.gematik.ws.conn.certificateservicecommon.v2.CertRefEnum.C_AUT;
@@ -381,6 +382,27 @@ public class KonnektorClient implements IKonnektorClient {
         try {
             return eventService.getCardTerminals(getCardTerminals);
         } catch (Exception e) {
+            throw new CetpFault(e.getMessage());
+        }
+    }
+
+    /**
+     * CertificateService#ReadCardCertificate as is: the given certificate references and crypt type,
+     * no PIN verification and no fallback to RSA.
+     */
+    public ReadCardCertificateResponse readCardCertificate(
+        UserRuntimeConfig runtimeConfig,
+        String cardHandle,
+        List<CertRefEnum> certRefs,
+        CryptType crypt
+    ) throws CetpFault {
+        IKonnektorAPI servicePorts = multiKonnektorService.getServicePorts(runtimeConfig.getUserConfigurations());
+        ReadCardCertificate request = prepareReadCardCertificateRequest(servicePorts.getContextType(), cardHandle, certRefs.getFirst());
+        request.getCertRefList().getCertRef().addAll(certRefs.subList(1, certRefs.size()));
+        request.setCrypt(crypt);
+        try {
+            return servicePorts.getCertificateService().readCardCertificate(request);
+        } catch (de.gematik.ws.conn.certificateservice.wsdl.v6_0.FaultMessage e) {
             throw new CetpFault(e.getMessage());
         }
     }

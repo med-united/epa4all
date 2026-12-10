@@ -1,0 +1,12 @@
+<!-- Last Object Page section of every MIO library: the raw document, read-only. -->
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:uxap="sap.uxap" xmlns:code="sap.ui.codeeditor">
+	<uxap:ObjectPageSection titleUppercase="false" title="{mioCommonI18n>sectionSource}" visible="{= !${view>/editMode} &amp;&amp; !!${view>/source} }">
+		<uxap:subSections>
+			<uxap:ObjectPageSubSection title="{mioCommonI18n>subSectionSource}" showTitle="false">
+				<uxap:blocks>
+					<code:CodeEditor value="{view>/source}" type="xml" editable="false" height="30rem" width="100%" />
+				</uxap:blocks>
+			</uxap:ObjectPageSubSection>
+		</uxap:subSections>
+	</uxap:ObjectPageSection>
+</core:FragmentDefinition>
