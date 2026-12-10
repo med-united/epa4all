@@ -1,0 +1,19 @@
+<!--
+  Edit fields of one NFDM:Adresse, bound relative to the element (the SimpleForm around it has the element binding).
+  fieldGroupIds="mioAddress": the controller checks each address as a whole on save (required for the consent and
+  the attorney, all-or-nothing for the optional storage locations, NFDM_Common_v1_1.xsd).
+-->
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+	<Label text="{mioI18n>street}" />
+	<Input value="{mio>NFDM:Strasse}" maxLength="46" fieldGroupIds="mioAddress" />
+	<Label text="{mioI18n>houseNumber}" />
+	<Input value="{mio>NFDM:Hausnummer}" maxLength="9" fieldGroupIds="mioAddress" />
+	<Label text="{mioI18n>postalCode}" />
+	<Input value="{mio>NFDM:Postleitzahl}" maxLength="10" fieldGroupIds="mioAddress" />
+	<Label text="{mioI18n>city}" />
+	<Input value="{mio>NFDM:Ort}" maxLength="40" fieldGroupIds="mioAddress" />
+	<Label text="{mioI18n>addressAddition}" />
+	<Input value="{mio>NFDM:Anschriftenzusatz}" maxLength="40" fieldGroupIds="mioAddress" />
+	<Label text="{mioI18n>country}" />
+	<Input value="{mio>NFDM:Wohnsitzlaendercode}" maxLength="3" fieldGroupIds="mioAddress" />
+</core:FragmentDefinition>

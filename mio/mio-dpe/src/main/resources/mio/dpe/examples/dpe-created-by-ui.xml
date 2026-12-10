@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ausgabe des Anlege-Modus von medunited.mio.dpe (DpeObjectPage, Vorlage templates/dpe.xml): erzeugt am 2026-12-10
+  in headless Chrome mit den fiktiven Testkarten aus mio-common (src/test/ui5/medunited/mio/common/test/data:
+  eHBA- und SMC-B-Zertifikat) und der Testversicherten X110485291; Organspende und Patientenverfuegung ueber die
+  Schalter der Object Page angelegt, Felder ueber die Controls ausgefuellt, "In ePA hochladen" (submit) abgegriffen.
+  Unveraendert bis auf diesen Kommentar.
+-->
+<DPE_Document xmlns="http://ws.gematik.de/fa/nfds/DPE_Document/v1.1" xmlns:NFDM="http://ws.gematik.de/fa/nfds/common/NFDM_Common/v1.1" DPE_Version="1.1.0">
+  <Persoenliche_Erklaerungen ID_DPE="1.2.276.0.76.7.9" DPE_letzte_Aktualisierung_date="2026-12-10" DPE_letzte_Aktualisierung_time="14:57:45">
+    <DPE_Versicherter>
+      <NFDM:Versicherter>
+        <NFDM:Versicherten_ID>X110485291</NFDM:Versicherten_ID>
+        <NFDM:Geburtsdatum>19871123</NFDM:Geburtsdatum>
+        <NFDM:Vorname>Erika</NFDM:Vorname>
+        <NFDM:Nachname>Musterfrau-Test</NFDM:Nachname>
+        <NFDM:Geschlecht>W</NFDM:Geschlecht>
+      </NFDM:Versicherter>
+    </DPE_Versicherter>
+    <DPE_Versicherter_Einwilligung>
+      <DPE_VE_Arzt_Nachname>Topp-Glücklich</DPE_VE_Arzt_Nachname>
+      <DPE_VE_Arzt_Vorname>Hans</DPE_VE_Arzt_Vorname>
+      <DPE_VE_Ablageort>
+        <NFDM:Adresse>
+          <NFDM:Postleitzahl>64283</NFDM:Postleitzahl>
+          <NFDM:Ort>Darmstadt</NFDM:Ort>
+          <NFDM:Strasse>Musterstr.</NFDM:Strasse>
+          <NFDM:Hausnummer>1</NFDM:Hausnummer>
+          <NFDM:Anschriftenzusatz>Praxis Dr. med. Hans Topp-Glücklich TEST</NFDM:Anschriftenzusatz>
+          <NFDM:Wohnsitzlaendercode>D</NFDM:Wohnsitzlaendercode>
+        </NFDM:Adresse>
+      </DPE_VE_Ablageort>
+    </DPE_Versicherter_Einwilligung>
+    <DPE_Gewebe_Organspendeerklaerung DPE_GO_letzte_Aktualisierung="2026-12-10">
+      <DPE_GO_Beschreibung>Organspendeausweis im Portemonnaie.</DPE_GO_Beschreibung>
+    </DPE_Gewebe_Organspendeerklaerung>
+    <DPE_Patientenverfuegung DPE_PV_letzte_Aktualisierung="2026-12-10">
+      <DPE_PV_Ablageort>
+        <NFDM:Adresse>
+          <NFDM:Postleitzahl>64289</NFDM:Postleitzahl>
+          <NFDM:Ort>Darmstadt</NFDM:Ort>
+          <NFDM:Strasse>Beispielweg</NFDM:Strasse>
+          <NFDM:Hausnummer>12a</NFDM:Hausnummer>
+        </NFDM:Adresse>
+      </DPE_PV_Ablageort>
+      <DPE_PV_Beschreibung>Patientenverfügung im Ordner „Gesundheit“ zu Hause.</DPE_PV_Beschreibung>
+    </DPE_Patientenverfuegung>
+  </Persoenliche_Erklaerungen>
+</DPE_Document>

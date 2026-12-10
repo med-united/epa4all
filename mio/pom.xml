@@ -29,6 +29,7 @@
         <module>mio-eau</module>
         <module>mio-eab</module>
         <module>mio-nfd</module>
+        <module>mio-dpe</module>
     </modules>
 
     <properties>

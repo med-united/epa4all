@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Datensatz Persoenliche Erklaerungen (DPE), Minimalbeispiel: Einwilligung und nur eine Patientenverfuegung
+  ohne Ablageort (der Ablageort ist laut gemSpec_InfoNFDM 5.9 freiwillig).
+  Herkunft: wie dpe-full.xml (DPE_Document.xsd V1.1.0, gemSpec_InfoNFDM V1.6.0 Kapitel 5); fiktive Personen.
+  Andere Praefixe als dpe-full.xml (dpe:, nfdm:), damit die Anzeige nachweislich ueber Namespaces bindet.
+-->
+<dpe:DPE_Document xmlns:dpe="http://ws.gematik.de/fa/nfds/DPE_Document/v1.1" xmlns:nfdm="http://ws.gematik.de/fa/nfds/common/NFDM_Common/v1.1" DPE_Version="1.1.0">
+  <dpe:Persoenliche_Erklaerungen ID_DPE="1.2.276.0.76.7.9" DPE_letzte_Aktualisierung_date="2026-10-05" DPE_letzte_Aktualisierung_time="16:05:31">
+    <dpe:DPE_Versicherter>
+      <nfdm:Versicherter>
+        <nfdm:Versicherten_ID>X110485291</nfdm:Versicherten_ID>
+        <nfdm:Geburtsdatum>19871123</nfdm:Geburtsdatum>
+        <nfdm:Vorname>Erika</nfdm:Vorname>
+        <nfdm:Nachname>Musterfrau-Test</nfdm:Nachname>
+        <nfdm:Geschlecht>W</nfdm:Geschlecht>
+      </nfdm:Versicherter>
+    </dpe:DPE_Versicherter>
+    <dpe:DPE_Versicherter_Einwilligung>
+      <dpe:DPE_VE_Arzt_Nachname>Topp-Glücklich</dpe:DPE_VE_Arzt_Nachname>
+      <dpe:DPE_VE_Arzt_Vorname>Hans</dpe:DPE_VE_Arzt_Vorname>
+      <dpe:DPE_VE_Ablageort>
+        <nfdm:Adresse>
+          <nfdm:Postleitzahl>64283</nfdm:Postleitzahl>
+          <nfdm:Ort>Darmstadt</nfdm:Ort>
+          <nfdm:Strasse>Musterstr.</nfdm:Strasse>
+          <nfdm:Hausnummer>1</nfdm:Hausnummer>
+        </nfdm:Adresse>
+      </dpe:DPE_VE_Ablageort>
+    </dpe:DPE_Versicherter_Einwilligung>
+    <dpe:DPE_Patientenverfuegung DPE_PV_letzte_Aktualisierung="2026-10-05">
+      <dpe:DPE_PV_Beschreibung>Patientenverfügung liegt bei der Tochter (Lisa Musterfrau-Test).</dpe:DPE_PV_Beschreibung>
+    </dpe:DPE_Patientenverfuegung>
+  </dpe:Persoenliche_Erklaerungen>
+</dpe:DPE_Document>

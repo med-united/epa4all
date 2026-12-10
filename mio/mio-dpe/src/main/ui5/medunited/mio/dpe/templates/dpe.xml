@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Template of a new Datensatz Persoenliche Erklaerungen (DPE_Document 1.1), filled by FhirXml.fill() with the
+  context of the create mode (mio/SPECIFICATION.md 5.6, FHIR names 5.7). The controller converts the FHIR values
+  into the NFDM formats (birthDate → YYYYMMDD, gender → M/W/D/X, address line → Strasse + Hausnummer) and sets
+  the time of the last update on save. Declarations are added from the declaration-*.xml templates; the consent
+  (Einwilligung) names the physician of the eHBA and the address of the SMC-B as the place where it is kept.
+-->
+<DPE_Document xmlns="http://ws.gematik.de/fa/nfds/DPE_Document/v1.1" xmlns:NFDM="http://ws.gematik.de/fa/nfds/common/NFDM_Common/v1.1" DPE_Version="1.1.0">
+  <Persoenliche_Erklaerungen ID_DPE="1.2.276.0.76.7.9" DPE_letzte_Aktualisierung_date="{{today}}" DPE_letzte_Aktualisierung_time="00:00:00">
+    <DPE_Versicherter>
+      <NFDM:Versicherter>
+        <NFDM:Versicherten_ID>{{patient.identifier.kvid10}}</NFDM:Versicherten_ID>
+        <NFDM:Geburtsdatum>{{patient.birthDate}}</NFDM:Geburtsdatum>
+        <NFDM:Vorname>{{patient.name.given}}</NFDM:Vorname>
+        <NFDM:Nachname>{{patient.name.family}}</NFDM:Nachname>
+        <NFDM:Vorsatzwort></NFDM:Vorsatzwort>
+        <NFDM:Namenszusatz></NFDM:Namenszusatz>
+        <NFDM:Titel>{{patient.name.prefix}}</NFDM:Titel>
+        <NFDM:Geschlecht>{{patient.gender}}</NFDM:Geschlecht>
+      </NFDM:Versicherter>
+    </DPE_Versicherter>
+    <DPE_Versicherter_Einwilligung>
+      <DPE_VE_Arzt_Nachname>{{practitioner.name.family}}</DPE_VE_Arzt_Nachname>
+      <DPE_VE_Arzt_Vorname>{{practitioner.name.given}}</DPE_VE_Arzt_Vorname>
+      <DPE_VE_Ablageort>
+        <NFDM:Adresse>
+          <NFDM:Postleitzahl>{{organization.address.postalCode}}</NFDM:Postleitzahl>
+          <NFDM:Ort>{{organization.address.city}}</NFDM:Ort>
+          <NFDM:Strasse>{{organization.address.line}}</NFDM:Strasse>
+          <NFDM:Hausnummer></NFDM:Hausnummer>
+          <NFDM:Anschriftenzusatz>{{organization.name}}</NFDM:Anschriftenzusatz>
+          <NFDM:Wohnsitzlaendercode>{{organization.address.country}}</NFDM:Wohnsitzlaendercode>
+        </NFDM:Adresse>
+      </DPE_VE_Ablageort>
+    </DPE_Versicherter_Einwilligung>
+  </Persoenliche_Erklaerungen>
+</DPE_Document>
