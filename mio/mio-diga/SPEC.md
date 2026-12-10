@@ -102,6 +102,12 @@ Autor; die Praxis steht im Abschnitt Kontakte (Practitioner, PractitionerRole, O
 (`Provenance.agent` vom Typ `author` → PractitionerRole) mit allen Messwerten als `Provenance.target`.
 Eine Signatur ist für das MIO nicht vorgesehen, das Dokument wird unsigniert als `application/fhir+xml` hochgeladen.
 
+**Test gegen die ePA (Referenzumgebung, 10.12.2026).** Ohne Ordner lehnt die ePA DiGA-Dokumente mit „Automatic
+categorization has failed" ab; einen eigenen Ordner der Kategorie `diga` weist sie mit „Creating static or DiGA
+folders is not allowed" zurück. DiGA-Daten kann eine Praxis daher nicht einstellen. Der Descriptor setzt
+`canCreate: false`, „Neues Dokument“ bietet die DiGA nicht an. Der Anlege-Modus der Object Page bleibt für Tests
+und die Vorschau erhalten.
+
 | Schritt | Umsetzung |
 |---|---|
 | Vorlage | `templates/diga-export.xml`: Bundle, Composition (Betrachtungszeitraum heute–heute, Abschnitt „Befunde und Ergebnisse“ mit Unterabschnitt „Vitalzeichen und Körpermaße“ SNOMED 1184593002, Abschnitt „Kontakte“), Patient, Device_DIGA, DeviceDefinition_DIGA, Practitioner, PractitionerRole, Organization (Praxis, erste Organization des Bundles), Organization_Manufacturer, Provenance |

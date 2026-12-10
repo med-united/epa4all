@@ -21,7 +21,7 @@ sap.ui.define([
 		assert.deepEqual(MioDescriptor.igs, ["diga_V_1_1"]);
 		assert.strictEqual(MioDescriptor.mimeType, "application/fhir+xml");
 		assert.strictEqual(MioDescriptor.viewName, "medunited.mio.diga.view.DigaObjectPage");
-		assert.strictEqual(MioDescriptor.canCreate, true);
+		assert.strictEqual(MioDescriptor.canCreate, false);
 		assert.ok(MioDescriptor.examples.indexOf("examples/diga-created-by-ui.xml") >= 0, "example of the create mode listed");
 	});
 

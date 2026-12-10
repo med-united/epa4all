@@ -15,8 +15,12 @@ sap.ui.define([], function () {
 		/** the IG also allows application/pdf; PDF exports are shown by the frontend's PDF viewer, not by this library */
 		mimeType: "application/fhir+xml",
 		viewName: "medunited.mio.diga.view.DigaObjectPage",
-		/** the Object Page supports startCreate (DiGA readings brought to the practice, see SPEC.md chapter 5) */
-		canCreate: true,
+		/**
+		 * Not offered for upload: the ePA files DiGA documents only into the DiGA folders it manages itself
+		 * and rejects folders created by a primary system ("Creating static or DiGA folders is not allowed").
+		 * The Object Page keeps startCreate for the module tests and the preview.
+		 */
+		canCreate: false,
 		createTitle: "DiGA-Messwerte erfassen",
 		/** example documents (Maven module src/main/resources/mio/diga/examples), relative to the library */
 		examples: [
