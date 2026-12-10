@@ -5,7 +5,7 @@
  *   EventService#GetCards                    GET event/cards?cardType=HBA|SMC-B               → cards()
  *   CertificateService#ReadCardCertificate   GET certificate/readcardcertificate?cardHandle=…  → certificate()
  *
- *   practitioner(oHbaCard, oHbaCertificate)   → { identifier: { telematikId }, name: { prefix, given, family } }
+ *   practitioner(oHbaCard, oHbaCertificate)   → { identifier: { telematikId }, name: { prefix, given, family, namenszusatz } }
  *   organization(oSmcbCard, oSmcbCertificate) → { identifier: { telematikId }, name, address: { … } }
  */
 sap.ui.define([], function () {
@@ -17,6 +17,14 @@ sap.ui.define([], function () {
 		"2.5.4.6": "countryName"
 	};
 	const ADMISSION = "1.3.36.8.3.3";
+	// Namenszusätze (DEÜV Anlage 7) that card certificates carry at the end of givenName, e.g. "Tanja Freifrau"
+	const NAMENSZUSATZ = /\s+((?:Freifrau|Freiherr|Freiin|Baronin|Baron|Gräfin|Graf|Fürstin|Fürst|Prinzessin|Prinz|Herzogin|Herzog|Edle|Edler|Ritter|Landgräfin|Landgraf|Markgräfin|Markgraf|Erbprinzessin|Erbprinz)(?:\s+(?:von|zu|vom|zum|zur|von und zu))?)$/;
+
+	/** Splits a trailing Namenszusatz off a given name: "Tanja Freifrau" → ["Tanja", "Freifrau"] */
+	function splitNamenszusatz(sGiven) {
+		const aMatch = sGiven ? NAMENSZUSATZ.exec(sGiven) : null;
+		return aMatch ? [sGiven.slice(0, aMatch.index), aMatch[1]] : [sGiven, undefined];
+	}
 	const STRING_TAGS = [0x0c, 0x13, 0x14, 0x16, 0x1e];
 
 	function toDocument(vXml) {
@@ -172,11 +180,13 @@ sap.ui.define([], function () {
 		practitioner: function (oCard, oCertificate) {
 			const mSubject = (oCertificate && oCertificate.subject) || {};
 			const mAdmission = (oCertificate && oCertificate.admission) || {};
+			const [sGiven, sNamenszusatz] = splitNamenszusatz(mSubject.givenName);
 			return compact({
 				identifier: { telematikId: mAdmission.registrationNumber },
 				name: {
 					prefix: mSubject.title,
-					given: mSubject.givenName,
+					given: sGiven,
+					namenszusatz: sNamenszusatz,
 					family: mSubject.surname || (!mSubject.givenName ? mSubject.commonName || (oCard && oCard.CardHolderName) : "")
 				},
 				professionOID: mAdmission.professionOID

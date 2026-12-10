@@ -58,4 +58,13 @@ sap.ui.define([
 		assert.deepEqual(MioContext.organization({ CardHolderName: "Praxis" }, undefined), { name: "Praxis" });
 		assert.strictEqual(MioContext.certificate("<ReadCardCertificateResponse/>"), undefined);
 	});
+
+	QUnit.test("a Namenszusatz at the end of the certificate's givenName goes to name.namenszusatz", function (assert) {
+		const oCertificate = { subject: { givenName: "Tanja Freifrau", surname: "Dåvid" }, admission: { registrationNumber: "1-HBA-T" } };
+		assert.deepEqual(MioContext.practitioner({}, oCertificate).name, { given: "Tanja", namenszusatz: "Freifrau", family: "Dåvid" });
+		oCertificate.subject.givenName = "Lukas Freiherr von";
+		assert.deepEqual(MioContext.practitioner({}, oCertificate).name, { given: "Lukas", namenszusatz: "Freiherr von", family: "Dåvid" });
+		oCertificate.subject.givenName = "Graf";
+		assert.strictEqual(MioContext.practitioner({}, oCertificate).name.given, "Graf", "a single word stays the given name");
+	});
 });
