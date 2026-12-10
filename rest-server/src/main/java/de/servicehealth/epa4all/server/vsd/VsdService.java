@@ -9,10 +9,7 @@ import de.health.service.cetp.IKonnektorClient;
 import de.health.service.cetp.domain.cardterminal.EgkHandle;
 import de.health.service.cetp.domain.fault.CetpFault;
 import de.health.service.config.api.UserRuntimeConfig;
-import de.servicehealth.epa4all.server.filetracker.FileEvent;
-import de.servicehealth.epa4all.server.filetracker.FileEventSender;
 import de.servicehealth.epa4all.server.filetracker.FolderService;
-import de.servicehealth.epa4all.server.filetracker.WorkspaceEvent;
 import de.servicehealth.epa4all.server.serviceport.IKonnektorAPI;
 import de.servicehealth.epa4all.server.serviceport.MultiKonnektorService;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -28,7 +25,6 @@ import java.util.GregorianCalendar;
 import java.util.TimeZone;
 import java.util.UUID;
 
-import static de.servicehealth.epa4all.server.filetracker.FileOp.Create;
 import static de.servicehealth.epa4all.server.insurance.InsuranceUtils.print;
 import static de.servicehealth.epa4all.server.vsd.VsdResponseFile.extractInsurantId;
 import static de.servicehealth.folder.IFolderService.LOCAL_FOLDER;
@@ -41,7 +37,6 @@ public class VsdService {
 
     private final MultiKonnektorService multiKonnektorService;
     private final IKonnektorClient konnektorClient;
-    private final FileEventSender fileEventSender;
     private final FolderService folderService;
     private final VsdConfig vsdConfig;
 
@@ -49,13 +44,11 @@ public class VsdService {
     public VsdService(
         MultiKonnektorService multiKonnektorService,
         IKonnektorClient konnektorClient,
-        FileEventSender fileEventSender,
         FolderService folderService,
         VsdConfig vsdConfig
     ) {
         this.multiKonnektorService = multiKonnektorService;
         this.konnektorClient = konnektorClient;
-        this.fileEventSender = fileEventSender;
         this.folderService = folderService;
         this.vsdConfig = vsdConfig;
     }
@@ -102,15 +95,12 @@ public class VsdService {
     public boolean saveVsdFile(String telematikId, String insurantId, ReadVSDResponse readVSDResponse) {
         try {
             // 1. Make sure all med folders are created
-            File telematikFolder = folderService.initInsurantFolders(telematikId, insurantId);
-            fileEventSender.send(new WorkspaceEvent(telematikFolder));
+            folderService.initInsurantFolders(telematikId, insurantId);
 
             // 2. Store VDS response into "local" folder
             File localFolder = folderService.getMedFolder(telematikId, insurantId, LOCAL_FOLDER);
             VsdResponseFile vsdResponseFile = new VsdResponseFile(localFolder);
             vsdResponseFile.store(readVSDResponse);
-
-            fileEventSender.sendAsync(new FileEvent(Create, telematikId, vsdResponseFile.getFiles()));
             return true;
         } catch (Exception e) {
             log.warn("Could not save ReadVSDResponse", e);

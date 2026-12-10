@@ -24,9 +24,6 @@ public class SystemPropertyService {
     private static final Set<String> OTHER_ACCESS_DTD_VALUES = Set.of("file", "http", "https", "ftp", "jar");
 
     public void onStart(@Observes @Priority(40) StartupEvent ev) {
-        // Always allowed for JCR processing
-        System.setProperty("disableCheckForReferencesInContentException", "true");
-
         // webdav-jaxrs brings EclipseLink MOXy as a second JAXB implementation; without a pin the
         // first one on the classpath wins, which differs between dev mode and the packaged jar
         setPropertyVerbose("jakarta.xml.bind.JAXBContextFactory", "org.glassfish.jaxb.runtime.v2.JAXBContextFactory");

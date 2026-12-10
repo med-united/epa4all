@@ -5,7 +5,7 @@ case "$1" in
   configure)
     adduser --system --group --no-create-home epa4all
 
-    mkdir -p /opt/epa4all/{app,promtail,lib/boot,lib/main,certs,webdav,frontend,config,quarkus,prometheus,secret,tls,ig-schema,jcr}
+    mkdir -p /opt/epa4all/{app,promtail,lib/boot,lib/main,certs,webdav,frontend,config,quarkus,prometheus,secret,tls,ig-schema}
     chown -R epa4all:epa4all /opt/epa4all
     chmod -R g+rwX /opt/epa4all
 

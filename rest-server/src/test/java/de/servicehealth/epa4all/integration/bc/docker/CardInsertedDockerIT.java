@@ -48,7 +48,7 @@ public class CardInsertedDockerIT extends AbstractVsdTest {
             String kvnr = "X110485291";
             String smcbHandle = "SMC-B-123";
 
-            mockWebdavConfig(TEST_FOLDER, null, null);
+            mockWebdavConfig(TEST_FOLDER, null);
             mockVsdService(kvnr);
 
             EgkHandle egkHandle = new EgkHandle(egkCardHandle, "ctId", new BigInteger("1"));

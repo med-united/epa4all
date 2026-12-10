@@ -13,12 +13,9 @@ import org.slf4j.LoggerFactory;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.util.List;
 import java.util.Set;
 import java.util.function.Supplier;
 
-import static de.servicehealth.epa4all.server.filetracker.FileOp.Create;
-import static de.servicehealth.epa4all.server.filetracker.FileOp.Delete;
 import static java.io.File.separator;
 
 @ApplicationScoped
@@ -28,17 +25,14 @@ public class FolderService implements IFolderService {
 
     private final File rootFolder;
     private final WebdavConfig webdavConfig;
-    private final FileEventSender fileEventSender;
     private final TelematikMXBeanRegistry telematikMXBeanRegistry;
 
     @Inject
     public FolderService(
         WebdavConfig webdavConfig,
-        FileEventSender fileEventSender,
         TelematikMXBeanRegistry telematikMXBeanRegistry
     ) {
         this.webdavConfig = webdavConfig;
-        this.fileEventSender = fileEventSender;
         this.telematikMXBeanRegistry = telematikMXBeanRegistry;
 
         rootFolder = new File(webdavConfig.getRootFolder());
@@ -95,7 +89,6 @@ public class FolderService implements IFolderService {
             checksumFile.removeChecksum(bytes, insurantId);
 
             log.info("File %s is deleted".formatted(file.getAbsolutePath()));
-            fileEventSender.sendAsync(new FileEvent(Delete, telematikId, List.of(file)));
         }
     }
 
@@ -119,9 +112,6 @@ public class FolderService implements IFolderService {
     public void writeBytesToFile(String telematikId, byte[] bytes, File outFile) {
         try {
             ServerUtils.writeBytesToFile(bytes, outFile);
-            if (telematikId != null) {
-                fileEventSender.sendAsync(new FileEvent(Create, telematikId, List.of(outFile)));
-            }
         } catch (IOException e) {
             log.error("Error while saving file: " + outFile.getAbsolutePath(), e);
         }

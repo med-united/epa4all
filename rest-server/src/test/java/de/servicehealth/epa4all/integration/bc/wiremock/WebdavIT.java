@@ -6,14 +6,12 @@ import de.servicehealth.api.epa4all.jmx.EpaMXBeanManager;
 import de.servicehealth.epa4all.common.profile.WireMockProfile;
 import de.servicehealth.epa4all.integration.base.AbstractWiremockTest;
 import de.servicehealth.epa4all.server.config.DefaultUserConfig;
-import de.servicehealth.epa4all.server.filetracker.FileEventSender;
 import de.servicehealth.epa4all.server.filetracker.FolderService;
 import de.servicehealth.epa4all.server.insurance.InsuranceDataService;
 import de.servicehealth.epa4all.server.jmx.WebdavMXBean;
 import de.servicehealth.epa4all.server.jmx.WebdavMXBeanImpl;
 import de.servicehealth.epa4all.server.vsd.VsdService;
 import de.servicehealth.utils.ServerUtils;
-import io.quarkus.test.InjectMock;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
 import io.restassured.RestAssured;
@@ -39,8 +37,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.LOCALDATE_YYYYMMDD;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.LOCALDATE_YYYY_MM_DD;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.LOCALDATE_YYYYMMDD;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.LOCALDATE_YYYY_MM_DD;
 import static de.servicehealth.epa4all.server.jmx.WebdavMXBean.OBJECT_NAME;
 import static de.servicehealth.epa4all.server.rest.fileserver.paging.Paginator.X_LIMIT;
 import static de.servicehealth.epa4all.server.rest.fileserver.paging.Paginator.X_OFFSET;
@@ -61,8 +59,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @TestProfile(WireMockProfile.class)
 public class WebdavIT extends AbstractWiremockTest {
 
-    @InjectMock
-    FileEventSender suppressJcrHandling;
 
     @Inject
     FolderService folderService;

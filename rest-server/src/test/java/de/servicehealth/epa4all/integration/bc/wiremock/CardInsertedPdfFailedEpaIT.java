@@ -4,10 +4,8 @@ import de.health.service.cetp.IKonnektorClient;
 import de.servicehealth.epa4all.common.profile.WireMockProfile;
 import de.servicehealth.epa4all.integration.base.AbstractWiremockTest;
 import de.servicehealth.epa4all.integration.bc.wiremock.setup.CallInfo;
-import de.servicehealth.epa4all.server.filetracker.FileEventSender;
 import de.servicehealth.epa4all.server.filetracker.download.EpaFileDownloader;
 import de.servicehealth.epa4all.server.ws.payload.WsCetpPayload;
-import io.quarkus.test.InjectMock;
 import io.quarkus.test.common.http.TestHTTPResource;
 import io.quarkus.test.junit.QuarkusMock;
 import io.quarkus.test.junit.QuarkusTest;
@@ -50,8 +48,6 @@ public class CardInsertedPdfFailedEpaIT extends AbstractWiremockTest {
 
     private final JsonbBuilder jsonbBuilder = new JsonBindingBuilder();
 
-    @InjectMock
-    FileEventSender suppressJcrHandling;
 
     @TestHTTPResource("/ws/cetp")
     URI uri;

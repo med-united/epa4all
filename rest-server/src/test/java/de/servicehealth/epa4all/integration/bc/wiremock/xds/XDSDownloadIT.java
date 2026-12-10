@@ -4,12 +4,10 @@ import de.servicehealth.api.epa4all.IDocumentManagementPortTypeProvider;
 import de.servicehealth.epa4all.common.profile.WireMockProfile;
 import de.servicehealth.epa4all.integration.base.AbstractWiremockTest;
 import de.servicehealth.epa4all.integration.bc.wiremock.setup.CallInfo;
-import de.servicehealth.epa4all.server.filetracker.FileEventSender;
 import de.servicehealth.epa4all.server.filetracker.upload.soap.RawSoapUtils;
 import de.servicehealth.utils.ServerUtils;
 import ihe.iti.xds_b._2007.IDocumentManagementPortType;
 import ihe.iti.xds_b._2007.RetrieveDocumentSetResponseType;
-import io.quarkus.test.InjectMock;
 import io.quarkus.test.junit.QuarkusMock;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
@@ -45,8 +43,6 @@ import static org.mockito.Mockito.when;
 @TestProfile(WireMockProfile.class)
 public class XDSDownloadIT extends AbstractWiremockTest {
 
-    @InjectMock
-    FileEventSender suppressJcrHandling;
 
     @Inject
     IDocumentManagementPortTypeProvider portTypeProvider;
