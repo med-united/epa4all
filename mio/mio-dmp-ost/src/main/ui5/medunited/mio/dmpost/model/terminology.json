@@ -1,0 +1,326 @@
+{
+	"source": "KBV Schnittstelle eDMP Osteoporose V1.02 (Schnittstelle_OST_V1.02.zip)",
+	"documentTypes": [
+		{
+			"code": "EDMP_OST_EE",
+			"display": "Erstmalige Dokumentation Osteoporose",
+			"kind": "EE"
+		},
+		{
+			"code": "EDMP_OST_EV",
+			"display": "Verlaufsdokumentation Osteoporose",
+			"kind": "EV"
+		}
+	],
+	"paragraphs": [
+		{
+			"caption": "Administrative Daten",
+			"parameters": [
+				{
+					"parameter": "Einschreibung wegen",
+					"kind": "text",
+					"values": [
+						"KHK",
+						"Diabetes mellitus Typ 1",
+						"Diabetes mellitus Typ 2",
+						"Asthma bronchiale",
+						"COPD",
+						"Chronische Herzinsuffizienz",
+						"Depression",
+						"chronischer Rückenschmerz",
+						"Osteoporose",
+						"rheumatoide Arthritis",
+						"Adipositas - Erwachsene",
+						"Adipositas - Kinder und Jugendliche"
+					],
+					"multiple": true,
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Anamnese- und Befunddaten",
+			"parameters": [
+				{
+					"parameter": "Körpergröße",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "m",
+							"decimals": 2,
+							"min": 0,
+							"max": 2.5
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Körpergewicht",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "kg",
+							"decimals": 0,
+							"min": 0,
+							"max": 500,
+							"pad": 3
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Blutdruck systolisch",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "mmHg",
+							"decimals": 0,
+							"min": 50,
+							"max": 300
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Blutdruck diastolisch",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "mmHg",
+							"decimals": 0,
+							"min": 30,
+							"max": 180
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Raucher",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Begleiterkrankungen",
+					"kind": "text",
+					"values": [
+						"Keine der genannten Erkrankungen",
+						"Arterielle Hypertonie",
+						"Fettstoffwechselstörung",
+						"Diabetes mellitus",
+						"KHK",
+						"AVK",
+						"Chronische Herzinsuffizienz",
+						"Asthma bronchiale",
+						"COPD"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Osteoporosebedingte Fraktur in den letzten 12 Monaten",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true,
+					"documentKinds": [
+						"EE"
+					]
+				},
+				{
+					"parameter": "Neu aufgetretene osteoporosebedingte Fraktur seit der letzten Dokumentation",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				},
+				{
+					"parameter": "Lokalisation der osteoporosebedingten Fraktur",
+					"kind": "text",
+					"values": [
+						"Proximale Femurfraktur",
+						"Singuläre Wirbelkörperfraktur",
+						"Multiple Wirbelkörperfrakturen",
+						"Beckenfraktur",
+						"Humerusfraktur",
+						"Radiusfraktur",
+						"Andere"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Stürze in den letzten 6 Monaten",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "{Anzahl}",
+							"decimals": 0,
+							"min": 0,
+							"max": 99
+						}
+					],
+					"required": true,
+					"documentKinds": [
+						"EE"
+					]
+				},
+				{
+					"parameter": "Stürze seit der letzten Dokumentation",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "{Anzahl}",
+							"decimals": 0,
+							"min": 0,
+							"max": 99
+						}
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				}
+			]
+		},
+		{
+			"caption": "Sonstige Befunde und nichtmedikamentöse Behandlung",
+			"parameters": [
+				{
+					"parameter": "Teilnehmerinnen und Teilnehmer ab 70 Jahre: erhöhtes Sturzrisiko",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Bei Teilnehmerinnen und Teilnehmern mit erhöhtem Sturzrisiko oder Stürzen: Sturzprophylaxemaßnahme empfohlen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Regelmäßiges körperliches Training",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"Nicht möglich"
+					],
+					"multiple": true,
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Medikamentöse Behandlung",
+			"parameters": [
+				{
+					"parameter": "Aktuelle osteoporosespezifische Medikation",
+					"kind": "text",
+					"values": [
+						"Bisphosphonate",
+						"Denosumab",
+						"Raloxifen",
+						"Teriparatid",
+						"Keine osteoporosespezifische Medikation",
+						"Patientin mit Hormonersatztherapie"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Dauer der osteoporosespezifischen Medikation",
+					"kind": "text",
+					"values": [
+						"Vor dem abgeschlossenen 3. Jahr abgebrochen",
+						"Nach drei Jahren abgeschlossen",
+						"Aktuell andauernd, seit weniger als drei Jahren",
+						"Aktuell andauernd, Fortführung über drei Jahre hinaus",
+						"Keine osteoporosespezifische Medikation durchgeführt"
+					],
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Schulungen",
+			"parameters": [
+				{
+					"parameter": "Schulung bereits vor Einschreibung in das DMP wahrgenommen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true,
+					"documentKinds": [
+						"EE"
+					]
+				},
+				{
+					"parameter": "Schulung empfohlen (bei aktueller Dokumentation)",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Empfohlene Schulung wahrgenommen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"War aktuell nicht möglich",
+						"Bei letzter Dokumentation keine Schulung empfohlen"
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				}
+			]
+		},
+		{
+			"caption": "Behandlungsplanung",
+			"parameters": [
+				{
+					"parameter": "Vom Patienten gewünschte Informationsangebote der Krankenkasse",
+					"kind": "text",
+					"values": [
+						"Tabakverzicht",
+						"Ernährungsberatung",
+						"Körperliches Training"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Dokumentationsintervall",
+					"kind": "text",
+					"values": [
+						"Quartalsweise",
+						"Jedes zweite Quartal"
+					],
+					"required": true
+				}
+			]
+		}
+	]
+}

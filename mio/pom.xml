@@ -41,6 +41,7 @@
         <module>mio-dmp-dm1</module>
         <module>mio-dmp-hi</module>
         <module>mio-dmp-khk</module>
+        <module>mio-dmp-ost</module>
     </modules>
 
     <properties>
