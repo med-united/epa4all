@@ -30,6 +30,7 @@
         <module>mio-eab</module>
         <module>mio-nfd</module>
         <module>mio-dpe</module>
+        <module>mio-emp</module>
     </modules>
 
     <properties>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  eMP/AMTS-Daten (gematik AMTS_Document_v1_6.xsd, ePA-IG "emp"), Variante: letzte Aktualisierung durch eine Apotheke
+  (A/@idf statt A/@lanr), Selbstmedikation (Zwischenüberschrift 418), Handelsname mit Wirkstoff und Freitextdosierung,
+  Schwangerschaft und Entbindungstermin in den Parametern.
+  Herkunft: Struktur und Medikationseinträge nach KBV "Anlage 3 - Spezifikation BMP Version 2.8 vom 01.10.2025",
+  Abbildung 3, ergänzt um die Pflichtattribute des eMP/AMTS-Informationsmodells (gemSpec_Info_AMTS). Fiktive Personen
+  und Einrichtungen.
+-->
+<MP xmlns="http://ws.gematik.de/fa/amtss/AMTS_Document/v1.6" v="026" U="7E21A9C04B5D4C3A9F8E6D5C4B3A2910" l="de-DE"
+    llcs="ISO 639-1" lccs="ISO 3166-1" iv="1.6.0" oid="1.2.276.0.76.7.7" on="eMP/AMTS" so="eGK">
+	<P g="Erika" f="Musterfrau-Test" egk="X110485291" b="19871123" s="W" sd="true" t="Dr."/>
+	<A n="Apotheke am Markt-Test" s="Marktplatz 3" z="64283" c="Darmstadt" p="06151-7654321" idf="3012345"
+	   t="2026-12-01T16:45:00"/>
+	<O p="1" pd="true" et="2027-03-15" w="71.0" wd="true"/>
+	<S>
+		<M dm="true" ied="2026-08-01" bmp="true" hi="false" a="Folsäure-Test 0,4 mg Tabletten" f="TAB"
+		   fs="1.2.276.0.76.3.1.1.5.2.40" m="1" du="1" dus="1.2.276.0.76.3.1.1.5.2.41" r="Schwangerschaft">
+			<W w="Folsäure" s="0,4 mg"/>
+		</M>
+		<M dm="true" ied="2026-08-01" bmp="true" hi="false" a="Jodid-Test 100 µg Tabletten" f="TAB"
+		   fs="1.2.276.0.76.3.1.1.5.2.40" m="1" du="1" dus="1.2.276.0.76.3.1.1.5.2.41" i="nach dem Frühstück"
+		   r="Schwangerschaft">
+			<W w="Kaliumiodid" gwe="130,8µg/1St"/>
+		</M>
+	</S>
+	<S c="418" cs="1.2.276.0.76.3.1.1.5.2.42">
+		<M ied="2026-12-01" bmp="true" hi="false" a="Paracetamol-Test 500 mg Tabletten" f="TAB"
+		   fs="1.2.276.0.76.3.1.1.5.2.40" t="bei Bedarf bis 3x 1" du="1" dus="1.2.276.0.76.3.1.1.5.2.41"
+		   i="Abstand mind. 6 Stunden~max. 3 Tage ohne ärztlichen Rat" r="Kopfschmerzen">
+			<W w="Paracetamol" s="500 mg"/>
+		</M>
+	</S>
+</MP>

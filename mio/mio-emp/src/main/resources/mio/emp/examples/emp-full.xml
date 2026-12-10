@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  eMP/AMTS-Daten (gematik AMTS_Document_v1_6.xsd, ePA-IG "emp"), vollständiges Beispiel.
+  Herkunft: Beispiel-Dateninhalt des 2D-Barcodes aus KBV "Anlage 3 - Spezifikation BMP Version 2.8 vom 01.10.2025",
+  Abbildung 3 (https://update.kbv.de/ita-update/Verordnungen/Arzneimittel/BMP/EXT_ITA_VGEX_BMP_Anlage3.pdf),
+  ergänzt um die Pflichtattribute des eMP/AMTS-Informationsmodells (gemSpec_Info_AMTS: iv, oid, on, so, egk, sd,
+  ied, bmp, hi, ps, fs, dus) und um die Abschnitte O (Parameter), U (Arzneimittelallergien), R (Rezeptur) und
+  historisierte Einträge. Fiktive Personen: Versicherte X110485291 (Testversicherte der ITs), Arzt und Praxis wie im
+  Kontext der Vorschauseite.
+-->
+<MP xmlns="http://ws.gematik.de/fa/amtss/AMTS_Document/v1.6" v="026" U="F5FDC0E5E10E44EFBAC1D4A2B540A957" l="de-DE"
+    llcs="ISO 639-1" lccs="ISO 3166-1" iv="1.6.0" oid="1.2.276.0.76.7.7" on="eMP/AMTS" so="eGK"
+    ko="Medikation nach Krankenhausentlassung am 28.10.2026 abgeglichen">
+	<P g="Erika" f="Musterfrau-Test" egk="X110485291" b="19871123" s="W" sd="true"/>
+	<A n="Dr. med. Hans Topp-Glücklich" s="Musterstr. 1" z="64283" c="Darmstadt" p="06151-1234567"
+	   e="praxis@topp-gluecklich.example" lanr="999999900" t="2026-11-02T10:15:00"/>
+	<O ai="Penicillin" aid="true" w="68.5" wd="true" h="172" hd="false" c="0.9" cda="2026-10-28" cd="false"
+	   x="Nichtraucherin" xd="true"/>
+	<U su="Penicillin" re="Hautausschlag" q="ärztlich diagnostiziert"/>
+	<U su="Acetylsalicylsäure" re="Magenbeschwerden" q="Eigenangabe"/>
+	<S>
+		<M dm="true" ied="2025-04-01" icd="2026-11-02" bmp="true" hi="false" f="TAB" fs="1.2.276.0.76.3.1.1.5.2.40"
+		   m="1" du="1" dus="1.2.276.0.76.3.1.1.5.2.41" i="während der Mahlzeit" r="Bluthochdruck">
+			<W w="Ramipril" s="5 mg"/>
+		</M>
+		<M dm="true" ied="2025-04-01" bmp="true" hi="false" p="6453174" ps="1.2.276.0.76.4.6" m="1" du="1"
+		   dus="1.2.276.0.76.3.1.1.5.2.41" i="während der Mahlzeit" r="Bluthochdruck"/>
+		<M dm="true" ied="2025-04-01" bmp="true" hi="false" p="4129423" ps="1.2.276.0.76.4.6" v="1" du="1"
+		   dus="1.2.276.0.76.3.1.1.5.2.41" i="während der Mahlzeit" r="art. Verschluss"/>
+		<M dm="true" ied="2025-06-15" bmp="true" hi="false" p="232207" ps="1.2.276.0.76.4.6" v="1" du="1"
+		   dus="1.2.276.0.76.3.1.1.5.2.41" i="nach der Mahlzeit" r="erhöhte Blutfette"
+		   ko="Lipidwerte im Januar kontrollieren"/>
+		<M dm="true" ied="2025-04-01" bmp="true" hi="false" p="544786" ps="1.2.276.0.76.4.6" m="20" v="10" dud="IE"
+		   i="subkutan" r="Diabetes"/>
+		<M dm="false" ied="2025-04-01" ed="2026-06-30" bmp="false" hi="true" f="FTA" fs="1.2.276.0.76.3.1.1.5.2.40"
+		   v="1" du="1" dus="1.2.276.0.76.3.1.1.5.2.41" r="erhöhte Blutfette" ko="ersetzt wegen Muskelschmerzen">
+			<W w="Simvastatin" s="20 mg"/>
+		</M>
+	</S>
+	<S t="Bedarfsmedikation">
+		<M ied="2025-04-01" bmp="true" hi="false" p="11084508" ps="1.2.276.0.76.4.6" t="max. 3" du="5"
+		   dus="1.2.276.0.76.3.1.1.5.2.41" i="akut" r="Herzschmerzen"/>
+		<M ied="2025-04-01" bmp="true" hi="false" p="2083906" ps="1.2.276.0.76.4.6" h="1" du="1"
+		   dus="1.2.276.0.76.3.1.1.5.2.41" i="bei Bedarf" r="Schlaflosigkeit"/>
+		<M ied="2026-11-02" bmp="true" hi="false" p="9285530" ps="1.2.276.0.76.4.6" m="1" d="1" v="1" du="1"
+		   dus="1.2.276.0.76.3.1.1.5.2.41" r="Erkältung/ Nasennebenhöhlen"/>
+	</S>
+	<S c="424" cs="1.2.276.0.76.3.1.1.5.2.42">
+		<M ied="2026-10-20" ed="2026-10-30" bmp="true" hi="true" p="7273534" ps="1.2.276.0.76.4.6" m="1" d="1" v="1"
+		   du="1" dus="1.2.276.0.76.3.1.1.5.2.41" i="alle 8 Stunden einnehmen" r="Nebenhöhlenentzündung"
+		   x="Sofort mit Einnahme beginnen, für 10 Tage (bis 30.10.2026)"/>
+	</S>
+	<S c="414" cs="1.2.276.0.76.3.1.1.5.2.42">
+		<R ied="2026-11-02" bmp="true" hi="false" t="Hydrocortison 1 % in Basiscreme DAC 50 g"
+		   x="2x täglich dünn auf die betroffenen Stellen auftragen"/>
+	</S>
+	<S c="422" cs="1.2.276.0.76.3.1.1.5.2.42">
+		<X ied="2025-04-01" bmp="true" hi="false" t="Bitte messen Sie Ihren Blutdruck täglich!"/>
+	</S>
+</MP>
