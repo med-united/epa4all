@@ -160,6 +160,15 @@ jobs:
         name: deb-for-publish
         path: .
 
+    - name: Check out the publish guard script
+      # Only .github/scripts, from the same ref as this workflow, so the guards
+      # always match the workflow that runs them (INFRA-2736).
+      uses: actions/checkout@v4
+      with:
+        path: src
+        sparse-checkout: .github/scripts
+        sparse-checkout-cone-mode: false
+
     - name: Install reprepro and SSH client
       run: sudo apt-get update && sudo apt-get install -y reprepro openssh-client rsync
 
@@ -234,6 +243,21 @@ jobs:
           "${{ vars.PACKAGES_SSH_USER || 'ec2-user' }}@packages.service-health.de:" \
           apt/
 
+    - name: Check the downloaded repo state before reprepro
+      # On 08./09.12.2026 a manual publish replaced conf/ and db/ on the server
+      # with a stale copy that knew only jammy (INFRA-2731). With conf/ intact
+      # but db/ stale, reprepro would rebuild the trixie and noble indices from
+      # a database lacking other packages, and they would vanish for every apt
+      # client without any error. This step stops before that: conf/distributions
+      # must define every published distribution, trixie and noble must sign
+      # with the key imported above, and reprepro's database must list exactly
+      # the packages of each published index.
+      run: |
+        set -euo pipefail
+        FPR="$(gpg --with-colons --list-secret-keys packages@service-health.de | awk -F: '$1=="fpr"{print $10; exit}')"
+        python3 -I src/.github/scripts/check-repo-indices.py precheck apt --dist trixie --dist noble --sign-with "$FPR"
+        cp -a apt/dists dists-before
+
     - name: Include the .deb in both distributions
       run: |
         set -euo pipefail
@@ -244,6 +268,18 @@ jobs:
             includedeb "$codename" "$DEB"
         done
 
+    - name: Check that only epa4all changed
+      # Last gate before the upload: every other distribution must be
+      # byte-identical, and in trixie and noble only epa4all may change, to
+      # exactly the version of the .deb and only upwards. Any other difference
+      # means the downloaded state was not what the server publishes, and
+      # nothing is uploaded.
+      run: |
+        set -euo pipefail
+        DEB="$(ls epa4all_*_all.deb)"
+        python3 -I src/.github/scripts/check-repo-indices.py compare dists-before apt/dists \
+          --dist trixie --dist noble --package epa4all --version "$(dpkg-deb -f "$DEB" Version)"
+
     - name: Upload the updated repo state back to the package server
       # Same scoping as the download step, and still no --delete: only the
       # conf/db/dists/pool/main/e/ paths this job actually touched get
@@ -252,10 +288,11 @@ jobs:
       # Same bare "user@host:" remote path as the download step, same reason
       # (rrsync already chdirs into the restricted directory; repeating the
       # absolute path doubles it).
+      # conf/ is deliberately not uploaded: it is shared by all publishers and
+      # is changed only as a deliberate admin step on the server (INFRA-2736).
       run: |
         set -euo pipefail
         rsync -az -e "ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes" \
-          --include='conf/' --include='conf/**' \
           --include='db/' --include='db/**' \
           --include='dists/' --include='dists/**' \
           --include='pool/' --include='pool/main/' --include='pool/main/e/' --include='pool/main/e/**' \
