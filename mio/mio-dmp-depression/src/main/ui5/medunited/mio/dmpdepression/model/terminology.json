@@ -1,0 +1,264 @@
+{
+	"source": "KBV Schnittstelle eDMP Depression V1.03 (Schnittstelle_Depression_V1.03.zip)",
+	"documentTypes": [
+		{
+			"code": "EDMP_DEPRESSION_EE",
+			"display": "Erstmalige Dokumentation Depression",
+			"kind": "EE"
+		},
+		{
+			"code": "EDMP_DEPRESSION_EV",
+			"display": "Verlaufsdokumentation Depression",
+			"kind": "EV"
+		}
+	],
+	"paragraphs": [
+		{
+			"caption": "Administrative Daten",
+			"parameters": [
+				{
+					"parameter": "Einschreibung wegen",
+					"kind": "text",
+					"values": [
+						"KHK",
+						"Diabetes mellitus Typ 1",
+						"Diabetes mellitus Typ 2",
+						"Asthma bronchiale",
+						"COPD",
+						"Chronische Herzinsuffizienz",
+						"Depression",
+						"chronischer Rückenschmerz",
+						"Osteoporose",
+						"rheumatoide Arthritis",
+						"Adipositas - Erwachsene",
+						"Adipositas - Kinder und Jugendliche"
+					],
+					"multiple": true,
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Anamnese- und Befunddaten",
+			"parameters": [
+				{
+					"parameter": "Körpergröße",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "m",
+							"decimals": 2,
+							"min": 0,
+							"max": 2.5
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Körpergewicht",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "kg",
+							"decimals": 0,
+							"min": 0,
+							"max": 500,
+							"pad": 3
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Blutdruck systolisch",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "mmHg",
+							"decimals": 0,
+							"min": 50,
+							"max": 300
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Blutdruck diastolisch",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "mmHg",
+							"decimals": 0,
+							"min": 30,
+							"max": 180
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Raucher",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Begleiterkrankungen",
+					"kind": "text",
+					"values": [
+						"Keine der genannten Erkrankungen",
+						"Arterielle Hypertonie",
+						"Fettstoffwechselstörung",
+						"Diabetes mellitus",
+						"KHK",
+						"AVK",
+						"Chronische Herzinsuffizienz",
+						"Asthma bronchiale",
+						"COPD"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Aktuelle Symptomatik - PHQ-9 Summenwert",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "{Punktzahl}",
+							"decimals": 0,
+							"min": 0,
+							"max": 27
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Schweregrad zu Beginn der aktuellen depressiven Episode",
+					"kind": "text",
+					"values": [
+						"Aktuell keine depressive Episode",
+						"Leicht",
+						"Mittelgradig",
+						"Schwer"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Dauer der aktuellen depressiven Episode",
+					"kind": "text",
+					"values": [
+						"Mehr als zwei Jahre persistierend",
+						"Weniger als zwei Jahre persistierend"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Suizidalität eingeschätzt",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Nicht-medikamentöse und medikamentöse Behandlung",
+			"parameters": [
+				{
+					"parameter": "Aktuelle Psychotherapie",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"Geplant",
+						"Nicht gewünscht"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Aktuelle medikamentöse Therapie mit Antidepressiva",
+					"kind": "text",
+					"values": [
+						"Aktuell andauernd, seit weniger als 9 Monaten",
+						"Aktuell andauernd, Fortführung über neun Monate hinaus",
+						"Nein",
+						"Vor Ablauf von neun Monaten abgebrochen",
+						"Nach mehr als neun Monaten abgeschlossen",
+						"Kontraindikation",
+						"Nicht gewünscht"
+					],
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Schulung",
+			"parameters": [
+				{
+					"parameter": "Bereits vor Einschreibung in das DMP an einer depressionsspezifischen Schulung teilgenommen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true,
+					"documentKinds": [
+						"EE"
+					]
+				},
+				{
+					"parameter": "Depressionsspezifische Schulung empfohlen (bei aktueller Dokumentation)",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Depressionsspezifische Schulung wahrgenommen",
+					"kind": "text",
+					"values": [
+						"Digitales Selbstmanagement-Programm",
+						"Präsenzgruppenschulung",
+						"Nein",
+						"War aktuell nicht möglich",
+						"Bei letzter Dokumentation keine Schulung empfohlen"
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				}
+			]
+		},
+		{
+			"caption": "Behandlungsplanung",
+			"parameters": [
+				{
+					"parameter": "Vom Patienten gewünschte Informationsangebote der Krankenkasse",
+					"kind": "text",
+					"values": [
+						"Tabakverzicht",
+						"Ernährungsberatung",
+						"Körperliches Training"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Dokumentationsintervall",
+					"kind": "text",
+					"values": [
+						"Quartalsweise",
+						"Jedes zweite Quartal"
+					],
+					"required": true
+				}
+			]
+		}
+	]
+}
