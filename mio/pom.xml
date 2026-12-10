@@ -26,6 +26,7 @@
         <module>mio-dentalrecord</module>
         <module>mio-epka</module>
         <module>mio-diga</module>
+        <module>mio-eau</module>
     </modules>
 
     <properties>

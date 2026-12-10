@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Template of a new eAU (KBV kbv.ita.eau 1.2, KBV_PR_EAU_Bundle|1.2), filled by FhirXml.fill() with the context of
+  the create mode (mio/SPECIFICATION.md 5.6, FHIR names 5.7). Fixed values follow the KBV examples V1.2.
+  Diagnoses (Condition_ICD) are added from icd-entry.xml, further steps (ServiceRequest_steps) from step-entry.xml,
+  each with its own Composition section (section.xml). Empty values are removed on save (FhirXml.prune());
+  beforeSave() of the controller derives the address line parts, the status of the diagnoses and removes an empty
+  Diagnoseklartext and "AU seit" of a Folgebescheinigung.
+  Identifier order is fixed (index 0 = Telematik-ID of the card, 1 = LANR / BSNR), as is the order of the
+  qualifications (0 = Typ, set to 00 in onCreated() unless stored, 1 = Berufsbezeichnung); the controller's
+  additional data paths rely on it.
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="{{uuid:bundle}}"/>
+  <meta>
+    <lastUpdated value="{{now}}"/>
+    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_EAU_Bundle|1.2"/>
+  </meta>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:uuid:{{uuid:bundle}}"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="{{now}}"/>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:composition}}"/>
+    <resource>
+      <Composition>
+        <id value="{{uuid:composition}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_EAU_Composition|1.2"/>
+        </meta>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_FOR_Legal_basis">
+          <valueCoding>
+            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_STATUSKENNZEICHEN"/>
+            <code value="00"/>
+          </valueCoding>
+        </extension>
+        <status value="final"/>
+        <type>
+          <coding>
+            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_EAU_AU_Type"/>
+            <code value="ERST"/>
+          </coding>
+          <coding>
+            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_FORMULAR_ART"/>
+            <code value="e010"/>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </subject>
+        <date value="{{today}}"/>
+        <author>
+          <reference value="urn:uuid:{{uuid:practitioner}}"/>
+          <type value="Practitioner"/>
+        </author>
+        <author>
+          <type value="Device"/>
+          <identifier>
+            <system value="https://fhir.kbv.de/NamingSystem/KBV_NS_FOR_Pruefnummer"/>
+            <value value="epa4all (ohne KBV-Pruefnummer)"/>
+          </identifier>
+        </author>
+        <title value="Arbeitsunfähigkeit"/>
+        <custodian>
+          <reference value="urn:uuid:{{uuid:organization}}"/>
+        </custodian>
+        <section>
+          <code>
+            <coding>
+              <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Section_Type"/>
+              <code value="AU_Condition"/>
+            </coding>
+          </code>
+          <entry>
+            <reference value="urn:uuid:{{uuid:conditionAu}}"/>
+          </entry>
+        </section>
+        <section>
+          <code>
+            <coding>
+              <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Section_Type"/>
+              <code value="Coverage"/>
+            </coding>
+          </code>
+          <entry>
+            <reference value="urn:uuid:{{uuid:coverage}}"/>
+          </entry>
+        </section>
+        <section>
+          <code>
+            <coding>
+              <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Section_Type"/>
+              <code value="ICD_Text"/>
+            </coding>
+          </code>
+          <entry>
+            <reference value="urn:uuid:{{uuid:conditionText}}"/>
+          </entry>
+        </section>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:patient}}"/>
+    <resource>
+      <Patient>
+        <id value="{{uuid:patient}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_FOR_Patient|1.2"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="KVZ10"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/sid/gkv/kvid-10"/>
+          <value value="{{patient.identifier.kvid10}}"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="{{patient.name.family}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="{{patient.name.family}}"/>
+            </extension>
+          </family>
+          <given value="{{patient.name.given}}"/>
+          <prefix value="{{patient.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <birthDate value="{{patient.birthDate}}"/>
+        <address>
+          <type value="both"/>
+          <line value="{{patient.address.line}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+              <valueString value=""/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+              <valueString value=""/>
+            </extension>
+          </line>
+          <city value="{{patient.address.city}}"/>
+          <postalCode value="{{patient.address.postalCode}}"/>
+          <country value="{{#patient.address.country}}{{patient.address.country}}{{/patient.address.country}}{{^patient.address.country}}D{{/patient.address.country}}"/>
+        </address>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:practitioner}}"/>
+    <resource>
+      <Practitioner>
+        <id value="{{uuid:practitioner}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_FOR_Practitioner|1.2"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="PRN"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="{{practitioner.identifier.telematikId}}"/>
+        </identifier>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="LANR"/>
+            </coding>
+          </type>
+          <system value="https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR"/>
+          <value value="{{practitioner.identifier.lanr}}"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="{{practitioner.name.family}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="{{practitioner.name.family}}"/>
+            </extension>
+          </family>
+          <given value="{{practitioner.name.given}}"/>
+          <prefix value="{{practitioner.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <qualification>
+          <code>
+            <coding>
+              <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Qualification_Type"/>
+              <code value=""/>
+            </coding>
+          </code>
+        </qualification>
+        <qualification>
+          <code>
+            <coding>
+              <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Berufsbezeichnung"/>
+              <code value="Berufsbezeichnung"/>
+            </coding>
+            <text value=""/>
+          </code>
+        </qualification>
+      </Practitioner>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:organization}}"/>
+    <resource>
+      <Organization>
+        <id value="{{uuid:organization}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_FOR_Organization|1.2"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="PRN"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="{{organization.identifier.telematikId}}"/>
+        </identifier>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="BSNR"/>
+            </coding>
+          </type>
+          <system value="https://fhir.kbv.de/NamingSystem/KBV_NS_Base_BSNR"/>
+          <value value="{{organization.identifier.bsnr}}"/>
+        </identifier>
+        <name value="{{organization.name}}"/>
+        <telecom>
+          <system value="phone"/>
+          <value value="{{organization.telecom.phone}}"/>
+        </telecom>
+        <address>
+          <type value="both"/>
+          <line value="{{organization.address.line}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+              <valueString value=""/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+              <valueString value=""/>
+            </extension>
+          </line>
+          <city value="{{organization.address.city}}"/>
+          <postalCode value="{{organization.address.postalCode}}"/>
+          <country value="D"/>
+        </address>
+      </Organization>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:conditionAu}}"/>
+    <resource>
+      <Condition>
+        <id value="{{uuid:conditionAu}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_EAU_Condition_AU|1.2"/>
+        </meta>
+        <extension url="http://hl7.org/fhir/StructureDefinition/condition-assertedDate">
+          <valueDateTime value="{{today}}"/>
+        </extension>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_EAU_7_weeks">
+          <valueBoolean value=""/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/condition-dueTo">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Ursache_Type"/>
+              <code value=""/>
+            </coding>
+          </valueCodeableConcept>
+        </extension>
+        <clinicalStatus>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/condition-clinical"/>
+            <code value="active"/>
+          </coding>
+        </clinicalStatus>
+        <verificationStatus>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/condition-ver-status"/>
+            <code value="confirmed"/>
+          </coding>
+        </verificationStatus>
+        <code>
+          <coding>
+            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_FHIR_DOKUMENTTYPE"/>
+            <code value="eAU"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </subject>
+        <onsetPeriod>
+          <start value="{{today}}"/>
+          <end value=""/>
+        </onsetPeriod>
+        <asserter>
+          <reference value="urn:uuid:{{uuid:practitioner}}"/>
+        </asserter>
+      </Condition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:coverage}}"/>
+    <resource>
+      <Coverage>
+        <id value="{{uuid:coverage}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_FOR_Coverage|1.2"/>
+        </meta>
+        <extension url="http://fhir.de/StructureDefinition/gkv/besondere-personengruppe">
+          <valueCoding>
+            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_PERSONENGRUPPE"/>
+            <code value="00"/>
+          </valueCoding>
+        </extension>
+        <extension url="http://fhir.de/StructureDefinition/gkv/dmp-kennzeichen">
+          <valueCoding>
+            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP"/>
+            <code value="00"/>
+          </valueCoding>
+        </extension>
+        <extension url="http://fhir.de/StructureDefinition/gkv/wop">
+          <valueCoding>
+            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP"/>
+            <code value=""/>
+          </valueCoding>
+        </extension>
+        <extension url="http://fhir.de/StructureDefinition/gkv/versichertenart">
+          <valueCoding>
+            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_VERSICHERTENSTATUS"/>
+            <code value=""/>
+          </valueCoding>
+        </extension>
+        <status value="active"/>
+        <type>
+          <coding>
+            <system value="http://fhir.de/CodeSystem/versicherungsart-de-basis"/>
+            <code value="GKV"/>
+          </coding>
+        </type>
+        <beneficiary>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </beneficiary>
+        <payor>
+          <identifier>
+            <system value="http://fhir.de/sid/arge-ik/iknr"/>
+            <value value="{{coverage.payor.identifier.iknr}}"/>
+          </identifier>
+          <display value="{{coverage.payor.display}}"/>
+        </payor>
+      </Coverage>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:conditionText}}"/>
+    <resource>
+      <Condition>
+        <id value="{{uuid:conditionText}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_EAU_Condition_Text|1.2"/>
+        </meta>
+        <verificationStatus>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/condition-ver-status"/>
+            <code value="confirmed"/>
+          </coding>
+        </verificationStatus>
+        <code>
+          <text value=""/>
+        </code>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </subject>
+        <asserter>
+          <reference value="urn:uuid:{{uuid:practitioner}}"/>
+        </asserter>
+      </Condition>
+    </resource>
+  </entry>
+</Bundle>

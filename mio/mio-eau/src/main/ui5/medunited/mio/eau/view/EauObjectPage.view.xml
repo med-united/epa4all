@@ -1,0 +1,511 @@
+<!--
+  Object Page of the eAU Arbeitsunfähigkeitsbescheinigung (mio/mio-eau/SPEC.md, chapters 3 to 5).
+  Model "mio" is the FHIR XML document itself (XMLModel): lists bind to /entry filtered by resource type or profile,
+  fields to FHIR paths, extensions through filters on @url. In the create mode ({view>/editMode}) the same document,
+  filled from templates/eau.xml, is edited. No numeric indices (the XMLModel fails on missing elements): identifiers,
+  qualifications and codings are picked with filters on their type or system.
+  Codes are shown with the display texts of terminology.json (the eAU carries codes without display).
+-->
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	xmlns:uxap="sap.uxap"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:layout="sap.ui.layout"
+	controllerName="medunited.mio.eau.controller.EauObjectPage"
+	height="100%">
+	<uxap:ObjectPageLayout
+		id="eauObjectPage"
+		upperCaseAnchorBar="false"
+		useIconTabBar="false"
+		showFooter="{view>/editMode}"
+		headerContentPinnable="true"
+		toggleHeaderOnTitleClick="true">
+
+		<uxap:headerTitle>
+			<uxap:ObjectPageDynamicHeaderTitle>
+				<uxap:heading>
+					<Title text="{= ${view>/editMode} ? ${mioI18n>createTitle} : ${mioI18n>title} }" wrapping="true" />
+				</uxap:heading>
+				<uxap:expandedContent>
+					<HBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+						<Text text="{mio>resource/Patient/name/given/@value} {mio>resource/Patient/name/family/@value} · {path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtDate'} · {mio>resource/Patient/identifier/value/@value}" />
+					</HBox>
+				</uxap:expandedContent>
+				<uxap:snappedContent>
+					<HBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+						<Text text="{mio>resource/Patient/name/given/@value} {mio>resource/Patient/name/family/@value}" />
+					</HBox>
+				</uxap:snappedContent>
+				<uxap:navigationActions>
+					<HBox visible="{= !${view>/editMode} &amp;&amp; !${view>/error} }" alignItems="Center">
+						<HBox items="{path: 'mio>/entry/0/resource/Composition/type/coding', filters: [{path: 'system/@value', operator: 'EQ', value1: 'https://fhir.kbv.de/CodeSystem/KBV_CS_EAU_AU_Type'}], templateShareable: false}">
+							<ObjectStatus text="{parts: ['mio>code/@value', 'terminology>/auTypes'], formatter: '.fmtDisplay'}"
+								state="{= (${mio>code/@value} || '').indexOf('END') > -1 ? 'Success' : 'Information' }" inverted="true" class="sapUiTinyMarginEnd" />
+						</HBox>
+						<ObjectStatus text="{path: 'mio>/meta/profile/@value', formatter: '.fmtVersion'}" />
+					</HBox>
+				</uxap:navigationActions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+
+		<uxap:headerContent>
+			<MessageStrip text="{mioCommonI18n>errorTitle}: {view>/error}" type="Error" showIcon="true" visible="{= !!${view>/error} }" class="sapUiSmallMarginBottom" />
+			<MessageStrip text="{mioI18n>createHint}" type="Information" showIcon="true" visible="{view>/editMode}" />
+			<FlexBox wrap="Wrap" alignItems="Start" visible="{= !${view>/error} &amp;&amp; !${view>/editMode} }">
+				<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/id/@value', operator: 'NE', value1: ''}], templateShareable: false}" class="sapUiMediumMarginEnd">
+					<VBox>
+						<ObjectAttribute title="{mioI18n>patientKvnr}" text="{mio>resource/Patient/identifier/value/@value}" />
+						<ObjectAttribute title="{mioI18n>patientAge}" text="{path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtAge'}" />
+					</VBox>
+				</VBox>
+				<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Condition/meta/profile/@value', operator: 'StartsWith', value1: 'https://fhir.kbv.de/StructureDefinition/KBV_PR_EAU_Condition_AU'}], templateShareable: false}" class="sapUiMediumMarginEnd">
+					<VBox>
+						<ObjectAttribute title="{mioI18n>auSince}" text="{= ${path: 'mio>resource/Condition/onsetPeriod/start/@value', formatter: '.fmtDate'} || '–' }" />
+						<ObjectStatus title="{mioI18n>auUntil}" text="{path: 'mio>resource/Condition/onsetPeriod/end/@value', formatter: '.fmtDate'}" state="Warning" />
+						<ObjectAttribute title="{mioI18n>auDuration}" visible="{= !!${mio>resource/Condition/onsetPeriod/start/@value} }" text="{parts: ['mio>resource/Condition/onsetPeriod/start/@value', 'mio>resource/Condition/onsetPeriod/end/@value'], formatter: '.fmtDays'}" />
+					</VBox>
+				</VBox>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyDiagnoses}" />
+					<ObjectNumber number="{path: 'mio>/type/@value', formatter: '.fmtDiagnosisCount'}" emphasized="true" />
+				</layout:VerticalLayout>
+				<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Coverage/id/@value', operator: 'NE', value1: ''}], templateShareable: false}" class="sapUiMediumMarginEnd">
+					<VBox>
+						<ObjectAttribute title="{mioI18n>payor}" text="{mio>resource/Coverage/payor/display/@value}" />
+						<ObjectAttribute title="{mioI18n>payorType}" text="{parts: ['mio>resource/Coverage/type/coding/code/@value', 'terminology>/payorTypes'], formatter: '.fmtDisplay'}" />
+					</VBox>
+				</VBox>
+				<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Composition/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+					<VBox>
+						<ObjectAttribute title="{mioI18n>documentDate}" text="{path: 'mio>resource/Composition/date/@value', formatter: '.fmtDate'}" />
+						<ObjectAttribute title="{mioI18n>documentAuthor}" text="{path: 'mio>resource/Composition/author/reference/@value', formatter: '.fmtReference'}" />
+						<ObjectAttribute title="{mioI18n>documentCustodian}" text="{path: 'mio>resource/Composition/custodian/reference/@value', formatter: '.fmtReference'}" />
+					</VBox>
+				</VBox>
+			</FlexBox>
+		</uxap:headerContent>
+
+		<uxap:sections>
+			<!-- 1 Arbeitsunfähigkeit (Composition type, Condition_AU) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionAu}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionAu}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Condition/meta/profile/@value', operator: 'StartsWith', value1: 'https://fhir.kbv.de/StructureDefinition/KBV_PR_EAU_Condition_AU'}], templateShareable: false}">
+								<form:SimpleForm editable="{view>/editMode}" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="4" emptySpanL="2" emptySpanXL="3">
+									<Label text="{mioI18n>auType}" required="{view>/editMode}" />
+									<VBox items="{path: 'mio>/entry/0/resource/Composition/type/coding', filters: [{path: 'system/@value', operator: 'EQ', value1: 'https://fhir.kbv.de/CodeSystem/KBV_CS_EAU_AU_Type'}], templateShareable: false}">
+										<VBox>
+											<Text text="{parts: ['mio>code/@value', 'terminology>/auTypes'], formatter: '.fmtDisplay'}" visible="{= !${view>/editMode} }" />
+											<Select visible="{view>/editMode}" selectedKey="{mio>code/@value}" forceSelection="false" fieldGroupIds="mioRequired" width="100%" change=".onAuTypeChange"
+												items="{path: 'terminology>/auTypes', templateShareable: false}">
+												<core:Item key="{terminology>code}" text="{terminology>display}" />
+											</Select>
+										</VBox>
+									</VBox>
+
+									<Label text="{mioI18n>auAsserted}" required="{view>/editMode}" />
+									<VBox items="{path: 'mio>resource/Condition/extension', filters: [{path: '@url', operator: 'EQ', value1: 'http://hl7.org/fhir/StructureDefinition/condition-assertedDate'}], templateShareable: false}">
+										<VBox>
+											<VBox>
+												<Text text="{path: 'mio>valueDateTime/@value', formatter: '.fmtDate'}" visible="{= !${view>/editMode} }" />
+												<DatePicker value="{mio>valueDateTime/@value}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+											</VBox>
+										</VBox>
+									</VBox>
+
+									<Label text="{mioI18n>auSince}" required="{view>/editMode}"
+										visible="{= !${view>/editMode} || ${path: 'mio>/type/@value', formatter: '.fmtIsFirst'} }" />
+									<VBox visible="{= !${view>/editMode} || ${path: 'mio>/type/@value', formatter: '.fmtIsFirst'} }">
+										<Text text="{= ${path: 'mio>resource/Condition/onsetPeriod/start/@value', formatter: '.fmtDate'} || '–' }" visible="{= !${view>/editMode} }" />
+										<DatePicker value="{mio>resource/Condition/onsetPeriod/start/@value}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" fieldGroupIds="mioRequired"
+											visible="{= ${view>/editMode} &amp;&amp; ${path: 'mio>/type/@value', formatter: '.fmtIsFirst'} }" />
+									</VBox>
+
+									<Label text="{mioI18n>auUntil}" required="{view>/editMode}" />
+									<VBox>
+										<Text text="{path: 'mio>resource/Condition/onsetPeriod/end/@value', formatter: '.fmtDate'}" visible="{= !${view>/editMode} }" />
+										<DatePicker value="{mio>resource/Condition/onsetPeriod/end/@value}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									</VBox>
+
+									<Label text="{mioI18n>auCause}" />
+									<VBox items="{path: 'mio>resource/Condition/extension', filters: [{path: '@url', operator: 'EQ', value1: 'http://hl7.org/fhir/StructureDefinition/condition-dueTo'}], templateShareable: false}">
+										<VBox>
+											<Text text="{parts: ['mio>valueCodeableConcept/coding/code/@value', 'terminology>/causes'], formatter: '.fmtDisplay'}" visible="{= !${view>/editMode} }" />
+											<Select visible="{view>/editMode}" selectedKey="{mio>valueCodeableConcept/coding/code/@value}" forceSelection="false" width="100%"
+												items="{path: 'terminology>/causes', templateShareable: false}">
+												<core:Item key="{terminology>code}" text="{terminology>display}" />
+											</Select>
+										</VBox>
+									</VBox>
+
+									<Label text="{mioI18n>auSevenWeeks}" />
+									<VBox items="{path: 'mio>resource/Condition/extension', filters: [{path: '@url', operator: 'EQ', value1: 'https://fhir.kbv.de/StructureDefinition/KBV_EX_EAU_7_weeks'}], templateShareable: false}">
+										<VBox>
+											<Text text="{path: 'mio>valueBoolean/@value', formatter: '.fmtFlag'}" visible="{= !${view>/editMode} }" />
+											<CheckBox visible="{view>/editMode}" selected="{path: 'mio>valueBoolean/@value', formatter: '.fmtFlagSelected', mode: 'OneWay'}" select=".onFlagSelect" />
+										</VBox>
+									</VBox>
+
+									<Label text="{mioI18n>auPkv}" visible="{= !${view>/editMode} }" />
+									<VBox visible="{= !${view>/editMode} }">
+										<VBox items="{path: 'mio>resource/Condition/extension', filters: [{path: '@url', operator: 'EQ', value1: 'https://fhir.kbv.de/StructureDefinition/KBV_EX_EAU_unemployability'}], templateShareable: false}">
+											<Text text="{mioI18n>auUnemployable}: {path: 'mio>valueBoolean/@value', formatter: '.fmtFlag'}" />
+										</VBox>
+										<VBox items="{path: 'mio>resource/Condition/extension', filters: [{path: '@url', operator: 'EQ', value1: 'https://fhir.kbv.de/StructureDefinition/KBV_EX_EAU_partially_employable'}], templateShareable: false}">
+											<Text text="{mioI18n>auPartiallyEmployable}: {path: 'mio>valueDateTime/@value', formatter: '.fmtDate'}" />
+										</VBox>
+									</VBox>
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 2 Diagnosen (Condition_ICD, Condition_Text) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionDiagnoses}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionDiagnoses}">
+						<uxap:actions>
+							<Button text="{mioI18n>btnAddDiagnosis}" icon="sap-icon://add" press=".onAddDiagnosis" visible="{view>/editMode}" />
+						</uxap:actions>
+						<uxap:blocks>
+							<VBox>
+								<Table visible="{view>/editMode}" popinLayout="GridSmall" noDataText="{mioI18n>noDiagnoses}"
+									items="{path: 'mio>/entry', filters: [{path: 'resource/Condition/meta/profile/@value', operator: 'StartsWith', value1: 'https://fhir.kbv.de/StructureDefinition/KBV_PR_EAU_Condition_ICD'}], templateShareable: false}">
+									<columns>
+										<Column width="10rem"><Label text="{mioI18n>colIcd}" required="true" /></Column>
+										<Column><Label text="{mioI18n>colCertainty}" required="true" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Label text="{mioI18n>colLaterality}" /></Column>
+										<Column width="3rem" hAlign="End" />
+									</columns>
+									<items>
+										<ColumnListItem vAlign="Top">
+											<cells>
+												<Input value="{mio>resource/Condition/code/coding/code/@value}" placeholder="{mioI18n>placeholderIcd}" fieldGroupIds="mioRequired" />
+												<VBox items="{path: 'mio>resource/Condition/code/coding/extension', filters: [{path: '@url', operator: 'EQ', value1: 'http://fhir.de/StructureDefinition/icd-10-gm-diagnosesicherheit'}], templateShareable: false}">
+													<Select selectedKey="{mio>valueCoding/code/@value}" forceSelection="false" fieldGroupIds="mioRequired" width="100%"
+														items="{path: 'terminology>/diagnosisCertainty', templateShareable: false}">
+														<core:Item key="{terminology>code}" text="{terminology>code} – {terminology>display}" />
+													</Select>
+												</VBox>
+												<VBox items="{path: 'mio>resource/Condition/code/coding/extension', filters: [{path: '@url', operator: 'EQ', value1: 'http://fhir.de/StructureDefinition/seitenlokalisation'}], templateShareable: false}">
+													<Select selectedKey="{mio>valueCoding/code/@value}" forceSelection="false" width="100%"
+														items="{path: 'terminology>/laterality', templateShareable: false}">
+														<core:Item key="{terminology>code}" text="{terminology>code} – {terminology>display}" />
+													</Select>
+												</VBox>
+												<Button icon="sap-icon://delete" type="Transparent" tooltip="{mioI18n>btnDeleteDiagnosis}" press=".onDeleteDiagnosis" />
+											</cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+								<Table visible="{= !${view>/editMode} }" popinLayout="GridSmall" noDataText="{mioI18n>noDiagnoses}"
+									items="{path: 'mio>/entry', filters: [{path: 'resource/Condition/meta/profile/@value', operator: 'StartsWith', value1: 'https://fhir.kbv.de/StructureDefinition/KBV_PR_EAU_Condition_ICD'}], templateShareable: false}">
+									<columns>
+										<Column width="9rem"><Text text="{mioI18n>colIcd}" /></Column>
+										<Column><Text text="{mioI18n>colCertainty}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colLaterality}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colIcdVersion}" /></Column>
+									</columns>
+									<items>
+										<ColumnListItem vAlign="Top">
+											<cells>
+												<ObjectIdentifier title="{mio>resource/Condition/code/coding/code/@value}" text="{= ${mio>resource/Condition/code/coding/display/@value} || ${mio>resource/Condition/code/text/@value} }" />
+												<VBox items="{path: 'mio>resource/Condition/code/coding/extension', filters: [{path: '@url', operator: 'EQ', value1: 'http://fhir.de/StructureDefinition/icd-10-gm-diagnosesicherheit'}], templateShareable: false}">
+													<Text text="{parts: ['mio>valueCoding/code/@value', 'terminology>/diagnosisCertainty'], formatter: '.fmtDisplay'}" />
+												</VBox>
+												<VBox items="{path: 'mio>resource/Condition/code/coding/extension', filters: [{path: '@url', operator: 'EQ', value1: 'http://fhir.de/StructureDefinition/seitenlokalisation'}], templateShareable: false}">
+													<Text text="{parts: ['mio>valueCoding/code/@value', 'terminology>/laterality'], formatter: '.fmtDisplay'}" />
+												</VBox>
+												<Text text="{mio>resource/Condition/code/coding/version/@value}" />
+											</cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+								<!-- Diagnoseklartext (Condition_Text) -->
+								<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Condition/meta/profile/@value', operator: 'StartsWith', value1: 'https://fhir.kbv.de/StructureDefinition/KBV_PR_EAU_Condition_Text'}], templateShareable: false}"
+									visible="{= ${view>/editMode} || ${path: 'mio>/type/@value', formatter: '.fmtHasDiagnosisText'} }" class="sapUiSmallMarginTop">
+									<VBox>
+										<Label text="{mioI18n>diagnosisText}" />
+										<Text text="{mio>resource/Condition/code/text/@value}" visible="{= !${view>/editMode} }" />
+										<TextArea value="{mio>resource/Condition/code/text/@value}" visible="{view>/editMode}" width="100%" rows="2" />
+									</VBox>
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 3 Weitere Schritte (ServiceRequest_steps) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionSteps}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasSteps'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionSteps}">
+						<uxap:blocks>
+							<VBox>
+								<MultiComboBox visible="{view>/editMode}" width="100%" selectionFinish=".onFurtherStepsChange"
+									selectedKeys="{path: 'mio>/type/@value', formatter: '.fmtStepKeys', mode: 'OneWay'}"
+									items="{path: 'terminology>/furtherSteps', templateShareable: false}">
+									<core:Item key="{terminology>code}" text="{terminology>display}" />
+								</MultiComboBox>
+								<Table visible="{= !${view>/editMode} }" popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+									items="{path: 'mio>/entry', filters: [{path: 'resource/ServiceRequest/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+									<columns>
+										<Column><Text text="{mioI18n>colStep}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colStepDates}" /></Column>
+									</columns>
+									<items>
+										<ColumnListItem vAlign="Top">
+											<cells>
+												<ObjectIdentifier title="{parts: ['mio>resource/ServiceRequest/code/coding/code/@value', 'terminology>/furtherSteps'], formatter: '.fmtDisplay'}" text="{mio>resource/ServiceRequest/code/text/@value}" />
+												<VBox items="{path: 'mio>resource/ServiceRequest/extension', templateShareable: false}">
+													<Text text="{path: 'mio>@url', formatter: '.fmtStepDateLabel'}: {path: 'mio>valueDateTime/@value', formatter: '.fmtDate'}" />
+												</VBox>
+											</cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 4 Patient -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionPatient}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionPatient}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<form:SimpleForm editable="{view>/editMode}" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="4" emptySpanL="2" emptySpanXL="3">
+									<Label text="{mioI18n>name}" visible="{= !${view>/editMode} }" />
+									<Text text="{mio>resource/Patient/name/prefix/@value} {mio>resource/Patient/name/given/@value} {mio>resource/Patient/name/family/@value}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>namePrefix}" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/name/prefix/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>nameGiven}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/name/given/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>nameFamily}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/name/family/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>patientBirthDate}" required="{view>/editMode}" />
+									<VBox>
+										<Text text="{path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtDate'}" visible="{= !${view>/editMode} }" />
+										<DatePicker value="{mio>resource/Patient/birthDate/@value}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									</VBox>
+									<Label text="{mioI18n>patientKvnr}" required="{view>/editMode}" />
+									<VBox>
+										<Text text="{mio>resource/Patient/identifier/value/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Patient/identifier/value/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									</VBox>
+									<Label text="{mioI18n>addressLine}" required="{view>/editMode}" />
+									<VBox>
+										<Text text="{mio>resource/Patient/address/line/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Patient/address/line/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									</VBox>
+									<Label text="{mioI18n>addressPostalCode}" required="{view>/editMode}" />
+									<VBox>
+										<Text text="{mio>resource/Patient/address/postalCode/@value} {mio>resource/Patient/address/city/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Patient/address/postalCode/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									</VBox>
+									<Label text="{mioI18n>addressCity}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/address/city/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 5 Krankenversicherung (Coverage) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionCoverage}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionCoverage}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Coverage/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<form:SimpleForm editable="{view>/editMode}" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="4" emptySpanL="2" emptySpanXL="3">
+									<Label text="{mioI18n>payorType}" required="{view>/editMode}" />
+									<VBox>
+										<Text text="{parts: ['mio>resource/Coverage/type/coding/code/@value', 'terminology>/payorTypes'], formatter: '.fmtDisplay'}" visible="{= !${view>/editMode} }" />
+										<Select visible="{view>/editMode}" forceSelection="false" fieldGroupIds="mioRequired" width="100%" change=".onPayorTypeChange"
+											selectedKey="{parts: ['mio>resource/Coverage/type/coding/system/@value', 'mio>resource/Coverage/type/coding/code/@value'], formatter: '.fmtCodingKey', mode: 'OneWay'}"
+											items="{path: 'terminology>/payorTypes', templateShareable: false}">
+											<core:Item key="{terminology>system}|{terminology>code}" text="{terminology>display}" />
+										</Select>
+									</VBox>
+									<Label text="{mioI18n>payor}" required="{view>/editMode}" />
+									<VBox>
+										<Text text="{mio>resource/Coverage/payor/display/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Coverage/payor/display/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									</VBox>
+									<Label text="{mioI18n>payorIk}" required="{view>/editMode}" />
+									<VBox>
+										<Text text="{mio>resource/Coverage/payor/identifier/value/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Coverage/payor/identifier/value/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" maxLength="9" />
+									</VBox>
+									<Label text="{mioI18n>insuredType}" required="{view>/editMode}" />
+									<VBox items="{path: 'mio>resource/Coverage/extension', filters: [{path: '@url', operator: 'EQ', value1: 'http://fhir.de/StructureDefinition/gkv/versichertenart'}], templateShareable: false}">
+										<VBox>
+											<VBox>
+												<Text text="{parts: ['mio>valueCoding/code/@value', 'terminology>/insuredTypes'], formatter: '.fmtDisplay'}" visible="{= !${view>/editMode} }" />
+												<Select visible="{view>/editMode}" selectedKey="{mio>valueCoding/code/@value}" forceSelection="false" fieldGroupIds="mioRequired" width="100%"
+													items="{path: 'terminology>/insuredTypes', templateShareable: false}">
+													<core:Item key="{terminology>code}" text="{terminology>code} – {terminology>display}" />
+												</Select>
+											</VBox>
+										</VBox>
+									</VBox>
+									<Label text="{mioI18n>specialPersonGroup}" required="{view>/editMode}" />
+									<VBox items="{path: 'mio>resource/Coverage/extension', filters: [{path: '@url', operator: 'EQ', value1: 'http://fhir.de/StructureDefinition/gkv/besondere-personengruppe'}], templateShareable: false}">
+										<VBox>
+											<VBox>
+												<Text text="{parts: ['mio>valueCoding/code/@value', 'terminology>/specialPersonGroups'], formatter: '.fmtDisplay'}" visible="{= !${view>/editMode} }" />
+												<Select visible="{view>/editMode}" selectedKey="{mio>valueCoding/code/@value}" forceSelection="false" fieldGroupIds="mioRequired" width="100%"
+													items="{path: 'terminology>/specialPersonGroups', templateShareable: false}">
+													<core:Item key="{terminology>code}" text="{terminology>code} – {terminology>display}" />
+												</Select>
+											</VBox>
+										</VBox>
+									</VBox>
+									<Label text="{mioI18n>dmp}" required="{view>/editMode}" />
+									<VBox items="{path: 'mio>resource/Coverage/extension', filters: [{path: '@url', operator: 'EQ', value1: 'http://fhir.de/StructureDefinition/gkv/dmp-kennzeichen'}], templateShareable: false}">
+										<VBox>
+											<VBox>
+												<Text text="{parts: ['mio>valueCoding/code/@value', 'terminology>/dmp'], formatter: '.fmtDisplay'}" visible="{= !${view>/editMode} }" />
+												<Select visible="{view>/editMode}" selectedKey="{mio>valueCoding/code/@value}" forceSelection="false" fieldGroupIds="mioRequired" width="100%"
+													items="{path: 'terminology>/dmp', templateShareable: false}">
+													<core:Item key="{terminology>code}" text="{terminology>code} – {terminology>display}" />
+												</Select>
+											</VBox>
+										</VBox>
+									</VBox>
+									<Label text="{mioI18n>wop}" />
+									<VBox items="{path: 'mio>resource/Coverage/extension', filters: [{path: '@url', operator: 'EQ', value1: 'http://fhir.de/StructureDefinition/gkv/wop'}], templateShareable: false}">
+										<VBox>
+											<VBox>
+												<Text text="{parts: ['mio>valueCoding/code/@value', 'terminology>/wop'], formatter: '.fmtDisplay'}" visible="{= !${view>/editMode} }" />
+												<Select visible="{view>/editMode}" selectedKey="{mio>valueCoding/code/@value}" forceSelection="false" width="100%"
+													items="{path: 'terminology>/wop', templateShareable: false}">
+													<core:Item key="{terminology>code}" text="{terminology>code} – {terminology>display}" />
+												</Select>
+											</VBox>
+										</VBox>
+									</VBox>
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 6 Ausstellende Person und Einrichtung (Practitioner, Organization, PractitionerRole ASV) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionPersons}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>titlePerson}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Practitioner/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<form:SimpleForm editable="{view>/editMode}" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="4" emptySpanL="2" emptySpanXL="3">
+									<Label text="{mioI18n>role}" visible="{= !${view>/editMode} }" />
+									<Text text="{parts: ['mio>fullUrl/@value', 'mio>resource/Practitioner/id/@value'], formatter: '.fmtPractitionerRole'}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>name}" visible="{= !${view>/editMode} }" />
+									<Text text="{mio>resource/Practitioner/name/prefix/@value} {mio>resource/Practitioner/name/given/@value} {mio>resource/Practitioner/name/family/@value}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>identifiers}" visible="{= !${view>/editMode} }" />
+									<VBox visible="{= !${view>/editMode} }" items="{path: 'mio>resource/Practitioner/identifier', templateShareable: false}">
+										<Text text="{parts: ['mio>type/coding/code/@value', 'mio>system/@value'], formatter: '.fmtIdentifierLabel'}: {mio>value/@value}" />
+									</VBox>
+									<Label text="{mioI18n>qualification}" visible="{= !${view>/editMode} }" />
+									<VBox visible="{= !${view>/editMode} }" items="{path: 'mio>resource/Practitioner/qualification', templateShareable: false}">
+										<Text text="{parts: ['mio>code/coding/system/@value', 'mio>code/coding/code/@value', 'mio>code/text/@value', 'terminology>/qualificationTypes'], formatter: '.fmtQualification'}" />
+									</VBox>
+
+									<Label text="{mioI18n>namePrefix}" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Practitioner/name/prefix/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>nameGiven}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Practitioner/name/given/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>nameFamily}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Practitioner/name/family/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="Telematik-ID" required="true" visible="{view>/editMode}" />
+									<VBox visible="{view>/editMode}" items="{path: 'mio>resource/Practitioner/identifier', filters: [{path: 'system/@value', operator: 'EQ', value1: 'https://gematik.de/fhir/sid/telematik-id'}], templateShareable: false}">
+										<Input value="{mio>value/@value}" fieldGroupIds="mioRequired" />
+									</VBox>
+									<Label text="LANR" required="true" visible="{view>/editMode}" />
+									<VBox visible="{view>/editMode}" items="{path: 'mio>resource/Practitioner/identifier', filters: [{path: 'type/coding/code/@value', operator: 'EQ', value1: 'LANR'}], templateShareable: false}">
+										<Input value="{mio>value/@value}" fieldGroupIds="mioRequired" maxLength="9" />
+									</VBox>
+									<Label text="{mioI18n>qualificationType}" required="true" visible="{view>/editMode}" />
+									<VBox visible="{view>/editMode}" items="{path: 'mio>resource/Practitioner/qualification', filters: [{path: 'code/coding/system/@value', operator: 'EQ', value1: 'https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Qualification_Type'}], templateShareable: false}">
+										<Select selectedKey="{mio>code/coding/code/@value}" forceSelection="false" fieldGroupIds="mioRequired" width="100%"
+											items="{path: 'terminology>/qualificationTypes', templateShareable: false}">
+											<core:Item key="{terminology>code}" text="{terminology>display}" />
+										</Select>
+									</VBox>
+									<Label text="{mioI18n>professionTitle}" required="true" visible="{view>/editMode}" />
+									<VBox visible="{view>/editMode}" items="{path: 'mio>resource/Practitioner/qualification', filters: [{path: 'code/coding/system/@value', operator: 'EQ', value1: 'https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Berufsbezeichnung'}], templateShareable: false}">
+										<Input value="{mio>code/text/@value}" fieldGroupIds="mioRequired" placeholder="{mioI18n>placeholderProfession}" />
+									</VBox>
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleOrganization}">
+						<uxap:blocks>
+							<VBox>
+								<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Organization/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+									<form:SimpleForm editable="{view>/editMode}" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="4" emptySpanL="2" emptySpanXL="3">
+										<Label text="{mioI18n>organizationName}" required="{view>/editMode}" />
+										<VBox>
+											<Text text="{mio>resource/Organization/name/@value}" visible="{= !${view>/editMode} }" />
+											<Input value="{mio>resource/Organization/name/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+										</VBox>
+										<Label text="{mioI18n>identifiers}" visible="{= !${view>/editMode} }" />
+										<VBox visible="{= !${view>/editMode} }" items="{path: 'mio>resource/Organization/identifier', templateShareable: false}">
+											<Text text="{parts: ['mio>type/coding/code/@value', 'mio>system/@value'], formatter: '.fmtIdentifierLabel'}: {mio>value/@value}" />
+										</VBox>
+										<Label text="Telematik-ID" required="true" visible="{view>/editMode}" />
+										<VBox visible="{view>/editMode}" items="{path: 'mio>resource/Organization/identifier', filters: [{path: 'system/@value', operator: 'EQ', value1: 'https://gematik.de/fhir/sid/telematik-id'}], templateShareable: false}">
+											<Input value="{mio>value/@value}" fieldGroupIds="mioRequired" />
+										</VBox>
+										<Label text="BSNR" required="true" visible="{view>/editMode}" />
+										<VBox visible="{view>/editMode}" items="{path: 'mio>resource/Organization/identifier', filters: [{path: 'type/coding/code/@value', operator: 'EQ', value1: 'BSNR'}], templateShareable: false}">
+											<Input value="{mio>value/@value}" fieldGroupIds="mioRequired" maxLength="9" />
+										</VBox>
+										<Label text="{mioI18n>phone}" required="{view>/editMode}" />
+										<VBox visible="{= !${view>/editMode} }" items="{path: 'mio>resource/Organization/telecom', templateShareable: false}">
+											<Text text="{mio>value/@value}" />
+										</VBox>
+										<Input value="{mio>resource/Organization/telecom/value/@value}" visible="{view>/editMode}" type="Tel" fieldGroupIds="mioRequired" />
+										<Label text="{mioI18n>addressLine}" required="{view>/editMode}" />
+										<VBox>
+											<Text text="{mio>resource/Organization/address/line/@value}" visible="{= !${view>/editMode} }" />
+											<Input value="{mio>resource/Organization/address/line/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+										</VBox>
+										<Label text="{mioI18n>addressPostalCode}" required="{view>/editMode}" />
+										<VBox>
+											<Text text="{mio>resource/Organization/address/postalCode/@value} {mio>resource/Organization/address/city/@value}" visible="{= !${view>/editMode} }" />
+											<Input value="{mio>resource/Organization/address/postalCode/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+										</VBox>
+										<Label text="{mioI18n>addressCity}" required="true" visible="{view>/editMode}" />
+										<Input value="{mio>resource/Organization/address/city/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									</form:SimpleForm>
+								</VBox>
+								<!-- ASV-Ausübung: team number of the issuing person (PractitionerRole) -->
+								<VBox visible="{= !${view>/editMode} }" items="{path: 'mio>/entry', filters: [{path: 'resource/PractitionerRole/id/@value', operator: 'NE', value1: ''}], templateShareable: false}" class="sapUiSmallMarginBegin">
+									<ObjectAttribute title="{mioI18n>asvTeamNumber}" text="{mio>resource/PractitionerRole/organization/identifier/value/@value}" />
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 7 Quelldokument (shared) -->
+			<core:Fragment fragmentName="medunited.mio.common.view.SourceSection" type="XML" />
+		</uxap:sections>
+
+		<uxap:footer>
+			<core:Fragment fragmentName="medunited.mio.common.view.CreateFooter" type="XML" />
+		</uxap:footer>
+	</uxap:ObjectPageLayout>
+</mvc:View>

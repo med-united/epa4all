@@ -19,6 +19,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static jakarta.ws.rs.core.Response.Status.INTERNAL_SERVER_ERROR;
 
@@ -67,9 +68,7 @@ public class StructureDefinitionService {
 
     public StructureDefinition getStructureDefinition(String taskId, String igFileName, ExtrinsicContext extrinsicContext) {
         Set<Map.Entry<String, StructureDefinition>> entries = structureDefinitions.entrySet();
-        Optional<Map.Entry<String, StructureDefinition>> targetEntryOpt = entries.stream()
-            .filter(e -> igFileName != null && e.getKey().contains(igFileName))
-            .findFirst()
+        Optional<Map.Entry<String, StructureDefinition>> targetEntryOpt = findByIgName(igFileName)
             .or(() -> entries.stream()
                 .filter(e -> extrinsicContext.match(e.getValue()))
                 .findFirst().or(() -> Optional.of(defaultStructureDefinitionEntry)));
@@ -79,5 +78,24 @@ public class StructureDefinitionService {
 
         log.info("[%s] IG Schema '%s' was selected".formatted(taskId, targetEntry.getKey()));
         return targetEntry.getValue();
+    }
+
+    /**
+     * Selects the schema for the value of the {@code ig} parameter. The exact file {@code ig-<name>.json}
+     * (or the given file name) wins; otherwise the first file, in file name order, whose name contains the
+     * value. So {@code eau_V_1_1} selects {@code ig-eau_V_1_1.json} and never {@code ig-eau_V_1_1-1.json},
+     * independent of the map's iteration order. A blank value selects nothing.
+     */
+    Optional<Map.Entry<String, StructureDefinition>> findByIgName(String igFileName) {
+        if (igFileName == null || igFileName.isBlank()) {
+            return Optional.empty();
+        }
+        return Stream.of("ig-" + igFileName + ".json", igFileName, igFileName + ".json")
+            .filter(structureDefinitions::containsKey)
+            .findFirst()
+            .map(name -> Map.entry(name, structureDefinitions.get(name)))
+            .or(() -> structureDefinitions.entrySet().stream()
+                .filter(e -> e.getKey().contains(igFileName))
+                .min(Map.Entry.comparingByKey()));
     }
 }

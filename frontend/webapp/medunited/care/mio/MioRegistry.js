@@ -14,7 +14,8 @@ sap.ui.define([
 		"medunited/mio/mothersrecord/MioDescriptor",
 		"medunited/mio/dentalrecord/MioDescriptor",
 		"medunited/mio/epka/MioDescriptor",
-		"medunited/mio/diga/MioDescriptor"
+		"medunited/mio/diga/MioDescriptor",
+		"medunited/mio/eau/MioDescriptor"
 	];
 
 	/** Text of an XML document in the encoding its declaration names (NFD, DPE, eMP and CDA are often ISO-8859-15). */
