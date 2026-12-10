@@ -39,6 +39,7 @@
         <module>mio-dmp-cr</module>
         <module>mio-dmp-depression</module>
         <module>mio-dmp-dm1</module>
+        <module>mio-dmp-hi</module>
     </modules>
 
     <properties>

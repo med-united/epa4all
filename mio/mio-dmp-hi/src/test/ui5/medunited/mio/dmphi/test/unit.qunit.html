@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<title>medunited.mio.dmphi – QUnit</title>
+	<link rel="stylesheet" href="../../../../resources/sap/ui/thirdparty/qunit-2.css">
+	<script src="../../../../resources/sap/ui/thirdparty/qunit-2.js"></script>
+	<script src="../../common/test/QUnitReporter.js"></script>
+	<script id="sap-ui-bootstrap" src="../../../../resources/sap-ui-core.js"
+		data-sap-ui-resource-roots='{"medunited": "../../../"}'
+		data-sap-ui-libs="sap.m, sap.uxap, sap.ui.layout"
+		data-sap-ui-language="de"
+		data-sap-ui-async="true"
+		data-sap-ui-compat-version="edge"></script>
+	<script>
+		sap.ui.require(["sap/ui/core/Core"], function (Core) {
+			Core.ready(function () {
+				window.mioQUnitStart([
+					"medunited/mio/dmphi/test/MioDescriptor.qunit",
+					"medunited/mio/dmphi/test/DmpHiObjectPage.qunit"
+				]);
+			});
+		});
+	</script>
+</head>
+<body>
+	<div id="qunit"></div>
+	<div id="qunit-fixture"></div>
+	<!-- the Object Page is rendered here (visible size: the required check only looks at rendered fields) -->
+	<div id="content" style="height: 900px; width: 1400px"></div>
+</body>
+</html>
