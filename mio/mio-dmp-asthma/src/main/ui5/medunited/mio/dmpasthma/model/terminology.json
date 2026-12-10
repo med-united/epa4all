@@ -1,0 +1,368 @@
+{
+	"source": "KBV Schnittstelle eDMP Asthma bronchiale V4.47 (Schnittstelle_Asthma_V4.47.zip)",
+	"documentTypes": [
+		{
+			"code": "EDMP_ASTHMA_EE",
+			"display": "Erstmalige Dokumentation Asthma bronchiale",
+			"kind": "EE"
+		},
+		{
+			"code": "EDMP_ASTHMA_EV",
+			"display": "Verlaufsdokumentation Asthma bronchiale",
+			"kind": "EV"
+		}
+	],
+	"paragraphs": [
+		{
+			"caption": "Administrative Daten",
+			"parameters": [
+				{
+					"parameter": "Einschreibung wegen",
+					"kind": "text",
+					"values": [
+						"KHK",
+						"Diabetes mellitus Typ 1",
+						"Diabetes mellitus Typ 2",
+						"Asthma bronchiale",
+						"COPD",
+						"Chronische Herzinsuffizienz",
+						"Depression",
+						"chronischer Rückenschmerz",
+						"Osteoporose",
+						"rheumatoide Arthritis",
+						"Adipositas - Erwachsene",
+						"Adipositas - Kinder und Jugendliche"
+					],
+					"multiple": true,
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Anamnese- und Befunddaten",
+			"parameters": [
+				{
+					"parameter": "Körpergröße",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "m",
+							"decimals": 2,
+							"min": 0,
+							"max": 2.5
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Körpergewicht",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "kg",
+							"decimals": 0,
+							"min": 0,
+							"max": 500,
+							"pad": 3
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Blutdruck systolisch",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "mmHg",
+							"decimals": 0,
+							"min": 50,
+							"max": 300
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Blutdruck diastolisch",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "mmHg",
+							"decimals": 0,
+							"min": 30,
+							"max": 180
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Raucher",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Begleiterkrankungen",
+					"kind": "text",
+					"values": [
+						"Keine der genannten Erkrankungen",
+						"Arterielle Hypertonie",
+						"Fettstoffwechselstörung",
+						"Diabetes mellitus",
+						"KHK",
+						"AVK",
+						"Chronische Herzinsuffizienz",
+						"Asthma bronchiale",
+						"COPD"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "In den letzten 4 Wochen: Häufigkeit von Asthma-Symptomen tagsüber",
+					"kind": "text",
+					"values": [
+						"Häufiger als 2 mal wöchentlich",
+						"2 mal wöchentlich",
+						"1 mal wöchentlich",
+						"< 1 mal wöchentlich",
+						"Keine"
+					],
+					"required": true
+				},
+				{
+					"parameter": "In den letzten 4 Wochen: Häufigkeit des Einsatzes der Bedarfsmedikation",
+					"kind": "text",
+					"values": [
+						"Häufiger als 2 mal wöchentlich",
+						"2 mal wöchentlich",
+						"1 mal wöchentlich",
+						"< 1 mal wöchentlich",
+						"Keine"
+					],
+					"required": true
+				},
+				{
+					"parameter": "In den letzten 4 Wochen: Einschränkung von Aktivitäten im Alltag wegen Asthma bronchiale",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "In den letzten 4 Wochen: Asthmabedingte Störung des Nachtschlafes",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Aktueller FEV1-Wert (mindestens alle 12 Monate)",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "Prozent des Sollwertes",
+							"decimals": 1,
+							"min": 10,
+							"max": 299.9,
+							"pad": 3
+						}
+					],
+					"required": true,
+					"values": [
+						"Nicht durchgeführt"
+					]
+				}
+			]
+		},
+		{
+			"caption": "Relevante Ereignisse",
+			"parameters": [
+				{
+					"parameter": "Ungeplante, auch notfallmäßige (ambulant und stationär) ärztliche Behandlung wegen Asthma bronchiale seit der letzten Dokumentation",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "Anzahl",
+							"decimals": 0,
+							"min": 0,
+							"max": 99
+						}
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				}
+			],
+			"documentKinds": [
+				"EV"
+			]
+		},
+		{
+			"caption": "Medikamente",
+			"parameters": [
+				{
+					"parameter": "Inhalative Glukokortikosteroide",
+					"kind": "text",
+					"values": [
+						"Bei Bedarf",
+						"Dauermedikation",
+						"Keine",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Inhalative lang wirksame Beta-2-Sympathomimetika",
+					"kind": "text",
+					"values": [
+						"Bei Bedarf",
+						"Dauermedikation",
+						"Keine",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Kurz wirksame inhalative Beta-2-Sympathomimetika",
+					"kind": "text",
+					"values": [
+						"Bei Bedarf",
+						"Dauermedikation",
+						"Keine",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Systemische Glukokortikosteroide",
+					"kind": "text",
+					"values": [
+						"Bei Bedarf",
+						"Dauermedikation",
+						"Keine",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Sonstige asthmaspezifische Medikation",
+					"kind": "text",
+					"values": [
+						"Nein",
+						"Leukotrien-Rezeptor-Antagonisten",
+						"Andere"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Inhalationstechnik überprüft",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Schulung",
+			"parameters": [
+				{
+					"parameter": "Asthma-Schulung empfohlen (bei aktueller Dokumentation)",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Asthma-Schulung schon vor Einschreibung in DMP bereits wahrgenommen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true,
+					"documentKinds": [
+						"EE"
+					]
+				},
+				{
+					"parameter": "Empfohlene Asthma-Schulung wahrgenommen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"War aktuell nicht möglich",
+						"Bei letzter Dokumentation keine Schulung empfohlen"
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				}
+			]
+		},
+		{
+			"caption": "Behandlungsplanung",
+			"parameters": [
+				{
+					"parameter": "Vom Patienten gewünschte Informationsangebote der Krankenkasse",
+					"kind": "text",
+					"values": [
+						"Tabakverzicht",
+						"Ernährungsberatung",
+						"Körperliches Training"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Dokumentationsintervall",
+					"kind": "text",
+					"values": [
+						"Quartalsweise",
+						"Jedes zweite Quartal"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Schriftlicher Selbstmanagementplan",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Therapieanpassung",
+					"kind": "text",
+					"values": [
+						"Keine",
+						"Steigerung der Medikation",
+						"Verbesserung der Anwendung der Medikation",
+						"Reduktion der Medikation"
+					],
+					"multiple": true,
+					"required": true
+				}
+			]
+		}
+	]
+}

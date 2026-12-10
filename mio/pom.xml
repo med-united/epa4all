@@ -33,6 +33,7 @@
         <module>mio-emp</module>
         <module>mio-medical-image</module>
         <module>mio-dmp-dm2</module>
+        <module>mio-dmp-asthma</module>
     </modules>
 
     <properties>
