@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Origin: output of the create mode of the Object Page medunited.mio.diga ("DiGA-Messwerte erfassen"),
+  produced by the real create flow (templates/diga-export.xml + observation-*.xml, XMLModel, beforeSave, FhirXml.prune)
+  in headless Chrome: context of fictitious test persons (Erika Musterfrau-Test, KVNR X110485291; Dr. med. Hans Topp-Glücklich),
+  fields filled through the rendered controls (DiGA "DiGA Muster", PZN 12345678, VE-ID 11112222, version 1.4.2,
+  manufacturer "Muster DiGA GmbH"; body weight 72,5 kg, blood pressure 128/84 mm Hg, heart rate 68/min).
+  Only the indentation was changed afterwards (xmllint -format).
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="5ed0de20-262d-424f-8059-f74bfa4d7bd1"/>
+  <meta>
+    <versionId value="1"/>
+    <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Bundle|1.1.0"/>
+  </meta>
+  <identifier>
+    <type>
+      <coding>
+        <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+        <version value="2.9"/>
+        <code value="RI"/>
+        <display value="Resource identifier"/>
+      </coding>
+    </type>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:uuid:5ed0de20-262d-424f-8059-f74bfa4d7bd1"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="2026-12-10T21:01:56+01:00"/>
+  <entry>
+    <fullUrl value="urn:uuid:4f4505e5-85d0-4768-a127-cd62210725bd"/>
+    <resource>
+      <Composition>
+        <id value="4f4505e5-85d0-4768-a127-cd62210725bd"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Composition|1.1.0"/>
+        </meta>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_DIGA_Betrachtungszeitraum">
+          <valuePeriod>
+            <start value="2026-12-10"/>
+            <end value="2026-12-10"/>
+          </valuePeriod>
+        </extension>
+        <status value="final"/>
+        <type>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.72"/>
+            <code value="53576-5"/>
+            <display value="Personal health monitoring report Document"/>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:4c58cecf-61f7-452b-a3c2-a2f4e1340b58"/>
+        </subject>
+        <date value="2026-12-10T21:01:56+01:00"/>
+        <author>
+          <reference value="urn:uuid:d07557f2-005e-4b0c-9b1e-64343bd7c9e4"/>
+        </author>
+        <title value="DiGA-Export"/>
+        <section>
+          <title value="Befunde und Ergebnisse"/>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+              <code value="423100009"/>
+              <display value="Results section (record artifact)"/>
+            </coding>
+          </code>
+          <section>
+            <title value="Vitalzeichen und Körpermaße"/>
+            <code>
+              <coding>
+                <system value="http://snomed.info/sct"/>
+                <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                <code value="1184593002"/>
+                <display value="Vital sign document section (record artifact)"/>
+              </coding>
+            </code>
+            <entry>
+              <reference value="urn:uuid:13ab3278-f0a0-47af-8f73-fe37d6e4fff8"/>
+            </entry>
+            <entry>
+              <reference value="urn:uuid:ffbac471-ad4f-4499-ac15-044c8e6c86ba"/>
+            </entry>
+            <entry>
+              <reference value="urn:uuid:d8c16cf2-ccf4-43f0-9a29-92d6f4c94bdb"/>
+            </entry>
+          </section>
+        </section>
+        <section>
+          <title value="Kontakte"/>
+          <code>
+            <coding>
+              <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_DIGA_Section_Codes"/>
+              <version value="1.1.0"/>
+              <code value="SectionKontakte"/>
+              <display value="Bereich Kontakte"/>
+            </coding>
+          </code>
+          <entry>
+            <reference value="urn:uuid:799f3214-062d-4f93-a1b5-dfcffa701104"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:12f627f6-b820-499c-b6cc-6c4719bce781"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:7896c417-a851-4d37-9d1c-dc3e99dde389"/>
+          </entry>
+        </section>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:4c58cecf-61f7-452b-a3c2-a2f4e1340b58"/>
+    <resource>
+      <Patient>
+        <id value="4c58cecf-61f7-452b-a3c2-a2f4e1340b58"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Patient|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="GKV"/>
+              <display value="Gesetzliche Krankenversicherung"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/sid/gkv/kvid-10"/>
+          <value value="X110485291"/>
+        </identifier>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:4c58cecf-61f7-452b-a3c2-a2f4e1340b58"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="Musterfrau-Test">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="Musterfrau-Test"/>
+            </extension>
+          </family>
+          <given value="Erika"/>
+        </name>
+        <gender value="female"/>
+        <birthDate value="1987-11-23"/>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:d07557f2-005e-4b0c-9b1e-64343bd7c9e4"/>
+    <resource>
+      <Device>
+        <id value="d07557f2-005e-4b0c-9b1e-64343bd7c9e4"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Device_DIGA|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <text value="DiGA-VE-ID"/>
+          </type>
+          <value value="11112222"/>
+        </identifier>
+        <definition>
+          <reference value="urn:uuid:687c3176-0659-4a5a-8b17-a98e4902ca68"/>
+        </definition>
+        <deviceName>
+          <name value="DiGA Muster"/>
+          <type value="user-friendly-name"/>
+        </deviceName>
+        <type>
+          <coding>
+            <system value="http://fhir.de/CodeSystem/ifa/pzn"/>
+            <code value="12345678"/>
+          </coding>
+        </type>
+        <version>
+          <type>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+              <code value="706687001"/>
+              <display value="Software (physical object)"/>
+            </coding>
+            <text value="Softwareversion"/>
+          </type>
+          <value value="1.4.2"/>
+        </version>
+      </Device>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:687c3176-0659-4a5a-8b17-a98e4902ca68"/>
+    <resource>
+      <DeviceDefinition>
+        <id value="687c3176-0659-4a5a-8b17-a98e4902ca68"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_DeviceDefinition_DIGA|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:687c3176-0659-4a5a-8b17-a98e4902ca68"/>
+        </identifier>
+        <manufacturerReference>
+          <reference value="urn:uuid:3d06f4b1-ad50-49b4-9d4c-6567c59d7254"/>
+        </manufacturerReference>
+        <type>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+            <code value="706689003"/>
+            <display value="Application program software (physical object)"/>
+          </coding>
+        </type>
+      </DeviceDefinition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:799f3214-062d-4f93-a1b5-dfcffa701104"/>
+    <resource>
+      <Practitioner>
+        <id value="799f3214-062d-4f93-a1b5-dfcffa701104"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Practitioner|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="PRN"/>
+              <display value="Provider number"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="1-20014-2005T"/>
+        </identifier>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:799f3214-062d-4f93-a1b5-dfcffa701104"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="Topp-Glücklich">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="Topp-Glücklich"/>
+            </extension>
+          </family>
+          <given value="Hans"/>
+          <prefix value="Dr. med.">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <telecom>
+          <system value="phone"/>
+          <value value="06151 1111111"/>
+        </telecom>
+      </Practitioner>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:12f627f6-b820-499c-b6cc-6c4719bce781"/>
+    <resource>
+      <PractitionerRole>
+        <id value="12f627f6-b820-499c-b6cc-6c4719bce781"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_PractitionerRole|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:12f627f6-b820-499c-b6cc-6c4719bce781"/>
+        </identifier>
+        <practitioner>
+          <reference value="urn:uuid:799f3214-062d-4f93-a1b5-dfcffa701104"/>
+        </practitioner>
+        <organization>
+          <reference value="urn:uuid:7896c417-a851-4d37-9d1c-dc3e99dde389"/>
+        </organization>
+      </PractitionerRole>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:7896c417-a851-4d37-9d1c-dc3e99dde389"/>
+    <resource>
+      <Organization>
+        <id value="7896c417-a851-4d37-9d1c-dc3e99dde389"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Organization|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="PRN"/>
+              <display value="Provider number"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="5-20014-2005T"/>
+        </identifier>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:7896c417-a851-4d37-9d1c-dc3e99dde389"/>
+        </identifier>
+        <name value="Hausarztpraxis Dr. Topp-Glücklich"/>
+        <telecom>
+          <system value="phone"/>
+          <value value="06151 2222222"/>
+        </telecom>
+        <address>
+          <type value="both"/>
+          <line value="Musterstr. 1"/>
+          <city value="Darmstadt"/>
+          <postalCode value="64283"/>
+          <country value="D"/>
+        </address>
+      </Organization>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:3d06f4b1-ad50-49b4-9d4c-6567c59d7254"/>
+    <resource>
+      <Organization>
+        <id value="3d06f4b1-ad50-49b4-9d4c-6567c59d7254"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Organization_Manufacturer|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:3d06f4b1-ad50-49b4-9d4c-6567c59d7254"/>
+        </identifier>
+        <name value="Muster DiGA GmbH"/>
+      </Organization>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:5658c4dd-56df-40cc-a0bf-fd8c675a9b94"/>
+    <resource>
+      <Provenance>
+        <id value="5658c4dd-56df-40cc-a0bf-fd8c675a9b94"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Provenance|1.1.0"/>
+        </meta>
+        <target>
+          <reference value="urn:uuid:13ab3278-f0a0-47af-8f73-fe37d6e4fff8"/>
+        </target>
+        <target>
+          <reference value="urn:uuid:ffbac471-ad4f-4499-ac15-044c8e6c86ba"/>
+        </target>
+        <target>
+          <reference value="urn:uuid:d8c16cf2-ccf4-43f0-9a29-92d6f4c94bdb"/>
+        </target>
+        <recorded value="2026-12-10T21:01:56+01:00"/>
+        <agent>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/provenance-participant-type"/>
+              <version value="4.0.1"/>
+              <code value="author"/>
+              <display value="Author"/>
+            </coding>
+          </type>
+          <who>
+            <reference value="urn:uuid:12f627f6-b820-499c-b6cc-6c4719bce781"/>
+          </who>
+        </agent>
+      </Provenance>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:13ab3278-f0a0-47af-8f73-fe37d6e4fff8"/>
+    <resource>
+      <Observation>
+        <id value="13ab3278-f0a0-47af-8f73-fe37d6e4fff8"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Observation_Body_Weight|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:13ab3278-f0a0-47af-8f73-fe37d6e4fff8"/>
+        </identifier>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <version value="4.0.1"/>
+            <code value="vital-signs"/>
+            <display value="Vital Signs"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.72"/>
+            <code value="29463-7"/>
+            <display value="Body weight"/>
+          </coding>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+            <code value="27113001"/>
+            <display value="Body weight (observable entity)"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:4c58cecf-61f7-452b-a3c2-a2f4e1340b58"/>
+        </subject>
+        <effectiveDateTime value="2026-12-10T21:01:56+01:00"/>
+        <valueQuantity>
+          <value value="72.5"/>
+          <unit value="kg"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="kg"/>
+        </valueQuantity>
+        <note>
+          <text value="Morgens nüchtern gewogen"/>
+        </note>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:ffbac471-ad4f-4499-ac15-044c8e6c86ba"/>
+    <resource>
+      <Observation>
+        <id value="ffbac471-ad4f-4499-ac15-044c8e6c86ba"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Observation_Blood_Pressure|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:ffbac471-ad4f-4499-ac15-044c8e6c86ba"/>
+        </identifier>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <version value="4.0.1"/>
+            <code value="vital-signs"/>
+            <display value="Vital Signs"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+            <code value="75367002"/>
+            <display value="Blood pressure (observable entity)"/>
+          </coding>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.72"/>
+            <code value="85354-9"/>
+            <display value="Blood pressure panel with all children optional"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:4c58cecf-61f7-452b-a3c2-a2f4e1340b58"/>
+        </subject>
+        <effectiveDateTime value="2026-12-10T21:01:56+01:00"/>
+        <component>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+              <code value="271649006"/>
+              <display value="Systolic blood pressure (observable entity)"/>
+            </coding>
+            <coding>
+              <system value="http://loinc.org"/>
+              <version value="2.72"/>
+              <code value="8480-6"/>
+              <display value="Systolic blood pressure"/>
+            </coding>
+          </code>
+          <valueQuantity>
+            <value value="128"/>
+            <unit value="mm Hg"/>
+            <system value="http://unitsofmeasure.org"/>
+            <code value="mm[Hg]"/>
+          </valueQuantity>
+        </component>
+        <component>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+              <code value="271650006"/>
+              <display value="Diastolic blood pressure (observable entity)"/>
+            </coding>
+            <coding>
+              <system value="http://loinc.org"/>
+              <version value="2.72"/>
+              <code value="8462-4"/>
+              <display value="Diastolic blood pressure"/>
+            </coding>
+          </code>
+          <valueQuantity>
+            <value value="84"/>
+            <unit value="mm Hg"/>
+            <system value="http://unitsofmeasure.org"/>
+            <code value="mm[Hg]"/>
+          </valueQuantity>
+        </component>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:d8c16cf2-ccf4-43f0-9a29-92d6f4c94bdb"/>
+    <resource>
+      <Observation>
+        <id value="d8c16cf2-ccf4-43f0-9a29-92d6f4c94bdb"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2026-12-10T21:01:56+01:00"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Observation_Heart_Rate|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:d8c16cf2-ccf4-43f0-9a29-92d6f4c94bdb"/>
+        </identifier>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <version value="4.0.1"/>
+            <code value="vital-signs"/>
+            <display value="Vital Signs"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.72"/>
+            <code value="8867-4"/>
+            <display value="Heart rate"/>
+          </coding>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+            <code value="364075005"/>
+            <display value="Heart rate (observable entity)"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:4c58cecf-61f7-452b-a3c2-a2f4e1340b58"/>
+        </subject>
+        <effectiveDateTime value="2026-12-10T21:01:56+01:00"/>
+        <valueQuantity>
+          <value value="68"/>
+          <unit value="per minute"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="/min"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+</Bundle>

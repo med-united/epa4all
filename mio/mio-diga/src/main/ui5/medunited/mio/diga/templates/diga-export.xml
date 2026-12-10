@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Template of a new DiGA export (KBV MIO DiGA Toolkit 1.1.0, KBV_PR_MIO_DIGA_Bundle), filled by FhirXml.fill() with
+  the context of the create mode (mio/SPECIFICATION.md 5.6, FHIR names 5.7). Empty values are removed on save
+  (FhirXml.prune()). Readings are added from observation-*.xml to the section "Vitalzeichen und Körpermaße";
+  beforeSave() points the Provenance at them.
+  The practice Organization comes before the manufacturer, it is the first Organization of the Bundle (Zusatzdaten).
+  The Composition author must be the DiGA (Device_DIGA); the practice appears in the section "Kontakte" and as
+  author agent of the Provenance.
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="{{uuid:bundle}}"/>
+  <meta>
+    <versionId value="1"/>
+    <lastUpdated value="{{now}}"/>
+    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Bundle|1.1.0"/>
+  </meta>
+  <identifier>
+    <type>
+      <coding>
+        <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+        <version value="2.9"/>
+        <code value="RI"/>
+        <display value="Resource identifier"/>
+      </coding>
+    </type>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:uuid:{{uuid:bundle}}"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="{{now}}"/>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:composition}}"/>
+    <resource>
+      <Composition>
+        <id value="{{uuid:composition}}"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="{{now}}"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Composition|1.1.0"/>
+        </meta>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_DIGA_Betrachtungszeitraum">
+          <valuePeriod>
+            <start value="{{today}}"/>
+            <end value="{{today}}"/>
+          </valuePeriod>
+        </extension>
+        <status value="final"/>
+        <type>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.72"/>
+            <code value="53576-5"/>
+            <display value="Personal health monitoring report Document"/>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </subject>
+        <date value="{{now}}"/>
+        <author>
+          <reference value="urn:uuid:{{uuid:device}}"/>
+        </author>
+        <title value="DiGA-Export"/>
+        <section>
+          <title value="Befunde und Ergebnisse"/>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+              <code value="423100009"/>
+              <display value="Results section (record artifact)"/>
+            </coding>
+          </code>
+          <section>
+            <title value="Vitalzeichen und Körpermaße"/>
+            <code>
+              <coding>
+                <system value="http://snomed.info/sct"/>
+                <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                <code value="1184593002"/>
+                <display value="Vital sign document section (record artifact)"/>
+              </coding>
+            </code>
+          </section>
+        </section>
+        <section>
+          <title value="Kontakte"/>
+          <code>
+            <coding>
+              <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_DIGA_Section_Codes"/>
+              <version value="1.1.0"/>
+              <code value="SectionKontakte"/>
+              <display value="Bereich Kontakte"/>
+            </coding>
+          </code>
+          <entry>
+            <reference value="urn:uuid:{{uuid:practitioner}}"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:{{uuid:practitionerRole}}"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:{{uuid:organization}}"/>
+          </entry>
+        </section>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:patient}}"/>
+    <resource>
+      <Patient>
+        <id value="{{uuid:patient}}"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="{{now}}"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Patient|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="GKV"/>
+              <display value="Gesetzliche Krankenversicherung"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/sid/gkv/kvid-10"/>
+          <value value="{{patient.identifier.kvid10}}"/>
+        </identifier>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:{{uuid:patient}}"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="{{patient.name.family}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="{{patient.name.family}}"/>
+            </extension>
+          </family>
+          <given value="{{patient.name.given}}"/>
+          <prefix value="{{patient.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <gender value="{{patient.gender}}"/>
+        <birthDate value="{{patient.birthDate}}"/>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:device}}"/>
+    <resource>
+      <Device>
+        <id value="{{uuid:device}}"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="{{now}}"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Device_DIGA|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <text value="DiGA-VE-ID"/>
+          </type>
+          <value value=""/>
+        </identifier>
+        <definition>
+          <reference value="urn:uuid:{{uuid:deviceDefinition}}"/>
+        </definition>
+        <deviceName>
+          <name value=""/>
+          <type value="user-friendly-name"/>
+        </deviceName>
+        <type>
+          <coding>
+            <system value="http://fhir.de/CodeSystem/ifa/pzn"/>
+            <code value=""/>
+          </coding>
+        </type>
+        <version>
+          <type>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+              <code value="706687001"/>
+              <display value="Software (physical object)"/>
+            </coding>
+            <text value="Softwareversion"/>
+          </type>
+          <value value=""/>
+        </version>
+      </Device>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:deviceDefinition}}"/>
+    <resource>
+      <DeviceDefinition>
+        <id value="{{uuid:deviceDefinition}}"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="{{now}}"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_DeviceDefinition_DIGA|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:{{uuid:deviceDefinition}}"/>
+        </identifier>
+        <manufacturerReference>
+          <reference value="urn:uuid:{{uuid:manufacturer}}"/>
+        </manufacturerReference>
+        <type>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+            <code value="706689003"/>
+            <display value="Application program software (physical object)"/>
+          </coding>
+        </type>
+      </DeviceDefinition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:practitioner}}"/>
+    <resource>
+      <Practitioner>
+        <id value="{{uuid:practitioner}}"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="{{now}}"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Practitioner|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="PRN"/>
+              <display value="Provider number"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="{{practitioner.identifier.telematikId}}"/>
+        </identifier>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:{{uuid:practitioner}}"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="{{practitioner.name.family}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="{{practitioner.name.family}}"/>
+            </extension>
+          </family>
+          <given value="{{practitioner.name.given}}"/>
+          <prefix value="{{practitioner.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <telecom>
+          <system value="phone"/>
+          <value value=""/>
+        </telecom>
+      </Practitioner>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:practitionerRole}}"/>
+    <resource>
+      <PractitionerRole>
+        <id value="{{uuid:practitionerRole}}"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="{{now}}"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_PractitionerRole|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:{{uuid:practitionerRole}}"/>
+        </identifier>
+        <practitioner>
+          <reference value="urn:uuid:{{uuid:practitioner}}"/>
+        </practitioner>
+        <organization>
+          <reference value="urn:uuid:{{uuid:organization}}"/>
+        </organization>
+      </PractitionerRole>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:organization}}"/>
+    <resource>
+      <Organization>
+        <id value="{{uuid:organization}}"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="{{now}}"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Organization|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="PRN"/>
+              <display value="Provider number"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="{{organization.identifier.telematikId}}"/>
+        </identifier>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:{{uuid:organization}}"/>
+        </identifier>
+        <name value="{{organization.name}}"/>
+        <telecom>
+          <system value="phone"/>
+          <value value=""/>
+        </telecom>
+        <address>
+          <type value="both"/>
+          <line value="{{organization.address.line}}"/>
+          <city value="{{organization.address.city}}"/>
+          <postalCode value="{{organization.address.postalCode}}"/>
+          <country value="D"/>
+        </address>
+      </Organization>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:manufacturer}}"/>
+    <resource>
+      <Organization>
+        <id value="{{uuid:manufacturer}}"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="{{now}}"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Organization_Manufacturer|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="2.9"/>
+              <code value="RI"/>
+              <display value="Resource identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:{{uuid:manufacturer}}"/>
+        </identifier>
+        <name value=""/>
+      </Organization>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:provenance}}"/>
+    <resource>
+      <Provenance>
+        <id value="{{uuid:provenance}}"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="{{now}}"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Provenance|1.1.0"/>
+        </meta>
+        <recorded value="{{now}}"/>
+        <agent>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/provenance-participant-type"/>
+              <version value="4.0.1"/>
+              <code value="author"/>
+              <display value="Author"/>
+            </coding>
+          </type>
+          <who>
+            <reference value="urn:uuid:{{uuid:practitionerRole}}"/>
+          </who>
+        </agent>
+      </Provenance>
+    </resource>
+  </entry>
+</Bundle>

@@ -25,6 +25,7 @@
         <module>mio-mothersrecord</module>
         <module>mio-dentalrecord</module>
         <module>mio-epka</module>
+        <module>mio-diga</module>
     </modules>
 
     <properties>
