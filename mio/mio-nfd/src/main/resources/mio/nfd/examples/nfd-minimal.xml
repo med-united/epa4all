@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Notfalldatensatz (NFD) 1.4.0, minimal variant: only the mandatory parts (insured person, consent) plus one
+  diagnosis and one Rezeptur (free text medication, element R), one treating institution. No allergies, no special
+  notes, no notification contact, no additional information: these sections are hidden.
+  Origin: reduced from nfd-full.xml (based on NFD_sample_1.4.xml, github.com/spilikin/koap-python); other namespace
+  prefixes (default namespace NFD_Document, prefix NFDM) to show that the display does not depend on prefixes.
+  Fictitious persons only, test patient X110485291. Unsigned (empty SignatureArzt).
+-->
+<NFD_Document xmlns="http://ws.gematik.de/fa/nfds/NFD_Document/v1.4" xmlns:NFDM="http://ws.gematik.de/fa/nfds/common/NFDM_Common/v1.1" NFD_Version="1.4.0">
+    <Notfalldaten ID="NFD1" ID_NFD="1.2.276.0.76.7.8" NFD_letzte_Aktualisierung_date="2026-12-01" NFD_letzte_Aktualisierung_time="08:30:00">
+        <NFD_Versicherter>
+            <NFDM:Versicherter>
+                <NFDM:Versicherten_ID>X110485291</NFDM:Versicherten_ID>
+                <NFDM:Geburtsdatum>19871123</NFDM:Geburtsdatum>
+                <NFDM:Vorname>Erika</NFDM:Vorname>
+                <NFDM:Nachname>Musterfrau-Test</NFDM:Nachname>
+                <NFDM:Geschlecht>W</NFDM:Geschlecht>
+            </NFDM:Versicherter>
+            <NFD_Behandelnder_Arzt_Institution BAI_Art="Institution">
+                <NFD_BAI_Arzt_Nachname>Herzlich</NFD_BAI_Arzt_Nachname>
+                <NFD_BAI_Institution_Bezeichnung>Herzzentrum Musterstadt</NFD_BAI_Institution_Bezeichnung>
+                <NFD_BAI_Kommunikation>
+                    <NFDM:Kommunikationsdaten>
+                        <NFDM:Telefonnummer>0123 4567890</NFDM:Telefonnummer>
+                    </NFDM:Kommunikationsdaten>
+                </NFD_BAI_Kommunikation>
+            </NFD_Behandelnder_Arzt_Institution>
+        </NFD_Versicherter>
+        <NFD_Versicherter_Einwilligung>
+            <NFD_VE_Arzt_Nachname>Topp-Glücklich</NFD_VE_Arzt_Nachname>
+            <NFD_VE_Arzt_Vorname>Hans</NFD_VE_Arzt_Vorname>
+            <NFD_VE_Adresse>
+                <NFDM:Adresse>
+                    <NFDM:Postleitzahl>64283</NFDM:Postleitzahl>
+                    <NFDM:Ort>Darmstadt</NFDM:Ort>
+                    <NFDM:Strasse>Musterstr.</NFDM:Strasse>
+                    <NFDM:Hausnummer>1</NFDM:Hausnummer>
+                </NFDM:Adresse>
+            </NFD_VE_Adresse>
+        </NFD_Versicherter_Einwilligung>
+        <NFD_Befunddaten>
+            <Diagnosen>
+                <Diagnose_Code>J45.0</Diagnose_Code>
+                <Diagnose_Text>Vorwiegend allergisches Asthma bronchiale</Diagnose_Text>
+                <Diagnosesicherheit>G</Diagnosesicherheit>
+            </Diagnosen>
+        </NFD_Befunddaten>
+        <NFD_Medikationseintrag>
+            <R t="Salbutamol-Dosieraerosol bei Atemnot 1-2 Hübe, max. 8 Hübe täglich"/>
+        </NFD_Medikationseintrag>
+    </Notfalldaten>
+    <SignatureArzt/>
+</NFD_Document>

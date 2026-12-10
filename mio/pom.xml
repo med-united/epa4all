@@ -28,6 +28,7 @@
         <module>mio-diga</module>
         <module>mio-eau</module>
         <module>mio-eab</module>
+        <module>mio-nfd</module>
     </modules>
 
     <properties>

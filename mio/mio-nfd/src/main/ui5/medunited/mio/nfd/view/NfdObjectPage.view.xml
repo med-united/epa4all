@@ -1,0 +1,384 @@
+<!--
+  Object Page of the Notfalldatensatz (mio/mio-nfd/SPEC.md, chapters 3 and 4).
+  Model "mio" is the NFD XML document itself (XMLModel). Paths are the element names of NFD_Document_v1_4.xsd:
+  no prefix = NFD_Document namespace, NFDM: = NFDM_Common (set by the controller, independent of the document's
+  prefixes). Lists bind to the repeated elements; optional single elements are read with property bindings,
+  which yield "" when the element is missing (no numeric indexes on optional elements).
+  Display only (no create mode, see SPEC.md chapter 5).
+-->
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	xmlns:uxap="sap.uxap"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:layout="sap.ui.layout"
+	controllerName="medunited.mio.nfd.controller.NfdObjectPage"
+	height="100%">
+	<uxap:ObjectPageLayout
+		id="nfdObjectPage"
+		upperCaseAnchorBar="false"
+		useIconTabBar="false"
+		headerContentPinnable="true"
+		toggleHeaderOnTitleClick="true">
+
+		<uxap:headerTitle>
+			<uxap:ObjectPageDynamicHeaderTitle>
+				<uxap:heading>
+					<Title text="{mioI18n>title}" wrapping="true" />
+				</uxap:heading>
+				<uxap:expandedContent>
+					<Text text="{parts: ['mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Titel', 'mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Vorname', 'mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Vorsatzwort', 'mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Nachname', 'mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Namenszusatz'], formatter: '.fmtPersonName'} · {path: 'mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Geburtsdatum', formatter: '.fmtNfdDate'} · {mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Versicherten_ID}"
+						visible="{= !${view>/error} }" />
+				</uxap:expandedContent>
+				<uxap:snappedContent>
+					<Text text="{mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Vorname} {mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Nachname}"
+						visible="{= !${view>/error} }" />
+				</uxap:snappedContent>
+				<uxap:navigationActions>
+					<ObjectStatus
+						text="{parts: ['view>/error', 'view>/source'], formatter: '.fmtSignatureText'}"
+						state="{parts: ['view>/error', 'view>/source'], formatter: '.fmtSignatureState'}"
+						inverted="true"
+						visible="{= !${view>/error} }" />
+				</uxap:navigationActions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+
+		<uxap:headerContent>
+			<MessageStrip text="{mioCommonI18n>errorTitle}: {view>/error}" type="Error" showIcon="true" visible="{= !!${view>/error} }" class="sapUiSmallMarginBottom" />
+			<FlexBox wrap="Wrap" alignItems="Start" visible="{= !${view>/error} }">
+				<VBox class="sapUiMediumMarginEnd">
+					<ObjectAttribute title="{mioI18n>patientKvnr}" text="{mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Versicherten_ID}" />
+					<ObjectAttribute title="{mioI18n>patientAge}" text="{path: 'mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Geburtsdatum', formatter: '.fmtNfdAge'}" />
+				</VBox>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyDiagnoses}" />
+					<ObjectNumber number="{parts: ['view>/error', 'view>/source'], formatter: '.fmtDiagnosisCount'}" emphasized="true" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyMedication}" />
+					<ObjectNumber number="{parts: ['view>/error', 'view>/source'], formatter: '.fmtMedicationCount'}" emphasized="true" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyAllergies}" />
+					<ObjectNumber number="{parts: ['view>/error', 'view>/source'], formatter: '.fmtAllergyCount'}" emphasized="true"
+						state="{= ${view>/source} &amp;&amp; ${mio>/Notfalldaten/NFD_Befunddaten/Allergien_Unvertraeglichkeiten/Substanz} ? 'Error' : 'None' }" />
+				</layout:VerticalLayout>
+				<VBox>
+					<ObjectAttribute title="{mioI18n>updated}" text="{parts: ['mio>/Notfalldaten/@NFD_letzte_Aktualisierung_date', 'mio>/Notfalldaten/@NFD_letzte_Aktualisierung_time'], formatter: '.fmtUpdated'}" />
+					<ObjectAttribute title="{mioI18n>signature}" text="{parts: ['view>/error', 'view>/source'], formatter: '.fmtSignatureText'}" />
+				</VBox>
+			</FlexBox>
+		</uxap:headerContent>
+
+		<uxap:sections>
+			<!-- 1 Diagnosen (NFD_Befunddaten/Diagnosen) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionDiagnoses}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasDiagnoses'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionDiagnoses}">
+						<uxap:blocks>
+							<Table id="diagnosesTable" popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/Notfalldaten/NFD_Befunddaten/Diagnosen', templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colDiagnosis}" /></Column>
+									<Column width="9rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colCertainty}" /></Column>
+									<Column width="7rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colTime}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colDiagnosedBy}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<ObjectIdentifier title="{mio>Diagnose_Text}"
+												text="{parts: ['mio>Diagnose_Code', 'mio>Diagnose_Code_System/Kennzeichen_Code_System', 'mio>Diagnose_Code_System/@DC_Version'], formatter: '.fmtCodeSystem'}" />
+											<VBox>
+												<ObjectStatus text="{path: 'mio>Diagnosesicherheit', formatter: '.fmtCertainty'}" state="{path: 'mio>Diagnosesicherheit', formatter: '.fmtCertaintyState'}" />
+												<Text text="{path: 'mio>Seitenlokalisation', formatter: '.fmtSide'}" />
+											</VBox>
+											<Text text="{path: 'mio>Diagnose_Zeitpunkt', formatter: '.fmtNfdDate'}" />
+											<Text text="{parts: ['mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Name', 'mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Fachgebiet', 'mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Ort', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Name', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Fachabteilung', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Ort'], formatter: '.fmtDiagnosedBy'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 2 Medikation (NFD_Medikationseintrag: M = Medikation nach BMP, R = Rezeptur) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionMedication}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasMedication'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionMedication}">
+						<uxap:blocks>
+							<Table id="medicationTable" popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/Notfalldaten/NFD_Medikationseintrag', templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colMedication}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colIngredients}" /></Column>
+									<Column width="8rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colDosage}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colInstructions}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colIndicatedBy}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<VBox>
+												<ObjectIdentifier title="{parts: ['mio>M/@a', 'mio>R/@t', 'mio>M/W/@w'], formatter: '.fmtMedicationName'}"
+													text="{path: 'mio>M/@p', formatter: '.fmtPzn'}" />
+												<Text text="{parts: ['mio>M/@f', 'mio>M/@fd'], formatter: '.fmtDoseForm'}" />
+											</VBox>
+											<VBox items="{path: 'mio>M/W', templateShareable: false}">
+												<Text text="{parts: ['mio>@w', 'mio>@s', 'mio>@gwe'], formatter: '.fmtStrength'}" />
+											</VBox>
+											<Text text="{parts: ['mio>M/@m', 'mio>M/@d', 'mio>M/@v', 'mio>M/@h', 'mio>M/@t', 'mio>M/@du', 'mio>M/@dud'], formatter: '.fmtDosage'}" />
+											<Text text="{mio>M/@i}" />
+											<Text text="{parts: ['mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Name', 'mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Fachgebiet', 'mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Ort', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Name', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Fachabteilung', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Ort'], formatter: '.fmtDiagnosedBy'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 3 Allergien und Unverträglichkeiten -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionAllergies}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasAllergies'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionAllergies}">
+						<uxap:blocks>
+							<Table id="allergiesTable" popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/Notfalldaten/NFD_Befunddaten/Allergien_Unvertraeglichkeiten', templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colSubstance}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colReaction}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colDiagnosedBy}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<ObjectStatus text="{mio>Substanz}" state="Error" />
+											<Text text="{mio>Reaktion}" />
+											<Text text="{parts: ['mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Name', 'mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Fachgebiet', 'mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Ort', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Name', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Fachabteilung', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Ort'], formatter: '.fmtDiagnosedBy'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 4 Besondere Hinweise: one sub section per kind, hidden when absent -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionNotes}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasNotes'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>subPregnancy}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasPregnancy'}">
+						<uxap:blocks>
+							<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+								<Label text="{mioI18n>pregnant}" />
+								<Text text="{path: 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Schwangerschaft/Schwangerschaft', formatter: '.fmtYesNo'}" />
+								<Label text="{mioI18n>dueDate}" />
+								<Text text="{path: 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Schwangerschaft/Entbindungstermin_Errechnet', formatter: '.fmtNfdDate'}" />
+								<Label text="{mioI18n>colDiagnosedBy}" />
+								<Text text="{parts: ['mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Schwangerschaft/diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Name', 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Schwangerschaft/diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Fachgebiet', 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Schwangerschaft/diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Ort', 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Schwangerschaft/diagnostiziert_indiziert/DI_Institution/DI_Institution_Name', 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Schwangerschaft/diagnostiziert_indiziert/DI_Institution/DI_Institution_Fachabteilung', 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Schwangerschaft/diagnostiziert_indiziert/DI_Institution/DI_Institution_Ort'], formatter: '.fmtDiagnosedBy'}" />
+							</form:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>subImplants}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasImplants'}">
+						<uxap:blocks>
+							<Table id="implantsTable" popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Implantate', templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colImplant}" /></Column>
+									<Column width="7rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colImplantDate}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colDiagnosedBy}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<ObjectIdentifier title="{mio>Implantate}" text="{mio>Typenbezeichnung}" />
+											<Text text="{path: 'mio>Datum_Implantation', formatter: '.fmtNfdDate'}" />
+											<Text text="{parts: ['mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Name', 'mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Fachgebiet', 'mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Ort', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Name', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Fachabteilung', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Ort'], formatter: '.fmtDiagnosedBy'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>subCommunicationDisorders}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasCommunicationDisorders'}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Kommunikationsstoerungen', templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colDisorder}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colDiagnosedBy}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{mio>Kommunikationsstoerung}" />
+											<Text text="{parts: ['mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Name', 'mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Fachgebiet', 'mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Ort', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Name', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Fachabteilung', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Ort'], formatter: '.fmtDiagnosedBy'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>subRunawayRisk}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasRunawayRisk'}">
+						<uxap:blocks>
+							<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+								<Label text="{mioI18n>runawayRisk}" />
+								<ObjectStatus text="{path: 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Weglaufgefaehrdung/Weglaufgefaehrdung', formatter: '.fmtYesNo'}"
+									state="{= ${mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Weglaufgefaehrdung/Weglaufgefaehrdung} === '1' ? 'Warning' : 'None' }" />
+								<Label text="{mioI18n>explanation}" />
+								<Text text="{mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Weglaufgefaehrdung/Weglaufgefaehrdung_Erlaeuterung}" />
+								<Label text="{mioI18n>colDiagnosedBy}" />
+								<Text text="{parts: ['mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Weglaufgefaehrdung/diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Name', 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Weglaufgefaehrdung/diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Fachgebiet', 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Weglaufgefaehrdung/diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Ort', 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Weglaufgefaehrdung/diagnostiziert_indiziert/DI_Institution/DI_Institution_Name', 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Weglaufgefaehrdung/diagnostiziert_indiziert/DI_Institution/DI_Institution_Fachabteilung', 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Weglaufgefaehrdung/diagnostiziert_indiziert/DI_Institution/DI_Institution_Ort'], formatter: '.fmtDiagnosedBy'}" />
+							</form:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>subOtherNotes}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasOtherNotes'}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/Notfalldaten/NFD_Befunddaten/Besondere_Hinweise/Sonstige_Hinweise', templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colNote}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colDiagnosedBy}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{mio>sonstige_Hinweise}" />
+											<Text text="{parts: ['mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Name', 'mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Fachgebiet', 'mio>diagnostiziert_indiziert/DI_Arzt/DI_Arzt_Ort', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Name', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Fachabteilung', 'mio>diagnostiziert_indiziert/DI_Institution/DI_Institution_Ort'], formatter: '.fmtDiagnosedBy'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 5 Freiwillige Zusatzinformationen -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionAdditional}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasAdditionalInformation'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionAdditional}">
+						<uxap:blocks>
+							<Text text="{mio>/Notfalldaten/NFD_Freiwillige_Zusatzinformationen/Freiwillige_Zusatzinformationen}" />
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 6 Patient (NFDM:Versicherter, NFD_Versicherter_Kommunikation) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionPatient}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionPatient}">
+						<uxap:blocks>
+							<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+								<Label text="{mioI18n>patientName}" />
+								<Text text="{parts: ['mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Titel', 'mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Vorname', 'mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Vorsatzwort', 'mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Nachname', 'mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Namenszusatz'], formatter: '.fmtPersonName'}" />
+								<Label text="{mioI18n>patientBirthDate}" />
+								<Text text="{path: 'mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Geburtsdatum', formatter: '.fmtNfdDate'}" />
+								<Label text="{mioI18n>patientGender}" />
+								<Text text="{path: 'mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Geschlecht', formatter: '.fmtNfdGender'}" />
+								<Label text="{mioI18n>patientKvnr}" />
+								<Text text="{mio>/Notfalldaten/NFD_Versicherter/NFDM:Versicherter/NFDM:Versicherten_ID}" />
+							</form:SimpleForm>
+							<!-- up to 3 Kommunikationsdaten: a list, which a form cannot hold -->
+							<VBox class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom" visible="{= !!${mio>/Notfalldaten/NFD_Versicherter/NFD_Versicherter_Kommunikation} }">
+								<Label text="{mioI18n>patientCommunication}" />
+								<VBox items="{path: 'mio>/Notfalldaten/NFD_Versicherter/NFD_Versicherter_Kommunikation', templateShareable: false}">
+									<Text text="{parts: ['mio>NFDM:Kommunikationsdaten/NFDM:Telefonnummer', 'mio>NFDM:Kommunikationsdaten/NFDM:Faxnummer', 'mio>NFDM:Kommunikationsdaten/NFDM:E-Mail'], formatter: '.fmtCommunication'}" />
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 7 Kontakte: behandelnde Ärzte/Einrichtungen (max. 3), Benachrichtigungskontakt -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionContacts}"
+				visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasContacts'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>subTreating}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasTreating'}">
+						<uxap:blocks>
+							<VBox id="treatingList" items="{path: 'mio>/Notfalldaten/NFD_Versicherter/NFD_Behandelnder_Arzt_Institution', templateShareable: false}">
+								<VBox>
+									<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2"
+										title="{parts: ['mio>NFD_BAI_Arzt_Vorname', 'mio>NFD_BAI_Arzt_Nachname', 'mio>NFD_BAI_Arzt_Bezeichnung'], formatter: '.fmtTreatingTitle'}">
+										<Label text="{mioI18n>kind}" />
+										<Text text="{path: 'mio>@BAI_Art', formatter: '.fmtKind'}" />
+										<Label text="{mioI18n>institution}" />
+										<Text text="{mio>NFD_BAI_Institution_Bezeichnung}" />
+										<Label text="{mioI18n>address}" />
+										<Text visible="{= !!${mio>NFD_BAI_Adresse/NFDM:Adresse/NFDM:Ort} }" text="{parts: ['mio>NFD_BAI_Adresse/NFDM:Adresse/NFDM:Strasse', 'mio>NFD_BAI_Adresse/NFDM:Adresse/NFDM:Hausnummer', 'mio>NFD_BAI_Adresse/NFDM:Adresse/NFDM:Postleitzahl', 'mio>NFD_BAI_Adresse/NFDM:Adresse/NFDM:Ort', 'mio>NFD_BAI_Adresse/NFDM:Adresse/NFDM:Anschriftenzusatz'], formatter: '.fmtAddress'}" />
+									</form:SimpleForm>
+									<!-- up to 3 Kommunikationsdaten: a list, which a form cannot hold -->
+									<VBox class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom" visible="{= !!${mio>NFD_BAI_Kommunikation} }">
+										<Label text="{mioI18n>communication}" />
+										<VBox items="{path: 'mio>NFD_BAI_Kommunikation', templateShareable: false}">
+											<Text text="{parts: ['mio>NFDM:Kommunikationsdaten/NFDM:Telefonnummer', 'mio>NFDM:Kommunikationsdaten/NFDM:Faxnummer', 'mio>NFDM:Kommunikationsdaten/NFDM:E-Mail'], formatter: '.fmtCommunication'}" />
+										</VBox>
+									</VBox>
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>subContact}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtHasContact'}">
+						<uxap:blocks>
+							<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+								<Label text="{mioI18n>patientName}" />
+								<Text text="{mio>/Notfalldaten/NFD_Versicherter/NFD_Benachrichtigungskontakt/NFD_BK_Vorname} {mio>/Notfalldaten/NFD_Versicherter/NFD_Benachrichtigungskontakt/NFD_BK_Nachname}" />
+								<Label text="{mioI18n>contactRelation}" />
+								<Text text="{mio>/Notfalldaten/NFD_Versicherter/NFD_Benachrichtigungskontakt/NFD_BK_Bezeichnung}" />
+							</form:SimpleForm>
+							<!-- up to 3 Kommunikationsdaten: a list, which a form cannot hold -->
+							<VBox class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom" visible="{= !!${mio>/Notfalldaten/NFD_Versicherter/NFD_Benachrichtigungskontakt/NFD_BK_Kommunikation} }">
+								<Label text="{mioI18n>communication}" />
+								<VBox items="{path: 'mio>/Notfalldaten/NFD_Versicherter/NFD_Benachrichtigungskontakt/NFD_BK_Kommunikation', templateShareable: false}">
+									<Text text="{parts: ['mio>NFDM:Kommunikationsdaten/NFDM:Telefonnummer', 'mio>NFDM:Kommunikationsdaten/NFDM:Faxnummer', 'mio>NFDM:Kommunikationsdaten/NFDM:E-Mail'], formatter: '.fmtCommunication'}" />
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 8 Einwilligung (NFD_Versicherter_Einwilligung) und Signatur (SignatureArzt) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionConsent}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>subConsent}">
+						<uxap:blocks>
+							<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+								<Label text="{mioI18n>consentPhysician}" />
+								<Text text="{mio>/Notfalldaten/NFD_Versicherter_Einwilligung/NFD_VE_Arzt_Vorname} {mio>/Notfalldaten/NFD_Versicherter_Einwilligung/NFD_VE_Arzt_Nachname}" />
+								<Label text="{mioI18n>address}" />
+								<Text text="{parts: ['mio>/Notfalldaten/NFD_Versicherter_Einwilligung/NFD_VE_Adresse/NFDM:Adresse/NFDM:Strasse', 'mio>/Notfalldaten/NFD_Versicherter_Einwilligung/NFD_VE_Adresse/NFDM:Adresse/NFDM:Hausnummer', 'mio>/Notfalldaten/NFD_Versicherter_Einwilligung/NFD_VE_Adresse/NFDM:Adresse/NFDM:Postleitzahl', 'mio>/Notfalldaten/NFD_Versicherter_Einwilligung/NFD_VE_Adresse/NFDM:Adresse/NFDM:Ort', 'mio>/Notfalldaten/NFD_Versicherter_Einwilligung/NFD_VE_Adresse/NFDM:Adresse/NFDM:Anschriftenzusatz'], formatter: '.fmtAddress'}" />
+							</form:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>subSignature}">
+						<uxap:blocks>
+							<VBox>
+								<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+									<Label text="{mioI18n>signature}" />
+									<ObjectStatus text="{parts: ['view>/error', 'view>/source'], formatter: '.fmtSignatureText'}" state="{parts: ['view>/error', 'view>/source'], formatter: '.fmtSignatureState'}" />
+									<Label text="{mioI18n>signingTime}" />
+									<Text text="{parts: ['view>/error', 'view>/source'], formatter: '.fmtSigningTime'}" visible="{parts: ['view>/error', 'view>/source'], formatter: '.fmtIsSigned'}" />
+									<Label text="{mioI18n>updated}" />
+									<Text text="{parts: ['mio>/Notfalldaten/@NFD_letzte_Aktualisierung_date', 'mio>/Notfalldaten/@NFD_letzte_Aktualisierung_time'], formatter: '.fmtUpdated'}" />
+								</form:SimpleForm>
+								<MessageStrip text="{mioI18n>signatureHint}" type="Information" showIcon="true" class="sapUiSmallMarginTop" />
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 9 Quelldokument (shared) -->
+			<core:Fragment fragmentName="medunited.mio.common.view.SourceSection" type="XML" />
+		</uxap:sections>
+	</uxap:ObjectPageLayout>
+</mvc:View>
