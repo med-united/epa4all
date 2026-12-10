@@ -120,8 +120,15 @@ Ablauf (`startCreate(mContext)` aus `MioObjectPageController`):
 **Signaturpflicht:** `eau_V_1_1-1` und `eau_V_1_2` erlauben nur `application/pkcs7-mime`. Die Library
 signiert nicht (sie ruft keinen Server auf). `MioDescriptor.signature = { required: true, mimeType:
 "application/pkcs7-mime", igs: ["eau_V_1_2", "eau_V_1_1-1"] }` zeigt dem Host an, dass er das erzeugte XML vor
-dem Upload mit dem eHBA (Konnektor `SignDocument`, CMS/CAdES enveloping) signieren und mit
-`application/pkcs7-mime` hochladen muss. Ohne Signatur lehnt der Aktensystem-Upload mit diesen IGs ab.
+dem Upload signieren und mit `application/pkcs7-mime` hochladen muss. Ohne Signatur lehnt der
+Aktensystem-Upload mit diesen IGs ab. Das Frontend signiert mit der SMC-B (eine QES mit dem eHBA ist für die
+ePA nicht nötig) über `signature/signdocument` (SignatureService#SignDocument, CMS enveloping). Der Konnektor
+erkennt das Format am MIME-Typ: `application/fhir+xml` und `text/xml` lehnt er als „Ungültiges Dokumentformat
+(Binär)" ab, signiert wird deshalb als `text/plain`.
+
+**Test gegen die ePA (Referenzumgebung, 10.12.2026):** Signieren mit der SMC-B gelingt ohne PIN-Eingabe. Den
+Upload lehnt die ePA aber für jede eAU-Version mit „Invalid code" für den formatCode ab (`…:v1.2`, `…:v1.1`,
+`…:r4.0`); die Referenzumgebung nimmt von einer Praxis derzeit keine eAU an.
 
 Bewusst nicht im Anlege-Modus: Storno, zweiter Practitioner (verantwortliche Person), ASV-PractitionerRole,
 PKV-Angaben (berufsunfähig, teilweise arbeitsfähig, Aufnahme/Entlassung/Wiedereingliederung-Datum),
@@ -180,8 +187,9 @@ Build: `./mvnw -q -o -f mio/mio-eau/pom.xml install` (kopiert die Library nach
 
 ## 9. Offene Punkte
 
-- **QES/pkcs7:** Der Host muss vor dem Upload mit `eau_V_1_2` signieren (`descriptor.signature`) und
-  signierte Dokumente (CMS) zur Anzeige entpacken; beides ist nicht Teil der Library.
+- **pkcs7:** Signierte Dokumente (CMS) zur Anzeige zu entpacken ist nicht Teil der Library.
+- **formatCode:** Die ePA-Referenzumgebung lehnt alle eAU-formatCodes ab (siehe Kapitel 5); klären, ob eine
+  Praxis die eAU in die ePA einstellen darf.
 - Profilvalidierung (KBV-Profile, FHIRPath-Constraints) mit dem FHIR-Validator wurde nicht ausgeführt.
 - Keine KBV-Prüfnummer: Device-Autor trägt „epa4all (ohne KBV-Pruefnummer)“; eine echte eAU braucht die
   zertifizierte Prüfnummer der Software.

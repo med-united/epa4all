@@ -759,16 +759,26 @@ sap.ui.define([
                     }
                 };
                 oBusyDialog.open();
-                const mHeaders = { "Content-Type": sMimeType, "Lang-Code": "de-DE", "File-Name": sFileName };
-                if (oDescriptor.typeCode) {
-                    // IGs without typeCode (medizinische Bilder): the library chooses it
-                    mHeaders.TypeCodeClassification = `nodeRepresentation=${oDescriptor.typeCode.code}; name=${oDescriptor.typeCode.displayName}`;
+                const sIg = MioRegistry.igFor(oDescriptor, vContent);
+                const oSignature = oDescriptor.signature;
+                const bSign = !!oSignature && oSignature.required && oSignature.igs.includes(sIg) && sMimeType !== oSignature.mimeType;
+                if (bSign) {
+                    oBusyDialog.setText("Dokument wird mit der SMC-B signiert...");
                 }
-                fetch(`../xds-document/upload?kvnr=${encodeURIComponent(sKvnr)}&ig=${encodeURIComponent(MioRegistry.igFor(oDescriptor, vContent))}`, {
-                    method: "POST",
-                    headers: mHeaders,
-                    body: vContent
-                })
+                (bSign ? this._signWithSmcb(vContent, sMimeType, oSignature.mimeType) : Promise.resolve({ body: vContent, mimeType: sMimeType }))
+                    .then((oSigned) => {
+                        oBusyDialog.setText("Dokument wird hochgeladen...");
+                        const mHeaders = { "Content-Type": oSigned.mimeType, "Lang-Code": "de-DE", "File-Name": sFileName };
+                        if (oDescriptor.typeCode) {
+                            // IGs without typeCode (medizinische Bilder): the library chooses it
+                            mHeaders.TypeCodeClassification = `nodeRepresentation=${oDescriptor.typeCode.code}; name=${oDescriptor.typeCode.displayName}`;
+                        }
+                        return fetch(`../xds-document/upload?kvnr=${encodeURIComponent(sKvnr)}&ig=${encodeURIComponent(sIg)}`, {
+                            method: "POST",
+                            headers: mHeaders,
+                            body: oSigned.body
+                        });
+                    })
                     .then((response) => {
                         if (!response.ok) throw new Error(`Fehler beim Hochladen (${response.status})`);
                         return response.text();
@@ -779,6 +789,50 @@ sap.ui.define([
                         reject(new Error(`Fehler beim Hochladen: ${error.message}`));
                     });
             });
+        },
+        /**
+         * Signature of the SMC-B (CMS, document embedded; no QES needed for the eAU in the ePA) via
+         * SignatureService#SignDocument -> signature/signdocument. The SMC-B comes from EventService#GetCards
+         * (event/cards?cardType=SMC-B), chosen by localStorage "iccsn" like everywhere else.
+         * @returns {Promise<{body: Blob, mimeType: string}>}
+         */
+        _signWithSmcb: function (vContent, sMimeType, sSignedMimeType) {
+            const text = (oNode, sName) => {
+                const oElement = oNode.getElementsByTagNameNS("*", sName)[0];
+                return oElement ? oElement.textContent.trim() : "";
+            };
+            return fetch("../event/cards?cardType=SMC-B")
+                .then((response) => {
+                    if (!response.ok) throw new Error(`SMC-B nicht lesbar (${response.status})`);
+                    return response.text();
+                })
+                .then((sXml) => {
+                    const aCards = Array.from(new DOMParser().parseFromString(sXml, "application/xml").getElementsByTagNameNS("*", "Card"));
+                    const sIccsn = localStorage.getItem("iccsn");
+                    const oCard = aCards.find((c) => sIccsn && text(c, "Iccsn") === sIccsn) || aCards[0];
+                    if (!oCard) throw new Error("Keine SMC-B gesteckt");
+                    return fetch(`../signature/signdocument?cardHandle=${encodeURIComponent(text(oCard, "CardHandle"))}`, {
+                        method: "POST",
+                        // the Konnektor recognizes the document format by the MIME type: application/fhir+xml and
+                        // text/xml count as binary ("Ungültiges Dokumentformat (Binär)"), text/plain is accepted
+                        headers: { "Content-Type": /xml$/i.test(sMimeType) ? "text/plain" : sMimeType },
+                        body: vContent
+                    });
+                })
+                .then((response) => {
+                    if (!response.ok) throw new Error(`Signatur fehlgeschlagen (${response.status})`);
+                    return response.text();
+                })
+                .then((sXml) => {
+                    const oResponse = new DOMParser().parseFromString(sXml, "application/xml");
+                    const sResult = text(oResponse, "Result");
+                    const sSignature = text(oResponse, "Base64Signature").replace(/\s+/g, "");
+                    if (sResult !== "OK" || !sSignature) {
+                        throw new Error("Signatur fehlgeschlagen: " + (text(oResponse, "ErrorText") || text(oResponse, "ResultMessage") || sResult));
+                    }
+                    const aBytes = Uint8Array.from(atob(sSignature), (c) => c.charCodeAt(0));
+                    return { body: new Blob([aBytes], { type: sSignedMimeType }), mimeType: sSignedMimeType };
+                });
         },
         onSelectIGValue: function (oEvent) {
             const sSelectedKey = oEvent.getSource().getSelectedKey();

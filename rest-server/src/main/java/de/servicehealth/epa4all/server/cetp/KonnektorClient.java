@@ -16,6 +16,12 @@ import de.gematik.ws.conn.certificateservice.wsdl.v6_0.CertificateServicePortTyp
 import de.gematik.ws.conn.certificateservicecommon.v2.CertRefEnum;
 import de.gematik.ws.conn.connectorcommon.v5.Status;
 import de.gematik.ws.conn.connectorcontext.v2.ContextType;
+import de.gematik.ws.conn.signatureservice.v7.GetJobNumber;
+import de.gematik.ws.conn.signatureservice.v7.GetJobNumberResponse;
+import de.gematik.ws.conn.signatureservice.v7.SignDocument;
+import de.gematik.ws.conn.signatureservice.v7.SignDocumentResponse;
+import de.gematik.ws.conn.signatureservice.v7.SignRequest;
+import oasis.names.tc.dss._1_0.core.schema.Base64Data;
 import de.gematik.ws.conn.eventservice.v7.GetCardTerminals;
 import de.gematik.ws.conn.eventservice.v7.GetCardTerminalsResponse;
 import de.gematik.ws.conn.eventservice.v7.GetCards;
@@ -455,6 +461,67 @@ public class KonnektorClient implements IKonnektorClient {
         request.setTimeOut(timeOut);
         try {
             return servicePorts.getCardTerminalService().requestCard(request);
+        } catch (Exception e) {
+            throw new CetpFault(e.getMessage());
+        }
+    }
+
+    /** SignatureService#GetJobNumber 1:1. */
+    public GetJobNumberResponse getJobNumber(UserRuntimeConfig runtimeConfig) throws CetpFault {
+        IKonnektorAPI servicePorts = multiKonnektorService.getServicePorts(runtimeConfig.getUserConfigurations());
+        GetJobNumber request = new GetJobNumber();
+        request.setContext(servicePorts.getContextType());
+        try {
+            return servicePorts.getSignatureService().getJobNumber(request);
+        } catch (Exception e) {
+            throw new CetpFault(e.getMessage());
+        }
+    }
+
+    /**
+     * SignatureService#SignDocument 1:1 for one document. The Konnektor requires a JobNumber;
+     * when none is given, one is fetched with GetJobNumber.
+     */
+    public SignDocumentResponse signDocument(
+        UserRuntimeConfig runtimeConfig,
+        String cardHandle,
+        String crypt,
+        String tvMode,
+        String jobNumber,
+        String signatureType,
+        Boolean includeEContent,
+        String shortText,
+        String mimeType,
+        byte[] document
+    ) throws CetpFault {
+        IKonnektorAPI servicePorts = multiKonnektorService.getServicePorts(runtimeConfig.getUserConfigurations());
+
+        Base64Data base64Data = new Base64Data();
+        base64Data.setMimeType(mimeType);
+        base64Data.setValue(document);
+        de.gematik.ws.conn.signatureservice.v7.DocumentType documentType = new de.gematik.ws.conn.signatureservice.v7.DocumentType();
+        documentType.setBase64Data(base64Data);
+        documentType.setShortText(shortText);
+
+        SignRequest.OptionalInputs optionalInputs = new SignRequest.OptionalInputs();
+        optionalInputs.setSignatureType(signatureType);
+        optionalInputs.setIncludeEContent(includeEContent);
+
+        SignRequest signRequest = new SignRequest();
+        signRequest.setRequestID(UUID.randomUUID().toString());
+        signRequest.setDocument(documentType);
+        signRequest.setOptionalInputs(optionalInputs);
+        signRequest.setIncludeRevocationInfo(true);
+
+        SignDocument request = new SignDocument();
+        request.setCardHandle(cardHandle);
+        request.setCrypt(crypt);
+        request.setContext(servicePorts.getContextType());
+        request.setTvMode(tvMode);
+        request.setJobNumber(jobNumber != null ? jobNumber : getJobNumber(runtimeConfig).getJobNumber());
+        request.getSignRequest().add(signRequest);
+        try {
+            return servicePorts.getSignatureService().signDocument(request);
         } catch (Exception e) {
             throw new CetpFault(e.getMessage());
         }

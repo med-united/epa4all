@@ -17,8 +17,8 @@ sap.ui.define([], function () {
 		/** Content-Type of the documents this library reads and writes (FHIR XML, unsigned) */
 		mimeType: "application/fhir+xml",
 		/**
-		 * The IGs eau_V_1_1-1 and eau_V_1_2 allow only application/pkcs7-mime: the eAU is signed (QES of the
-		 * eHBA, CMS). The library never signs; the host has to sign the created XML before uploading it with
+		 * The IGs eau_V_1_1-1 and eau_V_1_2 allow only application/pkcs7-mime: the eAU is signed (CMS; the
+		 * frontend signs with the SMC-B). The library never signs; the host has to sign the created XML before uploading it with
 		 * one of these IGs (mio/mio-eau/SPEC.md, chapter 5).
 		 */
 		signature: {
