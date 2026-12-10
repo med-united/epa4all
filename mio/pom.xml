@@ -48,7 +48,6 @@
     <properties>
         <!-- Same target as frontend/pom.xml: the folder rest-server serves under /frontend/* -->
         <frontend.out.path>${project.basedir}/../../rest-server/frontend</frontend.out.path>
-        <hapi-fhir.version>7.6.1</hapi-fhir.version>
         <!-- same OpenUI5 as frontend/pom.xml; on the test classpath for the QUnit tests (AbstractUi5QUnitTest) -->
         <openui5.version>1.136.11</openui5.version>
     </properties>

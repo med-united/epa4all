@@ -9,9 +9,29 @@
         "build": "ui5 build"
     },
     "devDependencies": {
-        "@ui5/cli": "^4.0.73"
+        "@ui5/cli": "^4.1.0"
     },
     "dependencies": {
         "openui5-fhir": "^2.4.0"
+    },
+    "overrides": {
+        "pacote": "^22.0.2",
+        "tar": "^8.1.7",
+        "minimatch": "^11.0.12",
+        "glob": "^15.0.3",
+        "css-what": "^8.1.0",
+        "cheerio": "^1.2.0",
+        "sigstore": "^5.0.2",
+        "@sigstore/core": "^4.0.2",
+        "cross-spawn": "^7.0.6",
+        "terser": "^5.51.4",
+        "@npmcli/config": "^11.2.1",
+        "cacache": "^21.0.2",
+        "make-fetch-happen": "^16.0.2",
+        "node-gyp": "^13.2.0",
+        "npm-registry-fetch": "^20.0.2",
+        "npm-packlist": "^11.3.2",
+        "ignore-walk": "^9.0.1",
+        "rimraf": "^6.1.4"
     }
 }
