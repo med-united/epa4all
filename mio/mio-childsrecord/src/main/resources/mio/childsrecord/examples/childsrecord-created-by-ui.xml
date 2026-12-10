@@ -1,0 +1,812 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  U7 of the Kinderuntersuchungsheft (KBV MIO U-Heft 1.0.1, KBV_PR_MIO_CMR_Bundle); IG childsrecord_V1_0_1.
+  Origin: produced by the create mode of the Object Page medunited.mio.childsrecord (headless Chrome, test cards
+  HBA/SMC-B of mio-common, examination U7, body height 88 cm, weight 12.4 kg, comments, immunization status,
+  next appointment). Fictitious test insured person X110485291 (Erika Musterfrau-Test).
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="0e8cdee8-7fb2-4816-a270-ed087a4a537b"/>
+  <meta>
+    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Bundle|1.0.1"/>
+  </meta>
+  <identifier>
+    <system value="urn:ietf:rfc:3936"/>
+    <value value="urn:uuid:0e8cdee8-7fb2-4816-a270-ed087a4a537b"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="2026-12-10T15:02:04-05:00"/>
+  <entry>
+  <fullUrl value="urn:uuid:003c73a4-1b3b-4c44-8b34-1edfff5ec558"/>
+  <resource>
+    <Composition>
+      <id value="003c73a4-1b3b-4c44-8b34-1edfff5ec558"/>
+      <meta>
+        <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Composition_U7|1.0.1"/>
+      </meta>
+      <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_CMR_Note">
+        <valueString value="U7 Elterninformation zur Untersuchung vom 21. bis zum 24. Lebensmonat Ihr Kind ist jetzt fast zwei Jahre alt. Es kann nun wahrscheinlich schon über längere Zeit frei und sicher laufen und auch schon Treppenstufen hinuntergehen. Bei den meisten Kindern wächst der Wortschatz schnell. Sie sagen gerne „Nein“ und probieren aus, was sie mit ihrem Verhalten bewirken. Die letzte Untersuchung liegt etwa ein Jahr zurück. Die Ärztin oder der Arzt achtet bei der U7 wieder besonders auf Entwicklungsauffälligkeiten. Ihr Kind wird körperlich untersucht. Zum Erkennen von Sehstörungen werden Untersuchungen der Augen durchgeführt. Die Ärztin oder der Arzt prüft, ob Ihr Kind einfache Wörter und Sätze versteht. Sie werden gefragt, wie sich Ihr Kind zum Beispiel beim Spielen, in der Familie oder in einer Gruppe von Kindern verhält. Außerdem interessiert sich Ihre Ärztin oder Ihr Arzt für den Kontakt zwischen Ihnen und Ihrem Kind. Ihre Ärztin oder Ihr Arzt berät Sie zu den laut Impfkalender empfohlenen Schutzimpfungen. Außerdem spricht die Ärztin oder der Arzt mit Ihnen über Themen wie die Ernährung Ihres Kindes, Maßnahmen zur Unfallverhütung, die Förderung der Sprachentwicklung und die Kariesprophylaxe mittels Fluorid. Sie erhalten von der Ärztin oder dem Arzt Hinweise zur kindlichen Mundhygiene. Zur Abklärung von Auffälligkeiten beim Kieferwachstum, an den Zähnen oder der Mundschleimhaut bei Ihrem Kind werden Sie zur Zahnärztin oder zum Zahnarzt verwiesen."/>
+      </extension>
+      <status value="final"/>
+      <type>
+        <coding>
+          <system value="http://snomed.info/sct"/>
+          <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+          <code value="401140000"/>
+          <display value="Child 2 year examination (procedure)"/>
+        </coding>
+      </type>
+      <category>
+        <coding>
+          <system value="http://snomed.info/sct"/>
+          <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+          <code value="243788004"/>
+          <display value="Child examination (procedure)"/>
+        </coding>
+      </category>
+      <subject>
+        <reference value="urn:uuid:7f67a155-56cc-40dc-a92a-d35d24b03cf3"/>
+      </subject>
+      <encounter>
+        <reference value="urn:uuid:4e534041-24a9-435d-9842-ceea4526c7f6"/>
+      </encounter>
+      <date value="2026-12-10T15:02:05-05:00"/>
+      <author>
+        <reference value="urn:uuid:e586f2e4-4445-48e6-b183-e33d0be3818f"/>
+      </author>
+      <author>
+        <reference value="urn:uuid:2b673f47-9e3a-4e71-928d-ced03362442c"/>
+      </author>
+      <title value="U7"/>
+      <section>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_CMR_Instruction">
+          <valueString value="Zutreffendes bitte ankreuzen!"/>
+        </extension>
+        <title value="Aktuelle Anamnese des Kindes"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="423374008"/>
+            <display value="Review of systems section (record artifact)"/>
+          </coding>
+        </code>
+        <text>
+          <status value="generated"/>
+          <div xmlns="http://www.w3.org/1999/xhtml"><p>Aktuelle Anamnese des Kindes: keine Angaben</p></div>
+        </text>
+        <emptyReason>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/list-empty-reason"/>
+            <version value="4.0.1"/>
+            <code value="closed"/>
+            <display value="Closed"/>
+          </coding>
+        </emptyReason>
+      </section>
+      <section>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_CMR_Instruction">
+          <valueString value="Zutreffendes bitte ankreuzen!"/>
+        </extension>
+        <title value="Sozialanamnese"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="281575007"/>
+            <display value="Family social history (situation)"/>
+          </coding>
+        </code>
+        <text>
+          <status value="generated"/>
+          <div xmlns="http://www.w3.org/1999/xhtml"><p>Sozialanamnese: keine Angaben</p></div>
+        </text>
+        <emptyReason>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/list-empty-reason"/>
+            <version value="4.0.1"/>
+            <code value="closed"/>
+            <display value="Closed"/>
+          </coding>
+        </emptyReason>
+      </section>
+      <section>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_CMR_Instruction">
+          <valueString value="Nur Auffälligkeiten ankreuzen!"/>
+        </extension>
+        <title value="Körperliche Untersuchung"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="425044008"/>
+            <display value="Physical exam section (record artifact)"/>
+          </coding>
+        </code>
+        <text>
+          <status value="generated"/>
+          <div xmlns="http://www.w3.org/1999/xhtml"><p>Körperliche Untersuchung: keine Angaben</p></div>
+        </text>
+        <emptyReason>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/list-empty-reason"/>
+            <version value="4.0.1"/>
+            <code value="closed"/>
+            <display value="Closed"/>
+          </coding>
+        </emptyReason>
+      </section>
+      <section>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_CMR_Instruction">
+          <valueString value="Bei erweitertem Beratungsbedarf bitte ankreuzen!"/>
+        </extension>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_CMR_Note">
+          <valueString value="Beratung vor allem zu folgenden Themen:"/>
+        </extension>
+        <title value="Beratung"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="409066002"/>
+            <display value="Education, guidance and counseling (procedure)"/>
+          </coding>
+        </code>
+        <text>
+          <status value="generated"/>
+          <div xmlns="http://www.w3.org/1999/xhtml"><p>Beratung: keine Angaben</p></div>
+        </text>
+        <emptyReason>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/list-empty-reason"/>
+            <version value="4.0.1"/>
+            <code value="closed"/>
+            <display value="Closed"/>
+          </coding>
+        </emptyReason>
+      </section>
+      <section>
+        <title value="Ergebnisse"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="423100009"/>
+            <display value="Results section (record artifact)"/>
+          </coding>
+        </code>
+        <text>
+          <status value="generated"/>
+          <div xmlns="http://www.w3.org/1999/xhtml"><p>Ergebnisse</p><ul><li>keine Auffälligkeiten ja</li><li>Körpermaße: Körperlänge in cm: 88 cm
+Körpergewicht in kg: 12,4 kg
+BMI in kg/m2: 16 kg/m2</li><li>Bemerkungen: Altersgerechte Entwicklung, Sprachentwicklung unauffällig.</li><li>Nächste U-Untersuchung am: 01.06.2027</li></ul></div>
+        </text>
+        <entry>
+          <reference value="urn:uuid:9797fbc9-f5c2-47df-8d3b-eba8afd98eb2"/>
+        </entry>
+        <entry>
+          <reference value="urn:uuid:02978ad7-bff7-4000-95da-83604bac653f"/>
+        </entry>
+        <entry>
+          <reference value="urn:uuid:ed5febdd-a77c-471e-8dad-00144549246a"/>
+        </entry>
+        <entry>
+          <reference value="urn:uuid:2fbf47d1-7f1c-4366-ad4a-f46a7b44f06f"/>
+        </entry>
+        <section>
+          <title value="Prüfung, Aufklärung und ggf. Veranlassung der Durchführung von:"/>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+              <code value="722448004"/>
+              <display value="Treatment plan report (record artifact)"/>
+            </coding>
+          </code>
+          <text>
+            <status value="generated"/>
+            <div xmlns="http://www.w3.org/1999/xhtml"><p>Prüfung, Aufklärung und ggf. Veranlassung der Durchführung von:</p><ul><li>Impfstatus beim Verlassen der Praxis vollständig: nein
+fehlende Impfungen: Masern, Mumps, Röteln (2. Dosis)</li></ul></div>
+          </text>
+          <entry>
+            <reference value="urn:uuid:30789a67-effe-42e2-bb64-a3774a6fd9f7"/>
+          </entry>
+        </section>
+      </section>
+      <section>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_CMR_Instruction">
+          <valueString value="Nur ankreuzen, wenn die Items NICHT erfüllt werden!"/>
+        </extension>
+        <title value="Orientierende Beurteilung der Entwicklung"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="406207000"/>
+            <display value="Child development by age (observable entity)"/>
+          </coding>
+        </code>
+        <text>
+          <status value="generated"/>
+          <div xmlns="http://www.w3.org/1999/xhtml"><p>Orientierende Beurteilung der Entwicklung: keine Angaben</p></div>
+        </text>
+        <emptyReason>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/list-empty-reason"/>
+            <version value="4.0.1"/>
+            <code value="closed"/>
+            <display value="Closed"/>
+          </coding>
+        </emptyReason>
+      </section>
+    </Composition>
+  </resource>
+</entry><entry>
+    <fullUrl value="urn:uuid:4e534041-24a9-435d-9842-ceea4526c7f6"/>
+    <resource>
+      <Encounter>
+        <id value="4e534041-24a9-435d-9842-ceea4526c7f6"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Encounter|1.0.1"/>
+        </meta>
+        <status value="finished"/>
+        <class>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+          <version value="2.0.0"/>
+          <code value="AMB"/>
+          <display value="ambulatory"/>
+        </class>
+        <type>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="401140000"/>
+            <display value="Child 2 year examination (procedure)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="U7 21.-24. Lebensmonat"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:7f67a155-56cc-40dc-a92a-d35d24b03cf3"/>
+        </subject>
+        <participant>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
+              <version value="2.0.0"/>
+              <code value="PPRF"/>
+              <display value="primary performer"/>
+            </coding>
+          </type>
+          <individual>
+            <reference value="urn:uuid:e586f2e4-4445-48e6-b183-e33d0be3818f"/>
+          </individual>
+        </participant>
+        <period>
+          <start value="2026-12-10"/>
+        </period>
+        <serviceProvider>
+          <reference value="urn:uuid:2b673f47-9e3a-4e71-928d-ced03362442c"/>
+        </serviceProvider>
+      </Encounter>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:7f67a155-56cc-40dc-a92a-d35d24b03cf3"/>
+    <resource>
+      <Patient>
+        <id value="7f67a155-56cc-40dc-a92a-d35d24b03cf3"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Patient|1.0.1"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="GKV"/>
+              <display value="Gesetzliche Krankenversicherung"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/gkv/kvid-10"/>
+          <value value="X110485291"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="Musterfrau-Test">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="Musterfrau-Test"/>
+            </extension>
+          </family>
+          <given value="Erika"/>
+        </name>
+        <gender value="female"/>
+        <birthDate value="1987-11-23"/>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:e586f2e4-4445-48e6-b183-e33d0be3818f"/>
+    <resource>
+      <Practitioner>
+        <id value="e586f2e4-4445-48e6-b183-e33d0be3818f"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Practitioner|1.0.1"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="PRN"/>
+              <display value="Provider number"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="1-20014600000000000000-TEST"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="Topp-Glücklich">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="Topp-Glücklich"/>
+            </extension>
+          </family>
+          <given value="Hans"/>
+          <prefix value="Dr. med.">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <telecom>
+          <system value="phone"/>
+          <value value="06151 1234567"/>
+        </telecom>
+        <qualification>
+          <code>
+            <coding>
+              <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO"/>
+              <version value="1.15"/>
+              <code value="341"/>
+              <display value="FA Kinder-und Jugendmedizin">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="FA Kinder-und Jugendmedizin"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+          </code>
+        </qualification>
+      </Practitioner>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:2b673f47-9e3a-4e71-928d-ced03362442c"/>
+    <resource>
+      <Organization>
+        <id value="2b673f47-9e3a-4e71-928d-ced03362442c"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Organization|1.0.1"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="PRN"/>
+              <display value="Provider number"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="1-2-ARZTPRAXIS-TEST01"/>
+        </identifier>
+        <name value="Praxis Dr. med. Hans Topp-Glücklich TEST-ONLY"/>
+        <address>
+          <type value="both"/>
+          <line value="Musterstr. 1"/>
+          <city value="Darmstadt"/>
+          <postalCode value="64283"/>
+          <country value="D"/>
+        </address>
+      </Organization>
+    </resource>
+  </entry>
+  <!-- Ergebnisse: keine Auffälligkeiten (valueBoolean fixed true, removed if not checked) -->
+  <entry>
+    <fullUrl value="urn:uuid:9797fbc9-f5c2-47df-8d3b-eba8afd98eb2"/>
+    <resource>
+      <Observation>
+        <id value="9797fbc9-f5c2-47df-8d3b-eba8afd98eb2"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_U2_U9_No_Abnormality_Detected|1.0.1"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="281900007"/>
+            <display value="No abnormality detected (finding)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="keine Auffälligkeiten"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:7f67a155-56cc-40dc-a92a-d35d24b03cf3"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:4e534041-24a9-435d-9842-ceea4526c7f6"/>
+        </encounter>
+        <effectiveDateTime value="2026-12-10"/>
+        <performer>
+          <reference value="urn:uuid:e586f2e4-4445-48e6-b183-e33d0be3818f"/>
+        </performer>
+        <valueBoolean value="true"/>
+      </Observation>
+    </resource>
+  </entry>
+  <!-- Ergebnisse: Körpermaße (profiles and weight unit are set by the chosen examination) -->
+  <entry>
+    <fullUrl value="urn:uuid:02978ad7-bff7-4000-95da-83604bac653f"/>
+    <resource>
+      <DiagnosticReport>
+        <id value="02978ad7-bff7-4000-95da-83604bac653f"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Diagnostic_Report_U7_U9_Body_Measures|1.0.1"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="248326004"/>
+            <display value="Body measure (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Körpermaße:"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.69"/>
+            <code value="29275-5"/>
+            <display value="Body measurements">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Körpermaße:"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:7f67a155-56cc-40dc-a92a-d35d24b03cf3"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:4e534041-24a9-435d-9842-ceea4526c7f6"/>
+        </encounter>
+        <effectiveDateTime value="2026-12-10"/>
+        <performer>
+          <reference value="urn:uuid:e586f2e4-4445-48e6-b183-e33d0be3818f"/>
+        </performer>
+        <result>
+          <reference value="urn:uuid:9b313ea7-06b6-469a-a979-948ba25dc207"/>
+        </result>
+        <result>
+          <reference value="urn:uuid:91d4ef19-2d93-4ba1-abe3-d3c4dc285165"/>
+        </result>
+        <result>
+          <reference value="urn:uuid:6994a150-31b5-4273-9d44-6596ee6b3f93"/>
+        </result>
+      </DiagnosticReport>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:9b313ea7-06b6-469a-a979-948ba25dc207"/>
+    <resource>
+      <Observation>
+        <id value="9b313ea7-06b6-469a-a979-948ba25dc207"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_U2_U9_Body_Height_Measure|1.0.1"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="248334005"/>
+            <display value="Length of body (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Körperlänge in cm"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.69"/>
+            <code value="8302-2"/>
+            <display value="Body height">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Körperlänge in cm"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:7f67a155-56cc-40dc-a92a-d35d24b03cf3"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:4e534041-24a9-435d-9842-ceea4526c7f6"/>
+        </encounter>
+        <effectiveDateTime value="2026-12-10"/>
+        <performer>
+          <reference value="urn:uuid:e586f2e4-4445-48e6-b183-e33d0be3818f"/>
+        </performer>
+        <valueQuantity>
+          <value value="88"/>
+          <unit value="cm"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="cm"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:91d4ef19-2d93-4ba1-abe3-d3c4dc285165"/>
+    <resource>
+      <Observation>
+        <id value="91d4ef19-2d93-4ba1-abe3-d3c4dc285165"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_U7_U9_Body_Weight|1.0.1"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="27113001"/>
+            <display value="Body weight (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Körpergewicht in kg"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.69"/>
+            <code value="29463-7"/>
+            <display value="Body weight">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Körpergewicht in kg"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:7f67a155-56cc-40dc-a92a-d35d24b03cf3"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:4e534041-24a9-435d-9842-ceea4526c7f6"/>
+        </encounter>
+        <effectiveDateTime value="2026-12-10"/>
+        <performer>
+          <reference value="urn:uuid:e586f2e4-4445-48e6-b183-e33d0be3818f"/>
+        </performer>
+        <valueQuantity>
+          <value value="12.4"/>
+          <unit value="kg"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="kg"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <!-- only U2 ... U6 (removed for U7 ... U9) -->
+  <!-- only U7 ... U9 (removed for U4 ... U6); calculated from weight and height -->
+  <entry>
+    <fullUrl value="urn:uuid:6994a150-31b5-4273-9d44-6596ee6b3f93"/>
+    <resource>
+      <Observation>
+        <id value="6994a150-31b5-4273-9d44-6596ee6b3f93"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_U7_U9_BMI|1.0.1"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="60621009"/>
+            <display value="Body mass index (observable entity)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="BMI in kg/m2"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.69"/>
+            <code value="39156-5"/>
+            <display value="Body mass index (BMI) [Ratio]">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="BMI in kg/m2"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:7f67a155-56cc-40dc-a92a-d35d24b03cf3"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:4e534041-24a9-435d-9842-ceea4526c7f6"/>
+        </encounter>
+        <effectiveDateTime value="2026-12-10"/>
+        <performer>
+          <reference value="urn:uuid:e586f2e4-4445-48e6-b183-e33d0be3818f"/>
+        </performer>
+        <valueQuantity>
+          <value value="16"/>
+          <unit value="kg/m2"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="kg/m2"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <!-- Ergebnisse: Bemerkungen -->
+  <entry>
+    <fullUrl value="urn:uuid:ed5febdd-a77c-471e-8dad-00144549246a"/>
+    <resource>
+      <Observation>
+        <id value="ed5febdd-a77c-471e-8dad-00144549246a"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_Comments|1.0.1"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="703852005"/>
+            <display value="Narrative comment section (record artifact)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Bemerkungen:"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:7f67a155-56cc-40dc-a92a-d35d24b03cf3"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:4e534041-24a9-435d-9842-ceea4526c7f6"/>
+        </encounter>
+        <effectiveDateTime value="2026-12-10"/>
+        <performer>
+          <reference value="urn:uuid:e586f2e4-4445-48e6-b183-e33d0be3818f"/>
+        </performer>
+        <valueString value="Altersgerechte Entwicklung, Sprachentwicklung unauffällig."/>
+      </Observation>
+    </resource>
+  </entry>
+  <!-- Ergebnisse, sub-section "Prüfung, Aufklärung und ggf. Veranlassung der Durchführung von:": Impfstatus -->
+  <entry>
+    <fullUrl value="urn:uuid:30789a67-effe-42e2-bb64-a3774a6fd9f7"/>
+    <resource>
+      <Observation>
+        <id value="30789a67-effe-42e2-bb64-a3774a6fd9f7"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_U4_U9_Status_Of_Immunization|1.0.1"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="171258008"/>
+            <display value="Up-to-date with immunizations (finding)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Impfstatus beim Verlassen der Praxis vollständig:"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:7f67a155-56cc-40dc-a92a-d35d24b03cf3"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:4e534041-24a9-435d-9842-ceea4526c7f6"/>
+        </encounter>
+        <effectiveDateTime value="2026-12-10"/>
+        <performer>
+          <reference value="urn:uuid:e586f2e4-4445-48e6-b183-e33d0be3818f"/>
+        </performer>
+        <valueBoolean value="false"/>
+        <component>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+              <code value="171279008"/>
+              <display value="Immunization due (finding)">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="fehlende Impfungen"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+          </code>
+          <valueString value="Masern, Mumps, Röteln (2. Dosis)"/>
+        </component>
+      </Observation>
+    </resource>
+  </entry>
+  <!-- Ergebnisse: nächste U-Untersuchung -->
+  <entry>
+    <fullUrl value="urn:uuid:2fbf47d1-7f1c-4366-ad4a-f46a7b44f06f"/>
+    <resource>
+      <Appointment>
+        <id value="2fbf47d1-7f1c-4366-ad4a-f46a7b44f06f"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Appointment_Next_Appointment|1.0.1"/>
+        </meta>
+        <status value="proposed"/>
+        <serviceType>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="390840006:42752001=243788004"/>
+            <display value="Next appointment (finding) : Due to (attribute) = Child examination (procedure)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Nächste U-Untersuchung am:"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </serviceType>
+        <participant>
+          <actor>
+            <reference value="urn:uuid:7f67a155-56cc-40dc-a92a-d35d24b03cf3"/>
+          </actor>
+          <status value="accepted"/>
+        </participant>
+        <participant>
+          <actor>
+            <reference value="urn:uuid:e586f2e4-4445-48e6-b183-e33d0be3818f"/>
+          </actor>
+          <status value="accepted"/>
+        </participant>
+        <requestedPeriod>
+          <start value="2027-06-01"/>
+        </requestedPeriod>
+      </Appointment>
+    </resource>
+  </entry>
+</Bundle>

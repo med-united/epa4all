@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Teilnahmekarte of the Kinderuntersuchungsheft (KBV MIO U-Heft 1.0.1, KBV_PR_MIO_PC_Bundle) for the U2; IG childsrecord_V1_0_1.
+  Origin: KBV FHIR package kbv.mio.u-heft 1.0.0, examples/Example_Bundle_PC.json (https://packages.simplifier.net/kbv.mio.u-heft/1.0.0),
+  rebuilt for the 1.0.1 profiles (fixed texts of KBV_PR_MIO_PC_Composition_Examination_Participation|1.0.1, consistent
+  references, Practitioner and Organization of examples/KBV_PR_MIO_CMR_Bundle_U2.json of 1.0.1, PC_Encounter instead of PN_Encounter).
+  Fictitious test insured person X110485291 (Erika Musterfrau-Test).
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+   <id value="f6d996f8-1b4f-4145-8d33-e488fb82a6f5"/>
+   <meta>
+      <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_PC_Bundle|1.0.1"/>
+   </meta>
+   <identifier>
+      <system value="urn:ietf:rfc:3937"/>
+      <value value="urn:uuid:f6d996f8-1b4f-4145-8d33-e488fb82a6f5"/>
+   </identifier>
+   <type value="document"/>
+   <timestamp value="2021-03-09T12:30:02+01:00"/>
+   <entry>
+      <fullUrl value="urn:uuid:b452f730-1925-406c-a331-71c614201204"/>
+      <resource>
+         <Composition xmlns="http://hl7.org/fhir">
+            <meta>
+               <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_PC_Composition_Examination_Participation|1.0.1"/>
+            </meta>
+            <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_CMR_Note">
+               <valueString value="Liebe Eltern! Schützen Sie die Daten Ihres Kindes! Mit dieser herausnehmbaren Karte können Sie bei Behörden, Kindertragesstätten, Schulen und Jugendämtern den Nachweis erbringen, dass Ihr Kind an den Untersuchungen teilgenommen hat."/>
+            </extension>
+            <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_CMR_Instruction">
+               <valueString value="* Die Untersuchung beinhaltet eine ärztliche Beratung in Bezug auf einen vollständigeen altersgemäßen, entsprechend der Schutzimpfungs-Richtlinie des G-BA ausreichenden Impfschutz."/>
+            </extension>
+            <status value="final"/>
+            <type>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+                  <code value="314845004"/>
+                  <display value="Patient participation status (finding)"/>
+               </coding>
+            </type>
+            <subject>
+               <reference value="urn:uuid:3a6a40b5-5c39-4e1e-9a5f-0b2d4f0c6e11"/>
+            </subject>
+            <encounter>
+               <reference value="urn:uuid:ff734d2b-b1a3-4f54-8dde-9bef7f978701"/>
+            </encounter>
+            <date value="2021-03-09"/>
+            <author>
+               <reference value="urn:uuid:1f6ca65f-10fe-4727-ba1a-dcf6867df20c"/>
+            </author>
+            <title value="Teilnahmekarte"/>
+         </Composition>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:ff734d2b-b1a3-4f54-8dde-9bef7f978701"/>
+      <resource>
+         <Encounter xmlns="http://hl7.org/fhir">
+            <meta>
+               <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_PC_Encounter|1.0.1"/>
+            </meta>
+            <status value="finished"/>
+            <class>
+               <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+               <version value="2.0.0"/>
+               <code value="AMB"/>
+               <display value="ambulatory"/>
+            </class>
+            <type>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+                  <code value="170107008"/>
+                  <display value="Child examination - 10 days (procedure)">
+                     <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                        <extension url="content">
+                           <valueString value="U2 3.-10. Lebenstag"/>
+                        </extension>
+                     </extension>
+                  </display>
+               </coding>
+            </type>
+            <subject>
+               <reference value="urn:uuid:3a6a40b5-5c39-4e1e-9a5f-0b2d4f0c6e11"/>
+            </subject>
+            <participant>
+               <type>
+                  <coding>
+                     <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
+                     <version value="2.0.0"/>
+                     <code value="PPRF"/>
+                     <display value="primary performer"/>
+                  </coding>
+               </type>
+               <individual>
+                  <reference value="urn:uuid:1f6ca65f-10fe-4727-ba1a-dcf6867df20c"/>
+               </individual>
+            </participant>
+            <period>
+               <start value="2021-03-09"/>
+            </period>
+            <serviceProvider>
+               <reference value="urn:uuid:14ed2b60-e624-4339-90b6-55d10c7c98e6"/>
+            </serviceProvider>
+         </Encounter>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:3a6a40b5-5c39-4e1e-9a5f-0b2d4f0c6e11"/>
+      <resource>
+         <Patient xmlns="http://hl7.org/fhir">
+            <meta>
+               <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Patient|1.0.1"/>
+            </meta>
+            <identifier>
+               <type>
+                  <coding>
+                     <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+                     <code value="GKV"/>
+                     <display value="Gesetzliche Krankenversicherung"/>
+                  </coding>
+               </type>
+               <system value="http://fhir.de/NamingSystem/gkv/kvid-10"/>
+               <value value="X110485291"/>
+            </identifier>
+            <name>
+               <use value="official"/>
+               <text value="Erika Musterfrau-Test"/>
+               <family value="Musterfrau-Test">
+                  <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+                     <valueString value="Musterfrau-Test"/>
+                  </extension>
+               </family>
+               <given value="Erika"/>
+            </name>
+            <gender value="female"/>
+            <birthDate value="1987-11-23"/>
+         </Patient>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:1f6ca65f-10fe-4727-ba1a-dcf6867df20c"/>
+      <resource>
+         <Practitioner xmlns="http://hl7.org/fhir">
+            <meta>
+               <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Practitioner|1.0.1"/>
+            </meta>
+            <identifier>
+               <type>
+                  <coding>
+                     <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                     <code value="LANR"/>
+                     <display value="Lifelong physician number"/>
+                  </coding>
+               </type>
+               <system value="https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR"/>
+               <value value="456757637"/>
+            </identifier>
+            <name>
+               <use value="official"/>
+               <text value="Dr. med Klaus Kindlieb"/>
+               <family value="Kindlieb">
+                  <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+                     <valueString value="Kindlieb"/>
+                  </extension>
+               </family>
+               <given value="Klaus"/>
+               <prefix value="Dr. med.">
+                  <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+                     <valueCode value="AC"/>
+                  </extension>
+               </prefix>
+            </name>
+            <telecom>
+               <system value="phone"/>
+               <value value="142/23643754"/>
+            </telecom>
+            <address>
+               <type value="both"/>
+               <line value="Lindenallee 4">
+                  <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+                     <valueString value="Lindenallee"/>
+                  </extension>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+                     <valueString value="4"/>
+                  </extension>
+               </line>
+               <city value="Kleinstadt"/>
+               <postalCode value="12425"/>
+               <country value="D"/>
+            </address>
+            <qualification>
+               <code>
+                  <coding>
+                     <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO"/>
+                     <version value="1.15"/>
+                     <code value="341"/>
+                     <display value="FA Kinder-und Jugendmedizin">
+                        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                           <extension url="content">
+                              <valueString value="FA Kinder-und Jugendmedizin"/>
+                           </extension>
+                        </extension>
+                     </display>
+                  </coding>
+               </code>
+            </qualification>
+         </Practitioner>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:14ed2b60-e624-4339-90b6-55d10c7c98e6"/>
+      <resource>
+         <Organization xmlns="http://hl7.org/fhir">
+            <meta>
+               <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Organization|1.0.1"/>
+            </meta>
+            <name value="Praxis für Kinderheilkunde"/>
+            <telecom>
+               <system value="phone"/>
+               <value value="142/23643754"/>
+            </telecom>
+         </Organization>
+      </resource>
+   </entry>
+</Bundle>

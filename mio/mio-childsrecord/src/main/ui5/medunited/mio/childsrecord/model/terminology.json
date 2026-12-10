@@ -1,0 +1,420 @@
+{
+ "source": "kbv.mio.u-heft 1.0.1 (ValueSets KBV_VS_MIO_CMR_Examination_Number, KBV_VS_MIO_CMR_Practitioner_Speciality, ConceptMaps Examination_Number_German, Practitioner_Speciality_German, Profiles KBV_PR_MIO_CMR_Composition_U4..U9)",
+ "examinations": [
+  {
+   "title": "U4",
+   "code": "170250008",
+   "display": "Child 3 month examination (procedure)",
+   "german": "U4 3.-4. Lebensmonat",
+   "compositionProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Composition_U4|1.0.1",
+   "parentInformation": "U4 Elterninformation zur Untersuchung vom 3. bis zum 4. Lebensmonat Die meisten Babys werden in diesem Alter immer mobiler und aktiver. Sie beginnen, nach Dingen zu greifen und zu lächeln. Sie reagieren auf ihre Bezugsperson. Außerdem machen sie sich durch bestimmte Laute bemerkbar. Die Ärztin oder der Arzt achtet vor allem darauf, ob sich Ihr Baby körperlich und geistig altersgerecht entwickelt. Unter anderem wird auch beobachtet, wie sich Ihr Baby bewegt. Die Ärztin oder der Arzt prüft, ob Ihr Baby hören und sehen kann. Außerdem interessiert es Ihre Ärztin oder Ihren Arzt, wie Sie und Ihr Baby miteinander im Kontakt sind. Es wird wieder eine körperliche Untersuchung durchgeführt und dabei wird auch kontrolliert, ob die Knochenlücke am Kopf (Fontanelle) ausreichend groß ist, damit der Schädel weiterhin problemlos wachsen kann. Zur U4 werden Wiederholungsimpfungen angeboten. Spätestens jetzt erfolgen die ersten Impfungen. Außerdem spricht die Ärztin oder der Arzt mit Ihnen über Themen wie die Ernährung und Verdauung Ihres Babys, Maßnahmen zur Vermeidung des plötzlichen Kindstodes, Unfallverhütung und wie Sie reagieren sollten, wenn Ihr Baby besonders viel schreit und nicht schlafen kann. Weitere Themen sind die Förderung der Sprachentwicklung durch häufiges Sprechen und Singen mit dem Baby sowie die Rachitisprophylaxe mittels Vitamin D und die Kariesprophylaxe mittels Fluorid. Sie erhalten Informationen zu regionalen Unterstützungsangeboten (z. B. Eltern-Kind-Hilfen, Frühe Hilfen). Falls der Neugeborenen-Hörtest noch nicht stattgefunden hat, sollte er umgehend erfolgen.",
+   "bodyMeasures": "U2_U6",
+   "bodyMeasuresProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Diagnostic_Report_U2_U6_Body_Measures|1.0.1",
+   "bodyWeightProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_U2_U6_Body_Weight|1.0.1",
+   "bodyWeightUnit": "g",
+   "bodyWeightGerman": "Körpergewicht in g",
+   "headCircumference": true,
+   "bmi": false
+  },
+  {
+   "title": "U5",
+   "code": "170263002",
+   "display": "Child 6 month examination (procedure)",
+   "german": "U5 6.-7. Lebensmonat",
+   "compositionProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Composition_U5|1.0.1",
+   "parentInformation": "U5 Elterninformation zur Untersuchung vom 6. bis zum 7. Lebensmonat Ihr Baby entwickelt sich weiter. Die meisten Babys können ihren Oberkörper auf den gestützten Armen anheben. Sie lachen, wenn sie geneckt werden und sie versuchen vielleicht schon, sich mit mehrsilbigen Lautketten wie „dei-dei-dei“ mitzuteilen. Bei einigen Babys setzt jetzt das „Fremdeln“ ein, Ihr Baby unterscheidet also in seinem Verhalten zwischen bekannten und unbekannten Personen. Typisch für dieses Alter ist auch, dass Gegenstände in die Hand genommen und in den Mund gesteckt werden. Die Ärztin oder der Arzt achtet bei der U5 insbesondere darauf, ob es bei Ihrem Baby Hinweise auf Entwicklungsverzögerungen oder -risiken gibt. Ihr Baby wird körperlich untersucht. Um Hinweise auf Sehstörungen zu bekommen, werden zur Untersuchung der Augen bestimmte Tests durchgeführt. Die Ärztin oder der Arzt beobachtet, wie beweglich Ihr Baby ist und wie es seinen Körper beherrscht. Außerdem interessiert sich Ihre Ärztin oder Ihr Arzt für den Kontakt zwischen Ihnen und Ihrem Baby. Ihre Ärztin oder Ihr Arzt berät Sie zu den laut Impfkalender empfohlenen Schutzimpfungen. Außerdem spricht die Ärztin oder der Arzt mit Ihnen über Themen wie die Ernährung und Verdauung Ihres Babys sowie über Maßnahmen zur Vermeidung des plötzlichen Kindstodes. Sehr wichtig ist das Gespräch über Unfallverhütung, Ihr Verhalten, wenn das Baby schreit und die Vermeidung von Schlafstörungen. Die Förderung der Sprachentwicklung ist ein weiteres Thema. Weiterhin werden die Rachitisprophylaxe mittels Vitamin D und die Kariesprophylaxe mittels Fluorid besprochen. Sie erhalten von der Ärztin oder dem Arzt Rat zur kindlichen Mundhygiene. Zur Abklärung von Auffälligkeiten an den Zähnen oder der Mundschleimhaut bei Ihrem Baby werden Sie zur Zahnärztin oder zum Zahnarzt verwiesen. Sie erhalten Informationen zu regionalen Unterstützungsangeboten (z. B. Eltern-Kind-Hilfen, Frühen Hilfen).",
+   "bodyMeasures": "U2_U6",
+   "bodyMeasuresProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Diagnostic_Report_U2_U6_Body_Measures|1.0.1",
+   "bodyWeightProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_U2_U6_Body_Weight|1.0.1",
+   "bodyWeightUnit": "g",
+   "bodyWeightGerman": "Körpergewicht in g",
+   "headCircumference": true,
+   "bmi": false
+  },
+  {
+   "title": "U6",
+   "code": "170254004",
+   "display": "Child 1 year examination (procedure)",
+   "german": "U6 10.-12. Lebensmonat",
+   "compositionProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Composition_U6|1.0.1",
+   "parentInformation": "U6 Elterninformation zur Untersuchung vom 10. bis zum 12. Lebensmonat Ihr Kind ist jetzt fast ein Jahr alt. Es kann wahrscheinlich schon robben oder krabbeln und sich an Möbeln in den Stand hochziehen. Mit Unterstützung geht es möglicherweise sogar schon ein paar Schritte. Ihr Kind wird fingerfertiger, so dass es mit etwas Hilfe auch schon aus einem Becher trinken kann. Die meisten Kinder ahmen in diesem Alter Laute nach und können Doppelsilben wie „da-da“ bilden. Wenn Sie Ihr Kind dazu auffordern, reicht es Ihnen vielleicht schon einen Gegenstand. Die Ärztin oder der Arzt achtet bei der U6 wieder besonders auf Entwicklungsauffälligkeiten. Ihr Kind wird körperlich untersucht. Zum Erkennen von Sehstörungen werden Untersuchungen der Augen durchgeführt. Die Ärztin oder der Arzt schaut, wie beweglich Ihr Kind ist und wie es seinen Körper beherrscht. Außerdem interessiert sich Ihre Ärztin oder Ihr Arzt für den Kontakt zwischen Ihnen und Ihrem Kind. Ihre Ärztin oder Ihr Arzt berät Sie zu den laut Impfkalender empfohlenen Schutzimpfungen. Die Ärztin oder der Arzt bespricht mit Ihnen Themen wie die Ernährung Ihres Kindes und Maßnahmen zur Unfallverhütung. Die Förderung der Sprachentwicklung sind weitere Themen, ebenso die Rachitisprophylaxe mittels Vitamin D und Kariesprophylaxe mittels Fluorid. Sie erhalten von der Ärztin oder dem Arzt Hinweise zur kindlichen Mundhygiene. Zur Abklärung von Auffälligkeiten an den Zähnen oder der Mundschleimhaut bei Ihrem Kind werden Sie zur Zahnärztin oder zum Zahnarzt verwiesen. Sie erhalten Informationen zu regionalen Unterstützungsangeboten (z. B. Eltern-Kind-Hilfen, Frühe Hilfen).",
+   "bodyMeasures": "U2_U6",
+   "bodyMeasuresProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Diagnostic_Report_U2_U6_Body_Measures|1.0.1",
+   "bodyWeightProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_U2_U6_Body_Weight|1.0.1",
+   "bodyWeightUnit": "g",
+   "bodyWeightGerman": "Körpergewicht in g",
+   "headCircumference": true,
+   "bmi": false
+  },
+  {
+   "title": "U7",
+   "code": "401140000",
+   "display": "Child 2 year examination (procedure)",
+   "german": "U7 21.-24. Lebensmonat",
+   "compositionProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Composition_U7|1.0.1",
+   "parentInformation": "U7 Elterninformation zur Untersuchung vom 21. bis zum 24. Lebensmonat Ihr Kind ist jetzt fast zwei Jahre alt. Es kann nun wahrscheinlich schon über längere Zeit frei und sicher laufen und auch schon Treppenstufen hinuntergehen. Bei den meisten Kindern wächst der Wortschatz schnell. Sie sagen gerne „Nein“ und probieren aus, was sie mit ihrem Verhalten bewirken. Die letzte Untersuchung liegt etwa ein Jahr zurück. Die Ärztin oder der Arzt achtet bei der U7 wieder besonders auf Entwicklungsauffälligkeiten. Ihr Kind wird körperlich untersucht. Zum Erkennen von Sehstörungen werden Untersuchungen der Augen durchgeführt. Die Ärztin oder der Arzt prüft, ob Ihr Kind einfache Wörter und Sätze versteht. Sie werden gefragt, wie sich Ihr Kind zum Beispiel beim Spielen, in der Familie oder in einer Gruppe von Kindern verhält. Außerdem interessiert sich Ihre Ärztin oder Ihr Arzt für den Kontakt zwischen Ihnen und Ihrem Kind. Ihre Ärztin oder Ihr Arzt berät Sie zu den laut Impfkalender empfohlenen Schutzimpfungen. Außerdem spricht die Ärztin oder der Arzt mit Ihnen über Themen wie die Ernährung Ihres Kindes, Maßnahmen zur Unfallverhütung, die Förderung der Sprachentwicklung und die Kariesprophylaxe mittels Fluorid. Sie erhalten von der Ärztin oder dem Arzt Hinweise zur kindlichen Mundhygiene. Zur Abklärung von Auffälligkeiten beim Kieferwachstum, an den Zähnen oder der Mundschleimhaut bei Ihrem Kind werden Sie zur Zahnärztin oder zum Zahnarzt verwiesen.",
+   "bodyMeasures": "U7_U9",
+   "bodyMeasuresProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Diagnostic_Report_U7_U9_Body_Measures|1.0.1",
+   "bodyWeightProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_U7_U9_Body_Weight|1.0.1",
+   "bodyWeightUnit": "kg",
+   "bodyWeightGerman": "Körpergewicht in kg",
+   "headCircumference": false,
+   "bmi": true
+  },
+  {
+   "title": "U7a",
+   "code": "170281004",
+   "display": "Child 3 year examination (procedure)",
+   "german": "U7a 34.-36. Lebensmonat",
+   "compositionProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Composition_U7a|1.0.1",
+   "parentInformation": "U7a Elterninformation zur Untersuchung vom 34. bis zum 36. Lebensmonat Ihr Kind ist jetzt etwa drei Jahre alt. Die meisten Kinder sprechen von sich in der Ich-Form und möchten mit kleinen Handreichungen im Haushalt helfen. Sie haben Freude daran, mit anderen Kindern zu spielen und dabei in andere Rollen zu schlüpfen. Ihr Kind hat vielleicht einen großen Bewegungsdrang, kann schon Stufen im „Erwachsenenschritt“ steigen und von unteren Treppenstufen herabspringen. Die Ärztin oder der Arzt achtet bei der U7a wieder besonders auf Entwicklungsauffälligkeiten. Ihr Kind wird körperlich untersucht. Zum Erkennen von Sehstörungen werden Sehtests durchgeführt. Außerdem sieht sich die Ärztin oder der Arzt bei der U7a die Beschaffenheit der Zähne und die Entwicklung des Kiefers an. Eine besondere Aufmerksamkeit gilt der sprachlichen Entwicklung Ihres Kindes. Außerdem interessiert sich Ihre Ärztin oder Ihr Arzt für den Kontakt zwischen Ihnen und Ihrem Kind. Ihre Ärztin oder Ihr Arzt berät Sie zu den laut Impfkalender empfohlenen Schutzimpfungen. Die Ärztin oder der Arzt bespricht mit Ihnen Themen wie die Ernährung und Bewegung Ihres Kindes sowie Maßnahmen zur Unfallverhütung. Die Förderung der Sprachentwicklung sowie die Rolle von Medien (z. B. TV, Spielekonsolen, Internet und Ähnlichem) im Alltag des Kindes sind weitere Themen. Ihre Ärztin oder Ihr Arzt verweist Sie zur zahnärztlichen Früherkennungsuntersuchung.",
+   "bodyMeasures": "U7_U9",
+   "bodyMeasuresProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Diagnostic_Report_U7_U9_Body_Measures|1.0.1",
+   "bodyWeightProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_U7_U9_Body_Weight|1.0.1",
+   "bodyWeightUnit": "kg",
+   "bodyWeightGerman": "Körpergewicht in kg",
+   "headCircumference": false,
+   "bmi": true
+  },
+  {
+   "title": "U8",
+   "code": "410635005",
+   "display": "Child 4 year examination (procedure)",
+   "german": "U8 46.-48. Lebensmonat",
+   "compositionProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Composition_U8|1.0.1",
+   "parentInformation": "U8 Elterninformation zur Untersuchung vom 46. bis zum 48. Lebensmonat Ihr Kind ist jetzt fast vier Jahre alt. Die meisten Kinder können sich in diesem Alter schon selbst an- und ausziehen. Ihre Sprache ist schon so weit entwickelt, dass sie vielleicht kleine Geschichten erzählen können und viele Fragen nach dem Warum, Wie, Wo oder Wann stellen. Die Ärztin oder der Arzt achtet bei der U8 wieder besonders auf Entwicklungsauffälligkeiten. Ihr Kind wird körperlich untersucht. Zum Erkennen von Sehstörungen werden Sehtests durchgeführt. Das Hörvermögen Ihres Kindes wird ebenfalls geprüft. Die Ärztin oder der Arzt untersucht die Beschaffenheit der Zähne und die Entwicklung des Kiefers. Während der Untersuchung testet die Ärztin oder der Arzt, wie beweglich und geschickt Ihr Kind ist, ob es sich alleine beschäftigen kann und wie gut es spricht. Sie werden gefragt, wie sich Ihr Kind beim Spielen, in der Familie oder in einer Gruppe von Kindern verhält. Außerdem interessiert sich Ihre Ärztin oder Ihr Arzt für den Kontakt zwischen Ihnen und Ihrem Kind. Ihre Ärztin oder Ihr Arzt berät Sie zu den laut Impfkalender empfohlenen Schutzimpfungen. Außerdem spricht die Ärztin oder der Arzt mit Ihnen über Themen wie die Ernährung und Bewegung Ihres Kindes, Maßnahmen zur Unfallverhütung, die Förderung der Sprachentwicklung und den verantwortungsbewussten Gebrauch von Medien (z. B. TV, Spielekonsolen, Internet und Ähnlichem) im Alltag Ihres Kindes. Ihre Ärztin oder Ihr Arzt verweist Sie zur zahnärztlichen Früherkennungsuntersuchung.",
+   "bodyMeasures": "U7_U9",
+   "bodyMeasuresProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Diagnostic_Report_U7_U9_Body_Measures|1.0.1",
+   "bodyWeightProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_U7_U9_Body_Weight|1.0.1",
+   "bodyWeightUnit": "kg",
+   "bodyWeightGerman": "Körpergewicht in kg",
+   "headCircumference": false,
+   "bmi": true
+  },
+  {
+   "title": "U9",
+   "code": "243788004:370131001=410602000",
+   "display": "Child examination (procedure) : Recipient category (attribute) =  Preschool child (person)",
+   "german": "U9 60.-64.Lebensmonat",
+   "compositionProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Composition_U9|1.0.1",
+   "parentInformation": "U9 Elterninformation zur Untersuchung vom 60. bis zum 64. Lebensmonat Ihr Kind ist jetzt etwa fünf Jahre alt. Viele Kinder haben in diesem Alter einen großen Bewegungsdrang, klettern gern und stellen viele Fragen. In der Regel entwickeln die Kinder in Rollenspielen mit anderen viel Fantasie und haben Freude am Malen mit Buntstiften oder am Schneiden mit einer Schere. Sollte Ihr Kind noch nicht alle Laute fehlerfrei aussprechen, bitten Sie Ihre Ärztin oder Ihren Arzt, darauf besonders zu achten und Sie dazu zu beraten. Die Ärztin oder der Arzt achtet bei der U9 wieder besonders auf Entwicklungsauffälligkeiten. Ihr Kind wird körperlich untersucht. Zum Erkennen von Sehstörungen werden wieder Sehtests durchgeführt. Die Ärztin oder der Arzt testet, wie beweglich und wie geschickt Ihr Kind ist und wie gut es spricht. Außerdem möchte die Ärztin oder der Arzt wissen, woran Ihr Kind Interesse und Freude hat oder wovor es sich möglicherweise ängstigt. Ihr Kind kommt bald in die Schule. Damit die Ärztin oder der Arzt Sie gegebenenfalls rechtzeitig unterstützen kann, sind diese Informationen wichtig. Außerdem interessiert sich Ihre Ärztin oder Ihr Arzt für den Kontakt zwischen Ihnen und Ihrem Kind. Ihre Ärztin oder Ihr Arzt berät Sie zu den laut Impfkalender empfohlenen Schutzimpfungen. Zudem spricht die Ärztin oder der Arzt mit Ihnen über Themen wie die Ernährung und Bewegung Ihres Kindes, Maßnahmen zur Unfallverhütung, die Förderung der Sprachentwicklung und den verantwortungsbewussten Gebrauch von Medien (z. B. TV, Spielekonsolen, Internet und Ähnlichem) im Alltag Ihres Kindes. Sie werden nochmals auf eine Kariesprophylaxe mittels Fluorid aufmerksam gemacht. Ihre Ärztin oder Ihr Arzt verweist Sie zur zahnärztlichen Früherkennungsuntersuchung.",
+   "bodyMeasures": "U7_U9",
+   "bodyMeasuresProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Diagnostic_Report_U7_U9_Body_Measures|1.0.1",
+   "bodyWeightProfile": "https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Observation_U7_U9_Body_Weight|1.0.1",
+   "bodyWeightUnit": "kg",
+   "bodyWeightGerman": "Körpergewicht in kg",
+   "headCircumference": false,
+   "bmi": true
+  }
+ ],
+ "qualifications": [
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210131",
+   "code": "309343006",
+   "display": "Physician (occupation)",
+   "german": "Arzt/ Ärztin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "544",
+   "display": "FA Allgemeinchirurgie",
+   "german": "FA Allgemeinchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "010",
+   "display": "FA Allgemeinmedizin",
+   "german": "FA Allgemeinmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "050",
+   "display": "FA Frauenheilkunde und Geburtshilfe",
+   "german": "FA Frauenheilkunde und Geburtshilfe"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "060",
+   "display": "FA Hals-, Nasen-, Ohrenheilkunde",
+   "german": "FA Hals-, Nasen-, Ohrenheilkunde"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "070",
+   "display": "FA Haut- und Geschlechtskrankheiten",
+   "german": "FA Haut- und Geschlechtskrankheiten"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "313",
+   "display": "FA Herzchirurgie",
+   "german": "FA Herzchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "314",
+   "display": "FA Humangenetik",
+   "german": "FA Humangenetik"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "080",
+   "display": "FA Innere Medizin",
+   "german": "FA Innere Medizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "521",
+   "display": "FA Innere Medizin und (SP) Angiologie",
+   "german": "FA Innere Medizin und (SP) Angiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "522",
+   "display": "FA Innere Medizin und (SP) Endokrinologie und Diabetologie",
+   "german": "FA Innere Medizin und (SP) Endokrinologie und Diabetologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "523",
+   "display": "FA Innere Medizin und (SP) Gastroenterologie",
+   "german": "FA Innere Medizin und (SP) Gastroenterologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "524",
+   "display": "FA Innere Medizin und (SP) Hämatologie und Onkologie",
+   "german": "FA Innere Medizin und (SP) Hämatologie und Onkologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "525",
+   "display": "FA Innere Medizin und (SP) Kardiologie",
+   "german": "FA Innere Medizin und (SP) Kardiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "526",
+   "display": "FA Innere Medizin und (SP) Nephrologie",
+   "german": "FA Innere Medizin und (SP) Nephrologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "527",
+   "display": "FA Innere Medizin und (SP) Pneumologie",
+   "german": "FA Innere Medizin und (SP) Pneumologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "528",
+   "display": "FA Innere Medizin und (SP) Rheumatologie",
+   "german": "FA Innere Medizin und (SP) Rheumatologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "102",
+   "display": "FA Kinder- und Jugendpsychiatrie und -psychotherapie",
+   "german": "FA Kinder- und Jugendpsychiatrie und -psychotherapie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "341",
+   "display": "FA Kinder-und Jugendmedizin",
+   "german": "FA Kinder-und Jugendmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "304",
+   "display": "FA Kinderchirurgie",
+   "german": "FA Kinderchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "110",
+   "display": "FA Laboratoriumsmedizin",
+   "german": "FA Laboratoriumsmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "140",
+   "display": "FA Nervenheilkunde",
+   "german": "FA Nervenheilkunde"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "160",
+   "display": "FA Orthopädie",
+   "german": "FA Orthopädie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "512",
+   "display": "FA Orthopädie und Unfallchirurgie",
+   "german": "FA Orthopädie und Unfallchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "330",
+   "display": "FA Physikalische und Rehabilitative Medizin",
+   "german": "FA Physikalische und Rehabilitative Medizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "308",
+   "display": "FA Physiologie",
+   "german": "FA Physiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "535",
+   "display": "FA Radiologie (neue (M-)WBO)",
+   "german": "FA Radiologie (neue (M-)WBO)"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "518",
+   "display": "FA Sprach-, Stimm- und kindliche Hörstörungen",
+   "german": "FA Sprach-, Stimm- und kindliche Hörstörungen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "230",
+   "display": "FA Öffentliches Gesundheitswesen",
+   "german": "FA Öffentliches Gesundheitswesen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "143",
+   "display": "Psychotherapeutisch tätiger Arzt",
+   "german": "Psychotherapeutisch tätiger Arzt"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "536",
+   "display": "SP Kinder-Endokrinologie und -Diabetologie",
+   "german": "SP Kinder-Endokrinologie und -Diabetologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "537",
+   "display": "SP Kinder-Gastroenterologie",
+   "german": "SP Kinder-Gastroenterologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "530",
+   "display": "SP Kinder-Hämatologie und -Onkologie",
+   "german": "SP Kinder-Hämatologie und -Onkologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "091",
+   "display": "SP Kinderkardiologie",
+   "german": "SP Kinderkardiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "196",
+   "display": "SP Kinderradiologie",
+   "german": "SP Kinderradiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "093",
+   "display": "SP Neonatologie",
+   "german": "SP Neonatologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "531",
+   "display": "SP Neuropädiatrie",
+   "german": "SP Neuropädiatrie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "161",
+   "display": "SP Rheumatologie",
+   "german": "SP Rheumatologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "517",
+   "display": "SP Spezielle Geburtshilfe und Perinatalmedizin",
+   "german": "SP Spezielle Geburtshilfe und Perinatalmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "042",
+   "display": "SP Unfallchirurgie",
+   "german": "SP Unfallchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "097",
+   "display": "TG Kinder-Lungen- u. Bronchialheilkunde",
+   "german": "TG Kinder-Lungen- u. Bronchialheilkunde"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "096",
+   "display": "TG Kindernephrologie",
+   "german": "TG Kindernephrologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "171",
+   "display": "TG Neuropathologie",
+   "german": "TG Neuropathologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "version": "1.15",
+   "code": "192",
+   "display": "TG Neuroradiologie",
+   "german": "TG Neuroradiologie"
+  }
+ ]
+}

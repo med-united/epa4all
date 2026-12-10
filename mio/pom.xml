@@ -21,6 +21,7 @@
     <modules>
         <module>mio-common</module>
         <module>mio-vaccination</module>
+        <module>mio-childsrecord</module>
     </modules>
 
     <properties>
