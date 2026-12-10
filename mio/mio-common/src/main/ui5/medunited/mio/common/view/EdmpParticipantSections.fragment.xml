@@ -1,0 +1,163 @@
+<!--
+  Sections of every eDMP Object Page for the header (clinical_document_header, identical for all indications):
+  patient (person, insurance from the sciphox insurance SSU) and documenting physician (provider/person).
+  Display: read-only forms. Create mode: everything prefilled from the context (VSD, eHBA, SMC-B) and editable; LANR, BSNR,
+  practice address and phone are Zusatzdaten (CdaObjectPageController.getAdditionalData). fieldGroupIds="mioRequired":
+  required by the KBV schema or the plausibility rules. Ids and phone are bound through filtered lists (no index segments).
+-->
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:uxap="sap.uxap" xmlns:form="sap.ui.layout.form">
+	<uxap:ObjectPageSection titleUppercase="false" title="{cdaI18n>sectionPatient}" visible="{= !${view>/error} }">
+		<uxap:subSections>
+			<uxap:ObjectPageSubSection title="{cdaI18n>subSectionInsured}" titleUppercase="false">
+				<uxap:blocks>
+					<VBox>
+						<form:SimpleForm editable="false" visible="{= !${view>/editMode} }" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsXL="1" columnsL="1" columnsM="1">
+							<Label text="{cdaI18n>name}" />
+							<Text text="{mio>/clinical_document_header/patient/person/person_name/nm/PFX/@V} {mio>/clinical_document_header/patient/person/person_name/nm/GIV/@V} {mio>/clinical_document_header/patient/person/person_name/nm/FAM/@V}" />
+							<Label text="{cdaI18n>birthDate}" />
+							<Text text="{path: 'mio>/clinical_document_header/patient/birth_dttm/@V', formatter: '.fmtDate'}" />
+							<Label text="{cdaI18n>gender}" />
+							<Text text="{path: 'mio>/clinical_document_header/patient/administrative_gender_cd/@V', formatter: '.fmtCdaGender'}" />
+							<Label text="{cdaI18n>address}" />
+							<Text text="{mio>/clinical_document_header/patient/person/addr/STR/@V} {mio>/clinical_document_header/patient/person/addr/HNR/@V}, {mio>/clinical_document_header/patient/person/addr/ZIP/@V} {mio>/clinical_document_header/patient/person/addr/CTY/@V}" />
+							<Label text="{cdaI18n>caseNumber}" />
+							<Text text="{mio>/clinical_document_header/patient/person/id/@EX}" />
+						</form:SimpleForm>
+						<form:SimpleForm editable="true" visible="{view>/editMode}" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsXL="1" columnsL="1" columnsM="1">
+							<Label text="{cdaI18n>namePrefix}" />
+							<Input value="{mio>/clinical_document_header/patient/person/person_name/nm/PFX/@V}" />
+							<Label text="{cdaI18n>nameGiven}" required="true" />
+							<Input value="{mio>/clinical_document_header/patient/person/person_name/nm/GIV/@V}" fieldGroupIds="mioRequired" />
+							<Label text="{cdaI18n>nameFamily}" required="true" />
+							<Input value="{mio>/clinical_document_header/patient/person/person_name/nm/FAM/@V}" fieldGroupIds="mioRequired" />
+							<Label text="{cdaI18n>birthDate}" required="true" />
+							<DatePicker value="{mio>/clinical_document_header/patient/birth_dttm/@V}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" fieldGroupIds="mioRequired" />
+							<Label text="{cdaI18n>gender}" required="true" />
+							<Select selectedKey="{mio>/clinical_document_header/patient/administrative_gender_cd/@V}" forceSelection="false" fieldGroupIds="mioRequired">
+								<core:Item key="" text="" />
+								<core:Item key="F" text="{mioCommonI18n>gender_female}" />
+								<core:Item key="M" text="{mioCommonI18n>gender_male}" />
+								<core:Item key="UN" text="{mioCommonI18n>gender_other}" />
+								<core:Item key="X" text="{mioCommonI18n>gender_unknown}" />
+							</Select>
+							<Label text="{cdaI18n>streetName}" />
+							<Input value="{mio>/clinical_document_header/patient/person/addr/STR/@V}" />
+							<Label text="{cdaI18n>houseNumber}" />
+							<Input value="{mio>/clinical_document_header/patient/person/addr/HNR/@V}" />
+							<Label text="{cdaI18n>postalCode}" />
+							<Input value="{mio>/clinical_document_header/patient/person/addr/ZIP/@V}" />
+							<Label text="{cdaI18n>city}" required="true" />
+							<Input value="{mio>/clinical_document_header/patient/person/addr/CTY/@V}" fieldGroupIds="mioRequired" />
+							<Label text="{cdaI18n>caseNumber}" required="true" />
+							<Input value="{mio>/clinical_document_header/patient/person/id/@EX}" maxLength="7" fieldGroupIds="mioRequired" />
+						</form:SimpleForm>
+					</VBox>
+				</uxap:blocks>
+			</uxap:ObjectPageSubSection>
+			<uxap:ObjectPageSubSection title="{cdaI18n>subSectionCoverage}" titleUppercase="false">
+				<uxap:blocks>
+					<VBox>
+						<form:SimpleForm editable="false" visible="{= !${view>/editMode} }" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsXL="1" columnsL="1" columnsM="1">
+							<Label text="{cdaI18n>payorName}" />
+							<Text text="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:Kostentraegerbezeichnung/@V}" />
+							<Label text="{cdaI18n>payorIknr}" />
+							<Text text="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:Kostentraegerkennung/@V}" />
+							<Label text="{cdaI18n>kvnr}" />
+							<Text text="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:Versichertennummer/@V}" />
+							<Label text="{cdaI18n>insuredType}" />
+							<Text text="{path: 'mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:Versichertenart/@V', formatter: '.fmtCdaInsuredType'}" />
+							<Label text="{cdaI18n>specialGroup}" />
+							<Text text="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:BesonderePersonengruppe/@V}" />
+							<Label text="{cdaI18n>wop}" />
+							<Text text="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:WOP/@V}" />
+							<Label text="{cdaI18n>dmpIndicator}" />
+							<Text text="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:DMP_Kennzeichnung/@V}" />
+						</form:SimpleForm>
+						<form:SimpleForm editable="true" visible="{view>/editMode}" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsXL="1" columnsL="1" columnsM="1">
+							<Label text="{cdaI18n>payorName}" required="true" />
+							<Input value="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:Kostentraegerbezeichnung/@V}" maxLength="45" fieldGroupIds="mioRequired" />
+							<Label text="{cdaI18n>payorIknr}" required="true" />
+							<Input value="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:Kostentraegerkennung/@V}" maxLength="9" fieldGroupIds="mioRequired" />
+							<Label text="{cdaI18n>kvnr}" required="true" />
+							<Input value="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:Versichertennummer/@V}" maxLength="12" fieldGroupIds="mioRequired" />
+							<Label text="{cdaI18n>insuredType}" required="true" />
+							<Select selectedKey="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:Versichertenart/@V}" forceSelection="false" fieldGroupIds="mioRequired">
+								<core:Item key="" text="" />
+								<core:Item key="1" text="{cdaI18n>insuredType_1}" />
+								<core:Item key="3" text="{cdaI18n>insuredType_3}" />
+								<core:Item key="5" text="{cdaI18n>insuredType_5}" />
+							</Select>
+							<Label text="{cdaI18n>specialGroup}" />
+							<Select selectedKey="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:BesonderePersonengruppe/@V}">
+								<core:Item key="00" text="00 {cdaI18n>specialGroup_00}" />
+								<core:Item key="04" text="04 {cdaI18n>specialGroup_04}" />
+								<core:Item key="06" text="06 {cdaI18n>specialGroup_06}" />
+								<core:Item key="07" text="07 {cdaI18n>specialGroup_07}" />
+								<core:Item key="08" text="08 {cdaI18n>specialGroup_08}" />
+								<core:Item key="09" text="09 {cdaI18n>specialGroup_09}" />
+							</Select>
+							<Label text="{cdaI18n>wop}" />
+							<Input value="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:WOP/@V}" maxLength="2" />
+						</form:SimpleForm>
+					</VBox>
+				</uxap:blocks>
+			</uxap:ObjectPageSubSection>
+		</uxap:subSections>
+	</uxap:ObjectPageSection>
+	<uxap:ObjectPageSection titleUppercase="false" title="{cdaI18n>sectionPractitioner}" visible="{= !${view>/error} }">
+		<uxap:subSections>
+			<uxap:ObjectPageSubSection title="{cdaI18n>subSectionPractitioner}" titleUppercase="false">
+				<uxap:blocks>
+					<VBox>
+						<form:SimpleForm editable="false" visible="{= !${view>/editMode} }" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsXL="1" columnsL="1" columnsM="1">
+							<Label text="{cdaI18n>name}" />
+							<Text text="{mio>/clinical_document_header/provider/person/person_name/nm/PFX/@V} {mio>/clinical_document_header/provider/person/person_name/nm/GIV/@V} {mio>/clinical_document_header/provider/person/person_name/nm/FAM/@V}" />
+							<Label text="{cdaI18n>lanr}" />
+							<VBox items="{path: 'mio>/clinical_document_header/provider/person/id', filters: [{path: '@RT', operator: 'EQ', value1: 'LANR'}], templateShareable: false}">
+								<Text text="{mio>@EX}" />
+							</VBox>
+							<Label text="{cdaI18n>bsnr}" />
+							<VBox items="{path: 'mio>/clinical_document_header/provider/person/id', filters: [{path: '@RT', operator: 'EQ', value1: 'BSNR'}], templateShareable: false}">
+								<Text text="{mio>@EX}" />
+							</VBox>
+							<Label text="{cdaI18n>address}" />
+							<Text text="{mio>/clinical_document_header/provider/person/addr/STR/@V} {mio>/clinical_document_header/provider/person/addr/HNR/@V}, {mio>/clinical_document_header/provider/person/addr/ZIP/@V} {mio>/clinical_document_header/provider/person/addr/CTY/@V}" />
+							<Label text="{cdaI18n>phone}" />
+							<VBox items="{path: 'mio>/clinical_document_header/provider/person/telecom', templateShareable: false}">
+								<Text text="{path: 'mio>@V', formatter: '.fmtCdaTelecom'}" />
+							</VBox>
+						</form:SimpleForm>
+						<form:SimpleForm editable="true" visible="{view>/editMode}" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsXL="1" columnsL="1" columnsM="1">
+							<Label text="{cdaI18n>namePrefix}" />
+							<Input value="{mio>/clinical_document_header/provider/person/person_name/nm/PFX/@V}" />
+							<Label text="{cdaI18n>nameGiven}" />
+							<Input value="{mio>/clinical_document_header/provider/person/person_name/nm/GIV/@V}" />
+							<Label text="{cdaI18n>nameFamily}" required="true" />
+							<Input value="{mio>/clinical_document_header/provider/person/person_name/nm/FAM/@V}" fieldGroupIds="mioRequired" />
+							<Label text="{cdaI18n>lanr}" required="true" />
+							<VBox items="{path: 'mio>/clinical_document_header/provider/person/id', filters: [{path: '@RT', operator: 'EQ', value1: 'LANR'}], templateShareable: false}">
+								<Input value="{mio>@EX}" maxLength="9" fieldGroupIds="mioRequired" />
+							</VBox>
+							<Label text="{cdaI18n>bsnr}" required="true" />
+							<VBox items="{path: 'mio>/clinical_document_header/provider/person/id', filters: [{path: '@RT', operator: 'EQ', value1: 'BSNR'}], templateShareable: false}">
+								<Input value="{mio>@EX}" maxLength="9" fieldGroupIds="mioRequired" />
+							</VBox>
+							<Label text="{cdaI18n>streetName}" />
+							<Input value="{mio>/clinical_document_header/provider/person/addr/STR/@V}" />
+							<Label text="{cdaI18n>houseNumber}" />
+							<Input value="{mio>/clinical_document_header/provider/person/addr/HNR/@V}" />
+							<Label text="{cdaI18n>postalCode}" />
+							<Input value="{mio>/clinical_document_header/provider/person/addr/ZIP/@V}" />
+							<Label text="{cdaI18n>city}" required="true" />
+							<Input value="{mio>/clinical_document_header/provider/person/addr/CTY/@V}" fieldGroupIds="mioRequired" />
+							<Label text="{cdaI18n>phone}" required="true" />
+							<VBox items="{path: 'mio>/clinical_document_header/provider/person/telecom', templateShareable: false}">
+								<Input value="{mio>@V}" type="Tel" fieldGroupIds="mioRequired" />
+							</VBox>
+						</form:SimpleForm>
+					</VBox>
+				</uxap:blocks>
+			</uxap:ObjectPageSubSection>
+		</uxap:subSections>
+	</uxap:ObjectPageSection>
+</core:FragmentDefinition>

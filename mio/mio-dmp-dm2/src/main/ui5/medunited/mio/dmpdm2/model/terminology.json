@@ -1,0 +1,472 @@
+{
+	"source": "KBV Schnittstelle eDMP Diabetes mellitus Typ 2 V6.08 (Schnittstelle_Diabetes2_V6.08.zip)",
+	"documentTypes": [
+		{
+			"code": "EDMP_DIABETES2_EE",
+			"display": "Erstmalige Dokumentation Diabetes Typ 2",
+			"kind": "EE"
+		},
+		{
+			"code": "EDMP_DIABETES2_EV",
+			"display": "Verlaufsdokumentation Diabetes Typ 2",
+			"kind": "EV"
+		}
+	],
+	"paragraphs": [
+		{
+			"caption": "Administrative Daten",
+			"parameters": [
+				{
+					"parameter": "Einschreibung wegen",
+					"kind": "text",
+					"values": [
+						"KHK",
+						"Diabetes mellitus Typ 1",
+						"Diabetes mellitus Typ 2",
+						"Asthma bronchiale",
+						"COPD",
+						"Chronische Herzinsuffizienz",
+						"Depression",
+						"chronischer Rückenschmerz",
+						"Osteoporose",
+						"rheumatoide Arthritis",
+						"Adipositas - Erwachsene",
+						"Adipositas - Kinder und Jugendliche"
+					],
+					"multiple": true,
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Anamnese- und Befunddaten",
+			"parameters": [
+				{
+					"parameter": "Körpergröße",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "m",
+							"decimals": 2,
+							"min": 0,
+							"max": 2.5
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Körpergewicht",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "kg",
+							"decimals": 0,
+							"min": 0,
+							"max": 500,
+							"pad": 3
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Blutdruck systolisch",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "mmHg",
+							"decimals": 0,
+							"min": 50,
+							"max": 300
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Blutdruck diastolisch",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "mmHg",
+							"decimals": 0,
+							"min": 30,
+							"max": 180
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Raucher",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Begleiterkrankungen",
+					"kind": "text",
+					"values": [
+						"Keine der genannten Erkrankungen",
+						"Arterielle Hypertonie",
+						"Fettstoffwechselstörung",
+						"Diabetes mellitus",
+						"KHK",
+						"AVK",
+						"Chronische Herzinsuffizienz",
+						"Asthma bronchiale",
+						"COPD"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "HbA1c",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "%",
+							"decimals": 1,
+							"min": 0,
+							"max": 21
+						},
+						{
+							"unit": "mmol/mol",
+							"decimals": 0,
+							"min": 0,
+							"max": 210
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "eGFR",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "ml/min/1,73m2KOF",
+							"decimals": 0,
+							"min": 0,
+							"max": 200
+						}
+					],
+					"required": true,
+					"values": [
+						"Nicht bestimmt"
+					]
+				},
+				{
+					"parameter": "Pulsstatus",
+					"kind": "text",
+					"values": [
+						"Nicht untersucht",
+						"Auffällig",
+						"Unauffällig"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Sensibilitätsprüfung",
+					"kind": "text",
+					"values": [
+						"Nicht untersucht",
+						"Auffällig",
+						"Unauffällig"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Weiteres Risiko für Ulkus",
+					"kind": "text",
+					"values": [
+						"Fußdeformität",
+						"Hyperkeratose mit Einblutung",
+						"Z. n. Ulkus",
+						"Z. n. Amputation",
+						"ja",
+						"nein",
+						"nicht untersucht"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Ulkus",
+					"kind": "text",
+					"values": [
+						"nicht untersucht",
+						"oberflächlich",
+						"tief",
+						"nein"
+					],
+					"required": false
+				},
+				{
+					"parameter": "(Wund)Infektion",
+					"kind": "text",
+					"values": [
+						"nicht untersucht",
+						"ja",
+						"nein"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Injektionsstellen (bei Insulintherapie)",
+					"kind": "text",
+					"values": [
+						"Auffällig",
+						"Unauffällig",
+						"Nicht untersucht"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Intervall für künftige Fußinspektionen (bei Patientinnen und Patienten ab dem vollendeten 18. Lebensjahr)",
+					"kind": "text",
+					"values": [
+						"Jährlich",
+						"alle sechs Monate",
+						"alle drei Monate oder häufiger"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Spätfolgen",
+					"kind": "text",
+					"values": [
+						"Diabetische Nephropathie",
+						"Diabetische Neuropathie",
+						"Diabetische Retinopathie"
+					],
+					"multiple": true,
+					"required": false
+				}
+			]
+		},
+		{
+			"caption": "Relevante Ereignisse",
+			"parameters": [
+				{
+					"parameter": "Relevante Ereignisse",
+					"kind": "text",
+					"values": [
+						"Nierenersatztherapie",
+						"Erblindung",
+						"Amputation",
+						"Herzinfarkt",
+						"Schlaganfall",
+						"Keine der genannten Ereignisse"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Schwere Hypoglykämien seit der letzten Dokumentation",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "Anzahl",
+							"decimals": 0,
+							"min": 0,
+							"max": 99
+						}
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				},
+				{
+					"parameter": "Stationäre notfallmäßige Behandlung wegen Diabetes mellitus seit der letzten Dokumentation",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "Anzahl",
+							"decimals": 0,
+							"min": 0,
+							"max": 99
+						}
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				}
+			]
+		},
+		{
+			"caption": "Medikamente",
+			"parameters": [
+				{
+					"parameter": "Insulin oder Insulin-Analoga",
+					"kind": "text",
+					"values": [
+						"Nein",
+						"Ja"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Metformin",
+					"kind": "text",
+					"values": [
+						"Nein",
+						"Ja",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Sonstige antidiabetische Medikation",
+					"kind": "text",
+					"values": [
+						"Nein",
+						"Ja"
+					],
+					"required": true
+				},
+				{
+					"parameter": "SGLT2-Inhibitor",
+					"kind": "text",
+					"values": [
+						"Nein",
+						"Ja",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "GLP-1-Rezeptoragonist",
+					"kind": "text",
+					"values": [
+						"Nein",
+						"Ja",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Thrombozytenaggregationshemmer",
+					"kind": "text",
+					"values": [
+						"Nein",
+						"Ja",
+						"Kontraindikation",
+						"orale Antikoagulation"
+					],
+					"multiple": true,
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Schulung",
+			"parameters": [
+				{
+					"parameter": "Schulung empfohlen (bei aktueller Dokumentation)",
+					"kind": "text",
+					"values": [
+						"Diabetes-Schulung",
+						"Hypertonie-Schulung",
+						"Keine"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Schulung schon vor Einschreibung ins DMP bereits wahrgenommen",
+					"kind": "text",
+					"values": [
+						"Diabetes-Schulung",
+						"Hypertonie-Schulung",
+						"Keine"
+					],
+					"multiple": true,
+					"required": true,
+					"documentKinds": [
+						"EE"
+					]
+				},
+				{
+					"parameter": "Empfohlene Schulung(en) wahrgenommen",
+					"kind": "group",
+					"children": [
+						"Diabetes-Schulung",
+						"Hypertonie-Schulung"
+					],
+					"values": [
+						"Nein",
+						"Ja",
+						"War aktuell nicht möglich",
+						"Bei letzter Dokumentation keine Schulung empfohlen"
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				}
+			]
+		},
+		{
+			"caption": "Behandlungsplanung",
+			"parameters": [
+				{
+					"parameter": "Vom Patienten gewünschte Informationsangebote der Krankenkasse",
+					"kind": "text",
+					"values": [
+						"Tabakverzicht",
+						"Ernährungsberatung",
+						"Körperliches Training"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Dokumentationsintervall",
+					"kind": "text",
+					"values": [
+						"Quartalsweise",
+						"Jedes zweite Quartal"
+					],
+					"required": true
+				},
+				{
+					"parameter": "HbA1c-Zielwert",
+					"kind": "text",
+					"values": [
+						"Zielwert erreicht",
+						"Zielwert noch nicht erreicht"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Ophthalmologische Netzhautuntersuchung seit der letzten Dokumentation",
+					"kind": "text",
+					"values": [
+						"Durchgeführt",
+						"Nicht durchgeführt",
+						"Veranlasst"
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				},
+				{
+					"parameter": "Behandlung/Mitbehandlung in einer für das Diabetische Fußsyndrom qualifizierten Einrichtung",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"Veranlasst"
+					],
+					"required": true
+				}
+			]
+		}
+	]
+}

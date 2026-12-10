@@ -1,0 +1,70 @@
+<!--
+  Sections of every eDMP Object Page for the body (CdaObjectPageController):
+  "Dokument" (create mode: kind EE/EV and date) and "Dokumentation" with one sub section per paragraph of the document
+  (caption_cd/@DN). Display: observations as table (texts, values with unit, dates, nested observations).
+  Create mode: one row per observation of the template, built by .cdaObservationFactory from the terminology.
+-->
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:uxap="sap.uxap" xmlns:form="sap.ui.layout.form">
+	<uxap:ObjectPageSection titleUppercase="false" title="{cdaI18n>sectionDocument}" visible="{view>/editMode}">
+		<uxap:subSections>
+			<uxap:ObjectPageSubSection title="{cdaI18n>sectionDocument}">
+				<uxap:blocks>
+					<form:SimpleForm editable="true" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+						<Label text="{cdaI18n>documentKind}" required="true" />
+						<Select selectedKey="{mio>/clinical_document_header/document_type_cd/@V}" change=".onCdaDocumentTypeChange" fieldGroupIds="mioRequired"
+							items="{path: 'terminology>/documentTypes', templateShareable: false}">
+							<core:Item key="{terminology>code}" text="{terminology>display}" />
+						</Select>
+						<Label text="{cdaI18n>documentDate}" required="true" />
+						<DatePicker value="{mio>/clinical_document_header/origination_dttm/@V}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" fieldGroupIds="mioRequired" />
+					</form:SimpleForm>
+				</uxap:blocks>
+			</uxap:ObjectPageSubSection>
+		</uxap:subSections>
+	</uxap:ObjectPageSection>
+
+	<uxap:ObjectPageSection titleUppercase="false" title="{cdaI18n>sectionDocumentation}" visible="{parts: ['view>/error', 'view>/editMode', 'view>/source'], formatter: '.fmtCdaHasParagraphs'}"
+		subSections="{path: 'mio>/body/section/paragraph', templateShareable: false}">
+		<uxap:subSections>
+			<uxap:ObjectPageSubSection title="{mio>caption/caption_cd/@DN}" titleUppercase="false">
+				<uxap:blocks>
+					<Table visible="{= !${view>/editMode} }" popinLayout="GridSmall"
+						items="{path: 'mio>content/local_markup/sciphox:sciphox-ssu/sciphox:Beobachtungen/sciphox:Beobachtung', templateShareable: false}">
+						<columns>
+							<Column width="45%"><Text text="{cdaI18n>colParameter}" /></Column>
+							<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{cdaI18n>colResult}" /></Column>
+						</columns>
+						<items>
+							<ColumnListItem vAlign="Top">
+								<cells>
+									<Text text="{mio>sciphox:Parameter/@DN}" />
+									<VBox>
+										<VBox items="{path: 'mio>sciphox:Ergebnistext', templateShareable: false}">
+											<Text text="{mio>@V}" />
+										</VBox>
+										<VBox items="{path: 'mio>sciphox:Ergebniswert', templateShareable: false}">
+											<ObjectNumber number="{parts: ['mio>@V', 'mio>@U'], formatter: '.fmtCdaValue'}" emphasized="false" />
+										</VBox>
+										<VBox items="{path: 'mio>sciphox:Zeitpunkt_dttm', templateShareable: false}">
+											<Text text="{path: 'mio>@V', formatter: '.fmtDate'}" />
+										</VBox>
+										<VBox items="{path: 'mio>sciphox:Beobachtungen/sciphox:Beobachtung', templateShareable: false}">
+											<Text text="{mio>sciphox:Parameter/@DN}: {mio>sciphox:Ergebnistext/@V}{parts: ['mio>sciphox:Ergebniswert/@V', 'mio>sciphox:Ergebniswert/@U'], formatter: '.fmtCdaValue'}" />
+										</VBox>
+									</VBox>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+					<Table visible="{view>/editMode}" popinLayout="GridSmall"
+						items="{path: 'mio>content/local_markup/sciphox:sciphox-ssu/sciphox:Beobachtungen/sciphox:Beobachtung', factory: '.cdaObservationFactory'}">
+						<columns>
+							<Column width="40%"><Text text="{cdaI18n>colParameter}" /></Column>
+							<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{cdaI18n>colResult}" /></Column>
+						</columns>
+					</Table>
+				</uxap:blocks>
+			</uxap:ObjectPageSubSection>
+		</uxap:subSections>
+	</uxap:ObjectPageSection>
+</core:FragmentDefinition>
