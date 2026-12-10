@@ -1,0 +1,30 @@
+<!--
+  Template of one medication entry (KBV_PR_MIO_NFD_Medication_Statement_Administration_Instruction), filled by
+  FhirXml.fill() with { patient, medication } (fullUrls) and appended to the Bundle together with medication-entry.xml;
+  the reference goes into the Composition section "Medikationseinträge". Dosage as free text (slice
+  freitextDosierung); without text beforeSave keeps the data-absent-reason extension (slice fehlendeAngabe).
+-->
+<entry xmlns="http://hl7.org/fhir">
+  <fullUrl value="urn:uuid:{{uuid:medicationStatement}}"/>
+  <resource>
+    <MedicationStatement>
+      <id value="{{uuid:medicationStatement}}"/>
+      <meta>
+        <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Medication_Statement_Administration_Instruction|1.0.0"/>
+      </meta>
+      <status value="active"/>
+      <medicationReference>
+        <reference value="{{medication}}"/>
+      </medicationReference>
+      <subject>
+        <reference value="{{patient}}"/>
+      </subject>
+      <dosage>
+        <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+          <valueCode value="unknown"/>
+        </extension>
+        <text value=""/>
+      </dosage>
+    </MedicationStatement>
+  </resource>
+</entry>

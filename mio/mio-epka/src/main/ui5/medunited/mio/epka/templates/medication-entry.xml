@@ -1,0 +1,28 @@
+<!--
+  Template of the Medication (KBV_PR_MIO_NFD_Medication) of one medication entry, filled by FhirXml.fill() with
+  { medication } (the uuid of the fullUrl); not referenced by the Composition but by MedicationStatement.medicationReference.
+  Medication.code.text is not allowed, so the medicine is identified by its PZN (code 1..1, display = name);
+  the trade name goes into the extension KBV_EX_MIO_NFD_Medication_Name. The PZN version follows the KBV example.
+-->
+<entry xmlns="http://hl7.org/fhir">
+  <fullUrl value="urn:uuid:{{medication}}"/>
+  <resource>
+    <Medication>
+      <id value="{{medication}}"/>
+      <meta>
+        <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Medication|1.0.0"/>
+      </meta>
+      <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_NFD_Medication_Name">
+        <valueString value=""/>
+      </extension>
+      <code>
+        <coding>
+          <system value="http://fhir.de/CodeSystem/ifa/pzn"/>
+          <version value="0.2"/>
+          <code value=""/>
+          <display value=""/>
+        </coding>
+      </code>
+    </Medication>
+  </resource>
+</entry>

@@ -1,0 +1,51 @@
+<!--
+  Template of one allergy/intolerance (KBV_PR_MIO_NFD_Allergy_Intolerance), filled by FhirXml.fill() with { patient }
+  and appended to the Bundle; the reference goes into the Composition section "Allergie/Unverträglichkeit".
+  The substance is entered as text (the value set is a SNOMED CT hierarchy), the reaction is chosen from
+  KBV_VS_MIO_NFD_Reaction_Allergy (model/terminology.json). Without a reaction beforeSave keeps the
+  data-absent-reason extension (reaction.manifestation is 1..1), otherwise it is removed.
+-->
+<entry xmlns="http://hl7.org/fhir">
+  <fullUrl value="urn:uuid:{{uuid:allergyIntolerance}}"/>
+  <resource>
+    <AllergyIntolerance>
+      <id value="{{uuid:allergyIntolerance}}"/>
+      <meta>
+        <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Allergy_Intolerance|1.0.0"/>
+      </meta>
+      <clinicalStatus>
+        <coding>
+          <system value="http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical"/>
+          <version value="4.0.1"/>
+          <code value="active"/>
+          <display value="Active"/>
+        </coding>
+      </clinicalStatus>
+      <patient>
+        <reference value="{{patient}}"/>
+      </patient>
+      <reaction>
+        <substance>
+          <text value=""/>
+        </substance>
+        <manifestation>
+          <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+            <valueCode value="unknown"/>
+          </extension>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value=""/>
+            <display value="">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value=""/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </manifestation>
+      </reaction>
+    </AllergyIntolerance>
+  </resource>
+</entry>
