@@ -1,0 +1,15 @@
+<!-- One target disease (SNOMED CT, German display), filled with an entry of terminology.json/targetDiseases. -->
+<targetDisease xmlns="http://hl7.org/fhir">
+  <coding>
+    <system value="http://snomed.info/sct"/>
+    <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+    <code value="{{code}}"/>
+    <display value="{{display}}">
+      <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+        <extension url="content">
+          <valueString value="{{german}}"/>
+        </extension>
+      </extension>
+    </display>
+  </coding>
+</targetDisease>

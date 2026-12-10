@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Template of a new Impfpass document (KBV MIO Impfpass 1.1.0, Composition_Prime), filled by FhirXml.fill() with
+  the context of the create mode (mio/SPECIFICATION.md 5.6, FHIR names 5.7). Empty values are removed on save
+  (FhirXml.prune()). Immunizations are added from immunization-entry.xml.
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="{{uuid:bundle}}"/>
+  <meta>
+    <lastUpdated value="{{now}}"/>
+    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Bundle_Entry|1.1.0"/>
+  </meta>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:uuid:{{uuid:bundle}}"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="{{now}}"/>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:composition}}"/>
+    <resource>
+      <Composition>
+        <id value="{{uuid:composition}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Composition_Prime|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <type>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="11369-6"/>
+            <display value="History of Immunization Narrative"/>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </subject>
+        <date value="{{now}}"/>
+        <author>
+          <reference value="urn:uuid:{{uuid:practitionerRole}}"/>
+        </author>
+        <title value="Impfeintrag"/>
+        <section>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+              <code value="713404003"/>
+              <display value="Vaccination given (situation)"/>
+            </coding>
+          </code>
+        </section>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:practitionerRole}}"/>
+    <resource>
+      <PractitionerRole>
+        <id value="{{uuid:practitionerRole}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Practitionerrole|1.1.0"/>
+        </meta>
+        <practitioner>
+          <reference value="urn:uuid:{{uuid:practitioner}}"/>
+        </practitioner>
+        <organization>
+          <reference value="urn:uuid:{{uuid:organization}}"/>
+        </organization>
+      </PractitionerRole>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:practitioner}}"/>
+    <resource>
+      <Practitioner>
+        <id value="{{uuid:practitioner}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Practitioner|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="ESN"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="{{practitioner.identifier.telematikId}}"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="{{practitioner.name.family}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="{{practitioner.name.family}}"/>
+            </extension>
+          </family>
+          <given value="{{practitioner.name.given}}"/>
+          <prefix value="{{practitioner.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <telecom>
+          <system value="phone"/>
+          <value value=""/>
+        </telecom>
+        <qualification>
+          <code>
+            <coding>
+              <system value=""/>
+              <code value=""/>
+              <display value=""/>
+            </coding>
+          </code>
+        </qualification>
+      </Practitioner>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:patient}}"/>
+    <resource>
+      <Patient>
+        <id value="{{uuid:patient}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Patient|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="GKV"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/gkv/kvid-10"/>
+          <value value="{{patient.identifier.kvid10}}"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="{{patient.name.family}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="{{patient.name.family}}"/>
+            </extension>
+          </family>
+          <given value="{{patient.name.given}}"/>
+          <prefix value="{{patient.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <gender value="{{patient.gender}}"/>
+        <birthDate value="{{patient.birthDate}}"/>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:organization}}"/>
+    <resource>
+      <Organization>
+        <id value="{{uuid:organization}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Organization|1.1.0"/>
+        </meta>
+        <name value="{{organization.name}}"/>
+        <telecom>
+          <system value="phone"/>
+          <value value=""/>
+        </telecom>
+        <address>
+          <type value="both"/>
+          <line value="{{organization.address.line}}"/>
+          <city value="{{organization.address.city}}"/>
+          <postalCode value="{{organization.address.postalCode}}"/>
+          <country value="D"/>
+        </address>
+      </Organization>
+    </resource>
+  </entry>
+</Bundle>

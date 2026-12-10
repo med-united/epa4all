@@ -1,0 +1,1578 @@
+{
+ "source": "kbv.mio.impfpass 1.1.0 (ValueSet KBV_VS_MIO_Vaccination_Vaccine_List, ConceptMaps Vaccine_German, Vaccine_ATC_Snomed, Vaccine_Targetdisease)",
+ "vaccineCodes": [
+  {
+   "code": "836383009+836390004",
+   "display": "Vaccine product containing Vibrio cholerae antigen (medicinal product) + Vaccine product containing Salmonella enterica subspecies enterica serovar Typhi antigen (medicinal product)",
+   "german": "Cholera, Typhus-Impfstoff",
+   "atc": {
+    "code": "J07AE51",
+    "display": "Cholera, Kombinationen mit Typhus-Impfstoff,  inaktiviert, ganze Zelle"
+   },
+   "targetDiseases": []
+  },
+  {
+   "code": "836383009",
+   "display": "Vaccine product containing Vibrio cholerae antigen (medicinal product)",
+   "german": "Choleraimpfstoff",
+   "atc": {
+    "code": "J07AE",
+    "display": "Cholera-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "63650001",
+     "display": "Cholera (disorder)",
+     "german": "Cholera"
+    }
+   ]
+  },
+  {
+   "code": "1119305005",
+   "display": "Vaccine product containing only Severe acute respiratory syndrome coronavirus 2 antigen (medicinal product)",
+   "german": "Covid-19-Impfstoff",
+   "atc": {
+    "code": "J07BX03",
+    "display": "Covid-19-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "840539006",
+     "display": "Disease caused by Severe acute respiratory syndrome coronavirus 2 (disorder)",
+     "german": "COVID-19 o.n.A."
+    }
+   ]
+  },
+  {
+   "code": "1119349007",
+   "display": "Vaccine product containing only Severe acute respiratory syndrome coronavirus 2 messenger ribonucleic acid (medicinal product)",
+   "german": "Covid-19-Impfstoff",
+   "atc": {
+    "code": "J07BX03",
+    "display": "Covid-19-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "840539006",
+     "display": "Disease caused by Severe acute respiratory syndrome coronavirus 2 (disorder)",
+     "german": "COVID-19 o.n.A."
+    }
+   ]
+  },
+  {
+   "code": "871729003+836380007+601000221108+863911006+836374004+871871008",
+   "display": "Vaccine product containing only Corynebacterium diphtheriae antigen (medicinal product) + Vaccine product containing Haemophilus influenzae type B antigen (medicinal product) + Vaccine product containing Bordetella pertussis antigen (medicinal product) + Vaccine product containing Clostridium tetani antigen (medicinal product) + Vaccine product containing Hepatitis B virus antigen (medicinal product) + Vaccine product containing only Neisseria meningitidis serogroup A and C antigens (medicinal product)",
+   "german": "Diphtherie, Haemophilus influenzae  B, Pertussis, Tetanus, Hepatitis B, Meningokokken  A + C-Impfstoff",
+   "atc": {
+    "code": "J07CA13",
+    "display": "Diphtherie-Haemophilus influenzae  B-Pertussis-Tetanus-Hepatitis B-Meningokokken  A + C"
+   },
+   "targetDiseases": []
+  },
+  {
+   "code": "863911006+836374004+601000221108+836381006",
+   "display": "Vaccine product containing Clostridium tetani antigen (medicinal product) + Vaccine product containing Hepatitis B virus antigen (medicinal product) + Vaccine product containing Bordetella pertussis antigen (medicinal product) + Vaccine product containing Corynebacterium diphtheriae antigen (medicinal product)",
+   "german": "Diphtherie, Hepatitis B, Pertussis, Tetanus-Impfstoff",
+   "atc": {
+    "code": "J07CA05",
+    "display": "Diphtherie-Hepatitis B-Pertussis-Tetanus"
+   },
+   "targetDiseases": [
+    {
+     "code": "66071002",
+     "display": "Viral hepatitis type B (disorder)",
+     "german": "Hepatitis B"
+    },
+    {
+     "code": "76902006",
+     "display": "Tetanus (disorder)",
+     "german": "Tetanus-Infektion"
+    },
+    {
+     "code": "27836007",
+     "display": "Pertussis (disorder)",
+     "german": "Pertussis"
+    },
+    {
+     "code": "397430003",
+     "display": "Diphtheria caused by Corynebacterium diphtheriae (disorder)",
+     "german": "Diphtherie"
+    }
+   ]
+  },
+  {
+   "code": "871729003+836374004+863911006",
+   "display": "Vaccine product containing only Corynebacterium diphtheriae antigen (medicinal product) + Vaccine product containing Hepatitis B virus antigen (medicinal product) + Vaccine product containing Clostridium tetani antigen (medicinal product)",
+   "german": "Diphtherie, Hepatitis B, Tetanus-Impfstoff",
+   "atc": {
+    "code": "J07CA07",
+    "display": "Diphtherie-Hepatitis B-Tetanus"
+   },
+   "targetDiseases": []
+  },
+  {
+   "code": "871878002",
+   "display": "Vaccine product containing only Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Human poliovirus antigens (medicinal product)",
+   "german": "Diphtherie, Pertussis, Poliomyelitis, Tetanus- Impfstoff",
+   "atc": {
+    "code": "J07CA02",
+    "display": "Diphtherie-Pertussis-Poliomyelitis-Tetanus"
+   },
+   "targetDiseases": [
+    {
+     "code": "398102009",
+     "display": "Acute poliomyelitis (disorder)",
+     "german": "Poliomyelitis"
+    },
+    {
+     "code": "76902006",
+     "display": "Tetanus (disorder)",
+     "german": "Tetanus-Infektion"
+    },
+    {
+     "code": "27836007",
+     "display": "Pertussis (disorder)",
+     "german": "Pertussis"
+    },
+    {
+     "code": "397430003",
+     "display": "Diphtheria caused by Corynebacterium diphtheriae (disorder)",
+     "german": "Diphtherie"
+    }
+   ]
+  },
+  {
+   "code": "871837004",
+   "display": "Vaccine product containing only Clostridium tetani and Corynebacterium diphtheriae and Human poliovirus antigens (medicinal product)",
+   "german": "Diphtherie, Poliomyelitis, Tetanus-Impfstoff",
+   "atc": {
+    "code": "J07CA01",
+    "display": "Diphtherie-Poliomyelitis-Tetanus"
+   },
+   "targetDiseases": [
+    {
+     "code": "398102009",
+     "display": "Acute poliomyelitis (disorder)",
+     "german": "Poliomyelitis"
+    },
+    {
+     "code": "76902006",
+     "display": "Tetanus (disorder)",
+     "german": "Tetanus-Infektion"
+    },
+    {
+     "code": "397430003",
+     "display": "Diphtheria caused by Corynebacterium diphtheriae (disorder)",
+     "german": "Diphtherie"
+    }
+   ]
+  },
+  {
+   "code": "871729003+836388000+863911006",
+   "display": "Vaccine product containing only Corynebacterium diphtheriae antigen (medicinal product) + Vaccine product containing Rubella virus antigen (medicinal product) + Vaccine product containing Clostridium tetani antigen (medicinal product)",
+   "german": "Diphtherie, Röteln, Tetanus-Impfstoff",
+   "atc": {
+    "code": "J07CA03",
+    "display": "Diphtherie-Röteln-Tetanus"
+   },
+   "targetDiseases": []
+  },
+  {
+   "code": "871887006",
+   "display": "Vaccine product containing only Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type B and Human poliovirus antigens (medicinal product)",
+   "german": "Diphtherie-Haemophilus influenzae  B, Pertussis, Poliomyelitis, Tetanus-Impfstoff",
+   "atc": {
+    "code": "J07CA06",
+    "display": "Diphtherie-Haemophilus influenzae  B-Pertussis-Poliomyelitis-Tetanus"
+   },
+   "targetDiseases": [
+    {
+     "code": "398102009",
+     "display": "Acute poliomyelitis (disorder)",
+     "german": "Poliomyelitis"
+    },
+    {
+     "code": "76902006",
+     "display": "Tetanus (disorder)",
+     "german": "Tetanus-Infektion"
+    },
+    {
+     "code": "27836007",
+     "display": "Pertussis (disorder)",
+     "german": "Pertussis"
+    },
+    {
+     "code": "709410003",
+     "display": "Haemophilus influenzae type b infection (disorder)",
+     "german": "Haemophilus-influenzae-Typ-B-Infektion"
+    },
+    {
+     "code": "397430003",
+     "display": "Diphtheria caused by Corynebacterium diphtheriae (disorder)",
+     "german": "Diphtherie"
+    }
+   ]
+  },
+  {
+   "code": "871729003+836380007+601000221108+863911006+836374004",
+   "display": "Vaccine product containing only Corynebacterium diphtheriae antigen (medicinal product) + Vaccine product containing Haemophilus influenzae type B antigen (medicinal product) + Vaccine product containing Bordetella pertussis antigen (medicinal product) + Vaccine product containing Clostridium tetani antigen (medicinal product) + Vaccine product containing Hepatitis B virus antigen (medicinal product)",
+   "german": "Diphtherie-Haemophilus influenzae  B, Pertussis, Tetanus, Hepatitis B-Impfstoff",
+   "atc": {
+    "code": "J07CA11",
+    "display": "Diphtherie-Haemophilus influenzae  B-Pertussis-Tetanus-Hepatitis B"
+   },
+   "targetDiseases": []
+  },
+  {
+   "code": "871895005",
+   "display": "Vaccine product containing only Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type B and Hepatitis B virus and Human poliovirus antigens (medicinal product)",
+   "german": "Diphtherie-Haemophilus influenzae  B-Pertussis, Poliomyelitis, Tetanus, Hepatitis B-Impfstoff",
+   "atc": {
+    "code": "J07CA09",
+    "display": "Diphtherie-Haemophilus influenzae  B-Pertussis-Poliomyelitis-Tetanus-Hepatitis B"
+   },
+   "targetDiseases": [
+    {
+     "code": "398102009",
+     "display": "Acute poliomyelitis (disorder)",
+     "german": "Poliomyelitis"
+    },
+    {
+     "code": "66071002",
+     "display": "Viral hepatitis type B (disorder)",
+     "german": "Hepatitis B"
+    },
+    {
+     "code": "76902006",
+     "display": "Tetanus (disorder)",
+     "german": "Tetanus-Infektion"
+    },
+    {
+     "code": "27836007",
+     "display": "Pertussis (disorder)",
+     "german": "Pertussis"
+    },
+    {
+     "code": "709410003",
+     "display": "Haemophilus influenzae type b infection (disorder)",
+     "german": "Haemophilus-influenzae-Typ-B-Infektion"
+    },
+    {
+     "code": "397430003",
+     "display": "Diphtheria caused by Corynebacterium diphtheriae (disorder)",
+     "german": "Diphtherie"
+    }
+   ]
+  },
+  {
+   "code": "871891001",
+   "display": "Vaccine product containing only acellular Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Hepatitis B virus and inactivated whole Human poliovirus antigens (medicinal product)",
+   "german": "Diphtherie-Pertussis, Poliomyelitis, Tetanus, Hepatitis B-Impfstoff",
+   "atc": {
+    "code": "J07CA12",
+    "display": "Diphtherie-Pertussis-Poliomyelitis-Tetanus-Hepatitis B"
+   },
+   "targetDiseases": [
+    {
+     "code": "398102009",
+     "display": "Acute poliomyelitis (disorder)",
+     "german": "Poliomyelitis"
+    },
+    {
+     "code": "66071002",
+     "display": "Viral hepatitis type B (disorder)",
+     "german": "Hepatitis B"
+    },
+    {
+     "code": "76902006",
+     "display": "Tetanus (disorder)",
+     "german": "Tetanus-Infektion"
+    },
+    {
+     "code": "27836007",
+     "display": "Pertussis (disorder)",
+     "german": "Pertussis"
+    },
+    {
+     "code": "397430003",
+     "display": "Diphtheria caused by Corynebacterium diphtheriae (disorder)",
+     "german": "Diphtherie"
+    }
+   ]
+  },
+  {
+   "code": "836381006",
+   "display": "Vaccine product containing Corynebacterium diphtheriae antigen (medicinal product)",
+   "german": "Diphtherieimpfstoff",
+   "atc": {
+    "code": "J07AF",
+    "display": "Diphtherie-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "397430003",
+     "display": "Diphtheria caused by Corynebacterium diphtheriae (disorder)",
+     "german": "Diphtherie"
+    }
+   ]
+  },
+  {
+   "code": "836403007",
+   "display": "Vaccine product containing Tick-borne encephalitis virus antigen (medicinal product)",
+   "german": "FSME-Impfstoff",
+   "atc": {
+    "code": "J07BA01",
+    "display": "FSME, inaktiviert, ganzes Virus"
+   },
+   "targetDiseases": [
+    {
+     "code": "16901001",
+     "display": "Central European encephalitis (disorder)",
+     "german": "FSME [Zentraleuropäische Frühsommer-Meningoenzephalitis]"
+    }
+   ]
+  },
+  {
+   "code": "836385002",
+   "display": "Vaccine product containing Yellow fever virus antigen (medicinal product)",
+   "german": "Gelbfieberimpfstoff",
+   "atc": {
+    "code": "J07BL",
+    "display": "Gelbfieber-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "16541001",
+     "display": "Yellow fever (disorder)",
+     "german": "Gelbfieber"
+    }
+   ]
+  },
+  {
+   "code": "836380007",
+   "display": "Vaccine product containing Haemophilus influenzae type B antigen (medicinal product)",
+   "german": "Haemophilus influenzae B Impfstoff",
+   "atc": {
+    "code": "J07AG",
+    "display": "Haemophilus influenzae B-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "709410003",
+     "display": "Haemophilus influenzae type b infection (disorder)",
+     "german": "Haemophilus-influenzae-Typ-B-Infektion"
+    }
+   ]
+  },
+  {
+   "code": "836380007+1031000221108",
+   "display": "Vaccine product containing Haemophilus influenzae type B antigen (medicinal product) + Vaccine product containing Human poliovirus antigen (medicinal product)",
+   "german": "Haemophilus influenzae B,  Poliomyelitis-Impfstoff",
+   "atc": {
+    "code": "J07CA04",
+    "display": "Haemophilus influenzae B und Poliomyelitis"
+   },
+   "targetDiseases": []
+  },
+  {
+   "code": "871806004",
+   "display": "Vaccine product containing only Haemophilus influenzae type B and Hepatitis B virus antigens (medicinal product)",
+   "german": "Haemophilus influenzae B, Hepatitis B-Impfstoff",
+   "atc": {
+    "code": "J07CA08",
+    "display": "Haemophilus influenzae B und Hepatitis B"
+   },
+   "targetDiseases": [
+    {
+     "code": "66071002",
+     "display": "Viral hepatitis type B (disorder)",
+     "german": "Hepatitis B"
+    },
+    {
+     "code": "709410003",
+     "display": "Haemophilus influenzae type b infection (disorder)",
+     "german": "Haemophilus-influenzae-Typ-B-Infektion"
+    }
+   ]
+  },
+  {
+   "code": "836500008",
+   "display": "Vaccine product containing only Haemophilus influenzae type B and Neisseria meningitidis serogroup C antigens (medicinal product)",
+   "german": "Haemophilus influenzae B, Meningokokken C-Impfstoff",
+   "atc": {
+    "code": "J07AG53",
+    "display": "Haemophilus influenzae B, Kombinationen mit  Meningokokken C, konjugiert"
+   },
+   "targetDiseases": [
+    {
+     "code": "23511006",
+     "display": "Meningococcal infectious disease (disorder)",
+     "german": "Meningokokken-Infektion"
+    },
+    {
+     "code": "709410003",
+     "display": "Haemophilus influenzae type b infection (disorder)",
+     "german": "Haemophilus-influenzae-Typ-B-Infektion"
+    }
+   ]
+  },
+  {
+   "code": "836380007+601000221108",
+   "display": "Vaccine product containing Haemophilus influenzae type B antigen (medicinal product) + Vaccine product containing Bordetella pertussis antigen (medicinal product)",
+   "german": "Haemophilus influenzae B, Pertussis-Impfstoff",
+   "atc": {
+    "code": "J07AG52",
+    "display": "Haemophilus influenzae B, Kombinationen mit Pertussis und Toxoiden"
+   },
+   "targetDiseases": []
+  },
+  {
+   "code": "836375003",
+   "display": "Vaccine product containing Hepatitis A virus antigen (medicinal product)",
+   "german": "Hepatitis A Impfstoff",
+   "atc": {
+    "code": "J07BC02",
+    "display": "Hepatitis A, inaktiviert, ganzes Virus"
+   },
+   "targetDiseases": [
+    {
+     "code": "40468003",
+     "display": "Viral hepatitis, type A (disorder)",
+     "german": "Hepatitis A"
+    }
+   ]
+  },
+  {
+   "code": "871803007",
+   "display": "Vaccine product containing only Hepatitis A and Hepatitis B virus antigens (medicinal product)",
+   "german": "Hepatitis A und B-Impfstoff",
+   "atc": {
+    "code": "J07BC20",
+    "display": "Kombinationen"
+   },
+   "targetDiseases": [
+    {
+     "code": "40468003",
+     "display": "Viral hepatitis, type A (disorder)",
+     "german": "Hepatitis A"
+    },
+    {
+     "code": "66071002",
+     "display": "Viral hepatitis type B (disorder)",
+     "german": "Hepatitis B"
+    }
+   ]
+  },
+  {
+   "code": "836374004",
+   "display": "Vaccine product containing Hepatitis B virus antigen (medicinal product)",
+   "german": "Hepatitis B Impfstoff",
+   "atc": {
+    "code": "J07BC01",
+    "display": "Hepatitis B, gereinigtes Antigen"
+   },
+   "targetDiseases": [
+    {
+     "code": "66071002",
+     "display": "Viral hepatitis type B (disorder)",
+     "german": "Hepatitis B"
+    }
+   ]
+  },
+  {
+   "code": "836495005",
+   "display": "Vaccine product containing Human alphaherpesvirus 3 antigen (medicinal product)",
+   "german": "Herpes Zoster-Totimpfstoff",
+   "atc": {
+    "code": "J07BK03",
+    "display": "Zoster Virus, gereinigtes Antigen"
+   },
+   "targetDiseases": [
+    {
+     "code": "4740000",
+     "display": "Herpes zoster (disorder)",
+     "german": "Herpes zoster"
+    }
+   ]
+  },
+  {
+   "code": "836379009",
+   "display": "Vaccine product containing Human papillomavirus antigen (medicinal product)",
+   "german": "HPV Impfstoff",
+   "atc": {
+    "code": "J07BM",
+    "display": "Papillomvirus-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "240532009",
+     "display": "Human papillomavirus infection (disorder)",
+     "german": "HPV [Humanes Papillomavirus]-Infektion"
+    }
+   ]
+  },
+  {
+   "code": "836377006",
+   "display": "Vaccine product containing Influenza virus antigen (medicinal product)",
+   "german": "Influenzaimpfstoff",
+   "atc": {
+    "code": "J07BB",
+    "display": "Influenza-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "6142004",
+     "display": "Influenza (disorder)",
+     "german": "Grippe [Influenza]"
+    }
+   ]
+  },
+  {
+   "code": "836378001",
+   "display": "Vaccine product containing Japanese encephalitis virus antigen (medicinal product)",
+   "german": "Japanische Enzephalitis-Impfstoff",
+   "atc": {
+    "code": "J07BA02",
+    "display": "Encephalitis, japanische, inaktiviert, ganzes Virus"
+   },
+   "targetDiseases": [
+    {
+     "code": "52947006",
+     "display": "Japanese encephalitis virus disease (disorder)",
+     "german": "Japanische Enzephalitis"
+    }
+   ]
+  },
+  {
+   "code": "871831003",
+   "display": "Vaccine product containing only Measles morbillivirus and Mumps orthorubulavirus and Rubella virus antigens (medicinal product)",
+   "german": "Masern, Mumps, Röteln (MMR) - Impfstoff",
+   "atc": {
+    "code": "J07BD52",
+    "display": "Masern, Kombinationen mit Mumps und Röteln,  lebend abgeschwächt"
+   },
+   "targetDiseases": [
+    {
+     "code": "36653000",
+     "display": "Rubella (disorder)",
+     "german": "Röteln"
+    },
+    {
+     "code": "36989005",
+     "display": "Mumps (disorder)",
+     "german": "Mumps"
+    },
+    {
+     "code": "14189004",
+     "display": "Measles (disorder)",
+     "german": "Masern"
+    }
+   ]
+  },
+  {
+   "code": "871908002",
+   "display": "Vaccine product containing only Human alphaherpesvirus 3 and Measles morbillivirus and Mumps orthorubulavirus and Rubella virus antigens (medicinal product)",
+   "german": "Masern, Mumps, Röteln, Varicella-Impfstoff",
+   "atc": {
+    "code": "J07BD54",
+    "display": "Masern, Kombinationen mit Mumps, Röteln und Varicella,  lebend abgeschwächt"
+   },
+   "targetDiseases": [
+    {
+     "code": "38907003",
+     "display": "Varicella (disorder)",
+     "german": "Windpocken"
+    },
+    {
+     "code": "36653000",
+     "display": "Rubella (disorder)",
+     "german": "Röteln"
+    },
+    {
+     "code": "36989005",
+     "display": "Mumps (disorder)",
+     "german": "Mumps"
+    },
+    {
+     "code": "14189004",
+     "display": "Measles (disorder)",
+     "german": "Masern"
+    }
+   ]
+  },
+  {
+   "code": "836498007+836382004",
+   "display": "Vaccine product containing Mumps orthorubulavirus antigen (medicinal product) + Vaccine product containing Measles morbillivirus antigen (medicinal product)",
+   "german": "Masern, Mumps-Impfstoff",
+   "atc": {
+    "code": "J07BD51",
+    "display": "Masern, Kombinationen mit Mumps, lebend abgeschwächt"
+   },
+   "targetDiseases": [
+    {
+     "code": "36989005",
+     "display": "Mumps (disorder)",
+     "german": "Mumps"
+    },
+    {
+     "code": "14189004",
+     "display": "Measles (disorder)",
+     "german": "Masern"
+    }
+   ]
+  },
+  {
+   "code": "836382004+836388000",
+   "display": "Vaccine product containing Measles morbillivirus antigen (medicinal product) + Vaccine product containing Rubella virus antigen (medicinal product)",
+   "german": "Masern, Röteln-Impfstoff",
+   "atc": {
+    "code": "J07BD53",
+    "display": "Masern, Kombinationen mit Röteln, lebend abgeschwächt"
+   },
+   "targetDiseases": []
+  },
+  {
+   "code": "836382004",
+   "display": "Vaccine product containing Measles morbillivirus antigen (medicinal product)",
+   "german": "Masernimpfstoff",
+   "atc": {
+    "code": "J07BD",
+    "display": "Masern-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "14189004",
+     "display": "Measles (disorder)",
+     "german": "Masern"
+    }
+   ]
+  },
+  {
+   "code": "836401009",
+   "display": "Vaccine product containing Neisseria meningitidis antigen (medicinal product)",
+   "german": "Meningokokkenimpfstoff",
+   "atc": {
+    "code": "J07AH",
+    "display": "Meningokokken-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "23511006",
+     "display": "Meningococcal infectious disease (disorder)",
+     "german": "Meningokokken-Infektion"
+    }
+   ]
+  },
+  {
+   "code": "836384003",
+   "display": "Vaccine product containing Bacillus anthracis antigen (medicinal product)",
+   "german": "Milzbrandimpfstoff",
+   "atc": {
+    "code": "J07AC",
+    "display": "Milzbrand-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "409498004",
+     "display": "Anthrax (disorder)",
+     "german": "Milzbrand"
+    }
+   ]
+  },
+  {
+   "code": "871738001",
+   "display": "Vaccine product containing only live attenuated Mumps orthorubulavirus antigen (medicinal product)",
+   "german": "Mumps-Impfstoff",
+   "atc": {
+    "code": "J07BE",
+    "display": "Mumps-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "36989005",
+     "display": "Mumps (disorder)",
+     "german": "Mumps"
+    }
+   ]
+  },
+  {
+   "code": "871875004",
+   "display": "Vaccine product containing only Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae antigens (medicinal product)",
+   "german": "Pertussis, gereinigtes Antigen, Kombinationen mit Toxoiden (Pertussis, Tetanus, Diphtherie-Impfstoff))",
+   "atc": {
+    "code": "J07AJ52",
+    "display": "Pertussis, gereinigtes Antigen, Kombinationen mit Toxoiden"
+   },
+   "targetDiseases": [
+    {
+     "code": "76902006",
+     "display": "Tetanus (disorder)",
+     "german": "Tetanus-Infektion"
+    },
+    {
+     "code": "27836007",
+     "display": "Pertussis (disorder)",
+     "german": "Pertussis"
+    },
+    {
+     "code": "397430003",
+     "display": "Diphtheria caused by Corynebacterium diphtheriae (disorder)",
+     "german": "Diphtherie"
+    }
+   ]
+  },
+  {
+   "code": "601000221108",
+   "display": "Vaccine product containing Bordetella pertussis antigen (medicinal product)",
+   "german": "Pertussisimpfstoff",
+   "atc": {
+    "code": "J07AJ",
+    "display": "Pertussis-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "27836007",
+     "display": "Pertussis (disorder)",
+     "german": "Pertussis"
+    }
+   ]
+  },
+  {
+   "code": "840549009",
+   "display": "Vaccine product containing Yersinia pestis antigen (medicinal product)",
+   "german": "Pestimpfstoff",
+   "atc": {
+    "code": "J07AK",
+    "display": "Pest-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "58750007",
+     "display": "Plague (disorder)",
+     "german": "Pest"
+    }
+   ]
+  },
+  {
+   "code": "836398006+836380007",
+   "display": "Vaccine product containing Streptococcus pneumoniae antigen (medicinal product) + Vaccine product containing Haemophilus influenzae type B antigen (medicinal product)",
+   "german": "Pneumokokken, Haemophilus influenzae B-Impfstoff",
+   "atc": {
+    "code": "J07AL52",
+    "display": "Pneumokokken, gereinigtes Polysaccharid-Antigen  und Haemophilus influenzae B, konjugiert"
+   },
+   "targetDiseases": []
+  },
+  {
+   "code": "836398006",
+   "display": "Vaccine product containing Streptococcus pneumoniae antigen (medicinal product)",
+   "german": "Pneumokokkenimpfstoff",
+   "atc": {
+    "code": "J07AL",
+    "display": "Pneumokokken-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "16814004",
+     "display": "Pneumococcal infectious disease (disorder)",
+     "german": "Pneumokokken-Infektion"
+    }
+   ]
+  },
+  {
+   "code": "836389008",
+   "display": "Vaccine product containing Vaccinia virus antigen (medicinal product)",
+   "german": "Pockenimpfstoff",
+   "atc": {
+    "code": "J07BX01",
+    "display": "Pocken-Impfstoff, lebend, modifiziert"
+   },
+   "targetDiseases": [
+    {
+     "code": "67924001",
+     "display": "Smallpox (disorder)",
+     "german": "Pocken"
+    }
+   ]
+  },
+  {
+   "code": "1031000221108",
+   "display": "Vaccine product containing Human poliovirus antigen (medicinal product)",
+   "german": "Polio-Impfstoff",
+   "atc": {
+    "code": "J07BF",
+    "display": "Poliomyelitis-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "398102009",
+     "display": "Acute poliomyelitis (disorder)",
+     "german": "Poliomyelitis"
+    }
+   ]
+  },
+  {
+   "code": "836387005",
+   "display": "Vaccine product containing Rotavirus antigen (medicinal product)",
+   "german": "Rota-Impfstoff",
+   "atc": {
+    "code": "J07BH",
+    "display": "Rotavirus-Diarrhoe-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "18624000",
+     "display": "Disease caused by Rotavirus (disorder)",
+     "german": "Rotaviren-Infektion"
+    }
+   ]
+  },
+  {
+   "code": "836498007+836388000",
+   "display": "Vaccine product containing Mumps orthorubulavirus antigen (medicinal product) + Vaccine product containing Rubella virus antigen (medicinal product)",
+   "german": "Röteln, Mumps-Impfstoff",
+   "atc": {
+    "code": "J07BJ51",
+    "display": "Röteln, Kombinationen mit Mumps, lebend abgeschwächt"
+   },
+   "targetDiseases": [
+    {
+     "code": "36653000",
+     "display": "Rubella (disorder)",
+     "german": "Röteln"
+    },
+    {
+     "code": "36989005",
+     "display": "Mumps (disorder)",
+     "german": "Mumps"
+    }
+   ]
+  },
+  {
+   "code": "836388000",
+   "display": "Vaccine product containing Rubella virus antigen (medicinal product)",
+   "german": "Rötelnimpfstoff",
+   "atc": {
+    "code": "J07BJ",
+    "display": "Röteln-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "36653000",
+     "display": "Rubella (disorder)",
+     "german": "Röteln"
+    }
+   ]
+  },
+  {
+   "code": "787859002",
+   "display": "Vaccine product (medicinal product)",
+   "german": "Sonstiger Impfstoff (hier nicht gelistet)",
+   "atc": null,
+   "targetDiseases": [
+    {
+     "code": "40733004",
+     "display": "Infectious disease (disorder)",
+     "german": "Infectious disease (disorder)"
+    }
+   ]
+  },
+  {
+   "code": "871826000",
+   "display": "Vaccine product containing only Clostridium tetani and Corynebacterium diphtheriae antigens (medicinal product)",
+   "german": "Tetanus, Diphtherie-Impfstoff",
+   "atc": {
+    "code": "J07AM51",
+    "display": "Tetanus-Toxoid, Kombinationen mit Diphtherie-Toxoid"
+   },
+   "targetDiseases": [
+    {
+     "code": "76902006",
+     "display": "Tetanus (disorder)",
+     "german": "Tetanus-Infektion"
+    },
+    {
+     "code": "397430003",
+     "display": "Diphtheria caused by Corynebacterium diphtheriae (disorder)",
+     "german": "Diphtherie"
+    }
+   ]
+  },
+  {
+   "code": "863911006",
+   "display": "Vaccine product containing Clostridium tetani antigen (medicinal product)",
+   "german": "Tetanusimpfstoff",
+   "atc": {
+    "code": "J07AM",
+    "display": "Tetanus-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "76902006",
+     "display": "Tetanus (disorder)",
+     "german": "Tetanus-Infektion"
+    }
+   ]
+  },
+  {
+   "code": "836393002",
+   "display": "Vaccine product containing Rabies lyssavirus antigen (medicinal product)",
+   "german": "Tollwut-Impfstoff",
+   "atc": {
+    "code": "J07BG",
+    "display": "Tollwut-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "14168008",
+     "display": "Rabies (disorder)",
+     "german": "Tollwut"
+    }
+   ]
+  },
+  {
+   "code": "836402002",
+   "display": "Vaccine product containing live attenuated Mycobacterium bovis antigen (medicinal product)",
+   "german": "Tuberkuloseimpfstoff",
+   "atc": {
+    "code": "J07AN",
+    "display": "Tuberkulose-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "56717001",
+     "display": "Tuberculosis (disorder)",
+     "german": "Tuberkulose"
+    }
+   ]
+  },
+  {
+   "code": "37146000",
+   "display": "Typhus vaccine (product)",
+   "german": "Typhus (exanthematicus)-Impfstoff",
+   "atc": {
+    "code": "J07AR",
+    "display": "Typhus (exanthematicus)-Impfstoff"
+   },
+   "targetDiseases": [
+    {
+     "code": "39111003",
+     "display": "Louse-borne typhus (disorder)",
+     "german": "Fleckfieber"
+    }
+   ]
+  },
+  {
+   "code": "871804001",
+   "display": "Vaccine product containing only Hepatitis A virus and Salmonella enterica subspecies enterica serovar Typhi antigens (medicinal product)",
+   "german": "Typhus-Hepatitis A-Impfstoff",
+   "atc": {
+    "code": "J07CA10",
+    "display": "Typhus-Hepatitis A"
+   },
+   "targetDiseases": [
+    {
+     "code": "40468003",
+     "display": "Viral hepatitis, type A (disorder)",
+     "german": "Hepatitis A"
+    },
+    {
+     "code": "4834000",
+     "display": "Typhoid fever (disorder)",
+     "german": "Typhus"
+    }
+   ]
+  },
+  {
+   "code": "836390004",
+   "display": "Vaccine product containing Salmonella enterica subspecies enterica serovar Typhi antigen (medicinal product)",
+   "german": "Typhusimpfstoff",
+   "atc": {
+    "code": "J07AP",
+    "display": "Typhus-Impfstoffe"
+   },
+   "targetDiseases": [
+    {
+     "code": "4834000",
+     "display": "Typhoid fever (disorder)",
+     "german": "Typhus"
+    }
+   ]
+  },
+  {
+   "code": "2221000221107",
+   "display": "Vaccine product containing only live attenuated Human alphaherpesvirus 3 antigen (medicinal product)",
+   "german": "Varizellen-Impfstoff",
+   "atc": {
+    "code": "J07BK01",
+    "display": "Varicella, lebend abgeschwächt"
+   },
+   "targetDiseases": [
+    {
+     "code": "4740000",
+     "display": "Herpes zoster (disorder)",
+     "german": "Herpes zoster"
+    },
+    {
+     "code": "38907003",
+     "display": "Varicella (disorder)",
+     "german": "Windpocken"
+    }
+   ]
+  }
+ ],
+ "targetDiseases": [
+  {
+   "code": "75702008",
+   "display": "Brucellosis (disorder)",
+   "german": "Brucellose"
+  },
+  {
+   "code": "63650001",
+   "display": "Cholera (disorder)",
+   "german": "Cholera"
+  },
+  {
+   "code": "186431008",
+   "display": "Clostridioides difficile infection (disorder)",
+   "german": "Clostridioides-difficile-Infektion"
+  },
+  {
+   "code": "840539006",
+   "display": "Disease caused by Severe acute respiratory syndrome coronavirus 2 (disorder)",
+   "german": "COVID-19 o.n.A."
+  },
+  {
+   "code": "397430003",
+   "display": "Diphtheria caused by Corynebacterium diphtheriae (disorder)",
+   "german": "Diphtherie"
+  },
+  {
+   "code": "64572001",
+   "display": "Disease (disorder)",
+   "german": "Disease (disorder)"
+  },
+  {
+   "code": "39111003",
+   "display": "Louse-borne typhus (disorder)",
+   "german": "Fleckfieber"
+  },
+  {
+   "code": "16901001",
+   "display": "Central European encephalitis (disorder)",
+   "german": "FSME [Zentraleuropäische Frühsommer-Meningoenzephalitis]"
+  },
+  {
+   "code": "16541001",
+   "display": "Yellow fever (disorder)",
+   "german": "Gelbfieber"
+  },
+  {
+   "code": "6142004",
+   "display": "Influenza (disorder)",
+   "german": "Grippe [Influenza]"
+  },
+  {
+   "code": "709410003",
+   "display": "Haemophilus influenzae type b infection (disorder)",
+   "german": "Haemophilus-influenzae-Typ-B-Infektion"
+  },
+  {
+   "code": "40468003",
+   "display": "Viral hepatitis, type A (disorder)",
+   "german": "Hepatitis A"
+  },
+  {
+   "code": "66071002",
+   "display": "Viral hepatitis type B (disorder)",
+   "german": "Hepatitis B"
+  },
+  {
+   "code": "4740000",
+   "display": "Herpes zoster (disorder)",
+   "german": "Herpes zoster"
+  },
+  {
+   "code": "240532009",
+   "display": "Human papillomavirus infection (disorder)",
+   "german": "HPV [Humanes Papillomavirus]-Infektion"
+  },
+  {
+   "code": "40733004",
+   "display": "Infectious disease (disorder)",
+   "german": "Infectious disease (disorder)"
+  },
+  {
+   "code": "52947006",
+   "display": "Japanese encephalitis virus disease (disorder)",
+   "german": "Japanische Enzephalitis"
+  },
+  {
+   "code": "14189004",
+   "display": "Measles (disorder)",
+   "german": "Masern"
+  },
+  {
+   "code": "23511006",
+   "display": "Meningococcal infectious disease (disorder)",
+   "german": "Meningokokken-Infektion"
+  },
+  {
+   "code": "409498004",
+   "display": "Anthrax (disorder)",
+   "german": "Milzbrand"
+  },
+  {
+   "code": "36989005",
+   "display": "Mumps (disorder)",
+   "german": "Mumps"
+  },
+  {
+   "code": "27836007",
+   "display": "Pertussis (disorder)",
+   "german": "Pertussis"
+  },
+  {
+   "code": "58750007",
+   "display": "Plague (disorder)",
+   "german": "Pest"
+  },
+  {
+   "code": "16814004",
+   "display": "Pneumococcal infectious disease (disorder)",
+   "german": "Pneumokokken-Infektion"
+  },
+  {
+   "code": "67924001",
+   "display": "Smallpox (disorder)",
+   "german": "Pocken"
+  },
+  {
+   "code": "398102009",
+   "display": "Acute poliomyelitis (disorder)",
+   "german": "Poliomyelitis"
+  },
+  {
+   "code": "55735004",
+   "display": "Respiratory syncytial virus infection (disorder)",
+   "german": "Respiratory-Syncytial-Viren-Infektion"
+  },
+  {
+   "code": "307333004",
+   "display": "Rhesus isoimmunization due to anti-D (disorder)",
+   "german": "Rh-Unverträglichkeit bei Schwangerschaft"
+  },
+  {
+   "code": "18624000",
+   "display": "Disease caused by Rotavirus (disorder)",
+   "german": "Rotaviren-Infektion"
+  },
+  {
+   "code": "36653000",
+   "display": "Rubella (disorder)",
+   "german": "Röteln"
+  },
+  {
+   "code": "76902006",
+   "display": "Tetanus (disorder)",
+   "german": "Tetanus-Infektion"
+  },
+  {
+   "code": "14168008",
+   "display": "Rabies (disorder)",
+   "german": "Tollwut"
+  },
+  {
+   "code": "56717001",
+   "display": "Tuberculosis (disorder)",
+   "german": "Tuberkulose"
+  },
+  {
+   "code": "4834000",
+   "display": "Typhoid fever (disorder)",
+   "german": "Typhus"
+  },
+  {
+   "code": "38907003",
+   "display": "Varicella (disorder)",
+   "german": "Windpocken"
+  },
+  {
+   "code": "28944009",
+   "display": "Cytomegalovirus infection (disorder)",
+   "german": "Zytomegalieviren-Infektion"
+  }
+ ],
+ "qualifications": [
+  {
+   "system": "urn:oid:1.2.276.0.76.5.493",
+   "code": "1",
+   "display": "Arzt in Facharztausbildung"
+  },
+  {
+   "system": "urn:oid:1.2.276.0.76.5.493",
+   "code": "3",
+   "display": "Praktischer Arzt"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "010",
+   "display": "FA Allgemeinmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "020",
+   "display": "FA Anästhesiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "030",
+   "display": "FA Augenheilkunde"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "050",
+   "display": "FA Frauenheilkunde und Geburtshilfe"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "060",
+   "display": "FA Hals-, Nasen-, Ohrenheilkunde"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "070",
+   "display": "FA Haut- und Geschlechtskrankheiten"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "080",
+   "display": "FA Innere Medizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "091",
+   "display": "SP Kinderkardiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "093",
+   "display": "SP Neonatologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "102",
+   "display": "FA Kinder- und Jugendpsychiatrie und -psychotherapie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "110",
+   "display": "FA Laboratoriumsmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "130",
+   "display": "FA Mund-Kiefer-Gesichts-Chirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "142",
+   "display": "FA Neurologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "147",
+   "display": "FA Psychiatrie und Psychotherapie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "150",
+   "display": "FA Neurochirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "170",
+   "display": "FA Pathologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "180",
+   "display": "FA Pharmakologie und Toxikologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "196",
+   "display": "SP Kinderradiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "197",
+   "display": "SP Neuroradiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "200",
+   "display": "FA Urologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "210",
+   "display": "FA Arbeitsmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "220",
+   "display": "FA Nuklearmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "230",
+   "display": "FA Öffentliches Gesundheitswesen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "240",
+   "display": "FA Rechtsmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "250",
+   "display": "FA Hygiene und Umweltmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "271",
+   "display": "FA Neuropathologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "281",
+   "display": "FA Klinische Pharmakologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "291",
+   "display": "FA Strahlentherapie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "301",
+   "display": "FA Anatomie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "302",
+   "display": "FA Biochemie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "303",
+   "display": "FA Transfusionsmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "304",
+   "display": "FA Kinderchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "308",
+   "display": "FA Physiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "313",
+   "display": "FA Herzchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "314",
+   "display": "FA Humangenetik"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "330",
+   "display": "FA Physikalische und Rehabilitative Medizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "341",
+   "display": "FA Kinder-und Jugendmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "511",
+   "display": "FA Gefäßchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "512",
+   "display": "FA Orthopädie und Unfallchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "513",
+   "display": "FA Thoraxchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "514",
+   "display": "FA Visceralchirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "515",
+   "display": "SP Gynäkologische Onkologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "516",
+   "display": "SP Gynäkologische Endokrinologie und Reproduktionsmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "517",
+   "display": "SP Spezielle Geburtshilfe und Perinatalmedizin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "518",
+   "display": "FA Sprach-, Stimm- und kindliche Hörstörungen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "521",
+   "display": "FA Innere Medizin und (SP) Angiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "522",
+   "display": "FA Innere Medizin und (SP) Endokrinologie und Diabetologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "523",
+   "display": "FA Innere Medizin und (SP) Gastroenterologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "524",
+   "display": "FA Innere Medizin und (SP) Hämatologie und Onkologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "525",
+   "display": "FA Innere Medizin und (SP) Kardiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "526",
+   "display": "FA Innere Medizin und (SP) Nephrologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "527",
+   "display": "FA Innere Medizin und (SP) Pneumologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "528",
+   "display": "FA Innere Medizin und (SP) Rheumatologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "530",
+   "display": "SP Kinder-Hämatologie und -Onkologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "531",
+   "display": "SP Neuropädiatrie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "532",
+   "display": "FA Mikrobiologie, Virologie und Infektionsepidemiologie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "533",
+   "display": "SP Forensische Psychiatrie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "534",
+   "display": "FA Psychosomatische Medizin und Psychotherapie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "535",
+   "display": "FA Radiologie (neue (M-)WBO)"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "542",
+   "display": "FA Plastische und Ästhetische Chirurgie"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO",
+   "code": "544",
+   "display": "FA Allgemeinchirurgie"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "2",
+   "display": "Arzthilfe, Praxisorganisation, -verwaltung"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "179",
+   "display": "Physician Assistant"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "4",
+   "display": "Medizinischer Fachangestellter"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "69",
+   "display": "Pharmazeutische Beratung, Pharmavertrieb"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "70",
+   "display": "Apotheker /Fachapotheker"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "71",
+   "display": "Pharmazeut"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "72",
+   "display": "Pharmazeutisch-technischer Assistent – PTA"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "73",
+   "display": "Pharmazeutisch-kaufmännischer Angestellter"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "180",
+   "display": "Pharmazieingenieur"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "181",
+   "display": "Apothekenassistent"
+  },
+  {
+   "system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.11",
+   "code": "182",
+   "display": "Apothekerassistent"
+  }
+ ]
+}
