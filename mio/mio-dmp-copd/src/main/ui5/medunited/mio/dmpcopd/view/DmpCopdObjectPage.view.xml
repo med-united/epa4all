@@ -1,0 +1,57 @@
+<!--
+  Object Page of the eDMP COPD (mio/mio-dmp-copd/SPEC.md, chapters 3 and 5).
+  Model "mio" is the eDMP document itself (XMLModel on levelone, namespaces set by CdaObjectPageController).
+  Header, paragraphs and participants come from the shared eDMP fragments of medunited.mio.common; this view adds
+  the COPD key facts. In the create mode ({view>/editMode}) the same document, filled from templates/dmp-copd.xml,
+  is edited.
+-->
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	xmlns:uxap="sap.uxap"
+	xmlns:layout="sap.ui.layout"
+	controllerName="medunited.mio.dmpcopd.controller.DmpCopdObjectPage"
+	height="100%">
+	<uxap:ObjectPageLayout
+		id="dmpCopdObjectPage"
+		upperCaseAnchorBar="false"
+		useIconTabBar="false"
+		showFooter="{view>/editMode}"
+		headerContentPinnable="true"
+		toggleHeaderOnTitleClick="true">
+
+		<uxap:headerTitle>
+			<core:Fragment fragmentName="medunited.mio.common.view.EdmpHeaderTitle" type="XML" />
+		</uxap:headerTitle>
+
+		<uxap:headerContent>
+			<core:Fragment fragmentName="medunited.mio.common.view.EdmpHeaderContent" type="XML" />
+			<!-- COPD key facts -->
+			<FlexBox wrap="Wrap" alignItems="Start" visible="{= !${view>/error} &amp;&amp; !${view>/editMode} }">
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyFev1}" />
+					<ObjectNumber number="{path: 'view>/source', formatter: '.fmtFev1'}" emphasized="true" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyExacerbations}" />
+					<ObjectNumber number="{path: 'view>/source', formatter: '.fmtExacerbations'}" emphasized="true" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<ObjectAttribute title="{mioI18n>keySmoker}" text="{path: 'view>/source', formatter: '.fmtSmoker'}" />
+					<ObjectAttribute title="{mioI18n>keyInterval}" text="{path: 'view>/source', formatter: '.fmtInterval'}" />
+				</layout:VerticalLayout>
+			</FlexBox>
+		</uxap:headerContent>
+
+		<uxap:sections>
+			<core:Fragment fragmentName="medunited.mio.common.view.EdmpDocumentSections" type="XML" />
+			<core:Fragment fragmentName="medunited.mio.common.view.EdmpParticipantSections" type="XML" />
+			<core:Fragment fragmentName="medunited.mio.common.view.SourceSection" type="XML" />
+		</uxap:sections>
+
+		<uxap:footer>
+			<core:Fragment fragmentName="medunited.mio.common.view.CreateFooter" type="XML" />
+		</uxap:footer>
+	</uxap:ObjectPageLayout>
+</mvc:View>

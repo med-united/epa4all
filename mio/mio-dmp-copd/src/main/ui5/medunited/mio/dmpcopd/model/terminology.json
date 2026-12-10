@@ -1,0 +1,356 @@
+{
+	"source": "KBV Schnittstelle eDMP COPD V4.07 (Schnittstelle_COPD_V4.07.zip)",
+	"documentTypes": [
+		{
+			"code": "EDMP_COPD_EE",
+			"display": "Erstmalige Dokumentation COPD",
+			"kind": "EE"
+		},
+		{
+			"code": "EDMP_COPD_EV",
+			"display": "Verlaufsdokumentation COPD",
+			"kind": "EV"
+		}
+	],
+	"paragraphs": [
+		{
+			"caption": "Administrative Daten",
+			"parameters": [
+				{
+					"parameter": "Einschreibung wegen",
+					"kind": "text",
+					"values": [
+						"KHK",
+						"Diabetes mellitus Typ 1",
+						"Diabetes mellitus Typ 2",
+						"Asthma bronchiale",
+						"COPD",
+						"Chronische Herzinsuffizienz",
+						"Depression",
+						"chronischer Rückenschmerz",
+						"Osteoporose",
+						"rheumatoide Arthritis",
+						"Adipositas - Erwachsene",
+						"Adipositas - Kinder und Jugendliche"
+					],
+					"multiple": true,
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Anamnese- und Befunddaten",
+			"parameters": [
+				{
+					"parameter": "Körpergröße",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "m",
+							"decimals": 2,
+							"min": 0,
+							"max": 2.5
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Körpergewicht",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "kg",
+							"decimals": 0,
+							"min": 0,
+							"max": 500,
+							"pad": 3
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Blutdruck systolisch",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "mmHg",
+							"decimals": 0,
+							"min": 50,
+							"max": 300
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Blutdruck diastolisch",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "mmHg",
+							"decimals": 0,
+							"min": 30,
+							"max": 180
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Raucher",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Begleiterkrankungen",
+					"kind": "text",
+					"values": [
+						"Keine der genannten Erkrankungen",
+						"Arterielle Hypertonie",
+						"Fettstoffwechselstörung",
+						"Diabetes mellitus",
+						"KHK",
+						"AVK",
+						"Chronische Herzinsuffizienz",
+						"Asthma bronchiale",
+						"COPD"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Aktueller FEV1-Wert (alle sechs bis zwölf Monate)",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "Prozent des Soll-Wertes",
+							"decimals": 1,
+							"min": 1,
+							"max": 299.9,
+							"pad": 3
+						}
+					],
+					"required": true,
+					"values": [
+						"Nicht durchgeführt"
+					]
+				},
+				{
+					"parameter": "Klinische Einschätzung des Osteoporoserisikos durchgeführt",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Relevante Ereignisse",
+			"parameters": [
+				{
+					"parameter": "Häufigkeit von Exazerbationen seit der letzten Dokumentation",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "Anzahl",
+							"decimals": 0,
+							"min": 0,
+							"max": 99
+						}
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				},
+				{
+					"parameter": "Ungeplante, auch notfallmäßige (ambulant und stationär) ärztliche Behandlung wegen COPD seit der letzten Dokumentation",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "Anzahl",
+							"decimals": 0,
+							"min": 0,
+							"max": 99
+						}
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				}
+			]
+		},
+		{
+			"caption": "Medikamente",
+			"parameters": [
+				{
+					"parameter": "Kurz wirksame Beta-2-Sympathomimetika und/oder Anticholinergika",
+					"kind": "text",
+					"values": [
+						"Bei Bedarf",
+						"Dauermedikation",
+						"Keine",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Lang wirksame Beta-2-Sympathomimetika",
+					"kind": "text",
+					"values": [
+						"Bei Bedarf",
+						"Dauermedikation",
+						"Keine",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Lang wirksame Anticholinergika",
+					"kind": "text",
+					"values": [
+						"Bei Bedarf",
+						"Dauermedikation",
+						"Keine",
+						"Kontraindikation"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Inhalationstechnik überprüft",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Sonstige diagnosespezifische Medikation",
+					"kind": "text",
+					"values": [
+						"Nein",
+						"Inhalative Glukokortikosteroide",
+						"Systemische Glukokortikosteroide",
+						"Andere"
+					],
+					"multiple": true,
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Schulung",
+			"parameters": [
+				{
+					"parameter": "COPD-Schulung empfohlen (bei aktueller Dokumentation)",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Schulung schon vor der Einschreibung in DMP bereits wahrgenommen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true,
+					"documentKinds": [
+						"EE"
+					]
+				},
+				{
+					"parameter": "Empfohlene Schulung wahrgenommen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"War aktuell nicht möglich",
+						"Bei letzter Dokumentation keine Schulung empfohlen"
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				}
+			]
+		},
+		{
+			"caption": "Behandlungsplanung",
+			"parameters": [
+				{
+					"parameter": "Vom Patienten gewünschte Informationsangebote der Krankenkasse",
+					"kind": "text",
+					"values": [
+						"Tabakverzicht",
+						"Ernährungsberatung",
+						"Körperliches Training"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Dokumentationsintervall",
+					"kind": "text",
+					"values": [
+						"Quartalsweise",
+						"Jedes zweite Quartal"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Empfehlung zum Tabakverzicht ausgesprochen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": false
+				},
+				{
+					"parameter": "Empfehlung zur Teilnahme an Tabakentwöhnungsprogramm ausgesprochen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": false
+				},
+				{
+					"parameter": "An einem Tabakentwöhnungsprogramm seit der letzten Empfehlung teilgenommen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"War aktuell nicht möglich"
+					],
+					"required": false,
+					"documentKinds": [
+						"EV"
+					]
+				},
+				{
+					"parameter": "Empfehlung zum körperlichen Training ausgesprochen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				}
+			]
+		}
+	]
+}
