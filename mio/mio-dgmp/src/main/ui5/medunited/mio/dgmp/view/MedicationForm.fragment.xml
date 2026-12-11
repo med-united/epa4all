@@ -1,0 +1,22 @@
+<!-- Medication of a new eMP entry or Nachtrag (EMPMedication / EPAMedication), model "edit", path /medication -->
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form">
+	<form:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="4" columnsL="1" columnsM="1"
+		visible="{= ${edit>/medicationMode} === 'new' }">
+		<Label text="{dgmpI18n>medicationName}" required="true" />
+		<Input value="{edit>/medication/code/text}" placeholder="{dgmpI18n>medicationNamePlaceholder}"
+			valueState="{= ${edit>/showErrors} &amp;&amp; !${edit>/medication/code/text} ? 'Error' : 'None' }" />
+		<Label text="{dgmpI18n>pzn}" />
+		<Input value="{edit>/medication/code/coding/0/code}" maxLength="8" width="10rem" />
+		<Label text="{dgmpI18n>ingredient}" />
+		<Input value="{edit>/medication/ingredient/0/itemCodeableConcept/text}" />
+		<Label text="{dgmpI18n>strength}" />
+		<HBox>
+			<Input value="{edit>/medication/ingredient/0/strength/numerator/value}" width="6rem" type="Number" />
+			<Input value="{edit>/medication/ingredient/0/strength/numerator/unit}" width="6rem" placeholder="mg" class="sapUiTinyMarginBegin" />
+		</HBox>
+		<Label text="{dgmpI18n>doseForm}" />
+		<ComboBox selectedKey="{edit>/medication/form/coding/0/code}" items="{path: 'term>/doseForm/concept', templateShareable: false}" width="100%">
+			<core:ListItem key="{term>code}" text="{term>display}" additionalText="{term>code}" />
+		</ComboBox>
+	</form:SimpleForm>
+</core:FragmentDefinition>

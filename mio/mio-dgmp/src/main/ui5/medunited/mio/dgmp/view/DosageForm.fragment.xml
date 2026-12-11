@@ -1,0 +1,32 @@
+<!-- Dosage editor (DosageDgMP): four-part schema morgens-mittags-abends-nachts or free text, model "edit", path /dosage -->
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form">
+	<form:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="4" columnsL="1" columnsM="1">
+		<Label text="{dgmpI18n>dosageMode}" />
+		<SegmentedButton selectedKey="{edit>/dosage/mode}" selectionChange=".onDosageChange">
+			<items>
+				<SegmentedButtonItem key="schema" text="{dgmpI18n>dosageSchema}" />
+				<SegmentedButtonItem key="text" text="{dgmpI18n>dosageText}" />
+				<SegmentedButtonItem key="other" text="{dgmpI18n>dosageOther}" visible="{= ${edit>/dosageOriginal} === 'other' }" />
+			</items>
+		</SegmentedButton>
+		<Label text="{dgmpI18n>dosageSchemaLabel}" visible="{= ${edit>/dosage/mode} === 'schema' }" required="true" />
+		<HBox visible="{= ${edit>/dosage/mode} === 'schema' }" alignItems="Center" wrap="Wrap">
+			<Input value="{edit>/dosage/morning}" width="4rem" placeholder="0" liveChange=".onDosageChange" tooltip="{dgmpI18n>morning}" />
+			<Text text="-" class="sapUiTinyMarginBeginEnd" />
+			<Input value="{edit>/dosage/noon}" width="4rem" placeholder="0" liveChange=".onDosageChange" tooltip="{dgmpI18n>noon}" />
+			<Text text="-" class="sapUiTinyMarginBeginEnd" />
+			<Input value="{edit>/dosage/evening}" width="4rem" placeholder="0" liveChange=".onDosageChange" tooltip="{dgmpI18n>evening}" />
+			<Text text="-" class="sapUiTinyMarginBeginEnd" />
+			<Input value="{edit>/dosage/night}" width="4rem" placeholder="0" liveChange=".onDosageChange" tooltip="{dgmpI18n>night}" />
+			<ComboBox selectedKey="{edit>/dosage/unitCode}" items="{path: 'term>/doseUnit/concept', templateShareable: false}"
+				selectionChange=".onDosageChange" width="11rem" class="sapUiSmallMarginBegin">
+				<core:Item key="{term>code}" text="{term>display}" />
+			</ComboBox>
+		</HBox>
+		<Label text="{dgmpI18n>dosageText}" visible="{= ${edit>/dosage/mode} === 'text' }" required="true" />
+		<Input value="{edit>/dosage/text}" visible="{= ${edit>/dosage/mode} === 'text' }" liveChange=".onDosageChange"
+			placeholder="{dgmpI18n>dosageTextPlaceholder}" />
+		<Label text="{dgmpI18n>dosageRendered}" />
+		<ObjectStatus text="{edit>/dosageRendered}" state="{= ${edit>/dosageError} ? 'Error' : 'Information' }" />
+	</form:SimpleForm>
+</core:FragmentDefinition>
