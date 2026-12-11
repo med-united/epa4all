@@ -13,6 +13,8 @@ public class CallInfo {
     String contentType;
     byte[] payload;
     int status = 200;
+    // status of the inner (VAU-encrypted) HTTP response only, the outer VAU response stays 200 like at the ePA
+    Integer innerStatus;
 
     public CallInfo withInnerHeaders(List<Pair<String, String>> innerHeaders) {
         this.innerHeaders = new ArrayList<>(innerHeaders);
@@ -30,9 +32,20 @@ public class CallInfo {
         return this;
     }
 
+    public CallInfo withPayload(byte[] payload, String contentType) {
+        this.payload = payload;
+        this.contentType = contentType;
+        return this;
+    }
+
     public CallInfo withPdfPayload(byte[] payload) {
         this.payload = payload;
         contentType = "application/pdf";
+        return this;
+    }
+
+    public CallInfo withInnerStatus(int innerStatus) {
+        this.innerStatus = innerStatus;
         return this;
     }
 

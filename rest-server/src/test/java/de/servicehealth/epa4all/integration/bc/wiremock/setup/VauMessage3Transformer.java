@@ -109,7 +109,8 @@ public class VauMessage3Transformer implements ResponseDefinitionTransformerV2 {
             headers.add(Pair.of(CONTENT_LENGTH, String.valueOf(bytes.length)));
         }
         headers.addAll(callInfo.innerHeaders);
-        String statusLine = String.format("HTTP/1.1 %d OK", callInfo.status); // todo status name
+        int innerStatus = callInfo.innerStatus != null ? callInfo.innerStatus : callInfo.status;
+        String statusLine = String.format("HTTP/1.1 %d OK", innerStatus); // todo status name
         HttpParcel httpParcel = new HttpParcel(statusLine, headers, bytes);
         byte[] innerResponse = httpParcel.toBytes();
         byte[] vauMessage = vauServer.encryptVauMessage(innerResponse);

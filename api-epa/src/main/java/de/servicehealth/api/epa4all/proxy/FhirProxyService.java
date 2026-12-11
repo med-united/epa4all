@@ -40,6 +40,7 @@ public class FhirProxyService extends BaseProxyService implements IFhirProxy {
     private static final Logger log = LoggerFactory.getLogger(FhirProxyService.class.getName());
 
     private final String backend;
+    private final String pathPrefix;
     private final WebClient apiClient;
     private final EpaMXBeanRegistry epaMXBeanRegistry;
 
@@ -54,9 +55,32 @@ public class FhirProxyService extends BaseProxyService implements IFhirProxy {
         Set<String> maskedAttributes,
         List<Feature> features
     ) throws Exception {
-        String apiUrl = getBackendUrl(backend, epaConfig.getMedicationServiceApiUrl());
+        this(
+            backend, epaConfig.getMedicationServiceApiUrl(), "fhir", vauConfig, vauFacade, clientFactory,
+            epaMXBeanRegistry, maskedHeaders, maskedAttributes, features
+        );
+    }
+
+    /**
+     * @param serviceUrl FHIR base URL of the ePA service with the [epa-backend] placeholder
+     * @param pathPrefix first segment of the epa4all path that is replaced by the FHIR base URL, e.g. "fhir" or "mhd"
+     */
+    public FhirProxyService(
+        String backend,
+        String serviceUrl,
+        String pathPrefix,
+        VauConfig vauConfig,
+        VauFacade vauFacade,
+        ClientFactory clientFactory,
+        EpaMXBeanRegistry epaMXBeanRegistry,
+        Set<String> maskedHeaders,
+        Set<String> maskedAttributes,
+        List<Feature> features
+    ) throws Exception {
+        String apiUrl = getBackendUrl(backend, serviceUrl);
 
         this.backend = backend;
+        this.pathPrefix = pathPrefix;
         this.epaMXBeanRegistry = epaMXBeanRegistry;
 
         apiClient = setup(apiUrl, clientFactory, vauConfig, vauFacade, maskedHeaders, maskedAttributes, true, features);
@@ -93,7 +117,7 @@ public class FhirProxyService extends BaseProxyService implements IFhirProxy {
         epaMXBeanRegistry.registerRequest(backend);
         FhirResponse response = apiClient
             .headers(map)
-            .replacePath(fhirPath.replace("fhir", ""))
+            .replacePath(toBackendPath(fhirPath, pathPrefix))
             .replaceQuery(query)
             .post(forwardRequest, FhirResponse.class);
 
@@ -118,14 +142,25 @@ public class FhirProxyService extends BaseProxyService implements IFhirProxy {
         return builder.build();
     }
 
+    /** "mhd/DocumentReference" -> "/DocumentReference" (relative to the FHIR base URL of the service) */
+    static String toBackendPath(String path, String pathPrefix) {
+        if (path.equals(pathPrefix)) {
+            return "";
+        }
+        if (path.startsWith(pathPrefix + "/")) {
+            return path.substring(pathPrefix.length());
+        }
+        return path.startsWith("/") ? path : "/" + path;
+    }
+
     // _format overrides Accept, see https://hl7.org/fhir/http.html#mime-type
     static boolean isXmlRequested(String acceptHeader, String query) {
         if (query != null) {
             for (String param : query.split("&")) {
                 String[] kv = param.split("=", 2);
                 if (kv.length == 2 && kv[0].equalsIgnoreCase("_format")) {
-                    // the query arrives percent-decoded via UriInfo.getQuery()
-                    return kv[1].contains("application/fhir+xml");
+                    // the query arrives percent-decoded via UriInfo.getQuery() (/fhir) or raw (/mhd)
+                    return kv[1].contains("application/fhir+xml") || kv[1].toLowerCase().contains("application%2ffhir%2bxml");
                 }
             }
         }

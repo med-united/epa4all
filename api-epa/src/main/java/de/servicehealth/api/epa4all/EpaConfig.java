@@ -28,6 +28,10 @@ public class EpaConfig {
     @ConfigProperty(name = "medication-service.api.url")
     String medicationServiceApiUrl;
 
+    // ePA MHD FHIR API (gemSpec ePA MHD IG 1.1.2): DocumentReference search incl. full-text search (_content)
+    @ConfigProperty(name = "mhd-service.api.url", defaultValue = "https+vau://[epa-backend]/epa/mhd/api/v1/fhir")
+    String mhdServiceApiUrl;
+
     @ConfigProperty(name = "medication-service.render.emp.url")
     String medicationServiceRenderEmpUrl;
 

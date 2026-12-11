@@ -38,5 +38,8 @@ public interface EpaAPI {
 
     IFhirProxy getFhirProxy();
 
+    /** Proxy to the MHD FHIR API of the document service (DocumentReference search, full-text search) */
+    IFhirProxy getMhdProxy();
+
     RenderProxyService getRenderProxy();
 }
