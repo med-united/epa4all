@@ -134,6 +134,10 @@ public class EpaMultiService extends StartableService {
                         backend, epaConfig, vauConfig, vauFacade, clientFactory, epaMXBeanRegistry,
                         maskedHeaders, maskedAttributes, epaRestFeatures
                     );
+                    IFhirProxy mhdProxy = new FhirProxyService(
+                        backend, epaConfig.getMhdServiceApiUrl(), "mhd", vauConfig, vauFacade, clientFactory,
+                        epaMXBeanRegistry, maskedHeaders, maskedAttributes, epaRestFeatures
+                    );
                     RenderProxyService renderProxy = new RenderProxyService(
                         backend, epaConfig, vauConfig, vauFacade, clientFactory, epaMXBeanRegistry,
                         maskedHeaders, maskedAttributes, epaRestFeatures
@@ -154,6 +158,7 @@ public class EpaMultiService extends StartableService {
                         entitlementsApi,
                         adminProxy,
                         fhirProxy,
+                        mhdProxy,
                         renderProxy
                     );
                 } catch (Exception e) {

@@ -31,6 +31,7 @@ public class EpaAPIAggregator implements EpaAPI {
     private final EntitlementsAPI entitlementsApi;
     private final IAdminProxy adminProxy;
     private final IFhirProxy fhirProxy;
+    private final IFhirProxy mhdProxy;
     private final RenderProxyService renderProxy;
 
     public EpaAPIAggregator(
@@ -45,6 +46,7 @@ public class EpaAPIAggregator implements EpaAPI {
         EntitlementsAPI entitlementsApi,
         IAdminProxy adminProxy,
         IFhirProxy fhirProxy,
+        IFhirProxy mhdProxy,
         RenderProxyService renderProxy
     ) {
         this.backend = backend;
@@ -58,6 +60,7 @@ public class EpaAPIAggregator implements EpaAPI {
         this.entitlementsApi = entitlementsApi;
         this.adminProxy = adminProxy;
         this.fhirProxy = fhirProxy;
+        this.mhdProxy = mhdProxy;
         this.renderProxy = renderProxy;
     }
 
@@ -122,6 +125,11 @@ public class EpaAPIAggregator implements EpaAPI {
     @Override
     public IFhirProxy getFhirProxy() {
         return fhirProxy;
+    }
+
+    @Override
+    public IFhirProxy getMhdProxy() {
+        return mhdProxy;
     }
 
     @Override

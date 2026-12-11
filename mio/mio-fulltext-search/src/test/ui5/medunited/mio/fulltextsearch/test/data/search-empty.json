@@ -1,0 +1,22 @@
+{
+	"resourceType": "Bundle",
+	"id": "01a262b0-835a-713a-802b-79b41f9f5ecc",
+	"meta": {
+		"profile": [
+			"https://gematik.de/fhir/epa-mhd/StructureDefinition/epa-document-search-result-bundle"
+		]
+	},
+	"type": "searchset",
+	"total": 0,
+	"link": [
+		{
+			"relation": "self",
+			"url": "/epa/mhd/api/v1/fhir/DocumentReference?_content=Diabetes%20AND%20Insulin&_count=10&patient.identifier=http%3A%2F%2Ffhir.de%2Fsid%2Fgkv%2Fkvid-10%7CX110485291&status=current"
+		},
+		{
+			"relation": "first",
+			"url": "/epa/mhd/api/v1/fhir/DocumentReference?_content=Diabetes%20AND%20Insulin&_count=10&patient.identifier=http%3A%2F%2Ffhir.de%2Fsid%2Fgkv%2Fkvid-10%7CX110485291&status=current"
+		}
+	],
+	"entry": []
+}

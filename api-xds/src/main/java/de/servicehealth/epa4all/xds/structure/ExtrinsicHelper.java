@@ -34,12 +34,24 @@ public class ExtrinsicHelper {
             .getIdentifiable()
             .stream()
             .map(id -> (ExtrinsicObjectType) id.getValue())
+            // the uniqueId has to match: before, every entry with any uniqueId matched (map(...).isPresent())
             .filter(extrinsicObject -> findExternalIdentifier(extrinsicObject, "XDSDocumentEntry.uniqueId")
-                .map(externalIdentifier -> externalIdentifier.getValue().contains(uniqueId))
-                .isPresent()
+                .map(externalIdentifier -> sameUniqueId(externalIdentifier.getValue(), uniqueId))
+                .orElse(false)
             )
             .findFirst()
             .orElseThrow(() -> new XdsException("ExtrinsicObject not found for '%s'".formatted(uniqueId), NOT_FOUND));
+    }
+
+    static boolean sameUniqueId(String value, String uniqueId) {
+        if (value == null || uniqueId == null) {
+            return false;
+        }
+        return stripOid(value.trim()).equals(stripOid(uniqueId.trim()));
+    }
+
+    private static String stripOid(String uniqueId) {
+        return uniqueId.startsWith("urn:oid:") ? uniqueId.substring("urn:oid:".length()) : uniqueId;
     }
 
     public static ExtrinsicContext buildExtrinsicContext(ExtrinsicObjectType extrinsicObject) {

@@ -28,6 +28,74 @@ sap.ui.define([
 			this.getView().setModel(new JSONModel(this._emptyDocuments("")), "documents");
 			this._iDocumentsRequest = 0;
 			this._iPatientMatch = 0;
+			this._createFulltextSearch();
+		},
+		/**
+		 * Places the full-text search (UI5 library medunited.mio.fulltextsearch, mio/mio-fulltext-search/SPEC.md)
+		 * in its section. Without the library (module not deployed) the section stays hidden.
+		 */
+		_createFulltextSearch: function () {
+			this._pFulltextSearch = new Promise((resolve, reject) => {
+				sap.ui.require(["medunited/mio/fulltextsearch/library"], resolve, reject);
+			}).then(() => this.getOwnerComponent().runAsOwner(() => XMLView.create({
+				id: this.createId("fulltextSearch"),
+				viewName: "medunited.mio.fulltextsearch.view.FulltextSearch"
+			}))).then((oView) => {
+				this.byId("fulltextSearchContainer").addItem(oView);
+				this.byId("fulltextSearchSection").setVisible(true);
+				const oController = oView.getController();
+				oController.setOpenHandler(this._openFulltextHit.bind(this));
+				return oController;
+			}).catch((oError) => {
+				console.warn("Full-text search not available", oError);
+				return null;
+			});
+		},
+		/**
+		 * Opens a hit of the full-text search like a document of the document list. The hit carries the
+		 * XDS uniqueId (DocumentReference.masterIdentifier); documents are stored as <uniqueId>.<ext> in the
+		 * patient's WebDAV folder. A document that is not there yet is downloaded first
+		 * (GET /xds-document/download/{uniqueId}, which stores it in the WebDAV folder).
+		 */
+		_openFulltextHit: function (oHit) {
+			const oDocumentsModel = this.getView().getModel("documents");
+			const sKvnr = oDocumentsModel.getProperty("/kvnr");
+			if (!oHit.uniqueId || !sKvnr) {
+				return Promise.reject(new Error("Dokument ohne uniqueId"));
+			}
+			const findLocal = (aItems) => (aItems || []).find((oItem) => oItem.name === oHit.uniqueId
+				|| (oItem.name || "").startsWith(oHit.uniqueId + "."));
+			const showDocument = (oItem) => {
+				this.oRouter.navTo("patient-detail", {
+					"patient": this.getView().getBindingContext().getPath().split("/").pop(),
+					"layout": "ThreeColumnsEndExpanded",
+					"document": encodeURIComponent(oItem.href)
+				});
+			};
+			const oLocal = findLocal(oDocumentsModel.getProperty("/items"));
+			if (oLocal) {
+				showDocument(oLocal);
+				return Promise.resolve();
+			}
+			this.getView().setBusy(true);
+			return fetch(`../xds-document/download/${encodeURIComponent(oHit.uniqueId)}?kvnr=${encodeURIComponent(sKvnr)}`)
+				.then((oResponse) => {
+					if (!oResponse.ok) {
+						throw new Error("Download HTTP " + oResponse.status);
+					}
+					return this.getView().getModel().loadPatientDocuments(sKvnr);
+				})
+				.then((aItems) => {
+					if (oDocumentsModel.getProperty("/kvnr") === sKvnr) {
+						oDocumentsModel.setData({ kvnr: sKvnr, items: aItems, busy: false, error: "" });
+					}
+					const oItem = findLocal(aItems);
+					if (!oItem) {
+						throw new Error("Dokument " + oHit.uniqueId + " nach dem Download nicht gefunden");
+					}
+					showDocument(oItem);
+				})
+				.finally(() => this.getView().setBusy(false));
 		},
 		_emptyDocuments: function (sKvnr) {
 			return { kvnr: sKvnr, items: [], busy: false, error: "" };
@@ -44,6 +112,7 @@ sap.ui.define([
 			this._whenPatientIdAvailable(sModelPath, (sPatientId) => {
 				this.sWebDavPath = "/"+sPatientId;
 				this._loadPatientDocuments(sPatientId);
+				this._pFulltextSearch.then((oFulltextSearch) => oFulltextSearch && oFulltextSearch.setPatient(sPatientId));
 				oWebdavModel.loadFileForContext(sModelPath, this.sWebDavPath+"/local/PersoenlicheVersichertendaten.xml");
 				oWebdavModel.loadFileForContext(sModelPath, this.sWebDavPath+"/local/AllgemeineVersicherungsdaten.xml");
 				oWebdavModel.loadFileForContext(sModelPath, this.sWebDavPath+"/local/GeschuetzteVersichertendaten.xml");

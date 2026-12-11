@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>de.servicehealth.epa4all</groupId>
+        <artifactId>mio</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>mio-fulltext-search</artifactId>
+    <description>
+        Full-text search over the ePA documents of a patient through the MHD FHIR API of the ePA document service
+        (gemSpec ePA MHD IG 1.1.2, DocumentReference search with _content): UI5 library medunited.mio.fulltextsearch.
+    </description>
+
+    <dependencies>
+        <dependency>
+            <groupId>de.servicehealth.epa4all</groupId>
+            <artifactId>mio-common</artifactId>
+            <type>test-jar</type>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.webjars</groupId>
+            <artifactId>openui5</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -7,6 +7,7 @@ import java.util.List;
 
 import static de.servicehealth.api.epa4all.proxy.FhirProxyService.buildContentHeaders;
 import static de.servicehealth.api.epa4all.proxy.FhirProxyService.isXmlRequested;
+import static de.servicehealth.api.epa4all.proxy.FhirProxyService.toBackendPath;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -35,6 +36,7 @@ class FhirProxyServiceTest {
     void xmlRequestedViaFormatParam() {
         assertTrue(isXmlRequested(null, "_format=application/fhir+xml"));
         assertTrue(isXmlRequested("application/fhir+json", "_count=10&_format=application/fhir+xml"));
+        assertTrue(isXmlRequested(null, "_content=Impfung&_format=application%2Ffhir%2Bxml"));
     }
 
     @Test
@@ -68,5 +70,25 @@ class FhirProxyServiceTest {
     void emptyBodyHasNoContentHeaders() {
         assertEquals(List.of(), buildContentHeaders(null, "application/fhir+xml"));
         assertEquals(List.of(), buildContentHeaders(new byte[0], "application/fhir+xml"));
+    }
+
+    @Test
+    void medicationPathIsRelativeToFhirBase() {
+        assertEquals("/Medication", toBackendPath("fhir/Medication", "fhir"));
+        assertEquals("/pdf/xhtml/Medication", toBackendPath("fhir/pdf/xhtml/Medication", "fhir"));
+    }
+
+    @Test
+    void mhdPathIsRelativeToMhdBase() {
+        assertEquals("/DocumentReference", toBackendPath("mhd/DocumentReference", "mhd"));
+        assertEquals("/DocumentReference/_search", toBackendPath("mhd/DocumentReference/_search", "mhd"));
+        assertEquals("", toBackendPath("mhd", "mhd"));
+    }
+
+    @Test
+    void onlyTheLeadingPrefixIsRemoved() {
+        // the old replace("fhir", "") also removed "fhir" inside the path
+        assertEquals("/Binary/fhir-1", toBackendPath("fhir/Binary/fhir-1", "fhir"));
+        assertEquals("/mhdx", toBackendPath("mhdx", "mhd"));
     }
 }
