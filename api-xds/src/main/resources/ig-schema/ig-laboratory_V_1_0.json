@@ -1,0 +1,106 @@
+{
+	"name": "Laboratory Report",
+	"description": "Laboratory report (MIO Laborbefund, gematik de.gematik.mio.lab 1.0.0). classCode LAB and typeCode BEFU as set by the MHD Service for a MIO Laborbefund (gemIG_MIO_Laborbefund 1.0.0, technical use cases; gemSST_PS_ePA_LabReport_Creator 1.0.0). Target formatCode urn:gematik:ig:laboratory:v1.0 (1.3.6.1.4.1.19376.3.276.1.5.6) and eventCode KDL LB120107 version 2026 (1.2.276.0.76.5.562) are rejected by the ePA reference environment (XDSRegistryMetadataError, A_14760, 2026-12-10); until the Aktensystem accepts them, the document is registered with formatCode urn:ihe:iti:xds:2017:mimeTypeSufficient and the KDL 2025 code system (1.2.276.0.76.5.553). See mio/mio-laborbefund/SPEC.md, chapter 4.",
+	"igVersion": "1.0.0",
+	"guidelineDefinition": {
+		"url": "https://gemspec.gematik.de/ig/fhir/mio-lab/1.0.0/de/technical-use-cases.html",
+		"version": "1.0.0"
+	},
+	"folderCardinality": {
+		"min": "1",
+		"max": "1",
+		"unique": true
+	},
+	"validFromDate": "2026-12-08",
+	"type": "atomic",
+	"metadata": {
+		"name": "folder.codeList",
+		"value": {
+			"code": "reports",
+			"codeSystem": "1.2.276.0.76.5.512",
+			"displayName": "Befunde/Diagnosen/Berichte",
+			"desc": [
+				{
+					"language": "de-DE",
+					"#text": "Befunde, Diagnosen und Berichte (gematik epa-data-category-medical-cs, static folder b878db05-49e4-4f74-a329-b3bcdd8082c4)"
+				}
+			]
+		}
+	},
+	"elements": [
+		{
+			"version": "1.0.0",
+			"name": "mio-lab-bundle",
+			"description": "This document is of FHIR resource type mio-lab-bundle.",
+			"canonicalUrl": "https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-bundle",
+			"metadata": [
+				{
+					"name": "documentEntry.classCode",
+					"value": {
+						"code": "LAB",
+						"codeSystem": "1.3.6.1.4.1.19376.3.276.1.5.8",
+						"displayName": "Laborergebnisse",
+						"desc": [
+							{
+								"language": "de-DE",
+								"#text": "Ergebnisse von Laboruntersuchungen"
+							}
+						]
+					}
+				},
+				{
+					"name": "documentEntry.typeCode",
+					"value": {
+						"code": "BEFU",
+						"codeSystem": "1.3.6.1.4.1.19376.3.276.1.5.9",
+						"displayName": "Ergebnisse Diagnostik",
+						"desc": [
+							{
+								"language": "de-DE",
+								"#text": "Ergebnisse Diagnostik"
+							}
+						]
+					}
+				},
+				{
+					"name": "documentEntry.formatCode",
+					"value": {
+						"code": "urn:ihe:iti:xds:2017:mimeTypeSufficient",
+						"codeSystem": "1.3.6.1.4.1.19376.1.2.3",
+						"displayName": "mimeType Sufficient",
+						"desc": [
+							{
+								"language": "de-DE",
+								"#text": "Interim until the ePA accepts urn:gematik:ig:laboratory:v1.0 (1.3.6.1.4.1.19376.3.276.1.5.6)"
+							}
+						]
+					}
+				},
+				{
+					"name": "documentEntry.eventCodeList",
+					"value": {
+						"code": "LB120107",
+						"codeSystem": "1.2.276.0.76.5.553",
+						"displayName": "Laborbefund",
+						"desc": [
+							{
+								"language": "de-DE",
+								"#text": "KDL 2025 (the ePA rejects the KDL 2026 OID 1.2.276.0.76.5.562)"
+							}
+						]
+					}
+				},
+				{
+					"name": "documentEntry.mimeType",
+					"value": [
+						"application/fhir+xml"
+					]
+				}
+			],
+			"documentCardinality": {
+				"min": "0",
+				"max": "n"
+			}
+		}
+	]
+}

@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -35,6 +36,7 @@ class StructureDefinitionServiceTest {
         "childsrecord, ig-childsrecord.json",
         "mothersrecord, ig-mothersrecord.json",
         "vaccination, ig-vaccination.json",
+        "laboratory_V_1_0, ig-laboratory_V_1_0.json",
         "ig-eau_V_1_1.json, ig-eau_V_1_1.json",
         "eau_V_1_1.json, ig-eau_V_1_1.json"
     })
@@ -71,5 +73,44 @@ class StructureDefinitionServiceTest {
         Optional<Map.Entry<String, StructureDefinition>> fallback = service.findByIgName("ig-pdf_fallback_V_1.json");
         assertSame(fallback.orElseThrow().getValue(),
             service.getStructureDefinition("t", null, ExtrinsicContext.defaultExtrinsicContext));
+    }
+
+    /**
+     * MIO Laborbefund: classCode/typeCode of the MHD Service for a MIO Laborbefund (gemIG_MIO_Laborbefund 1.0.0, technical use
+     * cases); formatCode and the KDL version of the eventCode are the interim values the ePA accepts (SPEC.md of mio-laborbefund).
+     */
+    @Test
+    @SuppressWarnings("rawtypes")
+    void laboratoryReportHasTheMetadataOfTheIg() {
+        StructureDefinition lab = service.getStructureDefinition("t", "laboratory_V_1_0", ExtrinsicContext.defaultExtrinsicContext);
+        Map<String, Object> metadata = new java.util.HashMap<>();
+        lab.getElements().getFirst().getMetadata().forEach(fd -> metadata.put(fd.getName(), fd.getValue()));
+        assertEquals("LAB", ((Map) metadata.get("documentEntry.classCode")).get("code"));
+        assertEquals("BEFU", ((Map) metadata.get("documentEntry.typeCode")).get("code"));
+        assertEquals("urn:ihe:iti:xds:2017:mimeTypeSufficient", ((Map) metadata.get("documentEntry.formatCode")).get("code"));
+        assertEquals("1.3.6.1.4.1.19376.1.2.3", ((Map) metadata.get("documentEntry.formatCode")).get("codeSystem"));
+        assertEquals("LB120107", ((Map) metadata.get("documentEntry.eventCodeList")).get("code"));
+        assertEquals("1.2.276.0.76.5.553", ((Map) metadata.get("documentEntry.eventCodeList")).get("codeSystem"));
+        assertEquals(List.of("application/fhir+xml"), metadata.get("documentEntry.mimeType"));
+        assertEquals("reports", ((Map) lab.getMetadata().getValue()).get("code"));
+    }
+
+    /**
+     * A downloaded document is assigned by formatCode and mimeType first: typeCode BEFU + FHIR XML is shared by ePKA and
+     * Laborbefund; mimeTypeSufficient is shared by the PDF fallback (application/pdf) and the Laborbefund (FHIR XML).
+     */
+    @Test
+    void formatCodeDecidesBeforeTypeCode() {
+        ClassificationContext befu = new ClassificationContext("BEFU", "1.3.6.1.4.1.19376.3.276.1.5.9");
+        String formatSystem = "1.3.6.1.4.1.19376.3.276.1.5.6";
+        ExtrinsicContext epka = new ExtrinsicContext(null, null, null, null, "application/fhir+xml",
+            new ClassificationContext("urn:gematik:ig:pka:v1.0", formatSystem), befu, null);
+        ExtrinsicContext lab = new ExtrinsicContext(null, null, null, null, "application/fhir+xml",
+            new ClassificationContext("urn:ihe:iti:xds:2017:mimeTypeSufficient", "1.3.6.1.4.1.19376.1.2.3"), befu, null);
+        assertEquals("Patient Summary", service.getStructureDefinition("t", null, epka).getName());
+        assertEquals("Laboratory Report", service.getStructureDefinition("t", null, lab).getName());
+        ExtrinsicContext pdf = new ExtrinsicContext(null, null, null, null, "application/pdf",
+            new ClassificationContext("urn:ihe:iti:xds:2017:mimeTypeSufficient", "1.3.6.1.4.1.19376.1.2.3"), befu, null);
+        assertEquals("eDMP-PDF", service.getStructureDefinition("t", null, pdf).getName());
     }
 }

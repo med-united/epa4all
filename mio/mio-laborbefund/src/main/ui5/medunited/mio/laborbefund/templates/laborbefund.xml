@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Template of a new MIO Laborbefund (gematik de.gematik.mio.lab 1.0.0, profile mio-lab-bundle), filled by
+  FhirXml.fill() with the context of the create mode (mio/SPECIFICATION.md 5.6, FHIR names 5.7):
+  the report of the practice laboratory (Praxislabor) of the practice on the SMC-B, released by the physician on the eHBA.
+  Results (observation-entry.xml), their groups (group-entry.xml) and specimens (specimen-entry.xml) are added by the
+  controller. Empty values are removed on save (beforeSave, FhirXml.prune()); beforeSave also writes the
+  references DiagnosticReport.specimen/result, the sorting numbers, Provenance.target, the narrative of the section
+  and the PDF of DiagnosticReport.presentedForm (mio/mio-laborbefund/SPEC.md, chapter 5).
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="{{uuid:bundle}}"/>
+  <meta>
+    <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-bundle"/>
+  </meta>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:uuid:{{uuid:bundle}}"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="{{now}}"/>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:composition}}"/>
+    <resource>
+      <Composition>
+        <id value="{{uuid:composition}}"/>
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-composition"/>
+        </meta>
+        <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-Composition.version">
+          <valueString value="1"/>
+        </extension>
+        <extension url="http://hl7.eu/fhir/StructureDefinition/composition-basedOn-order-or-requisition">
+          <valueReference>
+            <reference value="urn:uuid:{{uuid:serviceRequest}}"/>
+          </valueReference>
+        </extension>
+        <extension url="http://hl7.eu/fhir/StructureDefinition/information-recipient">
+          <valueReference>
+            <reference value="urn:uuid:{{uuid:practitioner}}"/>
+          </valueReference>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="5.0.0"/>
+              <code value="RI"/>
+              <display value="Resource Identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:{{uuid:report}}"/>
+        </identifier>
+        <status value="final"/>
+        <type>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/11000274103/version/20261115"/>
+            <code value="4241000179101"/>
+            <display value="Laboratory report (record artifact)"/>
+          </coding>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.83"/>
+            <code value="11502-2"/>
+            <display value="Laborbericht"/>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+                <code value="KVZ10"/>
+                <display value="Krankenversichertennummer"/>
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10"/>
+            <value value="{{patient.identifier.kvid10}}"/>
+          </identifier>
+        </subject>
+        <date value="{{now}}"/>
+        <author>
+          <reference value="urn:uuid:{{uuid:practitionerRole}}"/>
+        </author>
+        <title value="Laboratory Report"/>
+        <attester>
+          <mode value="legal"/>
+          <time value="{{now}}"/>
+          <party>
+            <reference value="urn:uuid:{{uuid:practitionerRole}}"/>
+          </party>
+        </attester>
+        <section>
+          <title value="Laborgesamtbefund"/>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <version value="2.83"/>
+              <code value="11502-2"/>
+              <display value="Laborbericht"/>
+            </coding>
+          </code>
+          <text>
+            <status value="generated"/>
+            <div xmlns="http://www.w3.org/1999/xhtml">Laborgesamtbefund</div>
+          </text>
+          <entry>
+            <reference value="urn:uuid:{{uuid:diagnosticReport}}"/>
+          </entry>
+        </section>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:diagnosticReport}}"/>
+    <resource>
+      <DiagnosticReport>
+        <id value="{{uuid:diagnosticReport}}"/>
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-diagnostic-report"/>
+        </meta>
+        <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-DiagnosticReport.composition">
+          <valueReference>
+            <reference value="urn:uuid:{{uuid:composition}}"/>
+          </valueReference>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="5.0.0"/>
+              <code value="RI"/>
+              <display value="Resource Identifier"/>
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:{{uuid:report}}"/>
+        </identifier>
+        <basedOn>
+          <reference value="urn:uuid:{{uuid:serviceRequest}}"/>
+        </basedOn>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.83"/>
+            <code value="11502-2"/>
+            <display value="Laborbericht"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+                <code value="KVZ10"/>
+                <display value="Krankenversichertennummer"/>
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10"/>
+            <value value="{{patient.identifier.kvid10}}"/>
+          </identifier>
+        </subject>
+        <issued value="{{now}}"/>
+        <performer>
+          <reference value="urn:uuid:{{uuid:practitionerRole}}"/>
+        </performer>
+        <conclusion value=""/>
+        <presentedForm>
+          <contentType value="application/pdf"/>
+          <data value=""/>
+          <title value=""/>
+          <creation value="{{now}}"/>
+        </presentedForm>
+      </DiagnosticReport>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:patient}}"/>
+    <resource>
+      <Patient>
+        <id value="{{uuid:patient}}"/>
+        <meta>
+          <profile value="https://gematik.de/fhir/ti/StructureDefinition/ti-patient"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="KVZ10"/>
+              <display value="Krankenversichertennummer"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/sid/gkv/kvid-10"/>
+          <value value="{{patient.identifier.kvid10}}"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <text value=""/>
+          <family value="{{patient.name.family}}"/>
+          <given value="{{patient.name.given}}"/>
+          <prefix value="{{patient.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <gender value="{{patient.gender}}"/>
+        <birthDate value="{{patient.birthDate}}"/>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:serviceRequest}}"/>
+    <resource>
+      <ServiceRequest>
+        <id value="{{uuid:serviceRequest}}"/>
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-service-request"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-identificator"/>
+              <version value="1.1.0"/>
+              <code value="AE"/>
+              <display value="Auftragsnummer des Einsenders"/>
+            </coding>
+          </type>
+          <value value="{{orderNumber}}"/>
+        </identifier>
+        <status value="completed"/>
+        <intent value="order"/>
+        <priority value="routine"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/11000274103/version/20261115"/>
+            <code value="721965002"/>
+            <display value="Laboratory order"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+                <code value="KVZ10"/>
+                <display value="Krankenversichertennummer"/>
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10"/>
+            <value value="{{patient.identifier.kvid10}}"/>
+          </identifier>
+        </subject>
+        <authoredOn value="{{now}}"/>
+        <requester>
+          <reference value="urn:uuid:{{uuid:practitioner}}"/>
+        </requester>
+        <reasonCode>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/reason-type-laboratory-extension">
+            <valueString value="Anlass"/>
+          </extension>
+          <text value=""/>
+        </reasonCode>
+      </ServiceRequest>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:practitionerRole}}"/>
+    <resource>
+      <PractitionerRole>
+        <id value="{{uuid:practitionerRole}}"/>
+        <meta>
+          <profile value="https://gematik.de/fhir/ti/StructureDefinition/ti-practitioner-role"/>
+        </meta>
+        <practitioner>
+          <reference value="urn:uuid:{{uuid:practitioner}}"/>
+        </practitioner>
+        <organization>
+          <reference value="urn:uuid:{{uuid:organization}}"/>
+        </organization>
+      </PractitionerRole>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:practitioner}}"/>
+    <resource>
+      <Practitioner>
+        <id value="{{uuid:practitioner}}"/>
+        <meta>
+          <profile value="https://gematik.de/fhir/ti/StructureDefinition/ti-practitioner"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="5.0.0"/>
+              <code value="PRN"/>
+              <display value="Provider number"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="{{practitioner.identifier.telematikId}}"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <text value=""/>
+          <family value="{{practitioner.name.family}}"/>
+          <given value="{{practitioner.name.given}}"/>
+          <prefix value="{{practitioner.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <telecom>
+          <system value="phone"/>
+          <value value=""/>
+        </telecom>
+      </Practitioner>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:organization}}"/>
+    <resource>
+      <Organization>
+        <id value="{{uuid:organization}}"/>
+        <meta>
+          <profile value="https://gematik.de/fhir/ti/StructureDefinition/ti-organization"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <version value="5.0.0"/>
+              <code value="PRN"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="{{organization.identifier.telematikId}}"/>
+        </identifier>
+        <name value="{{organization.name}}"/>
+        <telecom>
+          <system value="phone"/>
+          <value value=""/>
+        </telecom>
+        <address>
+          <type value="both"/>
+          <line value="{{organization.address.line}}"/>
+          <city value="{{organization.address.city}}"/>
+          <postalCode value="{{organization.address.postalCode}}"/>
+          <country value="DE"/>
+        </address>
+      </Organization>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:provenance}}"/>
+    <resource>
+      <Provenance>
+        <id value="{{uuid:provenance}}"/>
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-provenance"/>
+        </meta>
+        <occurredDateTime value="{{now}}"/>
+        <recorded value="{{now}}"/>
+        <activity>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
+            <version value="7.0.0"/>
+            <code value="VRF"/>
+            <display value="verifier"/>
+          </coding>
+        </activity>
+        <agent>
+          <who>
+            <reference value="urn:uuid:{{uuid:practitioner}}"/>
+          </who>
+        </agent>
+      </Provenance>
+    </resource>
+  </entry>
+</Bundle>

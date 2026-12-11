@@ -57,6 +57,7 @@
                                 <core:Item key="eau" text="eau" />
                                 <core:Item key="emp" text="emp" />
                                 <core:Item key="epka_V_1_0" text="epka_V_1_0" />
+                                <core:Item key="laboratory_V_1_0" text="laboratory_V_1_0" />
                                 <core:Item key="medical-image" text="medical-image" />
                                 <core:Item key="mothersrecord_V_1_1" text="mothersrecord_V_1_1" />
                                 <core:Item key="mothersrecord" text="mothersrecord" />

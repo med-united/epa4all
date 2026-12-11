@@ -44,6 +44,7 @@
         <module>mio-dmp-ost</module>
         <module>mio-dmp-rheuma</module>
         <module>mio-fulltext-search</module>
+        <module>mio-laborbefund</module>
     </modules>
 
     <properties>
