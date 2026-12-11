@@ -287,7 +287,7 @@
 												<ObjectIdentifier title="{= ${mio>substance/text/@value} || ${mio>substance/coding/display/extension/extension/valueString/@value} || ${mio>substance/coding/display/@value} }" />
 											</VBox>
 											<VBox items="{path: 'mio>resource/AllergyIntolerance/reaction', templateShareable: false}">
-												<ObjectStatus state="Error" text="{= ${mio>manifestation/text/@value} || ${mio>manifestation/coding/display/extension/extension/valueString/@value} || ${mio>manifestation/coding/display/@value} || ${mioI18n>unknown} }" />
+												<ObjectStatus state="Warning" text="{= ${mio>manifestation/text/@value} || ${mio>manifestation/coding/display/extension/extension/valueString/@value} || ${mio>manifestation/coding/display/@value} || ${mioI18n>unknown} }" />
 											</VBox>
 										</cells>
 									</ColumnListItem>

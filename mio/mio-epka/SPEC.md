@@ -168,6 +168,11 @@ Telematik-ID, Telefone, Anschrift mit ADXP, Consent mit Ablageort und Bevollmäc
 
 ## 9. Offene Punkte
 
+- **Nur eine ePKA je Akte:** Die ePA erlaubt je Akte genau ein Dokument mit dem formatCode
+  `urn:gematik:ig:pka:v1.0` („Document cardinality exceeded“). Ein zweites Anlegen scheitert, solange die
+  vorhandene ePKA nicht ersetzt wird (RPLC-Assoziation); Ersetzen ist noch nicht umgesetzt. Die Oberfläche
+  zeigt die Ablehnung der ePA jetzt als Fehler an (Browsertest 10.12.2026).
+
 - Profilvalidierung mit `validator_cli` gegen `kbv.mio.patientenkurzakte#1.0.0` (nicht ausgeführt).
 - QES des NFD durch den eHBA (Upload derzeit unsigniert); signierte Dokumente werden nicht entpackt.
 - Anlegen von DPE sowie im NFD von Schwangerschaft, Implantaten, Prozeduren, Kommunikationsstörung,

@@ -16,7 +16,7 @@ sap.ui.define([], function () {
 		viewName: "medunited.mio.epka.view.EpkaObjectPage",
 		/** the Object Page supports startCreate (new Notfalldatensatz for the current patient) */
 		canCreate: true,
-		createTitle: "Notfalldatensatz erfassen",
+		createTitle: "Patientenkurzakte (ePKA) erfassen",
 		/** example documents (Maven module src/main/resources/mio/epka/examples), relative to the library */
 		examples: [
 			"examples/epka-nfd-full.xml",

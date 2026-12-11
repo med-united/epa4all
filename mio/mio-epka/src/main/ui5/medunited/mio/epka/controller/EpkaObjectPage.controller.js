@@ -188,6 +188,8 @@ sap.ui.define([
 				oModel.setProperty(sPath + "/extension/valueString/@value", sValue);
 				oModel.setProperty(sPath + "/code/coding/display/@value", sValue);
 			}
+			// the name/PZN formatters bind the unchanged medicationReference: re-run them (display after upload)
+			oModel.refresh(true);
 		},
 
 		_entryPath: function (sFullUrl) {
