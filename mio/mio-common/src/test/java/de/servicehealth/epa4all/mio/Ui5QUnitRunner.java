@@ -125,9 +125,15 @@ public final class Ui5QUnitRunner {
             return new ObjectMapper().readTree(json);
         } finally {
             if (browser != null) {
+                // Chrome's helper processes keep writing into the profile: stop them as well
+                List<ProcessHandle> helpers = browser.descendants().toList();
                 browser.destroy();
                 if (!browser.waitFor(5, TimeUnit.SECONDS)) {
                     browser.destroyForcibly();
+                }
+                helpers.forEach(ProcessHandle::destroyForcibly);
+                for (ProcessHandle helper : helpers) {
+                    helper.onExit().completeOnTimeout(helper, 5, TimeUnit.SECONDS).join();
                 }
             }
             server.stop(0);
@@ -174,11 +180,14 @@ public final class Ui5QUnitRunner {
         }
     }
 
+    /** Deletes the temporary browser profile; files Chrome removes meanwhile are no error (retried once). */
     private static void deleteQuietly(Path dir) {
-        try (var files = Files.walk(dir)) {
-            files.sorted((a, b) -> b.compareTo(a)).forEach(p -> p.toFile().delete());
-        } catch (IOException ignored) {
-            // temp folder of the browser profile
+        for (int attempt = 0; attempt < 2 && Files.exists(dir); attempt++) {
+            try (var files = Files.walk(dir)) {
+                files.sorted((a, b) -> b.compareTo(a)).forEach(p -> p.toFile().delete());
+            } catch (IOException | java.io.UncheckedIOException ignored) {
+                // a file vanished during the walk: try again
+            }
         }
     }
 
