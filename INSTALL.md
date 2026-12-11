@@ -62,7 +62,7 @@ a Konnektor, so connection errors in the log at this point are expected.
 | `/opt/epa4all/config/application.properties` | Application configuration |
 | `/opt/epa4all/tls/` | Server keystore and truststore (`keystore.p12`, `truststore.p12`) |
 | `/opt/epa4all/certs/` | TI certificates, imported into the system Java truststore by `postinst` |
-| `/opt/epa4all/logs/quarkus.log` | Rotating application log (10 MB, 2 backups per day). Rotated files older than `LOG_RETENTION_DAYS` (default: 30) are deleted |
+| `/opt/epa4all/logs/quarkus.log` | Rotating application log (10 MB, 2 backups per day). Rotated files older than `LOG_RETENTION_DAYS` (default: 30) are deleted. Log levels: see [HOWTO-LOGGING.md](HOWTO-LOGGING.md) |
 | `/lib/systemd/system/epa4all.service` | systemd unit, enabled and started on install |
 
 The package also creates the system user and group `epa4all` (no home
