@@ -70,6 +70,9 @@ public class StructureDefinitionService {
         Set<Map.Entry<String, StructureDefinition>> entries = structureDefinitions.entrySet();
         Optional<Map.Entry<String, StructureDefinition>> targetEntryOpt = findByIgName(igFileName)
             .or(() -> entries.stream()
+                .filter(e -> extrinsicContext.matchFormatCode(e.getValue()))
+                .min(Map.Entry.comparingByKey()))
+            .or(() -> entries.stream()
                 .filter(e -> extrinsicContext.match(e.getValue()))
                 .findFirst().or(() -> Optional.of(defaultStructureDefinitionEntry)));
 
