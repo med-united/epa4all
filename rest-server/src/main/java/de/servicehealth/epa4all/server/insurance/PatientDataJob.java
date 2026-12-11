@@ -1,7 +1,5 @@
 package de.servicehealth.epa4all.server.insurance;
 
-import de.servicehealth.epa4all.server.filetracker.FileEvent;
-import de.servicehealth.epa4all.server.filetracker.FileEventSender;
 import de.servicehealth.epa4all.server.filetracker.FolderService;
 import de.servicehealth.epa4all.server.jmx.TelematikMXBeanRegistry;
 import de.servicehealth.folder.WebdavConfig;
@@ -15,9 +13,7 @@ import java.io.File;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
-import java.util.List;
 
-import static de.servicehealth.epa4all.server.filetracker.FileOp.Delete;
 import static io.quarkus.scheduler.Scheduled.ConcurrentExecution.SKIP;
 import static java.util.concurrent.TimeUnit.HOURS;
 import static org.apache.commons.io.FileUtils.deleteDirectory;
@@ -32,9 +28,6 @@ public class PatientDataJob {
 
     @Inject
     FolderService folderService;
-
-    @Inject
-    FileEventSender fileEventSender;
 
     @Inject
     InsuranceDataService insuranceDataService;
@@ -72,7 +65,6 @@ public class PatientDataJob {
                 try {
                     deleteDirectory(kvnrFolder);
                     telematikMXBeanRegistry.unregisterPatient(telematikId);
-                    fileEventSender.sendAsync(new FileEvent(Delete, telematikId, List.of(kvnrFolder)));
                     log.info("[%s] Patient data was successfully deleted, expiry = %s, additionalRetainPeriod = %s".formatted(
                         kvnr, expiry, additionalRetainPeriod)
                     );

@@ -1,0 +1,27 @@
+<!--
+  Header title of every eDMP Object Page (CdaObjectPageController, mio/mio-dmp-dm2/SPEC.md "Vorlage für weitere eDMP-Module"):
+  document type (document_type_cd/@DN), patient · date of birth · insurance number, kind EE/EV.
+  The library's i18n (model mioI18n) provides "title" and "createTitle".
+-->
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:uxap="sap.uxap">
+	<uxap:ObjectPageDynamicHeaderTitle>
+		<uxap:heading>
+			<Title text="{= ${view>/editMode} ? ${mioI18n>createTitle} : (${mio>/clinical_document_header/document_type_cd/@DN} || ${mioI18n>title}) }" wrapping="true" />
+		</uxap:heading>
+		<uxap:expandedContent>
+			<Text text="{mio>/clinical_document_header/patient/person/person_name/nm/GIV/@V} {mio>/clinical_document_header/patient/person/person_name/nm/FAM/@V} · {path: 'mio>/clinical_document_header/patient/birth_dttm/@V', formatter: '.fmtDate'} · {mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:Versichertennummer/@V}"
+				visible="{= !${view>/error} }" />
+		</uxap:expandedContent>
+		<uxap:snappedContent>
+			<Text text="{mio>/clinical_document_header/patient/person/person_name/nm/GIV/@V} {mio>/clinical_document_header/patient/person/person_name/nm/FAM/@V}"
+				visible="{= !${view>/error} }" />
+		</uxap:snappedContent>
+		<uxap:navigationActions>
+			<ObjectStatus
+				text="{path: 'mio>/clinical_document_header/document_type_cd/@V', formatter: '.fmtCdaKind'}"
+				state="{= (${mio>/clinical_document_header/document_type_cd/@V} || '').indexOf('_EV') > -1 ? 'Success' : 'Information' }"
+				inverted="true"
+				visible="{= !${view>/editMode} &amp;&amp; !${view>/error} }" />
+		</uxap:navigationActions>
+	</uxap:ObjectPageDynamicHeaderTitle>
+</core:FragmentDefinition>

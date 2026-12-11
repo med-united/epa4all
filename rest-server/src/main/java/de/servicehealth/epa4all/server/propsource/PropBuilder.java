@@ -5,41 +5,27 @@ import de.servicehealth.epa4all.server.cetp.KonnektorClient;
 import de.servicehealth.epa4all.server.filetracker.FolderService;
 import de.servicehealth.epa4all.server.insurance.InsuranceData;
 import de.servicehealth.epa4all.server.insurance.InsuranceDataService;
-import de.servicehealth.epa4all.server.jcr.JcrConfig;
-import de.servicehealth.epa4all.server.jcr.mixin.Mixin;
-import de.servicehealth.epa4all.server.jcr.mixin.MixinsProvider;
-import de.servicehealth.epa4all.server.jcr.prop.MixinProp;
-import de.servicehealth.epa4all.server.jcr.prop.custom.BirthDay;
-import de.servicehealth.epa4all.server.jcr.prop.custom.Entries;
-import de.servicehealth.epa4all.server.jcr.prop.custom.EntryUUID;
-import de.servicehealth.epa4all.server.jcr.prop.custom.FirstName;
-import de.servicehealth.epa4all.server.jcr.prop.custom.LastName;
-import de.servicehealth.epa4all.server.jcr.prop.custom.Smcb;
-import de.servicehealth.epa4all.server.jcr.prop.custom.ValidTo;
+import de.servicehealth.epa4all.server.rest.fileserver.prop.custom.BirthDay;
+import de.servicehealth.epa4all.server.rest.fileserver.prop.custom.Entries;
+import de.servicehealth.epa4all.server.rest.fileserver.prop.custom.EntryUUID;
+import de.servicehealth.epa4all.server.rest.fileserver.prop.custom.FirstName;
+import de.servicehealth.epa4all.server.rest.fileserver.prop.custom.LastName;
+import de.servicehealth.epa4all.server.rest.fileserver.prop.custom.Smcb;
+import de.servicehealth.epa4all.server.rest.fileserver.prop.custom.ValidTo;
 import de.servicehealth.epa4all.server.rest.fileserver.paging.SortBy;
+import de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName;
 import de.servicehealth.epa4all.server.rest.fileserver.prop.type.DirectoryType;
 import de.servicehealth.epa4all.server.rest.fileserver.prop.type.FileType;
 import de.servicehealth.folder.WebdavConfig;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import org.apache.jackrabbit.value.LongValue;
 import org.jugs.webdav.jaxrs.xml.properties.CreationDate;
 import org.jugs.webdav.jaxrs.xml.properties.DisplayName;
 import org.jugs.webdav.jaxrs.xml.properties.GetContentLength;
 import org.jugs.webdav.jaxrs.xml.properties.GetContentType;
 import org.jugs.webdav.jaxrs.xml.properties.GetLastModified;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
-import javax.jcr.Binary;
-import javax.jcr.Node;
-import javax.jcr.PathNotFoundException;
-import javax.jcr.RepositoryException;
-import javax.jcr.Session;
-import javax.jcr.Value;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
@@ -51,38 +37,28 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 import static de.servicehealth.epa4all.server.filetracker.ChecksumFile.CHECKSUM_FILE_NAME;
-import static de.servicehealth.epa4all.server.jcr.Workspace.ROOT_FOLDER_NODE;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.LOCALDATE_YYYYMMDD;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.birthday;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.creationdate;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.displayname;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.entries;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.entryuuid;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.firstname;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.getcontentlength;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.getcontenttype;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.getlastmodified;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.lastname;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.resourcetype;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.smcb;
-import static de.servicehealth.epa4all.server.jcr.prop.JcrProp.validto;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.LOCALDATE_YYYYMMDD;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.birthday;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.creationdate;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.displayname;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.entries;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.entryuuid;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.firstname;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.getcontentlength;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.getcontenttype;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.getlastmodified;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.lastname;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.resourcetype;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.smcb;
+import static de.servicehealth.epa4all.server.rest.fileserver.prop.WebdavPropName.validto;
 import static de.servicehealth.folder.IFolderService.DS_STORE;
 import static de.servicehealth.utils.MimeHelper.resolveMimeType;
 import static de.servicehealth.utils.ServerUtils.asDate;
-import static de.servicehealth.utils.ServerUtils.getPathParts;
 import static java.util.stream.Collectors.toMap;
 import static org.jugs.webdav.jaxrs.xml.properties.ResourceType.COLLECTION;
 
 @ApplicationScoped
 public class PropBuilder {
-
-    private static final Logger log = LoggerFactory.getLogger(PropBuilder.class.getName());
-
-    public static final String TYPE_NT_FOLDER = "nt:folder";
-    public static final String TYPE_NT_FILE = "nt:file";
-    public static final String TYPE_NT_RESOURCE = "nt:resource";
-
-    public static final String PATH_JCR_CONTENT = "jcr:content";
 
     public static final Predicate<File> SKIPPED_FILES = file ->
         Set.of(
@@ -90,7 +66,7 @@ public class PropBuilder {
             DS_STORE
         ).stream().noneMatch(s -> s.equals(file.getName()));
 
-    private static final Map<MixinProp, Function<PropSource, Object>> propSupplierMap;
+    private static final Map<WebdavPropName, Function<PropSource, Object>> propSupplierMap;
 
 
     static {
@@ -143,27 +119,21 @@ public class PropBuilder {
     private final FolderService folderService;
     private final KonnektorClient konnektorClient;
     private final WebdavConfig webdavConfig;
-    private final MixinsProvider mixinsProvider;
-    private final JcrConfig jcrConfig;
 
     @Inject
     public PropBuilder(
         InsuranceDataService insuranceDataService,
         KonnektorClient konnektorClient,
-        MixinsProvider mixinsProvider,
         FolderService folderService,
-        WebdavConfig webdavConfig,
-        JcrConfig jcrConfig
+        WebdavConfig webdavConfig
     ) {
         this.insuranceDataService = insuranceDataService;
         this.konnektorClient = konnektorClient;
-        this.mixinsProvider = mixinsProvider;
         this.folderService = folderService;
         this.webdavConfig = webdavConfig;
-        this.jcrConfig = jcrConfig;
     }
 
-    public Map<MixinProp, Function<PropSource, Object>> getPropSupplierMap() {
+    public Map<WebdavPropName, Function<PropSource, Object>> getPropSupplierMap() {
         return propSupplierMap;
     }
 
@@ -236,120 +206,5 @@ public class PropBuilder {
                 ? resource.lastModified()
                 : sortedLeafFiles.getFirst().lastModified();
         }
-    }
-
-    private Node addNodeAndApplyMixins(Node parentNode, String relPath, String primaryType, File file) throws RepositoryException {
-        Node node = parentNode.addNode(relPath, primaryType);
-        applyMixins(node, primaryType, file);
-        return node;
-    }
-
-    public Node handleFolder(Session session, Node parentNode, File file, String relName, boolean staleMixins) throws RepositoryException {
-        try {
-            Node dirNode = parentNode.getNode(relName);
-            // it is implied that all orphan mixin properties are already removed in TypeService
-            if (staleMixins) {
-                applyMixins(dirNode, TYPE_NT_FOLDER, file);
-                session.save();
-            }
-            return dirNode;
-        } catch (PathNotFoundException e) {
-            Node node = addNodeAndApplyMixins(parentNode, relName, TYPE_NT_FOLDER, file);
-            session.save();
-            return node;
-        }
-    }
-
-    public void handleFileDeletion(Session session, Node parentNode, File file) throws RepositoryException {
-        try {
-            Node node = parentNode.getNode(file.getName());
-            node.remove();
-            session.save();
-        } catch (PathNotFoundException e) {
-            log.warn("JCR node for file '%s' is not found", e);
-            session.refresh(false);
-        }
-    }
-
-    public void handleFileCreation(Session session, Node parentNode, File file, boolean staleMixins) throws RepositoryException {
-        try {
-            Node fileNode = parentNode.getNode(file.getName());
-            // it is implied that all orphan mixin properties are already removed in TypeService
-            if (staleMixins) {
-                applyMixins(fileNode, TYPE_NT_FILE, file);
-                session.save();
-            }
-        } catch (PathNotFoundException e) {
-            Node fileNode = addNodeAndApplyMixins(parentNode, file.getName(), TYPE_NT_FILE, file);
-            Node contentNode = addNodeAndApplyMixins(fileNode, PATH_JCR_CONTENT, TYPE_NT_RESOURCE, file);
-            try (FileInputStream fis = new FileInputStream(file)) {
-                Binary binary = session.getValueFactory().createBinary(fis);
-                contentNode.setProperty("jcr:data", binary);
-                contentNode.setProperty("jcr:mimeType", resolveMimeType(file.getName()));
-                contentNode.setProperty("jcr:encoding", "UTF-8");
-            } catch (IOException io) {
-                throw new RepositoryException("Failed to import file: " + file, io);
-            }
-            session.save();
-        }
-    }
-
-    public void adjustParentFolders(Session session, Node parentNode, File file) throws RepositoryException {
-        // parent folders lastModified
-        File parentFile = file.getParentFile();
-        Node parent = parentNode;
-        while (!parent.getName().equals(ROOT_FOLDER_NODE)) {
-            applyMixins(parent, TYPE_NT_FOLDER, parentFile);
-            session.save();
-            parentFile = parentFile.getParentFile();
-            parent = parent.getParent();
-        }
-    }
-
-    private void applyMixins(Node node, String primaryType, File file) {
-        jcrConfig.getMixinMap().getOrDefault(primaryType, List.of()).forEach(mixin -> {
-            try {
-                if (node.canAddMixin(mixin)) {
-                    node.addMixin(mixin);
-                }
-                setMixinProps(file, node, mixin);
-            } catch (Exception ex) {
-                log.error(String.format("Error while set mixin = %s, file=%s", mixin, file.getAbsolutePath()), ex);
-            }
-        });
-    }
-
-    private void setMixinProps(File file, Node node, String mixinName) {
-        List<String> pathParts = getPathParts(file.getPath());
-        pathParts = pathParts.subList(pathParts.indexOf("webdav"), pathParts.size());
-        PropSource propSource = buildPropSource(file, pathParts);
-
-        Mixin mixin = mixinsProvider.getCurrentMixins().stream()
-            .filter(m -> m.getName().equals(mixinName))
-            .findFirst()
-            .orElseThrow(() -> new IllegalStateException(String.format("Mixin '%s' is not found in the system", mixinName)));
-
-        mixin.getProperties().forEach(mixinProp -> {
-            Function<Object, Value> valueFunc = mixinProp.getValueFunc();
-            Function<PropSource, Object> propFunc = getPropSupplierMap().get(mixinProp);
-            try {
-                if (mixinProp == getlastmodified) {
-                    long lastModified = getLastModified(file, SortBy.Latest);
-                    node.setProperty(getlastmodified.getName(), new LongValue(lastModified));
-                } else {
-                    Object propResult = propFunc.apply(propSource);
-                    if (propResult != null) {
-                        Value value = valueFunc.apply(propResult);
-                        node.setProperty(mixinProp.getName(), value);
-                    }
-                }
-            } catch (Exception ex) {
-                String msg = String.format(
-                    "Error while setting property: file=%s prop=%s",
-                    file.getAbsolutePath(), mixinProp.getName()
-                );
-                log.error(msg, ex);
-            }
-        });
     }
 }

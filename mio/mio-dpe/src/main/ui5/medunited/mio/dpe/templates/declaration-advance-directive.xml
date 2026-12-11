@@ -1,0 +1,14 @@
+<!-- Advance directive (Patientenverfuegung); an empty Ablageort is removed on save. -->
+<DPE_Patientenverfuegung xmlns="http://ws.gematik.de/fa/nfds/DPE_Document/v1.1" xmlns:NFDM="http://ws.gematik.de/fa/nfds/common/NFDM_Common/v1.1" DPE_PV_letzte_Aktualisierung="{{today}}">
+  <DPE_PV_Ablageort>
+    <NFDM:Adresse>
+      <NFDM:Postleitzahl></NFDM:Postleitzahl>
+      <NFDM:Ort></NFDM:Ort>
+      <NFDM:Strasse></NFDM:Strasse>
+      <NFDM:Hausnummer></NFDM:Hausnummer>
+      <NFDM:Anschriftenzusatz></NFDM:Anschriftenzusatz>
+      <NFDM:Wohnsitzlaendercode></NFDM:Wohnsitzlaendercode>
+    </NFDM:Adresse>
+  </DPE_PV_Ablageort>
+  <DPE_PV_Beschreibung></DPE_PV_Beschreibung>
+</DPE_Patientenverfuegung>

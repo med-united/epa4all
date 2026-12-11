@@ -1,0 +1,1140 @@
+{
+	"source": {
+		"doseForms": {
+			"table": "S_BMP_DARREICHUNGSFORM",
+			"version": "1.03",
+			"oid": "1.2.276.0.76.3.1.1.5.2.40"
+		},
+		"doseUnits": {
+			"table": "S_BMP_DOSIEREINHEIT",
+			"version": "1.01",
+			"oid": "1.2.276.0.76.3.1.1.5.2.41"
+		},
+		"headings": {
+			"table": "S_BMP_ZWISCHENUEBERSCHRIFT",
+			"version": "1.02",
+			"oid": "1.2.276.0.76.3.1.1.5.2.42"
+		}
+	},
+	"doseForms": {
+		"AEO": {
+			"print": "Öl",
+			"name": "Ätherisches Öl"
+		},
+		"AMP": {
+			"print": "Amp",
+			"name": "Ampullen"
+		},
+		"APA": {
+			"print": "Amp",
+			"name": "Ampullenpaare"
+		},
+		"ASN": {
+			"print": "Salbe",
+			"name": "Augen- und Nasensalbe"
+		},
+		"ASO": {
+			"print": "Salbe",
+			"name": "Augen- und Ohrensalbe"
+		},
+		"ATO": {
+			"print": "Tropf",
+			"name": "Augen- und Ohrentropfen"
+		},
+		"ATR": {
+			"print": "AuTropf",
+			"name": "Augentropfen"
+		},
+		"AUB": {
+			"print": "AuBad",
+			"name": "Augenbad"
+		},
+		"AUC": {
+			"print": "AuCreme",
+			"name": "Augencreme"
+		},
+		"AUG": {
+			"print": "AuGel",
+			"name": "Augengel"
+		},
+		"AUS": {
+			"print": "AuSalbe",
+			"name": "Augensalbe"
+		},
+		"BAD": {
+			"print": "Bad",
+			"name": "Bad"
+		},
+		"BAL": {
+			"print": "Balsam",
+			"name": "Balsam"
+		},
+		"BAN": {
+			"print": "Bandage",
+			"name": "Bandage"
+		},
+		"BEU": {
+			"print": "Beutel",
+			"name": "Beutel"
+		},
+		"BIN": {
+			"print": "Binden",
+			"name": "Binden"
+		},
+		"BON": {
+			"print": "Bonbons",
+			"name": "Bonbons"
+		},
+		"BPL": {
+			"print": "Platte",
+			"name": "Basisplatte"
+		},
+		"BRE": {
+			"print": "Brei",
+			"name": "Brei"
+		},
+		"BTA": {
+			"print": "BrTabl",
+			"name": "Brausetabletten"
+		},
+		"CRE": {
+			"print": "Creme",
+			"name": "Creme"
+		},
+		"DFL": {
+			"print": "Flasche",
+			"name": "Durchstechflaschen"
+		},
+		"DIL": {
+			"print": "Dilut",
+			"name": "Dilution"
+		},
+		"DIS": {
+			"print": "DIS",
+			"name": "Depot-Injektionssuspension"
+		},
+		"DKA": {
+			"print": "Dragees",
+			"name": "Dragees in Kalenderpackung"
+		},
+		"DOS": {
+			"print": "Spray",
+			"name": "Dosieraerosol"
+		},
+		"DRA": {
+			"print": "Dragees",
+			"name": "Dragees"
+		},
+		"DRM": {
+			"print": "Dragees",
+			"name": "Dragees magensaftresistent"
+		},
+		"DSC": {
+			"print": "Schaum",
+			"name": "Dosierschaum"
+		},
+		"DSS": {
+			"print": "Spray",
+			"name": "Dosierspray"
+		},
+		"EDP": {
+			"print": "Pipette",
+			"name": "Einzeldosis-Pipetten"
+		},
+		"EIN": {
+			"print": "Einreib",
+			"name": "Einreibung"
+		},
+		"ELE": {
+			"print": "Elektr",
+			"name": "Elektroden"
+		},
+		"ELI": {
+			"print": "Elixier",
+			"name": "Elixier"
+		},
+		"EMU": {
+			"print": "Emul",
+			"name": "Emulsion"
+		},
+		"ESS": {
+			"print": "Essenz",
+			"name": "Essenz"
+		},
+		"ESU": {
+			"print": "Supp",
+			"name": "Erwachsenen-Suppositorien"
+		},
+		"EXT": {
+			"print": "Extrakt",
+			"name": "Extrakt"
+		},
+		"FBE": {
+			"print": "Beutel",
+			"name": "Filterbeutel"
+		},
+		"FBW": {
+			"print": "Einreib",
+			"name": "Franzbranntwein"
+		},
+		"FDA": {
+			"print": "Drag",
+			"name": "Filmdragees"
+		},
+		"FER": {
+			"print": "Spritze",
+			"name": "Fertigspritzen"
+		},
+		"FET": {
+			"print": "Salbe",
+			"name": "Fettsalbe"
+		},
+		"FLA": {
+			"print": "Flasche",
+			"name": "Flasche"
+		},
+		"FLE": {
+			"print": "Flüss",
+			"name": "Flüssigkeit zum Einnehmen"
+		},
+		"FLU": {
+			"print": "Flüss",
+			"name": "Flüssigkeit"
+		},
+		"FMR": {
+			"print": "Tabl",
+			"name": "Filmtabletten magensaftresistent"
+		},
+		"FOL": {
+			"print": "Folie",
+			"name": "Folie"
+		},
+		"FRB": {
+			"print": "FRB",
+			"name": "Beutel mit retardierten Filmtabletten"
+		},
+		"FSE": {
+			"print": "Seife",
+			"name": "Flüssigseife"
+		},
+		"FTA": {
+			"print": "Tabl",
+			"name": "Filmtabletten"
+		},
+		"GEK": {
+			"print": "Gran",
+			"name": "Granulat zur Entnahme aus Kapseln"
+		},
+		"GEL": {
+			"print": "Gel",
+			"name": "Gel"
+		},
+		"GLI": {
+			"print": "GLI",
+			"name": "Gas und Lösungsmittel zur Herstellung einer Injektions/Infusionsdispersion"
+		},
+		"GLO": {
+			"print": "Globuli",
+			"name": "Globuli"
+		},
+		"GMR": {
+			"print": "Gran",
+			"name": "Magensaftresitentes Granulat"
+		},
+		"GPA": {
+			"print": "Platte",
+			"name": "Gelplatte"
+		},
+		"GRA": {
+			"print": "Gran",
+			"name": "Granulat"
+		},
+		"GSE": {
+			"print": "Saft",
+			"name": "Granulat zur Herstellung einer Suspension zum Einnehmen"
+		},
+		"GUL": {
+			"print": "Lösung",
+			"name": "Gurgellösung"
+		},
+		"HAS": {
+			"print": "Handsch",
+			"name": "Handschuhe"
+		},
+		"HKM": {
+			"print": "Kaps",
+			"name": "Magensaftresistente Hartkapseln"
+		},
+		"HKP": {
+			"print": "Kaps",
+			"name": "Hartkapseln"
+		},
+		"HPI": {
+			"print": "InhKaps",
+			"name": "Hartkapseln mit Pulver zur Inhalation"
+		},
+		"HVW": {
+			"print": "Kaps",
+			"name": "Hartkapseln mit veränderter Wirkstofffreisetzung"
+		},
+		"IFA": {
+			"print": "Amp",
+			"name": "Infusionsampullen"
+		},
+		"IFB": {
+			"print": "Beutel",
+			"name": "Infusionsbeutel"
+		},
+		"IFD": {
+			"print": "InfDisp",
+			"name": "Infusionsdispersion"
+		},
+		"IFE": {
+			"print": "Spritze",
+			"name": "Injektionslösung in einer Fertigspritze"
+		},
+		"IFF": {
+			"print": "Flasche",
+			"name": "Infusionsflaschen"
+		},
+		"IFK": {
+			"print": "Lösung",
+			"name": "Infusionslösungskonzentrat"
+		},
+		"IFL": {
+			"print": "Flasche",
+			"name": "Injektionsflaschen"
+		},
+		"IFS": {
+			"print": "Set",
+			"name": "Infusionsset"
+		},
+		"IHA": {
+			"print": "InhAmp",
+			"name": "Inhalationsampullen"
+		},
+		"IHP": {
+			"print": "InhPulv",
+			"name": "Inhalationspulver"
+		},
+		"IIE": {
+			"print": "Lösung",
+			"name": "Injektions- oder Infusionslösung oder Lösung zum Einnehmen"
+		},
+		"IIL": {
+			"print": "Lösung",
+			"name": "Injekts-, Infusionslösung"
+		},
+		"IIM": {
+			"print": "Lösung",
+			"name": "Injektionslösung zur intramuskulären Anwendung"
+		},
+		"IKA": {
+			"print": "InhKaps",
+			"name": "Inhalationskapseln"
+		},
+		"ILO": {
+			"print": "Lösung",
+			"name": "Injektionslösung"
+		},
+		"IMP": {
+			"print": "Impl",
+			"name": "Implantat"
+		},
+		"INF": {
+			"print": "Lösung",
+			"name": "Infusionslösung"
+		},
+		"INH": {
+			"print": "Inhalat",
+			"name": "Inhalat"
+		},
+		"INI": {
+			"print": "Flasche",
+			"name": "Injekts-, Infusionsflaschen"
+		},
+		"INL": {
+			"print": "InhLös",
+			"name": "Inhalationslösung"
+		},
+		"INS": {
+			"print": "Tee",
+			"name": "Instanttee"
+		},
+		"IST": {
+			"print": "Instill",
+			"name": "Instillation"
+		},
+		"ISU": {
+			"print": "Susp",
+			"name": "Injektionssuspension"
+		},
+		"IUP": {
+			"print": "Spirale",
+			"name": "Intrauterinpessar"
+		},
+		"KAN": {
+			"print": "Kanüle",
+			"name": "Kanülen"
+		},
+		"KAP": {
+			"print": "Kaps",
+			"name": "Kapseln"
+		},
+		"KAT": {
+			"print": "KAT",
+			"name": "Katheter"
+		},
+		"KDA": {
+			"print": "KauDrag",
+			"name": "Kaudragees"
+		},
+		"KEG": {
+			"print": "Kegel",
+			"name": "Kegel"
+		},
+		"KER": {
+			"print": "Kerne",
+			"name": "Kerne"
+		},
+		"KGU": {
+			"print": "Kaug",
+			"name": "Kaugummi"
+		},
+		"KID": {
+			"print": "Konz",
+			"name": "Konzentrat zur Herstellung einer Infusionsdispersion"
+		},
+		"KII": {
+			"print": "Konz",
+			"name": "Konzentrat zur Herstellung einer Injektions- oder Infusionslösung"
+		},
+		"KKS": {
+			"print": "Supp",
+			"name": "Kleinkindersuppositorien"
+		},
+		"KLI": {
+			"print": "Klist",
+			"name": "Klistiere"
+		},
+		"KLT": {
+			"print": "KlisTbl",
+			"name": "Klistier-Tabletten"
+		},
+		"KMP": {
+			"print": "Kaps",
+			"name": "Hartkapsel mit Magensaftresistent überzogene Pellets"
+		},
+		"KMR": {
+			"print": "Kaps",
+			"name": "Hartkapsel magensaftresistent"
+		},
+		"KOD": {
+			"print": "Kondom",
+			"name": "Kondome"
+		},
+		"KOM": {
+			"print": "Kompr",
+			"name": "Kompressen"
+		},
+		"KON": {
+			"print": "Konz",
+			"name": "Konzentrat"
+		},
+		"KPG": {
+			"print": "KombiPg",
+			"name": "Kombipackung"
+		},
+		"KRI": {
+			"print": "KRI",
+			"name": "Kristallsuspension"
+		},
+		"KSS": {
+			"print": "Supp",
+			"name": "Kinder- und Säuglingssuppositorien"
+		},
+		"KSU": {
+			"print": "Supp",
+			"name": "Kindersuppositorien"
+		},
+		"KTA": {
+			"print": "KauTabl",
+			"name": "Kautabletten"
+		},
+		"LAN": {
+			"print": "Lanz",
+			"name": "Lanzetten"
+		},
+		"LII": {
+			"print": "Lösung",
+			"name": "Lösung zur Injektion, Infusion und Inhalation"
+		},
+		"LIQ": {
+			"print": "Flüss",
+			"name": "Liquidum"
+		},
+		"LOE": {
+			"print": "Lösung",
+			"name": "Lösung"
+		},
+		"LOT": {
+			"print": "Lotion",
+			"name": "Lotion"
+		},
+		"LOV": {
+			"print": "LOV",
+			"name": "Lösung für einen Vernebler"
+		},
+		"LSE": {
+			"print": "Lösung",
+			"name": "Lösung zum Einnehmen"
+		},
+		"LTA": {
+			"print": "Tabl",
+			"name": "Lacktabletten"
+		},
+		"LUP": {
+			"print": "LUP",
+			"name": "Lutschpastillen"
+		},
+		"LUT": {
+			"print": "LuTabl",
+			"name": "Lutschtabletten"
+		},
+		"MIL": {
+			"print": "Milch",
+			"name": "Milch"
+		},
+		"MIS": {
+			"print": "Misch",
+			"name": "Mischung"
+		},
+		"MIX": {
+			"print": "Mixtur",
+			"name": "Mixtur"
+		},
+		"MRG": {
+			"print": "RetGran",
+			"name": "Magensaftresistentes Retardgranulat"
+		},
+		"MRP": {
+			"print": "Pellets",
+			"name": "Magensaftresistente Pellets"
+		},
+		"MTA": {
+			"print": "Tabl",
+			"name": "Manteltabletten"
+		},
+		"MUW": {
+			"print": "MUW",
+			"name": "Mundwasser"
+		},
+		"NAG": {
+			"print": "NasGel",
+			"name": "Nasengel"
+		},
+		"NAO": {
+			"print": "NasÖl",
+			"name": "Nasenöl"
+		},
+		"NAS": {
+			"print": "NasSpr",
+			"name": "Nasenspray"
+		},
+		"NAW": {
+			"print": "NAW",
+			"name": "Wirkstoffhaltiger Nagellack"
+		},
+		"NDS": {
+			"print": "NasSpr",
+			"name": "Nasendosierspray"
+		},
+		"NSA": {
+			"print": "NSalbe",
+			"name": "Nasensalbe"
+		},
+		"NTR": {
+			"print": "NTropf",
+			"name": "Nasentropfen"
+		},
+		"OCU": {
+			"print": "OCU",
+			"name": "Occusert"
+		},
+		"OEL": {
+			"print": "Öl",
+			"name": "Öl"
+		},
+		"OHT": {
+			"print": "OTropf",
+			"name": "Ohrentropfen"
+		},
+		"OVU": {
+			"print": "Ovula",
+			"name": "Ovula"
+		},
+		"PAS": {
+			"print": "Pastill",
+			"name": "Pastillen"
+		},
+		"PEL": {
+			"print": "Pellets",
+			"name": "Pellets"
+		},
+		"PEN": {
+			"print": "Pen",
+			"name": "Injektionslösung in einem Fertigpen"
+		},
+		"PER": {
+			"print": "Perlen",
+			"name": "Perlen"
+		},
+		"PFL": {
+			"print": "Pflast",
+			"name": "Pflaster"
+		},
+		"PFT": {
+			"print": "Pflast",
+			"name": "Pflaster transdermal"
+		},
+		"PHI": {
+			"print": "Pulver",
+			"name": "Pulver zur Herstellung einer Injektions-, Infusions-oder Inhalationslösung"
+		},
+		"PHV": {
+			"print": "Pulver",
+			"name": "Pulver zur Herstellung einer Injektions- bzw. Infusionslösung oder Pulver und Lösungsmittel zur Herstellung einer Lösung zur intravesikalen Anwendung"
+		},
+		"PIE": {
+			"print": "Pulver",
+			"name": "Pulver für ein Konzentrat zur Herstellung einer Infusionslösung, Pulver zur Herstellung einer Lösung zum Einnehmen"
+		},
+		"PIF": {
+			"print": "Lösung",
+			"name": "Pulver zu Herstellung einer Infusionslösung"
+		},
+		"PII": {
+			"print": "Pulver",
+			"name": "Pulver zur Herstellung einer Injektions- oder Infusionslösung"
+		},
+		"PIJ": {
+			"print": "Pulver",
+			"name": "Pulver zur Herstellung einer Injektionslösung"
+		},
+		"PIK": {
+			"print": "Pulver",
+			"name": "Pulver zur Herstellung eines Infusionslösungskonzentrats"
+		},
+		"PIS": {
+			"print": "Pulver",
+			"name": "Pulver zur Herstellung einer Infusionssuspension"
+		},
+		"PIV": {
+			"print": "PIV",
+			"name": "Pulver zur Herstellung einer Injektions- bzw. Infusionslösung"
+		},
+		"PKI": {
+			"print": "Pulver",
+			"name": "Pulver für ein Konzentrat zur Herstellung einer Infusionslösung"
+		},
+		"PLE": {
+			"print": "Pulver",
+			"name": "Pulver zur Herstellung einer Lösung zum Einnehmen"
+		},
+		"PLF": {
+			"print": "PLF",
+			"name": "Pulver und Lösungsmittel zur Herstellung einer Infusionslösung"
+		},
+		"PLG": {
+			"print": "PLG",
+			"name": "Perlongetten"
+		},
+		"PLH": {
+			"print": "PLH",
+			"name": "Pulver und Lösungsmittel zur Herstellung einer Injektions-bzw. Infusionslösung"
+		},
+		"PLI": {
+			"print": "PLI",
+			"name": "Pulver und Lösungsmittel zur Herstellung einer Injektionslösung"
+		},
+		"PLK": {
+			"print": "PLK",
+			"name": "Pulver und Lösungsmittel für ein Konzentrat zur Herstellung einer Infusionslösung"
+		},
+		"PLS": {
+			"print": "Pulver",
+			"name": "Pulver und Lösungsmittel zur Herstellung einer Injektionssuspension"
+		},
+		"PLV": {
+			"print": "PLV",
+			"name": "Pulver und Lösungsmittel zur Herstellung einer Lösung zur intravesikalen Anwendung"
+		},
+		"PPL": {
+			"print": "Lösung",
+			"name": "Pumplösung"
+		},
+		"PRS": {
+			"print": "PRS",
+			"name": "Presslinge"
+		},
+		"PSE": {
+			"print": "Saft",
+			"name": "Pulver zu Herstellung einer Suspension zum Einnehmen"
+		},
+		"PST": {
+			"print": "Paste",
+			"name": "Paste"
+		},
+		"PUD": {
+			"print": "Puder",
+			"name": "Puder"
+		},
+		"PUL": {
+			"print": "Pulver",
+			"name": "Pulver"
+		},
+		"RED": {
+			"print": "RetDrag",
+			"name": "Retard-Dragees"
+		},
+		"REK": {
+			"print": "RetKaps",
+			"name": "Retard-Kapseln"
+		},
+		"RET": {
+			"print": "RetTabl",
+			"name": "Retard-Tabletten"
+		},
+		"RGR": {
+			"print": "RetGran",
+			"name": "Retard-Granulat"
+		},
+		"RKA": {
+			"print": "RekKaps",
+			"name": "Rektalkapseln"
+		},
+		"RMS": {
+			"print": "Depot",
+			"name": "Retardmikrokapseln und Suspensionsmittel"
+		},
+		"RSC": {
+			"print": "Schaum",
+			"name": "Rektalschaum"
+		},
+		"RSU": {
+			"print": "RekSusp",
+			"name": "Rektalsuspension"
+		},
+		"RUT": {
+			"print": "RetTabl",
+			"name": "Retard-überzogenen Tabletten"
+		},
+		"SAF": {
+			"print": "Saft",
+			"name": "Saft"
+		},
+		"SAL": {
+			"print": "Salbe",
+			"name": "Salbe"
+		},
+		"SAM": {
+			"print": "Salbe",
+			"name": "Salbe zur Anwendung in der Mundhöhle"
+		},
+		"SCH": {
+			"print": "Schaum",
+			"name": "Schaum"
+		},
+		"SEI": {
+			"print": "Seife",
+			"name": "Seife"
+		},
+		"SHA": {
+			"print": "Shampoo",
+			"name": "Shampoo"
+		},
+		"SIR": {
+			"print": "Sirup",
+			"name": "Sirup"
+		},
+		"SMF": {
+			"print": "SMF",
+			"name": "Schmelzfilm"
+		},
+		"SMT": {
+			"print": "SMT",
+			"name": "Schmelztabletten"
+		},
+		"SMU": {
+			"print": "Supp",
+			"name": "Suppositorien m. Mulleinlage"
+		},
+		"SPA": {
+			"print": "Amp",
+			"name": "Spritzampullen"
+		},
+		"SPF": {
+			"print": "Flasche",
+			"name": "Sprühflasche"
+		},
+		"SPL": {
+			"print": "Lösung",
+			"name": "Spüllösung"
+		},
+		"SPR": {
+			"print": "Spray",
+			"name": "Spray"
+		},
+		"SPT": {
+			"print": "Spray",
+			"name": "Transdermales Spray"
+		},
+		"SRI": {
+			"print": "Spritze",
+			"name": "Spritzen"
+		},
+		"SSU": {
+			"print": "Supp",
+			"name": "Säuglingssuppositorien"
+		},
+		"STA": {
+			"print": "Amp",
+			"name": "Stechampullen"
+		},
+		"STB": {
+			"print": "Stäbch",
+			"name": "Stäbchen"
+		},
+		"STI": {
+			"print": "Stifte",
+			"name": "Stifte"
+		},
+		"STR": {
+			"print": "Streif",
+			"name": "Streifen"
+		},
+		"SUB": {
+			"print": "Subst",
+			"name": "Substanz"
+		},
+		"SUE": {
+			"print": "Susp",
+			"name": "Suspension zum Einnehmen"
+		},
+		"SUL": {
+			"print": "SubSpr",
+			"name": "Sublingualspray, Lösung"
+		},
+		"SUP": {
+			"print": "Supp",
+			"name": "Suppositorien"
+		},
+		"SUS": {
+			"print": "Susp",
+			"name": "Suspension"
+		},
+		"SUT": {
+			"print": "SubTabl",
+			"name": "Sublingualtabletten"
+		},
+		"SUV": {
+			"print": "Susp",
+			"name": "Suspension für einen Vernebler"
+		},
+		"SWA": {
+			"print": "Schwamm",
+			"name": "Schwämme"
+		},
+		"TAB": {
+			"print": "Tabl",
+			"name": "Tabletten"
+		},
+		"TAE": {
+			"print": "Tafel",
+			"name": "Täfelchen"
+		},
+		"TAM": {
+			"print": "Amp",
+			"name": "Trockenampullen"
+		},
+		"TEE": {
+			"print": "Tee",
+			"name": "Tee"
+		},
+		"TEI": {
+			"print": "Tropfen",
+			"name": "Tropfen zum Einnehmen"
+		},
+		"TES": {
+			"print": "Test",
+			"name": "Test"
+		},
+		"TIN": {
+			"print": "Tinktur",
+			"name": "Tinktur"
+		},
+		"TKA": {
+			"print": "Tabl",
+			"name": "Tabletten in Kalenderpackung"
+		},
+		"TLE": {
+			"print": "LösTabl",
+			"name": "Tablette zur Herstellung einer Lösung zum Einnehmen"
+		},
+		"TMR": {
+			"print": "Tabl",
+			"name": "Tabletten magensaftresistent"
+		},
+		"TON": {
+			"print": "Tonikum",
+			"name": "Tonikum"
+		},
+		"TPN": {
+			"print": "Tampon",
+			"name": "Tampon"
+		},
+		"TPO": {
+			"print": "Tamp",
+			"name": "Tamponaden"
+		},
+		"TRA": {
+			"print": "TrAmp",
+			"name": "Trinkampullen"
+		},
+		"TRI": {
+			"print": "TRI",
+			"name": "Trituration"
+		},
+		"TRO": {
+			"print": "Tropfen",
+			"name": "Tropfen zum Einnehmen"
+		},
+		"TRS": {
+			"print": "TRS",
+			"name": "Trockensubstanz mit Lösungsmittel"
+		},
+		"TRT": {
+			"print": "TrTabl",
+			"name": "Trinktabletten"
+		},
+		"TSA": {
+			"print": "Saft",
+			"name": "Trockensaft"
+		},
+		"TSD": {
+			"print": "TSD",
+			"name": "Tabletten zur Herstellung einer Suspension zum Einnehmen für einen Dosierspender"
+		},
+		"TSE": {
+			"print": "SusTabl",
+			"name": "Tablette zur Herstellung einer Suspension zum Einnehmen"
+		},
+		"TSS": {
+			"print": "TSS",
+			"name": "Trockensubstanz ohne Lösungsmittel"
+		},
+		"TST": {
+			"print": "Test",
+			"name": "Teststäbchen"
+		},
+		"TSY": {
+			"print": "TSY",
+			"name": "Transdermales System"
+		},
+		"TTR": {
+			"print": "Test",
+			"name": "Teststreifen"
+		},
+		"TUB": {
+			"print": "Tube",
+			"name": "Tube"
+		},
+		"TUE": {
+			"print": "Tücher",
+			"name": "Tücher"
+		},
+		"TUP": {
+			"print": "Tupfer",
+			"name": "Tupfer"
+		},
+		"TVW": {
+			"print": "RetTabl",
+			"name": "Tablette mit veränderter Wirkstofffreisetzung"
+		},
+		"UTA": {
+			"print": "Tabl",
+			"name": "überzogene Tabletten"
+		},
+		"VAL": {
+			"print": "VagLös",
+			"name": "Vaginallösung"
+		},
+		"VAR": {
+			"print": "VagRing",
+			"name": "Vaginalring"
+		},
+		"VCR": {
+			"print": "VagCrem",
+			"name": "Vaginalcreme"
+		},
+		"VER": {
+			"print": "Verband",
+			"name": "Verband"
+		},
+		"VGE": {
+			"print": "VagGel",
+			"name": "Vaginalgel"
+		},
+		"VKA": {
+			"print": "VagKaps",
+			"name": "Vaginalkapseln"
+		},
+		"VLI": {
+			"print": "Vlies",
+			"name": "Vlies"
+		},
+		"VOV": {
+			"print": "VagOvul",
+			"name": "Vaginalovula"
+		},
+		"VST": {
+			"print": "VagStäb",
+			"name": "Vaginalstäbchen"
+		},
+		"VSU": {
+			"print": "VagSupp",
+			"name": "Vaginalsuppositorien"
+		},
+		"VTA": {
+			"print": "VagTabl",
+			"name": "Vaginaltabletten"
+		},
+		"WAT": {
+			"print": "Watte",
+			"name": "Watte"
+		},
+		"WGA": {
+			"print": "Gaze",
+			"name": "Wundgaze"
+		},
+		"WKA": {
+			"print": "Kaps",
+			"name": "Weichkapseln"
+		},
+		"WKM": {
+			"print": "Kaps",
+			"name": "Magensaftresistente Weichkapseln"
+		},
+		"WUE": {
+			"print": "Würfel",
+			"name": "Würfel"
+		},
+		"XDG": {
+			"print": "Gel",
+			"name": "Duschgel"
+		},
+		"XDS": {
+			"print": "Spray",
+			"name": "Deo-Spray"
+		},
+		"XFE": {
+			"print": "Festig.",
+			"name": "Festiger"
+		},
+		"XGM": {
+			"print": "Maske",
+			"name": "Gesichtsmaske"
+		},
+		"XHS": {
+			"print": "Spül.",
+			"name": "Haarspülung"
+		},
+		"XNC": {
+			"print": "Creme",
+			"name": "Nachtcreme"
+		},
+		"XPK": {
+			"print": "Pflege",
+			"name": "Körperpflege"
+		},
+		"XTC": {
+			"print": "Creme",
+			"name": "Tagescreme"
+		},
+		"ZAM": {
+			"print": "Amp",
+			"name": "Zylinderampullen"
+		},
+		"ZBU": {
+			"print": "Bürste",
+			"name": "Zahnbürste"
+		},
+		"ZCR": {
+			"print": "Zahncr.",
+			"name": "Zahncreme"
+		},
+		"ZGE": {
+			"print": "Zahngel",
+			"name": "Zahngel"
+		},
+		"ZKA": {
+			"print": "ZerbKps",
+			"name": "Zerbeißkapseln"
+		},
+		"ZPA": {
+			"print": "Zahnp.",
+			"name": "Zahnpasta"
+		}
+	},
+	"doseUnits": {
+		"#": "Messlöffel",
+		"0": "Messbecher",
+		"1": "Stück",
+		"2": "Pkg.",
+		"3": "Flasche",
+		"4": "Beutel",
+		"5": "Hub",
+		"6": "Tropfen",
+		"7": "Teelöffel",
+		"8": "Esslöffel",
+		"9": "E",
+		"a": "Tasse",
+		"b": "Applikatorfüllung",
+		"c": "Augenbadewanne",
+		"d": "Dosierbriefchen",
+		"e": "Dosierpipette",
+		"f": "Dosierspritze",
+		"g": "Einzeldosis",
+		"h": "Glas",
+		"i": "Likörglas",
+		"j": "Messkappe",
+		"k": "Messschale",
+		"l": "Mio E",
+		"m": "Mio IE",
+		"n": "Pipettenteilstrich",
+		"o": "Sprühstoß",
+		"p": "IE",
+		"q": "cm",
+		"r": "l",
+		"s": "ml",
+		"t": "g",
+		"u": "kg",
+		"v": "mg"
+	},
+	"headings": {
+		"411": "Bedarfsmedikation",
+		"412": "Dauermedikation",
+		"413": "Intramuskuläre Anwendung",
+		"414": "Besondere Anwendung",
+		"415": "Intravenöse Anwendung",
+		"416": "Anwendung unter die Haut",
+		"417": "Fertigspritze",
+		"418": "Selbstmedikation",
+		"419": "Allergiehinweise",
+		"421": "Wichtige Hinweise",
+		"422": "Wichtige Angaben",
+		"423": "zu besonderen Zeiten anzuwendende Medikamente",
+		"424": "zeitlich befristet anzuwendende Medikamente",
+		"425": "Wöchentliche Anwendung"
+	}
+}

@@ -50,7 +50,7 @@ committed back to the epa4all POMs.
 
 Every POM uses the CI-friendly `${revision}` property. Its committed value is a
 **static fallback** for local/CI/PR builds, set in the root `pom.xml` and — for
-the parent-less modules `lib-jcr`, `lib-cetp`, `lib-vau`, `api-telematik` —
+the parent-less modules `lib-cetp`, `lib-vau`, `api-telematik` —
 also locally. A release **overrides it at build time** with `-Drevision=<tag>`;
 the committed POMs are never modified by the workflow.
 

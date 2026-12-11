@@ -1,0 +1,1309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Origin: mio42 GmbH (KBV), Validierungspaket MIO DiGA Toolkit 1.1.0, REAL_EXAMPLE_1_KBV_PR_MIO_DIGA_Bundle.xml
+  https://github.com/mio42-GmbH/Validierungspaket-MIO-DiGA-Toolkit/tree/master/Example
+  Changes:
+  - Patient: fictitious test person (KVNR X110485291, Erika Musterfrau-Test, 23.11.1987, female)
+  - MedicationStatement.status "intended" -> "active" (the FHIR R4 XSD only accepts the codes of MedicationStatus here)
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+    <id value="ec5bf24f-e823-45d6-97c6-14e35ded0ec0" />
+    <meta>
+        <versionId value="1" />
+        <lastUpdated value="2021-10-26T13:28:17.239+02:00" />
+        <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Bundle|1.1.0" />
+    </meta>
+    <identifier>
+        <type>
+            <coding>
+                <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+                <version value="2.9" />
+                <code value="RI" />
+                <display value="Resource identifier" />
+            </coding>
+        </type>
+        <system value="urn:ietf:rfc:3986" />
+        <value value="urn:uuid:ec5bf24f-e823-45d6-97c6-14e35ded0ec0" />
+    </identifier>
+    <type value="document" />
+    <timestamp value="2021-08-09T12:30:02Z" />
+    <entry>
+        <fullUrl value="urn:uuid:8e17ccc0-9d1a-11eb-a8b3-0242ac130003"/>
+        <resource>
+          <Composition xmlns="http://hl7.org/fhir">
+            <id value="8e17ccc0-9d1a-11eb-a8b3-0242ac130003" />
+            <meta>
+               <versionId value="1"/>
+          <lastUpdated value="2021-10-27T13:28:17.239+02:00"/>
+                <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Composition|1.1.0" />
+            </meta>
+            <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_DIGA_Betrachtungszeitraum">
+                <valuePeriod>
+                    <start value="2021-10-01T13:28:17.239+02:00" />
+                    <end value="2021-10-27T13:28:17.239+02:00" />
+                </valuePeriod>
+            </extension>
+            <status value="final" />
+            <type>
+                <coding>
+                    <system value="http://loinc.org" />
+                    <version value="2.72" />
+                    <code value="53576-5" />
+                    <display value="Personal health monitoring report Document" />
+                </coding>
+            </type>
+            <subject>
+                <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003" />
+            </subject>
+            <date value="2021-07-20" />
+            <author>
+                <reference value="urn:uuid:7d261218-8678-11eb-8dcd-0242ac130003" />
+            </author>
+            <title value="DiGA-Export" />
+            <section>
+                <title value="Aktivitäten"/>
+                <code>
+                    <coding>
+                        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_DIGA_Section_Codes" />
+                        <version value="1.1.0" />
+                        <code value="SectionAktivitaeten" />
+                        <display value="Bereich Aktivitäten" />
+                    </coding>
+                </code>
+                <entry>
+                    <reference value="urn:uuid:dca59d88-3179-11ec-8d3d-0242ac130003" />
+                </entry>
+                
+            </section>
+          <section>
+                <title value="Lebensstilfaktoren"/>
+                <code>
+                    <coding>
+                        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_DIGA_Section_Codes" />
+                        <version value="1.1.0" />
+                        <code value="SectionLebensstilfaktoren" />
+                        <display value="Bereich Lebensstilfaktoren" />
+                    </coding>
+                </code>
+                <entry>
+                    <reference value="urn:uuid:dca5939c-3179-11ec-8d3d-0242ac130003" />
+                </entry>
+                
+            </section>
+          <section>
+                <title value="Probleme"/>
+                <code>
+                    <coding>
+                        <system value="http://loinc.org" />
+                        <version value="2.72" />
+                        <code value="11450-4" />
+                        <display value="Problem list - Reported" />
+                    </coding>
+                </code>
+                <entry>
+                    <reference value="urn:uuid:d00ab21d-5d9f-4055-9c54-7055aad5bee0" />
+                </entry>
+                
+            </section>
+          <section>
+                <title value="Umweltfaktoren"/>
+                <code>
+                    <coding>
+                      <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_DIGA_Section_Codes" />
+                      <version value="1.1.0" />
+                      <code value="SectionUmweltfaktoren" />
+                      <display value="Bereich Umweltfaktoren" />
+                    </coding>
+                </code>
+                <entry>
+                    <reference value="urn:uuid:a519c7a8-ed18-4bdf-9977-54c15e58ffc1" />
+                </entry>
+                
+            </section>
+          <section>
+                <title value="Medikation"/>
+                <code>
+                    <coding>
+                      <system value="http://snomed.info/sct"/>
+                      <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                      <code value="721912009" />
+                      <display value="Medication summary document (record artifact)" />
+                    </coding>
+                </code>
+                <entry>
+                    <reference value="urn:uuid:326fec3e-37fe-11ec-8d3d-0242ac130003" />
+                </entry>
+                 <entry>
+                    <reference value="urn:uuid:519d7a9e-37ff-11ec-8d3d-0242ac130003" />
+                </entry>
+             <entry>
+                    <reference value="urn:uuid:5d0d871a-3800-11ec-8d3d-0242ac130003" />
+                </entry>
+            </section>
+          <section>
+                <title value="Patientenberichte"/>
+                <code>
+                    <coding>
+                      <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_DIGA_Section_Codes" />
+                      <version value="1.1.0" />
+                      <code value="SectionPatientenberichte" />
+                      <display value="Bereich Patientenberichte" />
+                    </coding>
+                </code>
+                <entry>
+                    <reference value="urn:uuid:dca59162-3179-11ec-8d3d-0242ac130003" />
+                </entry>
+            </section>
+        </Composition>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:02ac3ad6-61f1-4ceb-9ae0-a7a8fad10777"/>
+        <resource>
+            <Provenance>
+                <id value="02ac3ad6-61f1-4ceb-9ae0-a7a8fad10777"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2018-01-15T08:00:00+00:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Provenance|1.1.0"/>
+                </meta>
+                <target>
+                    <reference value="urn:uuid:326fec3e-37fe-11ec-8d3d-0242ac130003"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:a519c7a8-ed18-4bdf-9977-54c15e58ffc1"/>
+                </target>
+                <recorded value="2018-01-15T08:00:00+00:00"/>
+                <agent>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/provenance-participant-type"/>
+                            <version value="4.0.1"/>
+                            <code value="author"/>
+                            <display value="Author"/>
+                        </coding>
+                    </type>
+                    <who>
+                        <reference value="urn:uuid:7d261218-8678-11eb-8dcd-0242ac130003"/>
+                    </who>
+                </agent>
+                <agent>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/provenance-participant-type"/>
+                            <version value="4.0.1"/>
+                            <code value="informant"/>
+                            <display value="Informant"/>
+                        </coding>
+                    </type>
+                    <who>
+                        <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                    </who>
+                </agent>
+            </Provenance>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:799616d1-34e4-43c7-817e-f877501ea0e7"/>
+        <resource>
+            <Provenance>
+                <id value="799616d1-34e4-43c7-817e-f877501ea0e7"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2018-01-15T08:00:00+00:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Provenance|1.1.0"/>
+                </meta>
+                <target>
+                    <reference value="urn:uuid:d00ab21d-5d9f-4055-9c54-7055aad5bee0"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:519d7a9e-37ff-11ec-8d3d-0242ac130003"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:5d0d871a-3800-11ec-8d3d-0242ac130003"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:dca59162-3179-11ec-8d3d-0242ac130003"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:b30a1d4b-ea44-4827-be94-a36b533b700d"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:e720c2ce-371e-11ec-8d3d-0242ac130003"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:dca5939c-3179-11ec-8d3d-0242ac130003"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:dca59d88-3179-11ec-8d3d-0242ac130003"/>
+                </target>
+                <recorded value="2018-01-15T08:00:00+00:00"/>
+                <agent>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/provenance-participant-type"/>
+                            <version value="4.0.1"/>
+                            <code value="author"/>
+                            <display value="Author"/>
+                        </coding>
+                    </type>
+                    <who>
+                        <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                    </who>
+                </agent>
+            </Provenance>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:dca59e46-3179-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <Provenance>
+                <id value="dca59e46-3179-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2018-01-15T08:00:00+00:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Provenance|1.1.0"/>
+                </meta>
+                <target>
+                    <reference value="urn:uuid:d6f7eb30-36f0-11ec-8d3d-0242ac130003"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:7d261218-8678-11eb-8dcd-0242ac130003"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:f9bfea10-37fd-11ec-8d3d-0242ac130003"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:7a8e8102-37b7-11ec-8d3d-0242ac130003"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:c438e5ce-3800-11ec-8d3d-0242ac130003"/>
+                </target>
+                <target>
+                    <reference value="urn:uuid:03131548-3802-11ec-8d3d-0242ac130003"/>
+                </target>
+                <recorded value="2018-01-15T08:00:00+00:00"/>
+                <agent>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/provenance-participant-type"/>
+                            <version value="4.0.1"/>
+                            <code value="author"/>
+                            <display value="Author"/>
+                        </coding>
+                    </type>
+                    <who>
+                        <reference value="urn:uuid:7d261218-8678-11eb-8dcd-0242ac130003"/>
+                    </who>
+                </agent>
+            </Provenance>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:dca59d88-3179-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <Procedure>
+                <id value="dca59d88-3179-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2015-10-27T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Procedure_Activity|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:dca59d88-3179-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <status value="completed"/>
+                <category>
+                    <coding>
+                        <system value="http://hl7.org/fhir/sid/icf"/>
+                        <code value="d920"/>
+                        <display value="Erholung und Freizeit"/>
+                    </coding>
+                </category>
+                <code>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="10847001"/>
+                        <display value="Running (observable entity)"/>
+                    </coding>
+                </code>
+                <subject>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </subject>
+                <performedPeriod>
+                    <start value="2021-07-20T10:00:00+01:00"/>
+                    <end value="2021-07-20T12:00:00+01:00"/>
+                </performedPeriod>
+                <note>
+                    <text value="Laufen macht Spaß!"/>
+                </note>
+            </Procedure>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <Patient>
+                <id value="dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-26T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Patient|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+                            <code value="GKV"/>
+                            <display value="Gesetzliche Krankenversicherung"/>
+                        </coding>
+                    </type>
+                    <system value="http://fhir.de/sid/gkv/kvid-10"/>
+                    <value value="X110485291"/>
+                </identifier>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <name>
+                    <use value="official"/>
+                    <text value="Erika Musterfrau-Test"/>
+                    <family value="Musterfrau-Test">
+                        <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+                            <valueString value="Musterfrau-Test"/>
+                        </extension>
+                    </family>
+                    <given value="Erika"/>
+                </name>
+                <telecom>
+                    <system value="phone"/>
+                    <value value="0170 0000000"/>
+                </telecom>
+                <gender value="female"/>
+                <birthDate value="1987-11-23"/>
+                <address>
+                    <type value="both"/>
+                    <line value="Musterstraße 1">
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+                            <valueString value="Musterstraße"/>
+                        </extension>
+                        <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+                            <valueString value="1"/>
+                        </extension>
+                    </line>
+                    <city value="Berlin"/>
+                    <postalCode value="10101"/>
+                    <country value="D"/>
+                </address>
+                <communication>
+                    <language>
+                        <coding>
+                            <system value="urn:ietf:bcp:47"/>
+                            <code value="de"/>
+                            <display value="German"/>
+                        </coding>
+                    </language>
+                </communication>
+            </Patient>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:dca5939c-3179-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <Observation>
+                <id value="dca5939c-3179-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-26T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Observation_Life_Style_Factor|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:dca5939c-3179-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <status value="final"/>
+                <code>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="229819007"/>
+                        <display value="Tobacco use and exposure (observable entity)"/>
+                    </coding>
+                </code>
+                <subject>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </subject>
+                <hasMember>
+                    <reference value="urn:uuid:e720c2ce-371e-11ec-8d3d-0242ac130003"/>
+                </hasMember>
+            </Observation>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:03131548-3802-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <Observation>
+                <id value="03131548-3802-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-27T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Observation_Free|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:03131548-3802-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <status value="final"/>
+                <code>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="40513000"/>
+                        <display value="Atmospheric pressure (observable entity)"/>
+                    </coding>
+                </code>
+                <subject>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </subject>
+                <effectiveDateTime value="2021-07-19T08:30:00+01:00"/>
+                <valueQuantity>
+                    <value value="1"/>
+                    <unit value="bar"/>
+                    <system value="http://unitsofmeasure.org"/>
+                    <code value="bar"/>
+                </valueQuantity>
+            </Observation>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:e720c2ce-371e-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <Observation>
+                <id value="e720c2ce-371e-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-27T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Observation_Free|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:e720c2ce-371e-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <partOf>
+                    <reference value="urn:uuid:326fec3e-37fe-11ec-8d3d-0242ac130003"/>
+                </partOf>
+                <status value="final"/>
+                <code>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="230056004"/>
+                        <display value="Cigarette consumption (observable entity)"/>
+                    </coding>
+                </code>
+                <subject>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </subject>
+                <effectiveDateTime value="2021-07-19"/>
+                <valueQuantity>
+                    <value value="30"/>
+                    <unit value="Cigarettes"/>
+                    <system value="http://unitsofmeasure.org"/>
+                    <code value="{cigarettes}"/>
+                </valueQuantity>
+            </Observation>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:b30a1d4b-ea44-4827-be94-a36b533b700d"/>
+        <resource>
+            <Observation>
+                <id value="b30a1d4b-ea44-4827-be94-a36b533b700d"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-27T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Observation_Free|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:b30a1d4b-ea44-4827-be94-a36b533b700d"/>
+                </identifier>
+                <partOf>
+                    <reference value="urn:uuid:dca59d88-3179-11ec-8d3d-0242ac130003"/>
+                </partOf>
+                <status value="final"/>
+                <code>
+                    <coding>
+                        <system value="http://loinc.org"/>
+                        <version value="2.72"/>
+                        <code value="93817-5"/>
+                        <display value="Running distance unspecified time"/>
+                    </coding>
+                </code>
+                <subject>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </subject>
+                <effectivePeriod>
+                    <start value="2021-07-20T10:00:00+01:00"/>
+                    <end value="2021-07-20T12:00:00+01:00"/>
+                </effectivePeriod>
+                <valueQuantity>
+                    <value value="6"/>
+                    <unit value="km"/>
+                    <system value="http://unitsofmeasure.org"/>
+                    <code value="km"/>
+                </valueQuantity>
+            </Observation>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:a519c7a8-ed18-4bdf-9977-54c15e58ffc1"/>
+        <resource>
+            <Observation>
+                <id value="a519c7a8-ed18-4bdf-9977-54c15e58ffc1"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-27T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Observation_Environmental_Factor|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:a519c7a8-ed18-4bdf-9977-54c15e58ffc1"/>
+                </identifier>
+                <status value="final"/>
+                <category>
+                    <coding>
+                        <system value="http://hl7.org/fhir/sid/icf"/>
+                        <code value="e225"/>
+                        <display value="Klima"/>
+                    </coding>
+                </category>
+                <code>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="285400005"/>
+                        <display value="Air pressure (physical force)"/>
+                    </coding>
+                </code>
+                <subject>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </subject>
+                <performer>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </performer>
+                <hasMember>
+                    <reference value="urn:uuid:03131548-3802-11ec-8d3d-0242ac130003"/>
+                </hasMember>
+            </Observation>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:dca59162-3179-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <Observation>
+                <id value="dca59162-3179-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2015-02-07T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Observation_Diary_Entry|1.1.0"/>
+                </meta>
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_DIGA_Reference">
+                    <valueReference>
+                        <reference value="urn:uuid:dca5939c-3179-11ec-8d3d-0242ac130003"/>
+                    </valueReference>
+                </extension>
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_DIGA_Reference">
+                    <valueReference>
+                        <reference value="urn:uuid:d00ab21d-5d9f-4055-9c54-7055aad5bee0"/>
+                    </valueReference>
+                </extension>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:dca59162-3179-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <status value="final"/>
+                <code>
+                    <coding>
+                        <system value="http://loinc.org"/>
+                        <version value="2.72"/>
+                        <code value="51855-5"/>
+                        <display value="Patient Note"/>
+                    </coding>
+                </code>
+                <subject>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </subject>
+                <effectiveDateTime value="2021-07-20"/>
+                <performer>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </performer>
+                <valueString value="Gestern geraucht und heute mit Kopfschmerzen aufgewacht, sind nach Einnhame von Ibuprofen besser geworden!"/>
+            </Observation>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:c438e5ce-3800-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <Observation>
+                <id value="c438e5ce-3800-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-27T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Observation_Score_or_Assessment_by_Scale|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:c438e5ce-3800-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <partOf>
+                    <reference value="urn:uuid:dca59d88-3179-11ec-8d3d-0242ac130003"/>
+                </partOf>
+                <status value="final"/>
+                <category>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="782487009:370132008=30766002"/>
+                        <display value="Assessment score (observable entity):Scale type (attribute)=Quantitative (qualifier value)"/>
+                    </coding>
+                </category>
+                <code>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="225908003"/>
+                        <display value="Pain score (observable entity)"/>
+                    </coding>
+                </code>
+                <subject>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </subject>
+                <effectiveDateTime value="2020-07-20T08:30:00+01:00"/>
+                <valueQuantity>
+                    <value value="6"/>
+                    <unit value="1"/>
+                    <system value="http://unitsofmeasure.org"/>
+                    <code value="1"/>
+                </valueQuantity>
+                <method>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="446661009"/>
+                        <display value="Visual analog scale score (observable entity)"/>
+                    </coding>
+                </method>
+                <referenceRange>
+                    <low>
+                        <value value="1"/>
+                    </low>
+                    <high>
+                        <value value="10"/>
+                    </high>
+                </referenceRange>
+            </Observation>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:f9bfea10-37fd-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <Medication>
+                <id value="f9bfea10-37fd-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-27T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Medication|1.1.0"/>
+                </meta>
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Medication_Type">
+                    <valueCodeableConcept>
+                        <coding>
+                            <system value="http://snomed.info/sct"/>
+                            <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                            <code value="763158003"/>
+                            <display value="Medicinal product (product)"/>
+                        </coding>
+                    </valueCodeableConcept>
+                </extension>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:f9bfea10-37fd-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <code>
+                    <coding>
+                        <system value="http://fhir.de/CodeSystem/ifa/pzn"/>
+                        <version value="0.2"/>
+                        <code value="10019621"/>
+                        <display value="IBU-Ratiopharm 400mg akut"/>
+                    </coding>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="776287003"/>
+                        <display value="Product containing only ibuprofen (medicinal product)"/>
+                    </coding>
+                    <coding>
+                        <system value="http://fhir.de/CodeSystem/bfarm/atc"/>
+                        <version value="18.0"/>
+                        <code value="M01AE01"/>
+                        <display value="Ibuprofen"/>
+                    </coding>
+                </code>
+                <form>
+                    <coding>
+                        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM"/>
+                        <version value="1.08"/>
+                        <code value="TAB"/>
+                        <display value="Tabletten"/>
+                    </coding>
+                </form>
+                <amount>
+                    <numerator>
+                        <value value="50"/>
+                        <unit value="Tablet (basic dose form)"/>
+                        <system value="http://snomed.info/sct"/>
+                        <code value="385055001"/>
+                    </numerator>
+                    <denominator>
+                        <value value="1"/>
+                        <unit value="1"/>
+                        <system value="http://unitsofmeasure.org"/>
+                        <code value="1"/>
+                    </denominator>
+                </amount>
+                <ingredient>
+                    <itemCodeableConcept>
+                        <coding>
+                            <system value="http://snomed.info/sct"/>
+                            <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                            <code value="372726002"/>
+                            <display value="Amitriptyline (substance)"/>
+                        </coding>
+                    </itemCodeableConcept>
+                    <strength>
+                        <numerator>
+                            <value value="400"/>
+                            <unit value="/mg"/>
+                            <system value="http://unitsofmeasure.org"/>
+                            <code value="/mg"/>
+                        </numerator>
+                        <denominator>
+                            <value value="1"/>
+                            <unit value="Tablet (basic dose form)"/>
+                            <system value="http://snomed.info/sct"/>
+                            <code value="385055001"/>
+                        </denominator>
+                    </strength>
+                </ingredient>
+                <batch>
+                    <expirationDate value="2021-12-01"/>
+                </batch>
+            </Medication>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:326fec3e-37fe-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <MedicationStatement>
+                <id value="326fec3e-37fe-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-26T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_MedicationStatement_Medication_Information|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:326fec3e-37fe-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <status value="active"/>
+                <medicationReference>
+                    <reference value="urn:uuid:7a8e8102-37b7-11ec-8d3d-0242ac130003"/>
+                </medicationReference>
+                <subject>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </subject>
+                <effectivePeriod>
+                    <start value="2020-12-01"/>
+                    <end value="2020-12-01"/>
+                </effectivePeriod>
+                <informationSource>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </informationSource>
+                <reasonCode>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="37796009"/>
+                        <display value="Migraine (disorder)"/>
+                    </coding>
+                </reasonCode>
+                <dosage>
+                    <timing>
+                        <repeat>
+                            <when value="EVE" />
+                        </repeat>
+                    </timing>
+                    <doseAndRate>
+                        <doseQuantity>
+                            <value value="1"/>
+                            <unit value="Tabletten"/>
+                            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM"/>
+                            <code value="TAB"/>
+                        </doseQuantity>
+                    </doseAndRate>
+                </dosage>
+            </MedicationStatement>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:5d0d871a-3800-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <MedicationAdministration>
+                <id value="5d0d871a-3800-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-27T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_MedicationAdministration_Medication_Intake|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:5d0d871a-3800-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <status value="completed"/>
+                <medicationReference>
+                    <reference value="urn:uuid:f9bfea10-37fd-11ec-8d3d-0242ac130003"/>
+                </medicationReference>
+                <subject>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </subject>
+                <effectiveDateTime value="2020-07-20T08:30:00+01:00"/>
+                <reasonCode>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="735938006"/>
+                        <display value="Acute headache (finding)"/>
+                    </coding>
+                </reasonCode>
+                <dosage>
+                    <route>
+                        <coding>
+                            <system value="http://standardterms.edqm.eu"/>
+                            <version value="2017-08-21"/>
+                            <code value="20053000"/>
+                            <display value="Oral use"/>
+                        </coding>
+                    </route>
+                    <dose>
+                        <value value="1"/>
+                        <unit value="Tabletten"/>
+                        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM"/>
+                        <code value="TAB"/>
+                    </dose>
+                </dosage>
+            </MedicationAdministration>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:519d7a9e-37ff-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <MedicationAdministration>
+                <id value="519d7a9e-37ff-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-27T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_MedicationAdministration_Medication_Intake|1.1.0"/>
+                </meta>
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_DIGA_Reference">
+                    <valueReference>
+                        <reference value="urn:uuid:326fec3e-37fe-11ec-8d3d-0242ac130003"/>
+                    </valueReference>
+                </extension>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:519d7a9e-37ff-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <status value="completed"/>
+                <medicationReference>
+                    <reference value="urn:uuid:7a8e8102-37b7-11ec-8d3d-0242ac130003"/>
+                </medicationReference>
+                <subject>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </subject>
+                <effectiveDateTime value="2022-01-01"/>
+                <reasonCode>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="408381007"/>
+                        <display value="Migraine prophylaxis (procedure)"/>
+                    </coding>
+                </reasonCode>
+                <dosage>
+                    <route>
+                        <coding>
+                            <system value="http://standardterms.edqm.eu"/>
+                            <version value="2017-08-21"/>
+                            <code value="20053000"/>
+                            <display value="Oral use"/>
+                        </coding>
+                    </route>
+                    <dose>
+                        <value value="1"/>
+                        <unit value="Tabletten"/>
+                        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM"/>
+                        <code value="TAB"/>
+                    </dose>
+                </dosage>
+            </MedicationAdministration>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:7a8e8102-37b7-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <Medication>
+                <id value="7a8e8102-37b7-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-27T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Medication|1.1.0"/>
+                </meta>
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Medication_Type">
+                    <valueCodeableConcept>
+                        <coding>
+                            <system value="http://snomed.info/sct"/>
+                            <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                            <code value="763158003"/>
+                            <display value="Medicinal product (product)"/>
+                        </coding>
+                    </valueCodeableConcept>
+                </extension>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:7a8e8102-37b7-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <code>
+                    <coding>
+                        <system value="http://fhir.de/CodeSystem/ifa/pzn"/>
+                        <version value="0.2"/>
+                        <code value="00105928"/>
+                        <display value="AMITRIPTYLIN-neuraxpharm 75 mg Filmtabletten"/>
+                    </coding>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="778301005"/>
+                        <display value="Product containing only amitriptyline in oral dose form (medicinal product form)"/>
+                    </coding>
+                    <coding>
+                        <system value="http://fhir.de/CodeSystem/bfarm/atc"/>
+                        <version value="18.0"/>
+                        <code value="N06AA09"/>
+                        <display value="amitriptyline"/>
+                    </coding>
+                </code>
+                <form>
+                    <coding>
+                        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM"/>
+                        <version value="1.08"/>
+                        <code value="TAB"/>
+                        <display value="Tabletten"/>
+                    </coding>
+                </form>
+                <amount>
+                    <numerator>
+                        <value value="50"/>
+                        <unit value="Tablet (basic dose form)"/>
+                        <system value="http://snomed.info/sct"/>
+                        <code value="385055001"/>
+                    </numerator>
+                    <denominator>
+                        <value value="1"/>
+                        <unit value="1"/>
+                        <system value="http://unitsofmeasure.org"/>
+                        <code value="1"/>
+                    </denominator>
+                </amount>
+                <ingredient>
+                    <itemCodeableConcept>
+                        <coding>
+                            <system value="http://snomed.info/sct"/>
+                            <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                            <code value="372726002"/>
+                            <display value="Amitriptyline (substance)"/>
+                        </coding>
+                    </itemCodeableConcept>
+                    <strength>
+                        <numerator>
+                            <value value="50"/>
+                            <unit value="/mg"/>
+                            <system value="http://unitsofmeasure.org"/>
+                            <code value="/mg"/>
+                        </numerator>
+                        <denominator>
+                            <value value="1"/>
+                            <unit value="Tablet (basic dose form)"/>
+                            <system value="http://snomed.info/sct"/>
+                            <code value="385055001"/>
+                        </denominator>
+                    </strength>
+                </ingredient>
+                <batch>
+                    <expirationDate value="2021-12-01"/>
+                </batch>
+            </Medication>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:7d261218-8678-11eb-8dcd-0242ac130003"/>
+        <resource>
+            <Device>
+                <id value="7d261218-8678-11eb-8dcd-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2015-02-07T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Device_DIGA|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <text value="DiGA-VE-ID"/>
+                    </type>
+                    <value value="1234"/>
+                </identifier>
+                <definition>
+                    <reference value="urn:uuid:d6f7eb30-36f0-11ec-8d3d-0242ac130003"/>
+                </definition>
+                <deviceName>
+                    <name value="DiGA 1"/>
+                    <type value="user-friendly-name"/>
+                </deviceName>
+                <type>
+                    <coding>
+                        <system value="http://fhir.de/CodeSystem/ifa/pzn"/>
+                        <code value="12345678"/>
+                    </coding>
+                </type>
+            </Device>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:d6f7eb30-36f0-11ec-8d3d-0242ac130003"/>
+        <resource>
+            <DeviceDefinition>
+                <id value="d6f7eb30-36f0-11ec-8d3d-0242ac130003"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2021-10-27T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_DeviceDefinition_DIGA|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:dca57c90-3179-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <type>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="706689003"/>
+                        <display value="Application program software (physical object)"/>
+                    </coding>
+                </type>
+            </DeviceDefinition>
+        </resource>
+    </entry>
+    <entry>
+        <fullUrl value="urn:uuid:d00ab21d-5d9f-4055-9c54-7055aad5bee0"/>
+        <resource>
+            <Condition>
+                <id value="d00ab21d-5d9f-4055-9c54-7055aad5bee0"/>
+                <meta>
+                    <versionId value="1"/>
+                    <lastUpdated value="2015-02-07T13:28:17.239+02:00"/>
+                    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Condition_Problem|1.1.0"/>
+                </meta>
+                <identifier>
+                    <type>
+                        <coding>
+                            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+                            <version value="2.9"/>
+                            <code value="RI"/>
+                            <display value="Resource identifier"/>
+                        </coding>
+                    </type>
+                    <system value="urn:ietf:rfc:3986"/>
+                    <value value="urn:uuid:dca57bc8-3179-11ec-8d3d-0242ac130003"/>
+                </identifier>
+                <clinicalStatus>
+                    <coding>
+                        <system value="http://terminology.hl7.org/CodeSystem/condition-clinical"/>
+                        <version value="4.0.1"/>
+                        <code value="resolved"/>
+                        <display value="Resolved"/>
+                    </coding>
+                </clinicalStatus>
+                <category>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="409586006"/>
+                        <display value="Complaint (finding)"/>
+                    </coding>
+                </category>
+                <severity>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="6736007"/>
+                        <display value="Moderate"/>
+                    </coding>
+                </severity>
+                <code>
+                    <coding>
+                        <system value="http://snomed.info/sct"/>
+                        <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+                        <code value="267096005"/>
+                        <display value="Frontal headache (finding)"/>
+                    </coding>
+                </code>
+                <subject>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </subject>
+                <onsetDateTime value="2021-07-20T08:00:00+01:00"/>
+                <abatementDateTime value="2021-07-20T09:00:00+01:00"/>
+                <recorder>
+                    <reference value="urn:uuid:dca59b4e-3179-11ec-8d3d-0242ac130003"/>
+                </recorder>
+                <evidence>
+                    <detail>
+                        <reference value="urn:uuid:c438e5ce-3800-11ec-8d3d-0242ac130003"/>
+                    </detail>
+                </evidence>
+            </Condition>
+        </resource>
+    </entry>
+</Bundle>

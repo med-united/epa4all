@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  eMP/AMTS-Daten (gematik AMTS_Document_v1_6.xsd, ePA-IG "emp"), Minimalbeispiel: nur Pflichtangaben
+  (MP, P, A, ein Block mit einem Medikationseintrag ohne PZN, Darreichungsform und Dosiereinheit als Freitext).
+  Herkunft: erster Medikationseintrag aus KBV "Anlage 3 - Spezifikation BMP Version 2.8 vom 01.10.2025", Abbildung 3,
+  ergänzt um die Pflichtattribute des eMP/AMTS-Informationsmodells (gemSpec_Info_AMTS). Fiktive Personen.
+-->
+<MP xmlns="http://ws.gematik.de/fa/amtss/AMTS_Document/v1.6" v="026" U="0B7C3E9A41D24F6E8A5C1D2E3F4A5B6C" l="de-DE"
+    llcs="ISO 639-1" lccs="ISO 3166-1" iv="1.6.0" oid="1.2.276.0.76.7.7" on="eMP/AMTS" so="eGK">
+	<P g="Erika" f="Musterfrau-Test" egk="X110485291" b="19871123" s="W" sd="false"/>
+	<A n="Dr. med. Hans Topp-Glücklich" lanr="999999900" t="2026-09-14T08:30:00"/>
+	<S>
+		<M ied="2026-09-14" bmp="true" hi="false" fd="Tabl." m="1" dud="Stück" r="Bluthochdruck">
+			<W w="Ramipril" s="5 mg"/>
+		</M>
+	</S>
+</MP>

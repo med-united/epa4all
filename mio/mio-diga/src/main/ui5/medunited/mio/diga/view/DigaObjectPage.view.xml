@@ -1,0 +1,831 @@
+<!--
+  Object Page of the KBV MIO DiGA Toolkit (mio/mio-diga/SPEC.md, chapters 3 to 5).
+  Model "mio" is the FHIR XML document itself (XMLModel): lists bind to /entry filtered by resource type and profile,
+  fields to FHIR paths; composed values (references, readings, members) come from formatters on the document.
+  In the create mode ({view>/editMode}) the same document, filled from templates/, is edited. Patient, practitioner
+  and organization are prefilled from the context (cards, VSD) and editable; the fields the cards do not carry are
+  kept per card in the browser (Zusatzdaten).
+-->
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	xmlns:uxap="sap.uxap"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:layout="sap.ui.layout"
+	controllerName="medunited.mio.diga.controller.DigaObjectPage"
+	height="100%">
+	<uxap:ObjectPageLayout
+		id="digaObjectPage"
+		upperCaseAnchorBar="false"
+		useIconTabBar="false"
+		showFooter="{view>/editMode}"
+		headerContentPinnable="true"
+		toggleHeaderOnTitleClick="true">
+
+		<uxap:headerTitle>
+			<uxap:ObjectPageDynamicHeaderTitle>
+				<uxap:heading>
+					<Title text="{= ${view>/editMode} ? ${mioI18n>createTitle} : ${mioI18n>title} }" wrapping="true" />
+				</uxap:heading>
+				<uxap:expandedContent>
+					<HBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+						<Text text="{mio>resource/Patient/name/given/@value} {mio>resource/Patient/name/family/@value} · {path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtDate'}" />
+					</HBox>
+				</uxap:expandedContent>
+				<uxap:snappedContent>
+					<HBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+						<Text text="{mio>resource/Patient/name/given/@value} {mio>resource/Patient/name/family/@value}" />
+					</HBox>
+				</uxap:snappedContent>
+				<uxap:navigationActions>
+					<HBox visible="{= !${view>/editMode} }"
+						items="{path: 'mio>/entry', filters: [{path: 'resource/Device/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Device_DIGA'}], templateShareable: false}">
+						<ObjectStatus text="{mio>resource/Device/deviceName/name/@value}" state="Information" inverted="true" icon="sap-icon://iphone" />
+					</HBox>
+				</uxap:navigationActions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+
+		<uxap:headerContent>
+			<MessageStrip text="{mioCommonI18n>errorTitle}: {view>/error}" type="Error" showIcon="true" visible="{= !!${view>/error} }" class="sapUiSmallMarginBottom" />
+			<MessageStrip text="{mioI18n>createHint}" type="Information" showIcon="true" visible="{view>/editMode}" />
+			<FlexBox wrap="Wrap" alignItems="Start" visible="{= !${view>/error} &amp;&amp; !${view>/editMode} }">
+				<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/id/@value', operator: 'NE', value1: ''}], templateShareable: false}" class="sapUiMediumMarginEnd">
+					<VBox>
+						<ObjectAttribute title="{mioI18n>patientKvnr}" text="{path: 'mio>fullUrl/@value', formatter: '.fmtKvnr'}" />
+						<ObjectAttribute title="{mioI18n>patientAge}" text="{path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtAge'}" />
+					</VBox>
+				</VBox>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyEntries}" />
+					<ObjectNumber number="{path: 'mio>/type/@value', formatter: '.fmtEntryCount'}" emphasized="true" />
+				</layout:VerticalLayout>
+				<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Composition/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+					<VBox>
+						<ObjectAttribute title="{mioI18n>period}" text="{parts: ['mio>resource/Composition/extension/valuePeriod/start/@value', 'mio>resource/Composition/extension/valuePeriod/end/@value'], formatter: '.fmtPeriod'}" />
+						<ObjectAttribute title="{mioI18n>documentDate}" text="{path: 'mio>resource/Composition/date/@value', formatter: '.fmtDate'}" />
+						<ObjectAttribute title="{mioI18n>documentAuthor}" text="{path: 'mio>resource/Composition/author/reference/@value', formatter: '.fmtParty'}" />
+					</VBox>
+				</VBox>
+			</FlexBox>
+		</uxap:headerContent>
+
+		<uxap:sections>
+			<!-- 1 DiGA (Device_DIGA, DeviceDefinition_DIGA, Organization_Manufacturer, Betrachtungszeitraum) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionDiga}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionDiga}">
+						<uxap:blocks>
+							<VBox>
+								<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Device/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Device_DIGA'}], templateShareable: false}">
+									<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+										<Label text="{mioI18n>digaName}" required="{view>/editMode}" />
+										<Text text="{mio>resource/Device/deviceName/name/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Device/deviceName/name/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+										<Label text="{mioI18n>digaPzn}" required="{view>/editMode}" />
+										<Text text="{mio>resource/Device/type/coding/code/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Device/type/coding/code/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" maxLength="8" />
+										<Label text="{mioI18n>digaVeId}" required="{view>/editMode}" />
+										<Text text="{mio>resource/Device/identifier/value/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Device/identifier/value/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+										<Label text="{mioI18n>digaVersion}" />
+										<Text text="{mio>resource/Device/version/value/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Device/version/value/@value}" visible="{view>/editMode}" />
+										<Label text="{mioI18n>digaManufacturer}" visible="{= !${view>/editMode} }" />
+										<Text text="{path: 'mio>resource/Device/definition/reference/@value', formatter: '.fmtManufacturer'}" visible="{= !${view>/editMode} }" />
+									</form:SimpleForm>
+								</VBox>
+								<VBox visible="{view>/editMode}"
+									items="{path: 'mio>/entry', filters: [{path: 'resource/Organization/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Organization_Manufacturer'}], templateShareable: false}">
+									<form:SimpleForm editable="true" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+										<Label text="{mioI18n>digaManufacturer}" required="true" />
+										<Input value="{mio>resource/Organization/name/@value}" fieldGroupIds="mioRequired" />
+									</form:SimpleForm>
+								</VBox>
+								<VBox visible="{view>/editMode}"
+									items="{path: 'mio>/entry', filters: [{path: 'resource/Composition/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+									<form:SimpleForm editable="true" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+										<Label text="{mioI18n>periodStart}" required="true" />
+										<DatePicker value="{mio>resource/Composition/extension/valuePeriod/start/@value}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" fieldGroupIds="mioRequired" />
+										<Label text="{mioI18n>periodEnd}" required="true" />
+										<DatePicker value="{mio>resource/Composition/extension/valuePeriod/end/@value}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" fieldGroupIds="mioRequired" />
+									</form:SimpleForm>
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 2 Vitalzeichen und Körpermaße (Observation_Blood_Pressure, _Body_Weight, ...) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionVitalSigns}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasVitalSigns'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionVitalSigns}">
+						<uxap:actions>
+							<MenuButton text="{mioI18n>btnAddReading}" icon="sap-icon://add" visible="{view>/editMode}">
+								<menu>
+									<Menu itemSelected=".onAddReadingSelected">
+										<MenuItem text="{mioI18n>vital_Body_Weight}"><customData><core:CustomData key="kind" value="body-weight" /></customData></MenuItem>
+										<MenuItem text="{mioI18n>vital_Blood_Pressure}"><customData><core:CustomData key="kind" value="blood-pressure" /></customData></MenuItem>
+										<MenuItem text="{mioI18n>vital_Heart_Rate}"><customData><core:CustomData key="kind" value="heart-rate" /></customData></MenuItem>
+										<MenuItem text="{mioI18n>vital_Glucose_Concentration}"><customData><core:CustomData key="kind" value="glucose" /></customData></MenuItem>
+										<MenuItem text="{mioI18n>vital_Body_Temperature}"><customData><core:CustomData key="kind" value="body-temperature" /></customData></MenuItem>
+									</Menu>
+								</menu>
+							</MenuButton>
+						</uxap:actions>
+						<uxap:blocks>
+							<Table visible="{view>/editMode}" popinLayout="GridSmall" noDataText="{mioI18n>noReadings}"
+								items="{path: 'mio>/entry', filters: [
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Blood_Pressure'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Body_Height'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Body_Temperature'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Body_Weight'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Glucose_Concentration'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Head_Circumference'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Heart_Rate'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Peripheral_Oxygen_Saturation'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Respiratory_Rate'}], templateShareable: false}">
+								<columns>
+									<Column width="14rem"><Label text="{mioI18n>colDateTime}" required="true" /></Column>
+									<Column width="12rem"><Label text="{mioI18n>colMeasurement}" /></Column>
+									<Column width="16rem"><Label text="{mioI18n>colValue}" required="true" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Label text="{mioI18n>colNote}" /></Column>
+									<Column width="3rem" hAlign="End" />
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Middle">
+										<cells>
+											<DateTimePicker value="{mio>resource/Observation/effectiveDateTime/@value}" valueFormat="yyyy-MM-dd'T'HH:mm:ssXXX"
+												displayFormat="dd.MM.yyyy HH:mm" fieldGroupIds="mioRequired" />
+											<Text text="{path: 'mio>resource/Observation/meta/profile/@value', formatter: '.fmtVitalSign'}" />
+											<VBox>
+												<HBox alignItems="Center" visible="{= (${mio>resource/Observation/meta/profile/@value} || '').indexOf('Blood_Pressure') &lt; 0 }">
+													<Input value="{mio>resource/Observation/valueQuantity/value/@value}" width="8rem" fieldGroupIds="mioRequired"
+														placeholder="{mioI18n>placeholderValue}" visible="{= (${mio>resource/Observation/meta/profile/@value} || '').indexOf('Blood_Pressure') &lt; 0 }" />
+													<Text text="{mio>resource/Observation/valueQuantity/unit/@value}" class="sapUiTinyMarginBegin" />
+												</HBox>
+												<VBox items="{path: 'mio>resource/Observation/component', templateShareable: false}">
+													<HBox alignItems="Center">
+														<Input value="{mio>valueQuantity/value/@value}" width="8rem" fieldGroupIds="mioRequired"
+															placeholder="{path: 'mio>code/coding/code/@value', formatter: '.fmtComponent'}" />
+														<Text text="{path: 'mio>code/coding/code/@value', formatter: '.fmtComponent'} ({mio>valueQuantity/unit/@value})" class="sapUiTinyMarginBegin" />
+													</HBox>
+												</VBox>
+											</VBox>
+											<Input value="{mio>resource/Observation/note/text/@value}" placeholder="{mioI18n>placeholderNote}" />
+											<Button icon="sap-icon://delete" type="Transparent" tooltip="{mioI18n>btnDeleteReading}" press=".onDeleteReading" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+							<Table visible="{= !${view>/editMode} }" popinLayout="GridSmall" growing="true" growingThreshold="20" sticky="ColumnHeaders" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Blood_Pressure'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Body_Height'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Body_Temperature'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Body_Weight'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Glucose_Concentration'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Head_Circumference'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Heart_Rate'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Peripheral_Oxygen_Saturation'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Respiratory_Rate'}],
+									sorter: {path: 'resource/Observation/effectiveDateTime/@value', descending: true}, templateShareable: false}">
+								<columns>
+									<Column width="10rem"><Text text="{mioI18n>colDateTime}" /></Column>
+									<Column><Text text="{mioI18n>colMeasurement}" /></Column>
+									<Column><Text text="{mioI18n>colValue}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colDevice}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colNote}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{parts: ['mio>resource/Observation/effectiveDateTime/@value', 'mio>resource/Observation/effectivePeriod/start/@value', 'mio>resource/Observation/effectivePeriod/end/@value'], formatter: '.fmtEffective'}" />
+											<ObjectIdentifier title="{path: 'mio>resource/Observation/meta/profile/@value', formatter: '.fmtVitalSign'}"
+												text="{mio>resource/Observation/code/coding/display/@value}" />
+											<ObjectNumber number="{path: 'mio>fullUrl/@value', formatter: '.fmtObservationValue'}" emphasized="true" />
+											<Text text="{path: 'mio>resource/Observation/device/reference/@value', formatter: '.fmtParty'}" />
+											<VBox items="{path: 'mio>resource/Observation/note', templateShareable: false}">
+												<Text text="{mio>text/@value}" maxLines="3" />
+											</VBox>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 3 Befunde und Einzelwerte (Observation_Free) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionFindings}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasFindings'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionFindings}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Free'}], templateShareable: false}">
+								<columns>
+									<Column width="10rem"><Text text="{mioI18n>colDateTime}" /></Column>
+									<Column><Text text="{mioI18n>colFinding}" /></Column>
+									<Column><Text text="{mioI18n>colValue}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colNote}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{parts: ['mio>resource/Observation/effectiveDateTime/@value', 'mio>resource/Observation/effectivePeriod/start/@value', 'mio>resource/Observation/effectivePeriod/end/@value'], formatter: '.fmtEffective'}" />
+											<Text text="{= ${mio>resource/Observation/code/coding/display/@value} || ${mio>resource/Observation/code/text/@value} }" />
+											<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtObservationValue'}" />
+											<VBox items="{path: 'mio>resource/Observation/note', templateShareable: false}">
+												<Text text="{mio>text/@value}" maxLines="3" />
+											</VBox>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 4 Fragebögen (QuestionnaireResponse, answers with the item texts of the Questionnaire) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionQuestionnaires}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasQuestionnaires'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionQuestionnaires}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/QuestionnaireResponse/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<Table popinLayout="GridSmall" growing="true" growingThreshold="15" class="sapUiSmallMarginBottom"
+									headerText="{path: 'mio>resource/QuestionnaireResponse/questionnaire/@value', formatter: '.fmtQuestionnaire'} · {path: 'mio>resource/QuestionnaireResponse/authored/@value', formatter: '.fmtDateTime'}"
+									items="{path: 'mio>resource/QuestionnaireResponse/item', templateShareable: false}">
+									<columns>
+										<Column width="4rem"><Text text="{mioI18n>colQuestionNo}" /></Column>
+										<Column><Text text="{mioI18n>colQuestion}" /></Column>
+										<Column width="12rem"><Text text="{mioI18n>colAnswer}" /></Column>
+									</columns>
+									<items>
+										<ColumnListItem vAlign="Top">
+											<cells>
+												<Text text="{mio>linkId/@value}" />
+												<Text text="{= ${mio>text/@value} || ${path: 'mio>linkId/@value', formatter: '.fmtQuestionText'} }" />
+												<Text text="{= ${mio>answer/valueString/@value} || ${mio>answer/valueInteger/@value} || ${mio>answer/valueDecimal/@value} || ${mio>answer/valueBoolean/@value} || ${mio>answer/valueCoding/display/@value} || ${mio>answer/valueDate/@value} || ${mio>answer/valueDateTime/@value} }" />
+											</cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 5 Beurteilungen (Observation_Score_or_Assessment_by_Scale, Observation_Functional_Assessment) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionAssessments}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasAssessments'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionAssessments}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Score_or_Assessment_by_Scale'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Functional_Assessment'}], templateShareable: false}">
+								<columns>
+									<Column width="10rem"><Text text="{mioI18n>colDateTime}" /></Column>
+									<Column><Text text="{mioI18n>colAssessment}" /></Column>
+									<Column><Text text="{mioI18n>colResult}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colNote}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{parts: ['mio>resource/Observation/effectiveDateTime/@value', 'mio>resource/Observation/effectivePeriod/start/@value', 'mio>resource/Observation/effectivePeriod/end/@value'], formatter: '.fmtEffective'}" />
+											<ObjectIdentifier title="{= ${mio>resource/Observation/code/coding/display/@value} || ${mio>resource/Observation/code/text/@value} }"
+												text="{= ${mio>resource/Observation/method/coding/display/@value} || ${mio>resource/Observation/category/coding/display/@value} }" />
+											<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtObservationValue'}" />
+											<VBox items="{path: 'mio>resource/Observation/note', templateShareable: false}">
+												<Text text="{mio>text/@value}" maxLines="3" />
+											</VBox>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 6 Aktivitäten (Procedure_Activity) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionActivities}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasActivities'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionActivities}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/Procedure/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<columns>
+									<Column width="14rem"><Text text="{mioI18n>colPeriod}" /></Column>
+									<Column><Text text="{mioI18n>colActivity}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colMembers}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colNote}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{parts: ['mio>resource/Procedure/performedDateTime/@value', 'mio>resource/Procedure/performedPeriod/start/@value', 'mio>resource/Procedure/performedPeriod/end/@value'], formatter: '.fmtEffective'}" />
+											<ObjectIdentifier title="{= ${mio>resource/Procedure/code/coding/display/@value} || ${mio>resource/Procedure/code/text/@value} }"
+												text="{mio>resource/Procedure/category/coding/display/@value}" />
+											<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtPartOf'}" />
+											<VBox items="{path: 'mio>resource/Procedure/note', templateShareable: false}">
+												<Text text="{mio>text/@value}" maxLines="3" />
+											</VBox>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 7 Nahrung (Observation_Nutrition_Intake with components; nutrients as hasMember) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionNutrition}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasNutrition'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionNutrition}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Nutrition_Intake'},
+									{path: 'resource/Observation/category/coding/code/@value', operator: 'NE', value1: '229957008'}], templateShareable: false}">
+								<columns>
+									<Column width="10rem"><Text text="{mioI18n>colDateTime}" /></Column>
+									<Column><Text text="{mioI18n>colMeal}" /></Column>
+									<Column><Text text="{mioI18n>colFood}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colNutrients}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{parts: ['mio>resource/Observation/effectiveDateTime/@value', 'mio>resource/Observation/effectivePeriod/start/@value', 'mio>resource/Observation/effectivePeriod/end/@value'], formatter: '.fmtEffective'}" />
+											<Text text="{= ${mio>resource/Observation/code/coding/display/@value} || ${mio>resource/Observation/code/text/@value} }" />
+											<VBox items="{path: 'mio>resource/Observation/component', templateShareable: false}">
+												<Text text="{= ${mio>code/coding/display/@value} || ${mio>code/text/@value} }: {mio>valueQuantity/value/@value} {mio>valueQuantity/unit/@value}{path: 'mio>extension/valueBoolean/@value', formatter: '.fmtNotConsumed'}" />
+											</VBox>
+											<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtMembers'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 8 Lebensstil- und Umweltfaktoren (Observation_Life_Style_Factor, Observation_Environmental_Factor) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionFactors}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasFactors'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionFactors}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Life_Style_Factor'},
+									{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Environmental_Factor'}], templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colFactor}" /></Column>
+									<Column width="10rem"><Text text="{mioI18n>colKind}" /></Column>
+									<Column><Text text="{mioI18n>colValue}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<ObjectIdentifier title="{= ${mio>resource/Observation/code/coding/display/@value} || ${mio>resource/Observation/code/text/@value} }"
+												text="{mio>resource/Observation/category/coding/display/@value}" />
+											<Text text="{= (${mio>resource/Observation/meta/profile/@value} || '').indexOf('Environmental') > -1 ? ${mioI18n>kindEnvironment} : ${mioI18n>kindLifestyle} }" />
+											<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtObservationValue'} {path: 'mio>fullUrl/@value', formatter: '.fmtMembers'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 9 Probleme (Condition_Problem, AllergyIntolerance) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionProblems}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasProblems'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleConditions}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasConditions'}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/Condition/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colProblem}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colStatus}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colSeverity}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colPeriod}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<ObjectIdentifier title="{= ${mio>resource/Condition/code/coding/display/@value} || ${mio>resource/Condition/code/text/@value} }"
+												text="{parts: ['mio>resource/Condition/category/coding/system/@value', 'mio>resource/Condition/category/coding/code/@value', 'mio>resource/Condition/category/coding/display/@value'], formatter: '.fmtGerman'}" />
+											<Text text="{parts: ['mio>resource/Condition/clinicalStatus/coding/system/@value', 'mio>resource/Condition/clinicalStatus/coding/code/@value', 'mio>resource/Condition/clinicalStatus/coding/display/@value'], formatter: '.fmtGerman'}" />
+											<Text text="{parts: ['mio>resource/Condition/severity/coding/system/@value', 'mio>resource/Condition/severity/coding/code/@value', 'mio>resource/Condition/severity/coding/display/@value'], formatter: '.fmtGerman'}" />
+											<Text text="{parts: ['mio>resource/Condition/onsetDateTime/@value', 'mio>resource/Condition/abatementDateTime/@value'], formatter: '.fmtPeriod'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleAllergies}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasAllergies'}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/AllergyIntolerance/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colSubstance}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colKind}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colCriticality}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colStatus}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{= ${mio>resource/AllergyIntolerance/code/coding/display/@value} || ${mio>resource/AllergyIntolerance/code/text/@value} }" />
+											<Text text="{path: 'mio>resource/AllergyIntolerance/type/@value', formatter: '.fmtAllergyType'}, {path: 'mio>resource/AllergyIntolerance/category/@value', formatter: '.fmtAllergyCategory'}" />
+											<Text text="{path: 'mio>resource/AllergyIntolerance/criticality/@value', formatter: '.fmtCriticality'}" />
+											<Text text="{parts: ['mio>resource/AllergyIntolerance/clinicalStatus/coding/system/@value', 'mio>resource/AllergyIntolerance/clinicalStatus/coding/code/@value', 'mio>resource/AllergyIntolerance/clinicalStatus/coding/display/@value'], formatter: '.fmtGerman'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 10 Medikation (MedicationStatement_Medication_Information, MedicationAdministration_Medication_Intake) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionMedication}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasMedication'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleMedicationStatements}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasMedicationStatements'}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/MedicationStatement/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colMedication}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colPeriod}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colReason}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colDose}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<ObjectIdentifier title="{= ${path: 'mio>resource/MedicationStatement/medicationReference/reference/@value', formatter: '.fmtMedication'} || ${mio>resource/MedicationStatement/medicationCodeableConcept/coding/display/@value} }"
+												text="{path: 'mio>resource/MedicationStatement/status/@value', formatter: '.fmtMedicationStatus'}" />
+											<Text text="{parts: ['mio>resource/MedicationStatement/effectiveDateTime/@value', 'mio>resource/MedicationStatement/effectivePeriod/start/@value', 'mio>resource/MedicationStatement/effectivePeriod/end/@value'], formatter: '.fmtEffective'}" />
+											<Text text="{= ${mio>resource/MedicationStatement/reasonCode/coding/display/@value} || ${mio>resource/MedicationStatement/reasonCode/text/@value} }" />
+											<Text text="{= ${mio>resource/MedicationStatement/dosage/text/@value} || ((${mio>resource/MedicationStatement/dosage/doseAndRate/doseQuantity/value/@value} || '') + ' ' + (${mio>resource/MedicationStatement/dosage/doseAndRate/doseQuantity/unit/@value} || '')) }" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleMedicationAdministrations}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasMedicationAdministrations'}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/MedicationAdministration/id/@value', operator: 'NE', value1: ''}],
+									sorter: {path: 'resource/MedicationAdministration/effectiveDateTime/@value', descending: true}, templateShareable: false}">
+								<columns>
+									<Column width="10rem"><Text text="{mioI18n>colDateTime}" /></Column>
+									<Column><Text text="{mioI18n>colMedication}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colReason}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colDose}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{parts: ['mio>resource/MedicationAdministration/effectiveDateTime/@value', 'mio>resource/MedicationAdministration/effectivePeriod/start/@value', 'mio>resource/MedicationAdministration/effectivePeriod/end/@value'], formatter: '.fmtEffective'}" />
+											<Text text="{= ${path: 'mio>resource/MedicationAdministration/medicationReference/reference/@value', formatter: '.fmtMedication'} || ${mio>resource/MedicationAdministration/medicationCodeableConcept/coding/display/@value} }" />
+											<Text text="{= ${mio>resource/MedicationAdministration/reasonCode/coding/display/@value} || ${mio>resource/MedicationAdministration/reasonCode/text/@value} }" />
+											<Text text="{mio>resource/MedicationAdministration/dosage/dose/value/@value} {mio>resource/MedicationAdministration/dosage/dose/unit/@value} {mio>resource/MedicationAdministration/dosage/route/coding/display/@value}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 11 Ziele (Goal, CarePlan) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionGoals}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasGoals'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleGoals}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasGoalEntries'}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/Goal/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colGoal}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colTarget}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colDue}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colStatus}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<ObjectIdentifier title="{= ${mio>resource/Goal/description/coding/display/@value} || ${mio>resource/Goal/description/text/@value} }"
+												text="{path: 'mio>resource/Goal/startDate/@value', formatter: '.fmtDate'}" />
+											<Text text="{= ${mio>resource/Goal/target/measure/coding/display/@value} || ''} {mio>resource/Goal/target/detailQuantity/value/@value} {mio>resource/Goal/target/detailQuantity/unit/@value}" />
+											<Text text="{path: 'mio>resource/Goal/target/dueDate/@value', formatter: '.fmtDate'}" />
+											<Text text="{path: 'mio>resource/Goal/lifecycleStatus/@value', formatter: '.fmtGoalStatus'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleCarePlans}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasCarePlans'}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/CarePlan/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colActivity}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colPeriod}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colQuantity}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colNote}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<ObjectIdentifier title="{= ${mio>resource/CarePlan/activity/detail/code/coding/display/@value} || ${mio>resource/CarePlan/title/@value} }"
+												text="{parts: ['mio>resource/CarePlan/activity/detail/status/@value'], formatter: '.fmtActivityStatus'}" />
+											<Text text="{parts: ['mio>resource/CarePlan/activity/detail/scheduledString/@value', 'mio>resource/CarePlan/activity/detail/scheduledPeriod/start/@value', 'mio>resource/CarePlan/activity/detail/scheduledPeriod/end/@value'], formatter: '.fmtEffective'}" />
+											<Text text="{mio>resource/CarePlan/activity/detail/quantity/value/@value} {mio>resource/CarePlan/activity/detail/quantity/unit/@value}" />
+											<VBox items="{path: 'mio>resource/CarePlan/note', templateShareable: false}">
+												<Text text="{mio>text/@value}" maxLines="3" />
+											</VBox>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 12 Termine und Begegnungen (Appointment, Encounter) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionAppointments}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasAppointments'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleAppointments}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasAppointmentEntries'}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/Appointment/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<columns>
+									<Column width="14rem"><Text text="{mioI18n>colPeriod}" /></Column>
+									<Column><Text text="{mioI18n>colReason}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colParticipants}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colStatus}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{parts: ['mio>resource/Appointment/start/@value', 'mio>resource/Appointment/end/@value'], formatter: '.fmtPeriod'}" />
+											<Text text="{= ${mio>resource/Appointment/reasonCode/coding/display/@value} || ${mio>resource/Appointment/reasonCode/text/@value} || ${mio>resource/Appointment/description/@value} }" />
+											<VBox items="{path: 'mio>resource/Appointment/participant', templateShareable: false}">
+												<Text text="{path: 'mio>actor/reference/@value', formatter: '.fmtParty'}" />
+											</VBox>
+											<Text text="{path: 'mio>resource/Appointment/status/@value', formatter: '.fmtAppointmentStatus'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleEncounters}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasEncounters'}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/Encounter/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<columns>
+									<Column width="14rem"><Text text="{mioI18n>colPeriod}" /></Column>
+									<Column><Text text="{mioI18n>colReason}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colParticipants}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{parts: ['mio>resource/Encounter/period/start/@value', 'mio>resource/Encounter/period/end/@value'], formatter: '.fmtPeriod'}" />
+											<Text text="{= ${mio>resource/Encounter/reasonCode/text/@value} || ${mio>resource/Encounter/reasonCode/coding/display/@value} }" />
+											<VBox items="{path: 'mio>resource/Encounter/participant', templateShareable: false}">
+												<Text text="{path: 'mio>individual/reference/@value', formatter: '.fmtParty'}" />
+											</VBox>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 13 Patientenberichte (Observation_Diary_Entry) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionReports}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasReports'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionReports}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_DIGA_Observation_Diary_Entry'}], templateShareable: false}">
+								<columns>
+									<Column width="10rem"><Text text="{mioI18n>colDateTime}" /></Column>
+									<Column><Text text="{mioI18n>colReport}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true" width="14rem"><Text text="{mioI18n>colRelated}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{parts: ['mio>resource/Observation/effectiveDateTime/@value', 'mio>resource/Observation/effectivePeriod/start/@value', 'mio>resource/Observation/effectivePeriod/end/@value'], formatter: '.fmtEffective'}" />
+											<Text text="{= ${mio>resource/Observation/valueString/@value} || ${path: 'mio>fullUrl/@value', formatter: '.fmtObservationValue'} }" />
+											<VBox items="{path: 'mio>resource/Observation/extension', filters: [{path: '@url', operator: 'EQ', value1: 'https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_DIGA_Reference'}], templateShareable: false}">
+												<Text text="{path: 'mio>valueReference/reference/@value', formatter: '.fmtEntryTitle'}" />
+											</VBox>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 14 Anhänge (DocumentReference) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionAttachments}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasAttachments'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionAttachments}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/DocumentReference/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<columns>
+									<Column width="10rem"><Text text="{mioI18n>colDateTime}" /></Column>
+									<Column><Text text="{mioI18n>colDescription}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colAttachment}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<Text text="{path: 'mio>resource/DocumentReference/date/@value', formatter: '.fmtDateTime'}" />
+											<Text text="{mio>resource/DocumentReference/description/@value}" />
+											<ObjectIdentifier title="{mio>resource/DocumentReference/content/attachment/title/@value}" text="{mio>resource/DocumentReference/content/attachment/contentType/@value}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 15 Patient -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionPatient}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionPatient}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+									<Label text="{mioI18n>name}" visible="{= !${view>/editMode} }" />
+									<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtParty'}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>namePrefix}" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/name/prefix/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>nameGiven}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/name/given/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>nameFamily}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/name/family/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>patientBirthDate}" required="{view>/editMode}" />
+									<Text text="{path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtDate'}" visible="{= !${view>/editMode} }" />
+									<DatePicker value="{mio>resource/Patient/birthDate/@value}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy"
+										visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>patientGender}" />
+									<Text text="{path: 'mio>resource/Patient/gender/@value', formatter: '.fmtGender'}" visible="{= !${view>/editMode} }" />
+									<Select selectedKey="{mio>resource/Patient/gender/@value}" forceSelection="false" visible="{view>/editMode}">
+										<core:Item key="" text="" />
+										<core:Item key="female" text="{mioCommonI18n>gender_female}" />
+										<core:Item key="male" text="{mioCommonI18n>gender_male}" />
+										<core:Item key="other" text="{mioCommonI18n>gender_other}" />
+										<core:Item key="unknown" text="{mioCommonI18n>gender_unknown}" />
+									</Select>
+									<Label text="{mioI18n>patientKvnr}" required="{view>/editMode}" />
+									<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtKvnr'}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Patient/identifier/value/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>phone}" visible="{= !${view>/editMode} }" />
+									<Text text="{mio>resource/Patient/telecom/value/@value}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>address}" visible="{= !${view>/editMode} }" />
+									<Text text="{mio>resource/Patient/address/line/@value}, {mio>resource/Patient/address/postalCode/@value} {mio>resource/Patient/address/city/@value}" visible="{= !${view>/editMode} &amp;&amp; !!${mio>resource/Patient/address/city/@value} }" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 16 Kontakte (Practitioner, Organization, RelatedPerson): card data editable in the create mode -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionContacts}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasContacts'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>titlePerson}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasPractitioners'}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Practitioner/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+									<Label text="{mioI18n>name}" visible="{= !${view>/editMode} }" />
+									<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtParty'}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>namePrefix}" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Practitioner/name/prefix/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>nameGiven}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Practitioner/name/given/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>nameFamily}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Practitioner/name/family/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>identifier}" required="{view>/editMode}" />
+									<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtIdentifiers'}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Practitioner/identifier/value/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" description="Telematik-ID" />
+									<Label text="{mioI18n>qualification}" visible="{= !${view>/editMode} }" />
+									<Text text="{mio>resource/Practitioner/qualification/code/coding/display/@value}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>phone}" />
+									<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtTelecom'}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Practitioner/telecom/value/@value}" visible="{view>/editMode}" type="Tel" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleOrganization}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasOrganizations'}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Organization/id/@value', operator: 'NE', value1: ''}, {path: 'resource/Organization/meta/profile/@value', operator: 'NotContains', value1: 'Organization_Manufacturer'}], templateShareable: false}">
+								<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+									<Label text="{mioI18n>organizationName}" required="{view>/editMode}" />
+									<Text text="{mio>resource/Organization/name/@value}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Organization/name/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>organizationStreet}" />
+									<Text text="{mio>resource/Organization/address/line/@value}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Organization/address/line/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>organizationPostalCode}" required="{view>/editMode}" />
+									<Text text="{mio>resource/Organization/address/postalCode/@value}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Organization/address/postalCode/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>organizationCity}" required="{view>/editMode}" />
+									<Text text="{mio>resource/Organization/address/city/@value}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Organization/address/city/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>phone}" />
+									<Text text="{mio>resource/Organization/telecom/value/@value}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Organization/telecom/value/@value}" visible="{view>/editMode}" type="Tel" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleRelatedPersons}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasRelatedPersons'}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/RelatedPerson/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+									<Label text="{mioI18n>name}" />
+									<Text text="{path: 'mio>fullUrl/@value', formatter: '.fmtParty'}" />
+									<Label text="{mioI18n>relationship}" />
+									<Text text="{parts: ['mio>resource/RelatedPerson/relationship/coding/system/@value', 'mio>resource/RelatedPerson/relationship/coding/code/@value', 'mio>resource/RelatedPerson/relationship/coding/display/@value'], formatter: '.fmtGerman'}" />
+									<Label text="{mioI18n>phone}" />
+									<Text text="{mio>resource/RelatedPerson/telecom/value/@value}" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 17 Geräte (Device, DeviceDefinition besides the DiGA) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionDevices}" visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtHasDevices'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionDevices}">
+						<uxap:blocks>
+							<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}"
+								items="{path: 'mio>/entry', filters: [{path: 'resource/Device/id/@value', operator: 'NE', value1: ''}, {path: 'resource/Device/meta/profile/@value', operator: 'NotContains', value1: 'Device_DIGA'}], templateShareable: false}">
+								<columns>
+									<Column><Text text="{mioI18n>colDevice}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colModel}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colSerial}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>digaManufacturer}" /></Column>
+								</columns>
+								<items>
+									<ColumnListItem vAlign="Top">
+										<cells>
+											<ObjectIdentifier title="{mio>resource/Device/deviceName/name/@value}" text="{mio>resource/Device/type/coding/display/@value}" />
+											<Text text="{mio>resource/Device/modelNumber/@value} {mio>resource/Device/version/value/@value}" />
+											<Text text="{mio>resource/Device/serialNumber/@value}" />
+											<Text text="{path: 'mio>resource/Device/definition/reference/@value', formatter: '.fmtManufacturer'}" />
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 18 Quelldokument (shared) -->
+			<core:Fragment fragmentName="medunited.mio.common.view.SourceSection" type="XML" />
+		</uxap:sections>
+
+		<uxap:footer>
+			<core:Fragment fragmentName="medunited.mio.common.view.CreateFooter" type="XML" />
+		</uxap:footer>
+	</uxap:ObjectPageLayout>
+</mvc:View>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Elternnotiz of the Kinderuntersuchungsheft (KBV MIO U-Heft 1.0.1, KBV_PR_MIO_PN_Bundle); IG childsrecord_V1_0_1.
+  Origin: KBV FHIR package kbv.mio.u-heft 1.0.0, examples/Example_Bundle_PN.json (https://packages.simplifier.net/kbv.mio.u-heft/1.0.0),
+  rebuilt for the 1.0.1 profiles (fixed texts of KBV_PR_MIO_PN_Composition_Parental_Notes|1.0.1, consistent references,
+  section with narrative). Fictitious test insured person X110485291 (Erika Musterfrau-Test).
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+   <id value="9c1e2a43-7d8b-4f0e-a6d2-5b3c8e1f4a70"/>
+   <meta>
+      <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_PN_Bundle|1.0.1"/>
+   </meta>
+   <identifier>
+      <system value="urn:ietf:rfc:3938"/>
+      <value value="urn:uuid:9c1e2a43-7d8b-4f0e-a6d2-5b3c8e1f4a70"/>
+   </identifier>
+   <type value="document"/>
+   <timestamp value="2021-03-08T19:05:00+01:00"/>
+   <entry>
+      <fullUrl value="urn:uuid:383e2d0f-5e3b-4d67-b069-f33b40f2c730"/>
+      <resource>
+         <Composition xmlns="http://hl7.org/fhir">
+            <meta>
+               <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_PN_Composition_Parental_Notes|1.0.1"/>
+            </meta>
+            <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Additional_Comment">
+               <valueString value="Tipp: Ist Ihnen bei Ihrem Baby etwas aufgefallen, das Sie ungewöhnlich finden? Am besten notieren Sie sich vor der Untersuchung, was Sie beobachtet haben und worüber Sie mit Ihrer Ärztin oder Ihrem Arzt sprechen möchten."/>
+            </extension>
+            <status value="final"/>
+            <type>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+                  <code value="401141001"/>
+                  <display value="Parental concern about child (finding)"/>
+               </coding>
+            </type>
+            <category>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+                  <code value="243788004"/>
+                  <display value="Child examination (procedure)"/>
+               </coding>
+            </category>
+            <subject>
+               <reference value="urn:uuid:3a6a40b5-5c39-4e1e-9a5f-0b2d4f0c6e11"/>
+            </subject>
+            <encounter>
+               <reference value="urn:uuid:a6e05952-ad7a-4950-9eee-9755896dc6de"/>
+            </encounter>
+            <date value="2021-03-08"/>
+            <author>
+               <display value="Eltern"/>
+            </author>
+            <title value="Hier können Sie Ihre Notizen eintragen:"/>
+            <section>
+               <title value="Notizen"/>
+               <text>
+                  <status value="generated"/>
+                  <div xmlns="http://www.w3.org/1999/xhtml">
+                     <p>Das Kind fällt ständig hin.</p>
+                  </div>
+               </text>
+               <entry>
+                  <reference value="urn:uuid:3ff70bbc-0df6-400b-aa9c-4b19000a27f7"/>
+               </entry>
+            </section>
+         </Composition>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:a6e05952-ad7a-4950-9eee-9755896dc6de"/>
+      <resource>
+         <Encounter xmlns="http://hl7.org/fhir">
+            <meta>
+               <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_PN_Encounter|1.0.1"/>
+            </meta>
+            <status value="finished"/>
+            <class>
+               <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+               <version value="2.0.0"/>
+               <code value="AMB"/>
+               <display value="ambulatory"/>
+            </class>
+            <type>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+                  <code value="170107008"/>
+                  <display value="Child examination - 10 days (procedure)">
+                     <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                        <extension url="content">
+                           <valueString value="U2 3.-10. Lebenstag"/>
+                        </extension>
+                     </extension>
+                  </display>
+               </coding>
+            </type>
+            <subject>
+               <reference value="urn:uuid:3a6a40b5-5c39-4e1e-9a5f-0b2d4f0c6e11"/>
+            </subject>
+            <period>
+               <start value="2021-03-09"/>
+            </period>
+         </Encounter>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:3ff70bbc-0df6-400b-aa9c-4b19000a27f7"/>
+      <resource>
+         <Observation xmlns="http://hl7.org/fhir">
+            <meta>
+               <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_PN_Observation_Parental_Notes|1.0.1"/>
+            </meta>
+            <status value="final"/>
+            <code>
+               <coding>
+                  <system value="http://snomed.info/sct"/>
+                  <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+                  <code value="401141001"/>
+                  <display value="Parental concern about child (finding)">
+                     <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                        <extension url="content">
+                           <valueString value="Hier können Sie Ihre Notizen eintragen:"/>
+                        </extension>
+                     </extension>
+                  </display>
+               </coding>
+            </code>
+            <subject>
+               <reference value="urn:uuid:3a6a40b5-5c39-4e1e-9a5f-0b2d4f0c6e11"/>
+            </subject>
+            <encounter>
+               <reference value="urn:uuid:a6e05952-ad7a-4950-9eee-9755896dc6de"/>
+            </encounter>
+            <effectiveDateTime value="2021-03-08"/>
+            <valueString value="Das Kind fällt ständig hin."/>
+         </Observation>
+      </resource>
+   </entry>
+   <entry>
+      <fullUrl value="urn:uuid:3a6a40b5-5c39-4e1e-9a5f-0b2d4f0c6e11"/>
+      <resource>
+         <Patient xmlns="http://hl7.org/fhir">
+            <meta>
+               <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_CMR_Patient|1.0.1"/>
+            </meta>
+            <identifier>
+               <type>
+                  <coding>
+                     <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+                     <code value="GKV"/>
+                     <display value="Gesetzliche Krankenversicherung"/>
+                  </coding>
+               </type>
+               <system value="http://fhir.de/NamingSystem/gkv/kvid-10"/>
+               <value value="X110485291"/>
+            </identifier>
+            <name>
+               <use value="official"/>
+               <text value="Erika Musterfrau-Test"/>
+               <family value="Musterfrau-Test">
+                  <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+                     <valueString value="Musterfrau-Test"/>
+                  </extension>
+               </family>
+               <given value="Erika"/>
+            </name>
+            <gender value="female"/>
+            <birthDate value="1987-11-23"/>
+         </Patient>
+      </resource>
+   </entry>
+</Bundle>

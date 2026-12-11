@@ -6,6 +6,8 @@ import de.gematik.ws.conn.cardservice.wsdl.v8_1.CardService;
 import de.gematik.ws.conn.cardservice.wsdl.v8_1.CardServicePortType;
 import de.gematik.ws.conn.cardterminalservice.wsdl.v1_1.CardTerminalService;
 import de.gematik.ws.conn.cardterminalservice.wsdl.v1_1.CardTerminalServicePortType;
+import de.gematik.ws.conn.signatureservice.wsdl.v7_4.SignatureService;
+import de.gematik.ws.conn.signatureservice.wsdl.v7_4.SignatureServicePortType;
 import de.gematik.ws.conn.certificateservice.wsdl.v6_0.CertificateService;
 import de.gematik.ws.conn.certificateservice.wsdl.v6_0.CertificateServicePortType;
 import de.gematik.ws.conn.eventservice.wsdl.v7_2.EventService;
@@ -120,6 +122,12 @@ public class ServicePortProvider extends StartableService {
         CardTerminalServicePortType cardTerminalServicePort = new CardTerminalService(getFeatures()).getCardTerminalServicePort();
         initServicePort(userConfigurations, (BindingProvider) cardTerminalServicePort, "cardTerminalServiceEndpointAddress");
         return cardTerminalServicePort;
+    }
+
+    public SignatureServicePortType getSignatureServicePortType(IUserConfigurations userConfigurations) {
+        SignatureServicePortType signatureServicePort = new SignatureService(getFeatures()).getSignatureServicePort();
+        initServicePort(userConfigurations, (BindingProvider) signatureServicePort, "signatureServiceEndpointAddress");
+        return signatureServicePort;
     }
 
     public VSDServicePortType getVSDServicePortType(IUserConfigurations userConfigurations) {
@@ -281,6 +289,10 @@ public class ServicePortProvider extends StartableService {
                 }
                 case "CardService": {
                     endpointMap.put("cardServiceEndpointAddress", getEndpoint(node, CardService.SERVICE.getNamespaceURI(), connectorBaseURL));
+                    break;
+                }
+                case "SignatureService": {
+                    endpointMap.put("signatureServiceEndpointAddress", getEndpoint(node, SignatureService.SERVICE.getNamespaceURI(), connectorBaseURL));
                     break;
                 }
                 case "CardTerminalService": {

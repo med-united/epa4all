@@ -1,0 +1,26 @@
+<!--
+  Entries of one Composition section (binding context: the section element). Each row is a reference of the
+  section; the formatters resolve it in the Bundle (mio/mio-mothersrecord/SPEC.md, chapter 4).
+-->
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+	<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}" class="sapUiSmallMarginBottom"
+		visible="{= !!${mio>entry/reference/@value} }"
+		items="{path: 'mio>entry', templateShareable: false}">
+		<columns>
+			<Column width="30%"><Text text="{mioI18n>colFinding}" /></Column>
+			<Column><Text text="{mioI18n>colResult}" /></Column>
+			<Column width="7rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colDate}" /></Column>
+			<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colNote}" /></Column>
+		</columns>
+		<items>
+			<ColumnListItem vAlign="Top">
+				<cells>
+					<Text text="{path: 'mio>reference/@value', formatter: '.fmtEntryTitle'}" />
+					<Text text="{path: 'mio>reference/@value', formatter: '.fmtEntryValue'}" />
+					<Text text="{path: 'mio>reference/@value', formatter: '.fmtEntryDate'}" />
+					<Text text="{path: 'mio>reference/@value', formatter: '.fmtEntryNote'}" maxLines="4" />
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</core:FragmentDefinition>

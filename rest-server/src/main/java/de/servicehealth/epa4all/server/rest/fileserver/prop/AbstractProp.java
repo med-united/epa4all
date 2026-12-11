@@ -1,6 +1,5 @@
 package de.servicehealth.epa4all.server.rest.fileserver.prop;
 
-import de.servicehealth.epa4all.server.jcr.prop.JcrProp;
 import de.servicehealth.epa4all.server.propsource.PropBuilder;
 import de.servicehealth.epa4all.server.propsource.PropSource;
 import de.servicehealth.epa4all.server.rest.fileserver.paging.SortBy;
@@ -96,7 +95,7 @@ public abstract class AbstractProp implements WebDavProp {
         List<String> props = resolveLevelProps(resource, requestUri);
         Prop prop = new Prop(props.stream()
             .filter(targetProps::contains)
-            .map(p -> propBuilder.getPropSupplierMap().get(JcrProp.valueOf(p)))
+            .map(p -> propBuilder.getPropSupplierMap().get(WebdavPropName.valueOf(p)))
             .filter(Objects::nonNull)
             .map(f -> f.apply(propSource))
             .filter(Objects::nonNull)

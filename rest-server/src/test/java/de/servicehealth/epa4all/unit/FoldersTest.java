@@ -1,6 +1,5 @@
 package de.servicehealth.epa4all.unit;
 
-import de.servicehealth.epa4all.server.filetracker.FileEventSender;
 import de.servicehealth.epa4all.server.filetracker.FolderService;
 import de.servicehealth.epa4all.server.jmx.TelematikMXBeanRegistry;
 import de.servicehealth.folder.WebdavConfig;
@@ -35,9 +34,8 @@ public class FoldersTest {
                     "local", "00000000-0000-0000-0000-000000000000"
                 )
             );
-            FileEventSender fileEventSender = mock(FileEventSender.class);
             TelematikMXBeanRegistry telematikMXBeanRegistry = mock(TelematikMXBeanRegistry.class);
-            FolderService folderService = new FolderService(webdavConfig, fileEventSender, telematikMXBeanRegistry);
+            FolderService folderService = new FolderService(webdavConfig, telematikMXBeanRegistry);
             File telematikFolder = folderService.initInsurantFolders("telematikId", " ");
             File[] files = telematikFolder.listFiles();
             assertNotNull(files);

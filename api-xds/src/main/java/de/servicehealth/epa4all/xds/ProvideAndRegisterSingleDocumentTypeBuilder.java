@@ -9,6 +9,7 @@ import de.servicehealth.epa4all.xds.externalidentifier.de.DEUniqueIdExternalIden
 import de.servicehealth.epa4all.xds.externalidentifier.ss.SSPatientIdExternalIdentifierBuilder;
 import de.servicehealth.epa4all.xds.externalidentifier.ss.SSUniqueIdExternalIdentifierBuilder;
 import de.servicehealth.epa4all.xds.extrinsic.StableDocumentEntryBuilder;
+import de.servicehealth.epa4all.xds.registrypackage.DynamicFolderBuilder;
 import de.servicehealth.epa4all.xds.registryobjectlist.RegistryObjectListTypeBuilder;
 import de.servicehealth.epa4all.xds.registrypackage.RegistryPackageBuilder;
 import ihe.iti.xds_b._2007.ProvideAndRegisterDocumentSetRequestType;
@@ -56,6 +57,29 @@ public class ProvideAndRegisterSingleDocumentTypeBuilder extends ProvideAndRegis
     private String contentType;
     private String languageCode;
     private String kvnr;
+    private String dynamicFolderCode;
+    private String dynamicFolderDisplayName;
+    private String existingDynamicFolderId;
+
+    /**
+     * Mutterpass documents have to be submitted together with a dynamic XDS folder,
+     * the ePA does not assign them to a category on its own.
+     */
+    public ProvideAndRegisterSingleDocumentTypeBuilder withDynamicFolder(String code, String displayName) {
+        return withDynamicFolder(code, displayName, null);
+    }
+
+    /**
+     * @param existingFolderId entryUUID of an approved folder with this code in the record (FindFolders), or null.
+     *                         The ePA rejects a second folder with the same title (XDSDuplicateFolder), so the
+     *                         document is added to the existing folder instead of creating a new one.
+     */
+    public ProvideAndRegisterSingleDocumentTypeBuilder withDynamicFolder(String code, String displayName, String existingFolderId) {
+        this.dynamicFolderCode = code;
+        this.dynamicFolderDisplayName = displayName;
+        this.existingDynamicFolderId = existingFolderId;
+        return this;
+    }
 
     public void init(
         ProvideAndRegisterDocumentSetRequestType.Document document,
@@ -91,6 +115,9 @@ public class ProvideAndRegisterSingleDocumentTypeBuilder extends ProvideAndRegis
         this.authorInstitution = authorInstitution;
         this.kvnr = kvnr;
         this.folderDefinitions = new ArrayList<>(folderDefinitions);
+        this.dynamicFolderCode = null;
+        this.dynamicFolderDisplayName = null;
+        this.existingDynamicFolderId = null;
     }
 
     @Override
@@ -161,14 +188,47 @@ public class ProvideAndRegisterSingleDocumentTypeBuilder extends ProvideAndRegis
             .withAssociationType(AssociationType.Membership)
             .build();
 
-        RegistryObjectListType registryObjectListType = new RegistryObjectListTypeBuilder()
+        RegistryObjectListTypeBuilder registryObjectListTypeBuilder = new RegistryObjectListTypeBuilder()
             .withRegistryPackageType(registryPackageType)
             .withExtrinsicObjectType(extrinsicObjectType)
-            .withAssociationType1(associationType1)
-            .build();
+            .withAssociationType1(associationType1);
+
+        if (DynamicFolderBuilder.isDynamic(dynamicFolderCode) && existingDynamicFolderId != null) {
+            String folderDocumentAssociationId = generateUrnUuid();
+            registryObjectListTypeBuilder.withAssociations(
+                membership(folderDocumentAssociationId, existingDynamicFolderId, documentId),
+                membership(generateUrnUuid(), submissionSetId, folderDocumentAssociationId)
+            );
+        } else if (DynamicFolderBuilder.isDynamic(dynamicFolderCode)) {
+            String folderId = generateUrnUuid();
+            String folderDocumentAssociationId = generateUrnUuid();
+            RegistryPackageType folder = new DynamicFolderBuilder()
+                .withFolderId(folderId)
+                .withCode(dynamicFolderCode, dynamicFolderDisplayName)
+                .withTitle(dynamicFolderDisplayName == null ? dynamicFolderCode : dynamicFolderDisplayName)
+                .withPatientId(patientExternalIdValue)
+                .withUniqueId(generateOID())
+                .build();
+            registryObjectListTypeBuilder.withFolder(
+                folder,
+                membership(generateUrnUuid(), submissionSetId, folderId),
+                membership(folderDocumentAssociationId, folderId, documentId),
+                membership(generateUrnUuid(), submissionSetId, folderDocumentAssociationId)
+            );
+        }
+        RegistryObjectListType registryObjectListType = registryObjectListTypeBuilder.build();
 
         withRegistryObjectListType(registryObjectListType);
 
         return super.build();
+    }
+
+    private static AssociationType1 membership(String id, String source, String target) {
+        AssociationType1 association = new AssociationType1();
+        association.setId(id);
+        association.setAssociationType(AssociationType.Membership.value());
+        association.setSourceObject(source);
+        association.setTargetObject(target);
+        return association;
     }
 }

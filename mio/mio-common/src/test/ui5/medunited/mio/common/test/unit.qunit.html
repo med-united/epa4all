@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<title>medunited.mio.common – QUnit</title>
+	<link rel="stylesheet" href="../../../../resources/sap/ui/thirdparty/qunit-2.css">
+	<script src="../../../../resources/sap/ui/thirdparty/qunit-2.js"></script>
+	<script src="QUnitReporter.js"></script>
+	<script id="sap-ui-bootstrap" src="../../../../resources/sap-ui-core.js"
+		data-sap-ui-resource-roots='{"medunited": "../../../"}'
+		data-sap-ui-libs="sap.m"
+		data-sap-ui-language="de"
+		data-sap-ui-async="true"
+		data-sap-ui-compat-version="edge"></script>
+	<script>
+		sap.ui.require(["sap/ui/core/Core"], function (Core) {
+			Core.ready(function () {
+				window.mioQUnitStart([
+					"medunited/mio/common/test/FhirXml.qunit",
+					"medunited/mio/common/test/MioContext.qunit",
+					"medunited/mio/common/test/AuthorStore.qunit",
+					"medunited/mio/common/test/MioObjectPageController.qunit",
+					"medunited/mio/common/test/CdaXml.qunit",
+					"medunited/mio/common/test/CdaObjectPageController.qunit"
+				]);
+			});
+		});
+	</script>
+</head>
+<body>
+	<div id="qunit"></div>
+	<div id="qunit-fixture"></div>
+</body>
+</html>

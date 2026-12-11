@@ -1,0 +1,14 @@
+<!-- Declaration on organ and tissue donation (Gewebe-/Organspendeerklaerung); an empty Ablageort is removed on save. -->
+<DPE_Gewebe_Organspendeerklaerung xmlns="http://ws.gematik.de/fa/nfds/DPE_Document/v1.1" xmlns:NFDM="http://ws.gematik.de/fa/nfds/common/NFDM_Common/v1.1" DPE_GO_letzte_Aktualisierung="{{today}}">
+  <DPE_GO_Ablageort>
+    <NFDM:Adresse>
+      <NFDM:Postleitzahl></NFDM:Postleitzahl>
+      <NFDM:Ort></NFDM:Ort>
+      <NFDM:Strasse></NFDM:Strasse>
+      <NFDM:Hausnummer></NFDM:Hausnummer>
+      <NFDM:Anschriftenzusatz></NFDM:Anschriftenzusatz>
+      <NFDM:Wohnsitzlaendercode></NFDM:Wohnsitzlaendercode>
+    </NFDM:Adresse>
+  </DPE_GO_Ablageort>
+  <DPE_GO_Beschreibung></DPE_GO_Beschreibung>
+</DPE_Gewebe_Organspendeerklaerung>

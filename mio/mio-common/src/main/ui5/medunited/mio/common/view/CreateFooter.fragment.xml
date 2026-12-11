@@ -1,0 +1,8 @@
+<!-- Footer of the create mode of every MIO Object Page (ObjectPageLayout footer aggregation). -->
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+	<OverflowToolbar>
+		<ToolbarSpacer />
+		<Button text="{mioCommonI18n>btnUpload}" type="Emphasized" icon="sap-icon://upload-to-cloud" press=".onMioSave" />
+		<Button text="{mioCommonI18n>btnCancel}" press=".onMioCancel" />
+	</OverflowToolbar>
+</core:FragmentDefinition>

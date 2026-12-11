@@ -81,36 +81,47 @@ sap.ui.define(["sap/ui/core/format/DateFormat"], function(DateFormat) {
             }
         },
 
-        formatLastModifiedInSearch: function(sDate) {
-            if (sDate) {
-                const cleanedDateString = sDate.replace(/^admin/, "");
-                const date = new Date(cleanedDateString);
-
-                if (isNaN(date.getTime())) {
-                    return "Ungültiges Datum";
-                }
-
-                return date.toLocaleString("de-DE", {
-                    weekday: "short",
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    second: "2-digit",
-                    timeZone: "Europe/Berlin",
-                    timeZoneName: "short"
-                });
+        formatDocumentDate: function(iTimestamp) {
+            if (!iTimestamp) {
+                return "";
             }
-            return "";
+            const oDate = new Date(iTimestamp);
+            if (isNaN(oDate.getTime())) {
+                return "";
+            }
+            return oDate.toLocaleString("de-DE", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZone: "Europe/Berlin"
+            });
         },
 
-        formatPathInSearch: function(sPath) {
-            if (sPath) {
-                const cleanPath = sPath.replace(/^.*?X\d+\//, "").replace(/\/jcr:content$/, "");
-                return cleanPath;
+        formatFileSize: function(iBytes) {
+            if (iBytes === null || iBytes === undefined || isNaN(iBytes)) {
+                return "";
             }
-            return "";
+            if (iBytes < 1024) {
+                return iBytes + " B";
+            }
+            const aUnits = ["KB", "MB", "GB"];
+            let fSize = iBytes / 1024;
+            let i = 0;
+            while (fSize >= 1024 && i < aUnits.length - 1) {
+                fSize = fSize / 1024;
+                i++;
+            }
+            return fSize.toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " " + aUnits[i];
+        },
+
+        formatDocumentCount: function(sText, aItems) {
+            return (sText || "").replace("{0}", aItems ? aItems.length : 0);
+        },
+
+        formatDocumentsNoData: function(sNoData, sLoadError, sError) {
+            return sError ? (sLoadError || "").replace("{0}", sError) : sNoData;
         }
     };
 });

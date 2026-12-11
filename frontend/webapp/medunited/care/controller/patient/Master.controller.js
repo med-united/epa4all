@@ -553,6 +553,126 @@ sap.ui.define([
                 BusyIndicator.hide();
             }
         },
+        /**
+         * "Patient aus gesteckter Karte anlegen": lists the inserted eGKs (EventService#GetCards),
+         * the chosen one is read via POST entitlements (ReadVSD + entitlement for the eGK with this KVNR).
+         */
+        onCreatePatientFromEgk: function () {
+            const oView = this.getView();
+            oView.setBusy(true);
+            fetch("../event/cards?cardType=EGK", { headers: this._getSmcbHeaders() })
+                .then((oResponse) => oResponse.text().then((sText) => oResponse.ok
+                    ? sText : Promise.reject(new Error(this._errorText(sText) || oResponse.status))))
+                .then((sXml) => {
+                    const aCards = this._parseCards(sXml);
+                    if (aCards.length === 0) {
+                        MessageBox.information(this.translate("msgNoEgkInserted"));
+                        return;
+                    }
+                    return this._openEgkSelectDialog(aCards);
+                })
+                .catch((oError) => MessageBox.error(this.translate("msgLoadEgkCardsFailed", [oError.message])))
+                .finally(() => oView.setBusy(false));
+        },
+        _getSmcbHeaders: function () {
+            // the SMC-B chosen in the settings, so that the VSD lands in the folder of the shown telematikId
+            const sIccsn = localStorage.getItem("iccsn");
+            return sIccsn ? { "x-smc-b-iccsn": sIccsn } : {};
+        },
+        _errorText: function (sText) {
+            try {
+                return JSON.parse(sText).error || sText;
+            } catch (e) {
+                return sText;
+            }
+        },
+        _parseCards: function (sXml) {
+            const oDocument = new DOMParser().parseFromString(sXml, "application/xml");
+            const text = (oElement, sLocalName) => (oElement.getElementsByTagNameNS("*", sLocalName)[0]?.textContent || "").trim();
+            return Array.from(oDocument.getElementsByTagNameNS("*", "Card")).map((oCard) => ({
+                CardHandle: text(oCard, "CardHandle"),
+                Iccsn: text(oCard, "Iccsn"),
+                CtId: text(oCard, "CtId"),
+                SlotId: text(oCard, "SlotId"),
+                CardHolderName: text(oCard, "CardHolderName"),
+                Kvnr: text(oCard, "Kvnr")
+            }));
+        },
+        _openEgkSelectDialog: function (aCards) {
+            const oView = this.getView();
+            oView.setModel(new JSONModel({ cards: aCards }), "egkCards");
+            if (this.byId("egkSelectDialog")) {
+                this.byId("egkSelectDialog").open();
+                return;
+            }
+            return Fragment.load({
+                id: oView.getId(),
+                name: "medunited.care.view.patient.EgkSelectDialog",
+                controller: this
+            }).then((oDialog) => {
+                oView.addDependent(oDialog);
+                oDialog.open();
+            });
+        },
+        onCloseEgkSelectDialog: function () {
+            this.byId("egkSelectDialog").close();
+        },
+        onEgkCardSelected: function (oEvent) {
+            const oCard = oEvent.getParameter("listItem").getBindingContext("egkCards").getObject();
+            oEvent.getSource().removeSelections(true);
+            this.byId("egkSelectDialog").close();
+            if (!oCard.Kvnr) {
+                MessageBox.error(this.translate("msgEgkWithoutKvnr"));
+                return;
+            }
+            // Entitlement#setEntitlement: ReadVSD for the inserted eGK with this KVNR, saves the VSD, sets the entitlement
+            BusyIndicator.show(0);
+            fetch("../entitlements?x-insurantid=" + encodeURIComponent(oCard.Kvnr), {
+                method: "POST",
+                headers: this._getSmcbHeaders()
+            })
+                .then((oResponse) => oResponse.text().then((sText) => {
+                    if (!oResponse.ok) {
+                        MessageBox.error(this.translate("msgCreatePatientFromEgkFailed", [oResponse.status, this._errorText(sText)]));
+                        return;
+                    }
+                    if (oResponse.status === 204) {
+                        MessageBox.warning(this.translate("msgCreatePatientFromEgkNoEntitlement", [oCard.Kvnr]));
+                    } else {
+                        MessageToast.show(this.translate("msgCreatePatientFromEgkSuccess", [oCard.Kvnr]));
+                    }
+                    this._reloadAndSelectPatient(oCard.Kvnr);
+                }))
+                .catch((oError) => MessageBox.error(this.translate("msgCreatePatientFromEgkFailed", ["-", oError.message])))
+                .finally(() => BusyIndicator.hide());
+        },
+        /**
+         * Loads the patient list again from the server (refresh() only re-renders the already loaded entries)
+         * and opens the patient with the given KVNR.
+         */
+        _reloadAndSelectPatient: function (sKvnr) {
+            const oTable = this.byId("patientTable");
+            const oBindingInfo = oTable.getBindingInfo("items");
+            const fnSelect = () => {
+                const aItems = oTable.getItems();
+                if (aItems.length === 0) {
+                    return; // list not loaded yet
+                }
+                oTable.detachUpdateFinished(fnSelect);
+                const oItem = aItems.find((oItem) => oItem.getBindingContext().getProperty("propstat/prop/displayname") === sKvnr);
+                if (!oItem) {
+                    MessageToast.show(this.translate("msgPatientNotInList", [sKvnr]));
+                    return;
+                }
+                this.oRouter.navTo("patient-detail", {
+                    patient: oItem.getBindingContext().getPath().split("/").pop(),
+                    layout: this.getOwnerComponent().getHelper().getNextUIState(1).layout
+                });
+            };
+            oTable.attachUpdateFinished(fnSelect);
+            this.getOwnerComponent().getModel().oData = undefined; // as WebdavModel does on a changed telematikId
+            oTable.bindItems({ path: oBindingInfo.path, template: oBindingInfo.template.clone() });
+        },
         onCreatePatientFromUSBCardViaPoPP: function() {
             fetch("http://localhost:8081/token", {
                 method: "POST",

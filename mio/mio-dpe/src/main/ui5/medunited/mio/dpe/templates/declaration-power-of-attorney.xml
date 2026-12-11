@@ -1,0 +1,31 @@
+<!-- Lasting power of attorney (Vorsorgevollmacht) with the attorney; an empty Ablageort is removed on save. -->
+<DPE_Vorsorgevollmacht xmlns="http://ws.gematik.de/fa/nfds/DPE_Document/v1.1" xmlns:NFDM="http://ws.gematik.de/fa/nfds/common/NFDM_Common/v1.1" DPE_VV_letzte_Aktualisierung="{{today}}">
+  <DPE_VV_Ablageort>
+    <NFDM:Adresse>
+      <NFDM:Postleitzahl></NFDM:Postleitzahl>
+      <NFDM:Ort></NFDM:Ort>
+      <NFDM:Strasse></NFDM:Strasse>
+      <NFDM:Hausnummer></NFDM:Hausnummer>
+      <NFDM:Anschriftenzusatz></NFDM:Anschriftenzusatz>
+      <NFDM:Wohnsitzlaendercode></NFDM:Wohnsitzlaendercode>
+    </NFDM:Adresse>
+  </DPE_VV_Ablageort>
+  <DPE_VV_Beschreibung></DPE_VV_Beschreibung>
+  <DPE_VV_Bevollmaechtigter>
+    <DPE_VV_E-Mail></DPE_VV_E-Mail>
+    <DPE_VV_Faxnummer></DPE_VV_Faxnummer>
+    <DPE_VV_Name_Bevollmaechtigter></DPE_VV_Name_Bevollmaechtigter>
+    <DPE_VV_Vorname_Bevollmaechtigter></DPE_VV_Vorname_Bevollmaechtigter>
+    <DPE_VV_Telefon_Bevollmaechtigter></DPE_VV_Telefon_Bevollmaechtigter>
+    <DPE_VV_Adresse_Bevollmaechtigter>
+      <NFDM:Adresse>
+      <NFDM:Postleitzahl></NFDM:Postleitzahl>
+      <NFDM:Ort></NFDM:Ort>
+      <NFDM:Strasse></NFDM:Strasse>
+      <NFDM:Hausnummer></NFDM:Hausnummer>
+      <NFDM:Anschriftenzusatz></NFDM:Anschriftenzusatz>
+      <NFDM:Wohnsitzlaendercode></NFDM:Wohnsitzlaendercode>
+    </NFDM:Adresse>
+    </DPE_VV_Adresse_Bevollmaechtigter>
+  </DPE_VV_Bevollmaechtigter>
+</DPE_Vorsorgevollmacht>

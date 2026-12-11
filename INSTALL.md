@@ -58,7 +58,7 @@ a Konnektor, so connection errors in the log at this point are expected.
 
 | Path | Contents |
 |---|---|
-| `/opt/epa4all/` | Application (`quarkus-run.jar`, `app/`, `lib/`, `quarkus/`), frontend, IG schemas, JCR config, `run.sh` |
+| `/opt/epa4all/` | Application (`quarkus-run.jar`, `app/`, `lib/`, `quarkus/`), frontend, IG schemas, `run.sh` |
 | `/opt/epa4all/config/application.properties` | Application configuration |
 | `/opt/epa4all/tls/` | Server keystore and truststore (`keystore.p12`, `truststore.p12`) |
 | `/opt/epa4all/certs/` | TI certificates, imported into the system Java truststore by `postinst` |

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Datensatz Persoenliche Erklaerungen (DPE), vollstaendiges Beispiel: alle drei Erklaerungsarten, Einwilligung,
+  Vorsorgevollmacht mit allen Angaben zur bevollmaechtigten Person.
+  Herkunft: gematik veroeffentlicht keine Beispieldatensaetze zum DPE; das Beispiel folgt DPE_Document.xsd V1.1.0 und
+  NFDM_Common_v1_1.xsd (gematik/api-telematik, Branch OPB5, fa/nfds) sowie gemSpec_InfoNFDM V1.6.0, Kapitel 5
+  (Beschreibungstexte nach den dort zitierten Fragen der Bundesaerztekammer). Alle Personen sind fiktiv.
+-->
+<DPE_Document xmlns="http://ws.gematik.de/fa/nfds/DPE_Document/v1.1" xmlns:NFDM="http://ws.gematik.de/fa/nfds/common/NFDM_Common/v1.1" DPE_Version="1.1.0">
+  <Persoenliche_Erklaerungen ID_DPE="1.2.276.0.76.7.9" DPE_letzte_Aktualisierung_date="2026-11-30" DPE_letzte_Aktualisierung_time="10:42:00">
+    <DPE_Versicherter>
+      <NFDM:Versicherter>
+        <NFDM:Versicherten_ID>X110485291</NFDM:Versicherten_ID>
+        <NFDM:Geburtsdatum>19871123</NFDM:Geburtsdatum>
+        <NFDM:Vorname>Erika</NFDM:Vorname>
+        <NFDM:Nachname>Musterfrau-Test</NFDM:Nachname>
+        <NFDM:Titel>Dr.</NFDM:Titel>
+        <NFDM:Geschlecht>W</NFDM:Geschlecht>
+      </NFDM:Versicherter>
+    </DPE_Versicherter>
+    <DPE_Versicherter_Einwilligung>
+      <DPE_VE_Arzt_Nachname>Topp-Glücklich</DPE_VE_Arzt_Nachname>
+      <DPE_VE_Arzt_Vorname>Hans</DPE_VE_Arzt_Vorname>
+      <DPE_VE_Ablageort>
+        <NFDM:Adresse>
+          <NFDM:Postleitzahl>64283</NFDM:Postleitzahl>
+          <NFDM:Ort>Darmstadt</NFDM:Ort>
+          <NFDM:Strasse>Musterstr.</NFDM:Strasse>
+          <NFDM:Hausnummer>1</NFDM:Hausnummer>
+          <NFDM:Anschriftenzusatz>Praxis im 2. OG</NFDM:Anschriftenzusatz>
+          <NFDM:Wohnsitzlaendercode>D</NFDM:Wohnsitzlaendercode>
+        </NFDM:Adresse>
+      </DPE_VE_Ablageort>
+    </DPE_Versicherter_Einwilligung>
+    <DPE_Gewebe_Organspendeerklaerung DPE_GO_letzte_Aktualisierung="2026-11-30">
+      <DPE_GO_Ablageort>
+        <NFDM:Adresse>
+          <NFDM:Postleitzahl>64289</NFDM:Postleitzahl>
+          <NFDM:Ort>Darmstadt</NFDM:Ort>
+          <NFDM:Strasse>Beispielweg</NFDM:Strasse>
+          <NFDM:Hausnummer>12a</NFDM:Hausnummer>
+          <NFDM:Wohnsitzlaendercode>D</NFDM:Wohnsitzlaendercode>
+        </NFDM:Adresse>
+      </DPE_GO_Ablageort>
+      <DPE_GO_Beschreibung>Organspendeausweis im Portemonnaie, Kopie im Ordner „Gesundheit“ im Arbeitszimmer.</DPE_GO_Beschreibung>
+    </DPE_Gewebe_Organspendeerklaerung>
+    <DPE_Vorsorgevollmacht DPE_VV_letzte_Aktualisierung="2025-04-14">
+      <DPE_VV_Ablageort>
+        <NFDM:Adresse>
+          <NFDM:Postleitzahl>64289</NFDM:Postleitzahl>
+          <NFDM:Ort>Darmstadt</NFDM:Ort>
+          <NFDM:Strasse>Beispielweg</NFDM:Strasse>
+          <NFDM:Hausnummer>12a</NFDM:Hausnummer>
+        </NFDM:Adresse>
+      </DPE_VV_Ablageort>
+      <DPE_VV_Beschreibung>Notariell beglaubigte Vorsorgevollmacht im Schreibtisch (oberste Schublade); Bevollmächtigter ist der Ehemann.</DPE_VV_Beschreibung>
+      <DPE_VV_Bevollmaechtigter>
+        <DPE_VV_E-Mail>max.mustermann-test@example.org</DPE_VV_E-Mail>
+        <DPE_VV_Faxnummer>06151 9876544</DPE_VV_Faxnummer>
+        <DPE_VV_Name_Bevollmaechtigter>Mustermann-Test</DPE_VV_Name_Bevollmaechtigter>
+        <DPE_VV_Vorname_Bevollmaechtigter>Max</DPE_VV_Vorname_Bevollmaechtigter>
+        <DPE_VV_Telefon_Bevollmaechtigter>06151 9876543</DPE_VV_Telefon_Bevollmaechtigter>
+        <DPE_VV_Adresse_Bevollmaechtigter>
+          <NFDM:Adresse>
+            <NFDM:Postleitzahl>64289</NFDM:Postleitzahl>
+            <NFDM:Ort>Darmstadt</NFDM:Ort>
+            <NFDM:Strasse>Beispielweg</NFDM:Strasse>
+            <NFDM:Hausnummer>12a</NFDM:Hausnummer>
+          </NFDM:Adresse>
+        </DPE_VV_Adresse_Bevollmaechtigter>
+      </DPE_VV_Bevollmaechtigter>
+    </DPE_Vorsorgevollmacht>
+    <DPE_Patientenverfuegung DPE_PV_letzte_Aktualisierung="2024-09-02">
+      <DPE_PV_Ablageort>
+        <NFDM:Adresse>
+          <NFDM:Postleitzahl>64283</NFDM:Postleitzahl>
+          <NFDM:Ort>Darmstadt</NFDM:Ort>
+          <NFDM:Strasse>Musterstr.</NFDM:Strasse>
+          <NFDM:Hausnummer>1</NFDM:Hausnummer>
+          <NFDM:Anschriftenzusatz>Hausarztpraxis, Patientenakte</NFDM:Anschriftenzusatz>
+        </NFDM:Adresse>
+      </DPE_PV_Ablageort>
+      <DPE_PV_Beschreibung>Patientenverfügung (Formular des BMJ) vom 02.09.2024, Original beim Hausarzt hinterlegt.</DPE_PV_Beschreibung>
+    </DPE_Patientenverfuegung>
+  </Persoenliche_Erklaerungen>
+</DPE_Document>

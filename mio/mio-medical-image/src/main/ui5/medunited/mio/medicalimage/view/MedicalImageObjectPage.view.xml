@@ -1,0 +1,206 @@
+<!--
+  Object Page of medical images (ePA IG "medical-image"; mio/mio-medical-image/SPEC.md, chapters 3 to 5).
+  The document is binary (JPEG, PNG, TIFF, PDF): model "mio" is a JSONModel with what ImageInfo reads from the
+  bytes (format, dimensions, EXIF/PNG/TIFF/PDF metadata, object URLs of the bytes); model "view" carries the
+  mode, the create context and messages. In the create mode ({view>/editMode}) a file is chosen, checked and
+  uploaded as it is.
+-->
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	xmlns:uxap="sap.uxap"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:layout="sap.ui.layout"
+	xmlns:unified="sap.ui.unified"
+	xmlns:code="sap.ui.codeeditor"
+	controllerName="medunited.mio.medicalimage.controller.MedicalImageObjectPage"
+	height="100%">
+	<uxap:ObjectPageLayout
+		id="medicalImageObjectPage"
+		upperCaseAnchorBar="false"
+		useIconTabBar="false"
+		showFooter="{view>/editMode}"
+		headerContentPinnable="true"
+		toggleHeaderOnTitleClick="true">
+
+		<uxap:headerTitle>
+			<uxap:ObjectPageDynamicHeaderTitle>
+				<uxap:heading>
+					<Title text="{= ${view>/editMode} ? ${mioI18n>createTitle} : (${mio>/title} || ${mioI18n>title}) }" wrapping="true" />
+				</uxap:heading>
+				<uxap:expandedContent>
+					<Text text="{parts: ['mio>/fileName', 'mio>/format', 'view>/patientText'], formatter: '.fmtSubtitle'}" />
+				</uxap:expandedContent>
+				<uxap:snappedContent>
+					<Text text="{mio>/fileName}" />
+				</uxap:snappedContent>
+				<uxap:navigationActions>
+					<ObjectStatus text="{mio>/format}" state="Information" inverted="true" visible="{= !!${mio>/format} }" />
+					<ObjectStatus text="{mioI18n>statusLocation}" state="Warning" icon="sap-icon://map" inverted="true" visible="{= !!${mio>/hasLocation} }" />
+				</uxap:navigationActions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+
+		<uxap:headerContent>
+			<MessageStrip text="{mioCommonI18n>errorTitle}: {view>/error}" type="Error" showIcon="true" visible="{= !!${view>/error} }" class="sapUiSmallMarginBottom" />
+			<MessageStrip text="{mioI18n>createHint}" type="Information" showIcon="true" visible="{view>/editMode}" />
+			<FlexBox wrap="Wrap" alignItems="Start" visible="{= !${view>/error} &amp;&amp; !!${mio>/format} }">
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyFormat}" />
+					<ObjectStatus text="{mio>/format}" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd" visible="{= ${mio>/mimeType} !== 'application/pdf' &amp;&amp; ${mio>/width} > 0 }">
+					<Label text="{mioI18n>keyDimensions}" />
+					<ObjectStatus text="{parts: ['mio>/width', 'mio>/height'], formatter: '.fmtDimensions'}" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd" visible="{= ${mio>/pages} > 1 || ${mio>/mimeType} === 'application/pdf' }">
+					<Label text="{mioI18n>keyPages}" />
+					<ObjectNumber number="{mio>/pages}" emphasized="true" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keySize}" />
+					<ObjectStatus text="{path: 'mio>/size', formatter: '.fmtSize'}" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd" visible="{= !!${mio>/created} }">
+					<Label text="{mioI18n>keyCreated}" />
+					<ObjectStatus text="{path: 'mio>/created', formatter: '.fmtDateTime'}" />
+				</layout:VerticalLayout>
+			</FlexBox>
+		</uxap:headerContent>
+
+		<uxap:sections>
+			<!-- 1 Bild: the image itself (JPEG/PNG directly, TIFF decoded to PNG, PDF in the PDF viewer) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionImage}" visible="{= !${view>/error} || ${view>/editMode} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionImage}">
+						<uxap:blocks>
+							<VBox>
+								<VBox visible="{view>/editMode}" class="sapUiSmallMarginBottom">
+									<Label text="{mioI18n>fileChoose}" required="true" labelFor="fileUploader" />
+									<unified:FileUploader id="fileUploader" width="100%" sameFilenameAllowed="true"
+										buttonText="{mioI18n>fileChooseButton}" placeholder="{mioI18n>filePlaceholder}"
+										change=".onFileChange" />
+									<MessageStrip text="{view>/fileError}" type="Error" showIcon="true" visible="{= !!${view>/fileError} }" class="sapUiTinyMarginTop" />
+								</VBox>
+								<MessageStrip text="{view>/previewError}" type="Warning" showIcon="true" visible="{= !!${view>/previewError} }" class="sapUiTinyMarginBottom" />
+								<Text text="{path: 'mio>/pages', formatter: '.fmtTiffPages'}" visible="{= ${mio>/mimeType} === 'image/tiff' &amp;&amp; ${mio>/pages} > 1 &amp;&amp; !!${mio>/imageUrl} }" class="sapUiTinyMarginBottom" />
+								<Image id="image" src="{mio>/imageUrl}" alt="{= ${mio>/title} || ${mio>/description} || ${mio>/fileName} }" densityAware="false"
+									width="{path: 'mio>/width', formatter: '.fmtImageWidth'}" visible="{= !!${mio>/imageUrl} }" />
+								<!-- own iframe instead of sap.m.PDFViewer: that one needs "blob" in the global URLListValidator -->
+								<core:HTML id="pdfFrame" sanitizeContent="false" preferDOM="false" visible="{= !!${mio>/pdfUrl} }"
+									content="{parts: ['mio>/pdfUrl', 'mio>/title', 'mio>/fileName'], formatter: '.fmtPdfFrame'}" />
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 2 Bildinformationen: metadata the file itself carries (EXIF, PNG text, TIFF tags, PDF info) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionImageInfo}"
+				visible="{parts: ['view>/error', 'mio>/title', 'mio>/description', 'mio>/author', 'mio>/created', 'mio>/make', 'mio>/model', 'mio>/software', 'mio>/hasLocation'], formatter: '.fmtHasImageInfo'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionImageInfo}">
+						<uxap:blocks>
+							<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+								<Label text="{mioI18n>infoTitle}" visible="{= !!${mio>/title} }" />
+								<Text text="{mio>/title}" visible="{= !!${mio>/title} }" />
+								<Label text="{mioI18n>infoDescription}" visible="{= !!${mio>/description} }" />
+								<Text text="{mio>/description}" visible="{= !!${mio>/description} }" />
+								<Label text="{mioI18n>infoAuthor}" visible="{= !!${mio>/author} }" />
+								<Text text="{mio>/author}" visible="{= !!${mio>/author} }" />
+								<Label text="{mioI18n>infoCreated}" visible="{= !!${mio>/created} }" />
+								<Text text="{path: 'mio>/created', formatter: '.fmtDateTime'}" visible="{= !!${mio>/created} }" />
+								<Label text="{mioI18n>infoDevice}" visible="{= !!${mio>/make} || !!${mio>/model} }" />
+								<Text text="{mio>/make} {mio>/model}" visible="{= !!${mio>/make} || !!${mio>/model} }" />
+								<Label text="{mioI18n>infoSoftware}" visible="{= !!${mio>/software} }" />
+								<Text text="{mio>/software}" visible="{= !!${mio>/software} }" />
+								<Label text="{mioI18n>infoLocation}" visible="{= !!${mio>/hasLocation} }" />
+								<ObjectStatus text="{mioI18n>locationPresent}" state="Warning" icon="sap-icon://map" visible="{= !!${mio>/hasLocation} }" />
+							</form:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 3 Dokumentdaten: XDS documentEntry, only if the host passes it (setDocument(…, { documentEntry })) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionDocumentEntry}" visible="{= !${view>/editMode} &amp;&amp; !!${mio>/documentEntry} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionDocumentEntry}">
+						<uxap:blocks>
+							<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+								<Label text="{mioI18n>entryTitle}" visible="{= !!${mio>/documentEntry/title} }" />
+								<Text text="{mio>/documentEntry/title}" visible="{= !!${mio>/documentEntry/title} }" />
+								<Label text="{mioI18n>entryClass}" />
+								<Text text="{path: 'mio>/documentEntry/classCode', formatter: '.fmtClassCode'}" />
+								<Label text="{mioI18n>entryModality}" visible="{= !!${mio>/documentEntry/eventCodeList/length} }" />
+								<Text text="{path: 'mio>/documentEntry/eventCodeList', formatter: '.fmtModalities'}" visible="{= !!${mio>/documentEntry/eventCodeList/length} }" />
+								<Label text="{mioI18n>entryCreationTime}" visible="{= !!${mio>/documentEntry/creationTime} }" />
+								<Text text="{path: 'mio>/documentEntry/creationTime', formatter: '.fmtDateTime'}" visible="{= !!${mio>/documentEntry/creationTime} }" />
+								<Label text="{mioI18n>entryAuthor}" visible="{= !!${mio>/documentEntry/author} }" />
+								<Text text="{mio>/documentEntry/author}" visible="{= !!${mio>/documentEntry/author} }" />
+							</form:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 4 Hochladen (create mode): file name, location data, context of the upload (read-only) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionUpload}" visible="{view>/editMode}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionUpload}">
+						<uxap:blocks>
+							<VBox>
+								<form:SimpleForm editable="true" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+									<Label text="{mioI18n>uploadFileName}" required="true" />
+									<Input id="fileName" value="{mio>/fileName}" fieldGroupIds="mioRequired" enabled="{= !!${mio>/format} }" />
+									<Label text="{mioI18n>infoLocation}" visible="{= !!${mio>/hasLocation} }" />
+									<CheckBox id="removeLocation" text="{mioI18n>removeLocation}" selected="{view>/removeLocation}" enabled="{view>/locationRemovable}"
+										visible="{= !!${mio>/hasLocation} }" />
+									<Label text="{mioI18n>uploadPatient}" />
+									<Text text="{view>/patientText}" />
+									<Label text="{mioI18n>uploadPractitioner}" />
+									<Text text="{view>/practitionerText}" />
+									<Label text="{mioI18n>uploadOrganization}" />
+									<Text text="{view>/organizationText}" />
+								</form:SimpleForm>
+								<MessageStrip text="{mioI18n>locationWarning}" type="Warning" showIcon="true" visible="{= !!${mio>/hasLocation} }" class="sapUiTinyMarginTop" />
+								<MessageStrip text="{mioI18n>locationNotRemovable}" type="Error" showIcon="true" visible="{= !!${mio>/hasLocation} &amp;&amp; !${view>/locationRemovable} }" class="sapUiTinyMarginTop" />
+								<MessageStrip text="{mioI18n>uploadContextHint}" type="Information" showIcon="true" class="sapUiTinyMarginTop" />
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 5 Quelldokument: the bytes (MIME type from the content, size, SHA-1, start of file, download) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioCommonI18n>sectionSource}" visible="{= !${view>/editMode} &amp;&amp; !!${mio>/size} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioCommonI18n>sectionSource}" showTitle="false">
+						<uxap:actions>
+							<Button text="{mioI18n>fileDownload}" icon="sap-icon://download" press=".onDownload" />
+						</uxap:actions>
+						<uxap:blocks>
+							<VBox>
+								<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+									<Label text="{mioI18n>fileMimeType}" />
+									<Text text="{= ${mio>/mimeType} || '–' }" />
+									<Label text="{mioI18n>fileBytes}" />
+									<Text text="{mio>/size}" />
+									<Label text="{mioI18n>fileSha1}" visible="{= !!${mio>/sha1} }" />
+									<Text text="{mio>/sha1}" visible="{= !!${mio>/sha1} }" />
+								</form:SimpleForm>
+								<Label text="{mioI18n>fileHexDump}" class="sapUiSmallMarginTop" />
+								<code:CodeEditor value="{mio>/hexDump}" type="text" editable="false" height="8rem" width="100%" lineNumbers="false" />
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+		</uxap:sections>
+
+		<uxap:footer>
+			<core:Fragment fragmentName="medunited.mio.common.view.CreateFooter" type="XML" />
+		</uxap:footer>
+	</uxap:ObjectPageLayout>
+</mvc:View>

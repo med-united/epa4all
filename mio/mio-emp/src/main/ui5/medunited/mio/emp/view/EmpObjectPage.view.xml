@@ -1,0 +1,324 @@
+<!--
+  Object Page of the elektronischer Medikationsplan (mio/mio-emp/SPEC.md, chapters 3 and 4).
+  Model "mio" is the eMP/AMTS XML document itself (XMLModel in the AMTS namespace): MP/P patient, MP/A last update,
+  MP/O parameters, MP/U drug allergies, MP/S blocks with M (medication), R (compounding) and X (free text line).
+  Paths are the element names, values the attributes ({mio>/P/@g}). Codes are shown with model "terminology".
+  The controls of a block are shown if the block has current (or historised) entries (onBlockContextChange, custom
+  data "entries": element names and the value of @hi="true"). Display only: the library has no create mode.
+-->
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	xmlns:uxap="sap.uxap"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:layout="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="medunited.mio.emp.controller.EmpObjectPage"
+	height="100%">
+	<uxap:ObjectPageLayout
+		id="empObjectPage"
+		upperCaseAnchorBar="false"
+		useIconTabBar="false"
+		showFooter="false"
+		headerContentPinnable="true"
+		toggleHeaderOnTitleClick="true">
+
+		<uxap:headerTitle>
+			<uxap:ObjectPageDynamicHeaderTitle>
+				<uxap:heading>
+					<Title text="{mioI18n>title}" wrapping="true" />
+				</uxap:heading>
+				<uxap:expandedContent>
+					<Text text="{parts: ['mio>/P/@t', 'mio>/P/@v', 'mio>/P/@g', 'mio>/P/@z', 'mio>/P/@f'], formatter: '.fmtPersonName'} · {path: 'mio>/P/@b', formatter: '.fmtBirthDate'} · {mio>/P/@egk}" />
+				</uxap:expandedContent>
+				<uxap:snappedContent>
+					<Text text="{parts: ['mio>/P/@t', 'mio>/P/@v', 'mio>/P/@g', 'mio>/P/@z', 'mio>/P/@f'], formatter: '.fmtPersonName'}" />
+				</uxap:snappedContent>
+				<uxap:navigationActions>
+					<ObjectStatus text="{mioI18n>kindEmp} {mio>/@iv}" state="Information" inverted="true" visible="{= !${view>/error} &amp;&amp; !!${mio>/@iv} }" />
+				</uxap:navigationActions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+
+		<uxap:headerContent>
+			<MessageStrip text="{mioCommonI18n>errorTitle}: {view>/error}" type="Error" showIcon="true" visible="{= !!${view>/error} }" class="sapUiSmallMarginBottom" />
+			<MessageStrip text="{mioI18n>readOnlyHint}" type="Information" showIcon="true" visible="{= !${view>/error} }" class="sapUiSmallMarginBottom" />
+			<FlexBox wrap="Wrap" alignItems="Start" visible="{= !${view>/error} }">
+				<VBox class="sapUiMediumMarginEnd">
+					<ObjectAttribute title="{mioI18n>patientKvnr}" text="{mio>/P/@egk}" />
+					<ObjectAttribute title="{mioI18n>patientAge}" text="{path: 'mio>/P/@b', formatter: '.fmtBirthDateAge'}" />
+				</VBox>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyCurrentEntries}" />
+					<ObjectNumber number="{path: 'mio>/@U', formatter: '.fmtCurrentCount'}" emphasized="true" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd" visible="{= !!${mio>/O/@ai} }">
+					<Label text="{mioI18n>keyAllergies}" />
+					<ObjectStatus text="{mio>/O/@ai}" state="Warning" icon="sap-icon://warning" />
+				</layout:VerticalLayout>
+				<VBox>
+					<ObjectAttribute title="{mioI18n>documentDate}" text="{path: 'mio>/A/@t', formatter: '.fmtDateTime'}" />
+					<ObjectAttribute title="{mioI18n>documentAuthor}" text="{mio>/A/@n}" />
+				</VBox>
+			</FlexBox>
+		</uxap:headerContent>
+
+		<uxap:sections>
+			<!-- 1 Aktuelle Medikation: blocks (MP/S) with the entries that are not historised -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionCurrent}" visible="{parts: ['view>/error', 'mio>/@U'], formatter: '.fmtHasCurrent'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionCurrent}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/S', templateShareable: false}" width="100%">
+								<VBox app:entries="M R X:false" modelContextChange=".onBlockContextChange" width="100%" class="sapUiMediumMarginBottom">
+									<Title text="{parts: ['mio>@t', 'mio>@c', 'terminology>/headings'], formatter: '.fmtHeading'}" level="H3" class="sapUiSmallMarginBottom" />
+									<Table popinLayout="GridSmall" app:entries="M:false" modelContextChange=".onBlockContextChange"
+										items="{path: 'mio>M', filters: [{path: '@hi', operator: 'NE', value1: 'true'}], templateShareable: false}">
+										<columns>
+											<Column><Text text="{mioI18n>colIngredient}" /></Column>
+											<Column><Text text="{mioI18n>colTradeName}" /></Column>
+											<Column width="7rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colStrength}" /></Column>
+											<Column width="8rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colDoseForm}" /></Column>
+											<Column width="9rem"><Text text="{mioI18n>colDosage}" /></Column>
+											<Column width="7rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colDoseUnit}" /></Column>
+											<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colInstructions}" /></Column>
+											<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colReason}" /></Column>
+										</columns>
+										<items>
+											<ColumnListItem vAlign="Top">
+												<cells>
+													<VBox items="{path: 'mio>W', templateShareable: false}">
+														<Text text="{mio>@w}" />
+													</VBox>
+													<ObjectIdentifier title="{parts: ['mio>@a', 'mio>@p'], formatter: '.fmtMedicationName'}"
+														text="{parts: ['mio>@ied', 'mio>@ed'], formatter: '.fmtPeriod'}" />
+													<VBox items="{path: 'mio>W', templateShareable: false}">
+														<Text text="{parts: ['mio>@s', 'mio>@gwe'], formatter: '.fmtStrength'}" />
+													</VBox>
+													<Text text="{parts: ['mio>@f', 'mio>@fd', 'terminology>/doseForms'], formatter: '.fmtDoseForm'}" />
+													<ObjectIdentifier title="{parts: ['mio>@m', 'mio>@d', 'mio>@v', 'mio>@h', 'mio>@t'], formatter: '.fmtDosage'}"
+														text="{parts: ['mio>@dm', 'mio>@bmp'], formatter: '.fmtFlags'}" />
+													<Text text="{parts: ['mio>@du', 'mio>@dud', 'terminology>/doseUnits'], formatter: '.fmtDoseUnit'}" />
+													<VBox>
+														<Text text="{path: 'mio>@i', formatter: '.fmtLines'}" />
+														<Text text="{path: 'mio>@x', formatter: '.fmtLines'}" visible="{= !!${mio>@x} }" class="sapUiTinyMarginTop" />
+														<ObjectStatus text="{mio>@ko}" icon="sap-icon://comment" visible="{= !!${mio>@ko} }" class="sapUiTinyMarginTop" />
+													</VBox>
+													<Text text="{path: 'mio>@r', formatter: '.fmtLines'}" />
+												</cells>
+											</ColumnListItem>
+										</items>
+									</Table>
+									<Table popinLayout="GridSmall" app:entries="R:false" modelContextChange=".onBlockContextChange" class="sapUiSmallMarginTop"
+										items="{path: 'mio>R', filters: [{path: '@hi', operator: 'NE', value1: 'true'}], templateShareable: false}">
+										<columns>
+											<Column><Text text="{mioI18n>colCompounding}" /></Column>
+											<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colInstructions}" /></Column>
+										</columns>
+										<items>
+											<ColumnListItem vAlign="Top">
+												<cells>
+													<ObjectIdentifier title="{path: 'mio>@t', formatter: '.fmtLines'}" text="{parts: ['mio>@ied', 'mio>@ed'], formatter: '.fmtPeriod'}" />
+													<VBox>
+														<Text text="{path: 'mio>@x', formatter: '.fmtLines'}" />
+														<ObjectStatus text="{mio>@ko}" icon="sap-icon://comment" visible="{= !!${mio>@ko} }" class="sapUiTinyMarginTop" />
+													</VBox>
+												</cells>
+											</ColumnListItem>
+										</items>
+									</Table>
+									<VBox app:entries="X:false" modelContextChange=".onBlockContextChange" class="sapUiSmallMarginTop"
+										items="{path: 'mio>X', filters: [{path: '@hi', operator: 'NE', value1: 'true'}], templateShareable: false}">
+										<MessageStrip text="{path: 'mio>@t', formatter: '.fmtLines'}" type="Information" class="sapUiTinyMarginBottom" />
+									</VBox>
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 2 Historisierte Medikation: entries with @hi="true" -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionHistorised}" visible="{parts: ['view>/error', 'mio>/@U'], formatter: '.fmtHasHistorised'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionHistorised}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/S', templateShareable: false}" width="100%">
+								<VBox app:entries="M R X:true" modelContextChange=".onBlockContextChange" width="100%" class="sapUiMediumMarginBottom">
+									<Title text="{parts: ['mio>@t', 'mio>@c', 'terminology>/headings'], formatter: '.fmtHeading'}" level="H3" class="sapUiSmallMarginBottom" />
+									<Table popinLayout="GridSmall" app:entries="M:true" modelContextChange=".onBlockContextChange"
+										items="{path: 'mio>M', filters: [{path: '@hi', operator: 'EQ', value1: 'true'}], templateShareable: false}">
+										<columns>
+											<Column><Text text="{mioI18n>colMedication}" /></Column>
+											<Column width="9rem"><Text text="{mioI18n>colDosage}" /></Column>
+											<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colReason}" /></Column>
+											<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colPeriod}" /></Column>
+											<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{mioI18n>colComment}" /></Column>
+										</columns>
+										<items>
+											<ColumnListItem vAlign="Top">
+												<cells>
+													<VBox>
+														<Text text="{parts: ['mio>@a', 'mio>@p'], formatter: '.fmtMedicationName'}" visible="{= !!${mio>@a} || !!${mio>@p} }" />
+														<VBox items="{path: 'mio>W', templateShareable: false}">
+															<Text text="{mio>@w} {parts: ['mio>@s', 'mio>@gwe'], formatter: '.fmtStrength'}" />
+														</VBox>
+														<Text text="{parts: ['mio>@f', 'mio>@fd', 'terminology>/doseForms'], formatter: '.fmtDoseForm'}" />
+													</VBox>
+													<Text text="{parts: ['mio>@m', 'mio>@d', 'mio>@v', 'mio>@h', 'mio>@t'], formatter: '.fmtDosage'} {parts: ['mio>@du', 'mio>@dud', 'terminology>/doseUnits'], formatter: '.fmtDoseUnit'}" />
+													<Text text="{path: 'mio>@r', formatter: '.fmtLines'}" />
+													<Text text="{parts: ['mio>@ied', 'mio>@ed'], formatter: '.fmtPeriod'}" />
+													<VBox>
+														<Text text="{path: 'mio>@x', formatter: '.fmtLines'}" visible="{= !!${mio>@x} }" />
+														<Text text="{mio>@ko}" />
+													</VBox>
+												</cells>
+											</ColumnListItem>
+										</items>
+									</Table>
+									<Table popinLayout="GridSmall" app:entries="R:true" modelContextChange=".onBlockContextChange" class="sapUiSmallMarginTop"
+										items="{path: 'mio>R', filters: [{path: '@hi', operator: 'EQ', value1: 'true'}], templateShareable: false}">
+										<columns>
+											<Column><Text text="{mioI18n>colCompounding}" /></Column>
+											<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colPeriod}" /></Column>
+										</columns>
+										<items>
+											<ColumnListItem vAlign="Top">
+												<cells>
+													<Text text="{path: 'mio>@t', formatter: '.fmtLines'}" />
+													<Text text="{parts: ['mio>@ied', 'mio>@ed'], formatter: '.fmtPeriod'}" />
+												</cells>
+											</ColumnListItem>
+										</items>
+									</Table>
+									<VBox app:entries="X:true" modelContextChange=".onBlockContextChange" class="sapUiSmallMarginTop"
+										items="{path: 'mio>X', filters: [{path: '@hi', operator: 'EQ', value1: 'true'}], templateShareable: false}">
+										<Text text="{path: 'mio>@t', formatter: '.fmtLines'}" class="sapUiTinyMarginBottom" />
+									</VBox>
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 3 Allergien und Unverträglichkeiten: MP/O/@ai and MP/U -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionAllergies}" visible="{parts: ['view>/error', 'mio>/@U'], formatter: '.fmtHasAllergies'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionAllergies}">
+						<uxap:blocks>
+							<VBox width="100%">
+								<ObjectAttribute title="{mioI18n>allergiesText}" text="{mio>/O/@ai}" visible="{= !!${mio>/O/@ai} }" class="sapUiSmallMarginBottom" />
+								<Table popinLayout="GridSmall" noDataText="{mioI18n>noEntries}" visible="{path: 'mio>/@U', formatter: '.fmtHasDrugAllergies'}"
+									items="{path: 'mio>/U', templateShareable: false}">
+									<columns>
+										<Column><Text text="{mioI18n>colSubstance}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colAdverseReaction}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{mioI18n>colInformationSource}" /></Column>
+									</columns>
+									<items>
+										<ColumnListItem vAlign="Top">
+											<cells>
+												<Text text="{mio>@su}" />
+												<Text text="{mio>@re}" />
+												<Text text="{mio>@q}" />
+											</cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 4 Parameter (MP/O) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionParameters}" visible="{parts: ['view>/error', 'mio>/@U'], formatter: '.fmtHasParameters'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionParameters}">
+						<uxap:blocks>
+							<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+								<Label text="{mioI18n>weight}" visible="{= !!${mio>/O/@w} }" />
+								<Text text="{parts: ['mio>/O/@w', {value: 'kg'}], formatter: '.fmtQuantity'}" visible="{= !!${mio>/O/@w} }" />
+								<Label text="{mioI18n>height}" visible="{= !!${mio>/O/@h} }" />
+								<Text text="{parts: ['mio>/O/@h', {value: 'cm'}], formatter: '.fmtQuantity'}" visible="{= !!${mio>/O/@h} }" />
+								<Label text="{mioI18n>creatinine}" visible="{= !!${mio>/O/@c} }" />
+								<Text text="{parts: ['mio>/O/@c', {value: 'mg/dl'}], formatter: '.fmtQuantity'} {path: 'mio>/O/@cda', formatter: '.fmtDate'}" visible="{= !!${mio>/O/@c} }" />
+								<Label text="{mioI18n>pregnant}" visible="{= !!${mio>/O/@p} }" />
+								<Text text="{path: 'mio>/O/@p', formatter: '.fmtYes'}" visible="{= !!${mio>/O/@p} }" />
+								<Label text="{mioI18n>dueDate}" visible="{= !!${mio>/O/@et} }" />
+								<Text text="{path: 'mio>/O/@et', formatter: '.fmtDate'}" visible="{= !!${mio>/O/@et} }" />
+								<Label text="{mioI18n>breastfeeding}" visible="{= !!${mio>/O/@b} }" />
+								<Text text="{path: 'mio>/O/@b', formatter: '.fmtYes'}" visible="{= !!${mio>/O/@b} }" />
+								<Label text="{mioI18n>parameterText}" visible="{= !!${mio>/O/@x} }" />
+								<Text text="{path: 'mio>/O/@x', formatter: '.fmtLines'}" visible="{= !!${mio>/O/@x} }" />
+							</form:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 5 Patient (MP/P) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionPatient}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionPatient}">
+						<uxap:blocks>
+							<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+								<Label text="{mioI18n>patientName}" />
+								<Text text="{parts: ['mio>/P/@t', 'mio>/P/@v', 'mio>/P/@g', 'mio>/P/@z', 'mio>/P/@f'], formatter: '.fmtPersonName'}" />
+								<Label text="{mioI18n>patientBirthDate}" />
+								<Text text="{path: 'mio>/P/@b', formatter: '.fmtBirthDate'}" />
+								<Label text="{mioI18n>patientGender}" />
+								<Text text="{path: 'mio>/P/@s', formatter: '.fmtBmpGender'}" />
+								<Label text="{mioI18n>patientKvnr}" />
+								<Text text="{mio>/P/@egk}" />
+							</form:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 6 Letzte Aktualisierung (MP/A) and document data (MP attributes) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionAuthor}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleAuthor}">
+						<uxap:blocks>
+							<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+								<Label text="{mioI18n>authorName}" />
+								<Text text="{mio>/A/@n}" />
+								<Label text="{mioI18n>authorIdentifier}" />
+								<Text text="{parts: ['mio>/A/@lanr', 'mio>/A/@idf', 'mio>/A/@kik'], formatter: '.fmtAuthorIdentifier'}" />
+								<Label text="{mioI18n>address}" visible="{= !!${mio>/A/@s} || !!${mio>/A/@c} }" />
+								<Text text="{parts: ['mio>/A/@s', 'mio>/A/@z', 'mio>/A/@c'], formatter: '.fmtAddress'}" visible="{= !!${mio>/A/@s} || !!${mio>/A/@c} }" />
+								<Label text="{mioI18n>phone}" visible="{= !!${mio>/A/@p} }" />
+								<Text text="{mio>/A/@p}" visible="{= !!${mio>/A/@p} }" />
+								<Label text="{mioI18n>email}" visible="{= !!${mio>/A/@e} }" />
+								<Text text="{mio>/A/@e}" visible="{= !!${mio>/A/@e} }" />
+								<Label text="{mioI18n>documentDate}" />
+								<Text text="{path: 'mio>/A/@t', formatter: '.fmtDateTime'}" />
+							</form:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>titleDocument}">
+						<uxap:blocks>
+							<form:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+								<Label text="{mioI18n>planComment}" visible="{= !!${mio>/@ko} }" />
+								<Text text="{mio>/@ko}" visible="{= !!${mio>/@ko} }" />
+								<Label text="{mioI18n>empVersion}" />
+								<Text text="{mio>/@iv}" />
+								<Label text="{mioI18n>bmpVersion}" />
+								<Text text="{path: 'mio>/@v', formatter: '.fmtBmpVersion'}" />
+								<Label text="{mioI18n>instanceId}" />
+								<Text text="{mio>/@U}" />
+							</form:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 7 Quelldokument (shared) -->
+			<core:Fragment fragmentName="medunited.mio.common.view.SourceSection" type="XML" />
+		</uxap:sections>
+	</uxap:ObjectPageLayout>
+</mvc:View>

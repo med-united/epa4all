@@ -1,0 +1,224 @@
+{
+ "source": "kbv.mio.patientenkurzakte 1.0.0 (ValueSets KBV_VS_MIO_NFD_Reaction_Allergy, KBV_VS_MIO_NFD_Person_Institution with the German ConceptMaps)",
+ "reactions": [
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "39579001",
+   "display": "Anaphylaxis (disorder)",
+   "german": "Anaphylaxie"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "41291007",
+   "display": "Angioedema (disorder)",
+   "german": "Angio-Ödem"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "195967001",
+   "display": "Asthma (disorder)",
+   "german": "Asthma"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "24079001",
+   "display": "Atopic dermatitis (disorder)",
+   "german": "Atopische Dermatitis"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "9826008",
+   "display": "Conjunctivitis (disorder)",
+   "german": "Bindehautentzündung"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "4386001",
+   "display": "Bronchospasm (finding)",
+   "german": "Bronchospasmus"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "271759003",
+   "display": "Bullous eruption (disorder)",
+   "german": "Bullöse Eruption"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "62315008",
+   "display": "Diarrhea (finding)",
+   "german": "Diarrhöe"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "267036007",
+   "display": "Dyspnea (finding)",
+   "german": "Dyspnoe"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "43116000",
+   "display": "Eczema (disorder)",
+   "german": "Ekzem"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "23924001",
+   "display": "Tight chest (finding)",
+   "german": "Enge Brust"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "1985008",
+   "display": "Vomitus (substance)",
+   "german": "Erbrechen"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "698247007",
+   "display": "Cardiac arrhythmia (disorder)",
+   "german": "Herzrhythmusstörungen"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "49727002",
+   "display": "Cough (finding)",
+   "german": "Husten"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "418363000",
+   "display": "Itching of skin (finding)",
+   "german": "Juckreiz der Haut"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "410430005",
+   "display": "Cardiorespiratory arrest (disorder)",
+   "german": "Kardiorespiratorischer Stillstand"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "91175000",
+   "display": "Seizure (finding)",
+   "german": "Krampfanfall"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "702809001",
+   "display": "Drug reaction with eosinophilia and systemic symptoms (disorder)",
+   "german": "Medikamentenreaktion mit Eosinophilie und systemischen Symptomen"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "76067001",
+   "display": "Sneezing (finding)",
+   "german": "Niesen"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "359610006",
+   "display": "Ocular hyperemia (disorder)",
+   "german": "Okuläre Hyperämie"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "271757001",
+   "display": "Papular eruption (disorder)",
+   "german": "Papulöse Eruption"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "70076002",
+   "display": "Rhinitis (disorder)",
+   "german": "Rhinitis"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "247472004",
+   "display": "Wheal (finding)",
+   "german": "Schwellung"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "73442001",
+   "display": "Stevens-Johnson syndrome (disorder)",
+   "german": "Stevens-Johnson-Syndrom"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "162290004",
+   "display": "Dry eyes (finding)",
+   "german": "Trockene Augen"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "126485001",
+   "display": "Urticaria (disorder)",
+   "german": "Urtikaria"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "31996006",
+   "display": "Vasculitis (disorder)",
+   "german": "Vaskulitis"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "51599000",
+   "display": "Edema of larynx (disorder)",
+   "german": "Ödem des Kehlkopfes"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "422587007",
+   "display": "Nausea (finding)",
+   "german": "Übelkeit"
+  }
+ ],
+ "personInstitution": [
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "158965000",
+   "display": "Medical practitioner (occupation)",
+   "german": "Behandelnde Person"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210731",
+   "code": "257585005",
+   "display": "Clinic (environment)",
+   "german": "Institution"
+  }
+ ]
+}

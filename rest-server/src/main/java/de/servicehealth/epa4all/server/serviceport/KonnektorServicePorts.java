@@ -6,6 +6,7 @@ import de.gematik.ws.conn.cardterminalservice.wsdl.v1_1.CardTerminalServicePortT
 import de.gematik.ws.conn.certificateservice.wsdl.v6_0.CertificateServicePortType;
 import de.gematik.ws.conn.connectorcontext.v2.ContextType;
 import de.gematik.ws.conn.eventservice.wsdl.v7_2.EventServicePortType;
+import de.gematik.ws.conn.signatureservice.wsdl.v7_4.SignatureServicePortType;
 import de.gematik.ws.conn.vsds.vsdservice.v5_2.VSDServicePortType;
 
 public class KonnektorServicePorts implements IKonnektorAPI {
@@ -18,6 +19,7 @@ public class KonnektorServicePorts implements IKonnektorAPI {
     private final CertificateServicePortType certificateService;
     private final AuthSignatureServicePortType authSignatureService;
     private final CardTerminalServicePortType cardTerminalServicePortType;
+    private final SignatureServicePortType signatureService;
 
     public KonnektorServicePorts(
         ContextType contextType,
@@ -27,7 +29,8 @@ public class KonnektorServicePorts implements IKonnektorAPI {
         VSDServicePortType vsdServicePortType,
         CertificateServicePortType certificateService,
         AuthSignatureServicePortType authSignatureService,
-        CardTerminalServicePortType cardTerminalServicePortType
+        CardTerminalServicePortType cardTerminalServicePortType,
+        SignatureServicePortType signatureService
     ) {
         this.contextType = contextType;
         this.cardService = cardService;
@@ -37,6 +40,7 @@ public class KonnektorServicePorts implements IKonnektorAPI {
         this.certificateService = certificateService;
         this.authSignatureService = authSignatureService;
         this.cardTerminalServicePortType = cardTerminalServicePortType;
+        this.signatureService = signatureService;
     }
 
     @Override
@@ -77,5 +81,10 @@ public class KonnektorServicePorts implements IKonnektorAPI {
     @Override
     public AuthSignatureServicePortType getAuthSignatureService() {
         return authSignatureService;
+    }
+
+    @Override
+    public SignatureServicePortType getSignatureService() {
+        return signatureService;
     }
 }

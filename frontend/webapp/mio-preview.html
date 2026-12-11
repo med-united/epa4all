@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="de">
+<!--
+  Preview of the MIO libraries (mio/mio-*) without Konnektor and ePA: shows the example documents
+  of every registered library in its Object Page. Served as /frontend/mio-preview.html.
+  Optional parameter ?doc=<path relative to /frontend/> shows a single document.
+-->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>epa4all MIO-Vorschau</title>
+	<script id="sap-ui-bootstrap" src="resources/sap-ui-core.js"
+		data-sap-ui-theme="sap_fiori_3" data-sap-ui-libs="sap.m"
+		data-sap-ui-compatVersion="edge" data-sap-ui-async="true"
+		data-sap-ui-resourceroots='{"medunited": "./medunited"}'
+		data-sap-ui-on-init="module:medunited/care/mio/MioPreview">
+	</script>
+</head>
+<body class="sapUiBody" id="content"></body>
+</html>

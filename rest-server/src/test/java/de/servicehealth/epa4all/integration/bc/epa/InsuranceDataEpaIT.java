@@ -44,7 +44,7 @@ public class InsuranceDataEpaIT extends AbstractVsdTest {
 
     @Test
     public void fireReadVsdResponseCreatesLocalInsuranceFiles() throws Exception {
-        mockWebdavConfig(TEST_FOLDER, null, null);
+        mockWebdavConfig(TEST_FOLDER, null);
 
         RuntimeConfig runtimeConfig = new RuntimeConfig(konnektorDefaultConfig, defaultUserConfig.getUserConfigurations());
         String insurantId = vsdService.read(egkHandle, smcbHandle, runtimeConfig, telematikId, null);

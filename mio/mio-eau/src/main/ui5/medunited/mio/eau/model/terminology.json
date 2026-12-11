@@ -1,0 +1,607 @@
+{
+ "source": "kbv.ita.eau 1.2.1, kbv.ita.for 1.2.1, kbv.all.st 1.50.0 (value sets bound by the eAU 1.2 profiles)",
+ "auTypes": [
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_EAU_AU_Type",
+   "code": "ERST",
+   "display": "Erstbescheinigung"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_EAU_AU_Type",
+   "code": "FOLGE",
+   "display": "Folgebescheinigung"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_EAU_AU_Type",
+   "code": "ERST_END",
+   "display": "Erst- und Endbescheinigung"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_EAU_AU_Type",
+   "code": "FOLGE_END",
+   "display": "Folge- und Endbescheinigung"
+  }
+ ],
+ "causes": [
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Ursache_Type",
+   "code": "1",
+   "display": "Unfall"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Ursache_Type",
+   "code": "2",
+   "display": "Arbeitsunfall (Berufsgenossenschaft/Unfallkasse)"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Ursache_Type",
+   "code": "3",
+   "display": "schädigendes Ereignis gemäß sozialem Entschädigungsrecht (SER)"
+  }
+ ],
+ "furtherSteps": [
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_EAU_WeitereSchritte_Type",
+   "code": "d_arzt",
+   "display": "D-Arzt zugewiesen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_EAU_WeitereSchritte_Type",
+   "code": "reha",
+   "display": "Leistungen Reha"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_EAU_WeitereSchritte_Type",
+   "code": "wiedereingliederung",
+   "display": "Wiedereingliederung"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_EAU_WeitereSchritte_Type",
+   "code": "sonstige",
+   "display": "Sonstige"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_EAU_WeitereSchritte_Type",
+   "code": "stationaere_heilbehandlung",
+   "display": "Stationäre Heilbehandlung"
+  }
+ ],
+ "qualificationTypes": [
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Qualification_Type",
+   "code": "00",
+   "display": "Arzt"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Qualification_Type",
+   "code": "01",
+   "display": "Zahnarzt"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Qualification_Type",
+   "code": "02",
+   "display": "Hebamme"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Qualification_Type",
+   "code": "03",
+   "display": "Arzt in Weiterbildung"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Qualification_Type",
+   "code": "04",
+   "display": "Arzt als Vertreter"
+  }
+ ],
+ "payorTypes": [
+  {
+   "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis",
+   "code": "GKV",
+   "display": "gesetzliche Krankenversicherung"
+  },
+  {
+   "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis",
+   "code": "PKV",
+   "display": "private Krankenversicherung"
+  },
+  {
+   "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis",
+   "code": "BG",
+   "display": "Berufsgenossenschaft"
+  },
+  {
+   "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis",
+   "code": "SEL",
+   "display": "Selbstzahler"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Payor_Type_KBV",
+   "code": "SKT",
+   "display": "Sonstige Kostenträger"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_FOR_Payor_Type_KBV",
+   "code": "UK",
+   "display": "Unfallkassen"
+  }
+ ],
+ "insuredTypes": [
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_VERSICHERTENSTATUS",
+   "code": "1",
+   "display": "Mitglieder"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_VERSICHERTENSTATUS",
+   "code": "3",
+   "display": "Familienangehoerige"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_VERSICHERTENSTATUS",
+   "code": "5",
+   "display": "Rentner"
+  }
+ ],
+ "specialPersonGroups": [
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_PERSONENGRUPPE",
+   "code": "00",
+   "display": "nicht gesetzt"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_PERSONENGRUPPE",
+   "code": "04",
+   "display": "SOZ"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_PERSONENGRUPPE",
+   "code": "06",
+   "display": "SER"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_PERSONENGRUPPE",
+   "code": "07",
+   "display": "SVA1"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_PERSONENGRUPPE",
+   "code": "08",
+   "display": "SVA2"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_PERSONENGRUPPE",
+   "code": "09",
+   "display": "ASY"
+  }
+ ],
+ "dmp": [
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "00",
+   "display": "nicht gesetzt"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "01",
+   "display": "DM2"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "02",
+   "display": "BRK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "03",
+   "display": "KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "04",
+   "display": "DM1"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "05",
+   "display": "Asthma"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "06",
+   "display": "COPD"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "07",
+   "display": "HI"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "08",
+   "display": "Depression"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "09",
+   "display": "Rueckenschmerz"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "10",
+   "display": "Rheuma"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "11",
+   "display": "Osteoporose"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "12",
+   "display": "Adipositas Erwachsene"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "13",
+   "display": "Adipositas Kinder und Jugendliche"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "30",
+   "display": "Diabetes Typ 2 und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "31",
+   "display": "Asthma und Diabetes Typ 2"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "32",
+   "display": "COPD und Diabetes Typ 2"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "33",
+   "display": "COPD und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "34",
+   "display": "COPD, Diabetes Typ 2 und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "35",
+   "display": "Asthma und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "36",
+   "display": "Asthma, Diabetes Typ 2 und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "37",
+   "display": "Brustkrebs und Diabetes Typ 2"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "38",
+   "display": "Diabetes Typ 1 und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "39",
+   "display": "Asthma und Diabetes Typ 1"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "40",
+   "display": "Asthma und Brustkrebs"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "41",
+   "display": "Brustkrebs und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "42",
+   "display": "Brustkrebs und COPD"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "43",
+   "display": "COPD und Diabetes Typ 1"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "44",
+   "display": "Brustkrebs, Diabetes Typ 2 und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "45",
+   "display": "Asthma, Brustkrebs und Diabetes Typ 2"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "46",
+   "display": "Brustkrebs und Diabetes Typ 1"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "47",
+   "display": "COPD, Diabetes Typ 1 und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "48",
+   "display": "Brustkrebs, COPD und Diabetes Typ 2"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "49",
+   "display": "Asthma, Diabetes Typ 1 und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "50",
+   "display": "Asthma, Brustkrebs und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "51",
+   "display": "Brustkrebs, COPD und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "52",
+   "display": "Brustkrebs, COPD, Diabetes Typ 2 und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "53",
+   "display": "Asthma, Brustkrebs, Diabetes Typ 2 und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "54",
+   "display": "Brustkrebs, Diabetes Typ 1 und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "55",
+   "display": "Asthma, Brustkrebs und Diabetes Typ 1"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "56",
+   "display": "Asthma, Brustkrebs, Diabetes Typ 1 und KHK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "57",
+   "display": "Brustkrebs, COPD und Diabetes Typ 1"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DMP",
+   "code": "58",
+   "display": "Brustkrebs, COPD, Diabetes Typ 1 und KHK"
+  }
+ ],
+ "wop": [
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "00",
+   "display": "Dummy bei eGK"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "01",
+   "display": "Schleswig-Holstein"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "02",
+   "display": "Hamburg"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "03",
+   "display": "Bremen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "17",
+   "display": "Niedersachsen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "20",
+   "display": "Westfalen-Lippe"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "38",
+   "display": "Nordrhein"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "46",
+   "display": "Hessen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "47",
+   "display": "Koblenz"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "48",
+   "display": "Rheinhessen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "49",
+   "display": "Pfalz"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "50",
+   "display": "Trier"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "51",
+   "display": "Rheinland-Pfalz"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "52",
+   "display": "Baden-Württemberg"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "55",
+   "display": "Nordbaden"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "60",
+   "display": "Südbaden"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "61",
+   "display": "Nordwürttemberg"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "62",
+   "display": "Südwürttemberg"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "71",
+   "display": "Bayern"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "72",
+   "display": "Berlin"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "73",
+   "display": "Saarland"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "78",
+   "display": "Mecklenburg-Vorpommern"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "83",
+   "display": "Brandenburg"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "88",
+   "display": "Sachsen-Anhalt"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "93",
+   "display": "Thüringen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ITA_WOP",
+   "code": "98",
+   "display": "Sachsen"
+  }
+ ],
+ "diagnosisCertainty": [
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_DIAGNOSESICHERHEIT",
+   "code": "A",
+   "display": "ausgeschlossen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_DIAGNOSESICHERHEIT",
+   "code": "G",
+   "display": "gesicherte Diagnose"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_DIAGNOSESICHERHEIT",
+   "code": "V",
+   "display": "Verdacht auf / zum Ausschluss von"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_DIAGNOSESICHERHEIT",
+   "code": "Z",
+   "display": "Zustand nach"
+  }
+ ],
+ "laterality": [
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_SEITENLOKALISATION",
+   "code": "B",
+   "display": "beiderseits"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_SEITENLOKALISATION",
+   "code": "L",
+   "display": "links"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_SEITENLOKALISATION",
+   "code": "R",
+   "display": "rechts"
+  }
+ ],
+ "legalBasis": [
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_STATUSKENNZEICHEN",
+   "code": "00",
+   "display": "ohne Ersatzverordnungskennzeichen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_STATUSKENNZEICHEN",
+   "code": "01",
+   "display": "ASV-Kennzeichen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_STATUSKENNZEICHEN",
+   "code": "04",
+   "display": "Entlassmanagement-Kennzeichen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_STATUSKENNZEICHEN",
+   "code": "07",
+   "display": "TSS-Kennzeichen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_STATUSKENNZEICHEN",
+   "code": "10",
+   "display": "nur Ersatzverordnungskennzeichen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_STATUSKENNZEICHEN",
+   "code": "11",
+   "display": "ASV-Kennzeichen mit Ersatzverordnungskennzeichen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_STATUSKENNZEICHEN",
+   "code": "14",
+   "display": "Entlassmanagement-Kennzeichen mit Ersatzverordnungskennzeichen"
+  },
+  {
+   "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_STATUSKENNZEICHEN",
+   "code": "17",
+   "display": "TSS-Kennzeichen mit Ersatzverordnungskennzeichen"
+  }
+ ]
+}

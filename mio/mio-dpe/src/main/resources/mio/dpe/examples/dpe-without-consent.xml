@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Datensatz Persoenliche Erklaerungen (DPE), Variante ohne Einwilligung: Organspende- und Vorsorgevollmacht-Hinweis,
+  wie ihn eine Umgebung zur Wahrung der Versichertenrechte (AdV) anlegen darf (gemSpec_InfoNFDM 5.6: die
+  Einwilligung ist im Datenmodell optional). Vorsorgevollmacht ohne E-Mail/Fax und ohne Ablageort.
+  Herkunft: wie dpe-full.xml (DPE_Document.xsd V1.1.0, gemSpec_InfoNFDM V1.6.0 Kapitel 5); fiktive Personen.
+-->
+<DPE_Document xmlns="http://ws.gematik.de/fa/nfds/DPE_Document/v1.1" xmlns:NFDM="http://ws.gematik.de/fa/nfds/common/NFDM_Common/v1.1" DPE_Version="1.1.0">
+  <Persoenliche_Erklaerungen ID_DPE="1.2.276.0.76.7.9" DPE_letzte_Aktualisierung_date="2026-06-18" DPE_letzte_Aktualisierung_time="09:15:00">
+    <DPE_Versicherter>
+      <NFDM:Versicherter>
+        <NFDM:Versicherten_ID>X110485291</NFDM:Versicherten_ID>
+        <NFDM:Geburtsdatum>19871123</NFDM:Geburtsdatum>
+        <NFDM:Vorname>Erika</NFDM:Vorname>
+        <NFDM:Nachname>Musterfrau-Test</NFDM:Nachname>
+        <NFDM:Geschlecht>W</NFDM:Geschlecht>
+      </NFDM:Versicherter>
+    </DPE_Versicherter>
+    <DPE_Gewebe_Organspendeerklaerung DPE_GO_letzte_Aktualisierung="2026-06-18">
+      <DPE_GO_Beschreibung>Erklärung zur Organ- und Gewebespende im Organspende-Register eingetragen; Ausweis in der Handtasche.</DPE_GO_Beschreibung>
+    </DPE_Gewebe_Organspendeerklaerung>
+    <DPE_Vorsorgevollmacht DPE_VV_letzte_Aktualisierung="2026-06-18">
+      <DPE_VV_Beschreibung>Vorsorgevollmacht beim Bevollmächtigten.</DPE_VV_Beschreibung>
+      <DPE_VV_Bevollmaechtigter>
+        <DPE_VV_Name_Bevollmaechtigter>Mustermann-Test</DPE_VV_Name_Bevollmaechtigter>
+        <DPE_VV_Vorname_Bevollmaechtigter>Max</DPE_VV_Vorname_Bevollmaechtigter>
+        <DPE_VV_Telefon_Bevollmaechtigter>06151 9876543</DPE_VV_Telefon_Bevollmaechtigter>
+        <DPE_VV_Adresse_Bevollmaechtigter>
+          <NFDM:Adresse>
+            <NFDM:Postleitzahl>64289</NFDM:Postleitzahl>
+            <NFDM:Ort>Darmstadt</NFDM:Ort>
+            <NFDM:Strasse>Beispielweg</NFDM:Strasse>
+            <NFDM:Hausnummer>12a</NFDM:Hausnummer>
+          </NFDM:Adresse>
+        </DPE_VV_Adresse_Bevollmaechtigter>
+      </DPE_VV_Bevollmaechtigter>
+    </DPE_Vorsorgevollmacht>
+  </Persoenliche_Erklaerungen>
+</DPE_Document>

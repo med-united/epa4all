@@ -6,6 +6,7 @@ import de.gematik.ws.conn.cardterminalservice.wsdl.v1_1.CardTerminalServicePortT
 import de.gematik.ws.conn.certificateservice.wsdl.v6_0.CertificateServicePortType;
 import de.gematik.ws.conn.connectorcontext.v2.ContextType;
 import de.gematik.ws.conn.eventservice.wsdl.v7_2.EventServicePortType;
+import de.gematik.ws.conn.signatureservice.wsdl.v7_4.SignatureServicePortType;
 import de.gematik.ws.conn.vsds.vsdservice.v5_2.VSDServicePortType;
 
 public interface IKonnektorAPI {
@@ -25,4 +26,6 @@ public interface IKonnektorAPI {
     CardTerminalServicePortType getCardTerminalService();
 
     AuthSignatureServicePortType getAuthSignatureService();
+
+    SignatureServicePortType getSignatureService();
 }

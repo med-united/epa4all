@@ -16,6 +16,12 @@ import de.gematik.ws.conn.certificateservice.wsdl.v6_0.CertificateServicePortTyp
 import de.gematik.ws.conn.certificateservicecommon.v2.CertRefEnum;
 import de.gematik.ws.conn.connectorcommon.v5.Status;
 import de.gematik.ws.conn.connectorcontext.v2.ContextType;
+import de.gematik.ws.conn.signatureservice.v7.GetJobNumber;
+import de.gematik.ws.conn.signatureservice.v7.GetJobNumberResponse;
+import de.gematik.ws.conn.signatureservice.v7.SignDocument;
+import de.gematik.ws.conn.signatureservice.v7.SignDocumentResponse;
+import de.gematik.ws.conn.signatureservice.v7.SignRequest;
+import oasis.names.tc.dss._1_0.core.schema.Base64Data;
 import de.gematik.ws.conn.eventservice.v7.GetCardTerminals;
 import de.gematik.ws.conn.eventservice.v7.GetCardTerminalsResponse;
 import de.gematik.ws.conn.eventservice.v7.GetCards;
@@ -75,6 +81,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
+import de.gematik.ws.conn.certificateservice.v6.CryptType;
 import static de.gematik.ws.conn.certificateservice.v6.CryptType.ECC;
 import static de.gematik.ws.conn.certificateservice.v6.CryptType.RSA;
 import static de.gematik.ws.conn.certificateservicecommon.v2.CertRefEnum.C_AUT;
@@ -380,6 +387,141 @@ public class KonnektorClient implements IKonnektorClient {
         getCardTerminals.setContext(servicePorts.getContextType());
         try {
             return eventService.getCardTerminals(getCardTerminals);
+        } catch (Exception e) {
+            throw new CetpFault(e.getMessage());
+        }
+    }
+
+    /**
+     * CertificateService#ReadCardCertificate as is: the given certificate references and crypt type,
+     * no PIN verification and no fallback to RSA.
+     */
+    public ReadCardCertificateResponse readCardCertificate(
+        UserRuntimeConfig runtimeConfig,
+        String cardHandle,
+        List<CertRefEnum> certRefs,
+        CryptType crypt
+    ) throws CetpFault {
+        IKonnektorAPI servicePorts = multiKonnektorService.getServicePorts(runtimeConfig.getUserConfigurations());
+        ReadCardCertificate request = prepareReadCardCertificateRequest(servicePorts.getContextType(), cardHandle, certRefs.getFirst());
+        request.getCertRefList().getCertRef().addAll(certRefs.subList(1, certRefs.size()));
+        request.setCrypt(crypt);
+        try {
+            return servicePorts.getCertificateService().readCardCertificate(request);
+        } catch (de.gematik.ws.conn.certificateservice.wsdl.v6_0.FaultMessage e) {
+            throw new CetpFault(e.getMessage());
+        }
+    }
+
+    /** Card terminal operations are not bound to a user session; the Konnektor rejects an unknown UserId. */
+    private static ContextType contextWithoutUser(ContextType context) {
+        ContextType copy = new ContextType();
+        copy.setMandantId(context.getMandantId());
+        copy.setClientSystemId(context.getClientSystemId());
+        copy.setWorkplaceId(context.getWorkplaceId());
+        return copy;
+    }
+
+    /** CardTerminalService#EjectCard 1:1, by slot or card handle. */
+    public EjectCardResponse ejectCard(
+        UserRuntimeConfig runtimeConfig, String ctId, BigInteger slotId, String cardHandle, BigInteger timeOut
+    ) throws CetpFault {
+        IKonnektorAPI servicePorts = multiKonnektorService.getServicePorts(runtimeConfig.getUserConfigurations());
+        EjectCard request = new EjectCard();
+        request.setContext(contextWithoutUser(servicePorts.getContextType()));
+        if (cardHandle != null) {
+            request.setCardHandle(cardHandle);
+        } else {
+            Slot slot = new Slot();
+            slot.setCtId(ctId);
+            slot.setSlotId(slotId);
+            request.setSlot(slot);
+        }
+        request.setTimeOut(timeOut);
+        try {
+            return servicePorts.getCardTerminalService().ejectCard(request);
+        } catch (Exception e) {
+            throw new CetpFault(e.getMessage());
+        }
+    }
+
+    /** CardTerminalService#RequestCard 1:1. */
+    public RequestCardResponse requestCard(
+        UserRuntimeConfig runtimeConfig, String ctId, BigInteger slotId, CardTypeType cardType, String displayMsg, BigInteger timeOut
+    ) throws CetpFault {
+        IKonnektorAPI servicePorts = multiKonnektorService.getServicePorts(runtimeConfig.getUserConfigurations());
+        Slot slot = new Slot();
+        slot.setCtId(ctId);
+        slot.setSlotId(slotId);
+        RequestCard request = new RequestCard();
+        request.setContext(contextWithoutUser(servicePorts.getContextType()));
+        request.setSlot(slot);
+        request.setCardType(cardType);
+        request.setDisplayMsg(displayMsg);
+        request.setTimeOut(timeOut);
+        try {
+            return servicePorts.getCardTerminalService().requestCard(request);
+        } catch (Exception e) {
+            throw new CetpFault(e.getMessage());
+        }
+    }
+
+    /** SignatureService#GetJobNumber 1:1. */
+    public GetJobNumberResponse getJobNumber(UserRuntimeConfig runtimeConfig) throws CetpFault {
+        IKonnektorAPI servicePorts = multiKonnektorService.getServicePorts(runtimeConfig.getUserConfigurations());
+        GetJobNumber request = new GetJobNumber();
+        request.setContext(servicePorts.getContextType());
+        try {
+            return servicePorts.getSignatureService().getJobNumber(request);
+        } catch (Exception e) {
+            throw new CetpFault(e.getMessage());
+        }
+    }
+
+    /**
+     * SignatureService#SignDocument 1:1 for one document. The Konnektor requires a JobNumber;
+     * when none is given, one is fetched with GetJobNumber.
+     */
+    public SignDocumentResponse signDocument(
+        UserRuntimeConfig runtimeConfig,
+        String cardHandle,
+        String crypt,
+        String tvMode,
+        String jobNumber,
+        String signatureType,
+        Boolean includeEContent,
+        String shortText,
+        String mimeType,
+        byte[] document
+    ) throws CetpFault {
+        IKonnektorAPI servicePorts = multiKonnektorService.getServicePorts(runtimeConfig.getUserConfigurations());
+
+        Base64Data base64Data = new Base64Data();
+        base64Data.setMimeType(mimeType);
+        base64Data.setValue(document);
+        de.gematik.ws.conn.signatureservice.v7.DocumentType documentType = new de.gematik.ws.conn.signatureservice.v7.DocumentType();
+        documentType.setBase64Data(base64Data);
+        documentType.setShortText(shortText);
+
+        SignRequest.OptionalInputs optionalInputs = new SignRequest.OptionalInputs();
+        optionalInputs.setSignatureType(signatureType);
+        optionalInputs.setIncludeEContent(includeEContent);
+
+        SignRequest signRequest = new SignRequest();
+        signRequest.setRequestID(UUID.randomUUID().toString());
+        signRequest.setDocument(documentType);
+        signRequest.setOptionalInputs(optionalInputs);
+        signRequest.setIncludeRevocationInfo(true);
+
+        SignDocument request = new SignDocument();
+        request.setCardHandle(cardHandle);
+        request.setCrypt(crypt);
+        request.setContext(servicePorts.getContextType());
+        request.setTvMode(tvMode);
+        request.setJobNumber(jobNumber != null ? jobNumber : getJobNumber(runtimeConfig).getJobNumber());
+        request.getSignRequest().add(signRequest);
+        try {
+            return servicePorts.getSignatureService().signDocument(request);
         } catch (Exception e) {
             throw new CetpFault(e.getMessage());
         }

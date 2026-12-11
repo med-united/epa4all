@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Template of a new Notfalldatensatz (KBV MIO Patientenkurzakte 1.0.0, Composition_NFD), filled by FhirXml.fill() with
+  the context of the create mode (mio/SPECIFICATION.md 5.6, FHIR names 5.7). Empty values are removed on save
+  (FhirXml.prune()); beforeSave removes empty notes and sections without entries (FHIR invariant cmp-2).
+  Diagnoses, allergies and medications are added from the *-entry.xml templates.
+  The author is a PractitionerRole (KBV_PR_MIO_NFD_Practitioner_Role): the organization of the SMC-B is only allowed
+  as organization.display there, its address is the address of the Practitioner (KBV_PR_MIO_NFD_Practitioner).
+  Address lines carry street name and house number as ISO 21090 extensions; beforeSave writes line/@value from them.
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="{{uuid:bundle}}"/>
+  <meta>
+    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFDxDPE_Bundle|1.0.0"/>
+  </meta>
+  <identifier>
+    <type>
+      <coding>
+        <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_NFDxDPE_Bundle_Type"/>
+        <code value="NFD"/>
+      </coding>
+    </type>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:uuid:{{uuid:bundle}}"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="{{now}}"/>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:composition}}"/>
+    <resource>
+      <Composition>
+        <id value="{{uuid:composition}}"/>
+        <meta>
+          <versionId value="1"/>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Composition_NFD|1.0.0"/>
+        </meta>
+        <status value="final"/>
+        <type>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="5491000179105"/>
+            <display value="Medical record summary (record artifact)"/>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </subject>
+        <date value="{{now}}"/>
+        <author>
+          <reference value="urn:uuid:{{uuid:practitionerRole}}"/>
+        </author>
+        <title value="Notfalldatensatz"/>
+        <section>
+          <title value="Allergie/Unverträglichkeit"/>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+              <code value="722446000"/>
+              <display value="Allergy record (record artifact)"/>
+            </coding>
+          </code>
+        </section>
+        <section>
+          <title value="Sonstiger Hinweis"/>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+              <code value="866144008"/>
+              <display value="Encounter note (record artifact)"/>
+            </coding>
+          </code>
+          <entry>
+            <reference value="urn:uuid:{{uuid:note}}"/>
+          </entry>
+        </section>
+        <section>
+          <title value="Diagnose"/>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <version value="2.71"/>
+              <code value="29548-5"/>
+              <display value="Diagnosis Narrative"/>
+            </coding>
+          </code>
+        </section>
+        <section>
+          <title value="Freiwillige Zusatzinformationen"/>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+              <code value="866145009"/>
+              <display value="General patient record note (record artifact)"/>
+            </coding>
+          </code>
+          <entry>
+            <reference value="urn:uuid:{{uuid:additionalInformation}}"/>
+          </entry>
+        </section>
+        <section>
+          <title value="Medikationseinträge"/>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+              <code value="736378000"/>
+              <display value="Medication management plan (record artifact)"/>
+            </coding>
+          </code>
+        </section>
+        <section>
+          <title value="NFD_Versicherter_Einwilligung"/>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <version value="2.71"/>
+              <code value="57016-8"/>
+              <display value="Patient Consent"/>
+            </coding>
+          </code>
+          <entry>
+            <reference value="urn:uuid:{{uuid:consent}}"/>
+          </entry>
+        </section>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:consent}}"/>
+    <resource>
+      <Consent>
+        <id value="{{uuid:consent}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFDxDPE_Consent_Active_Advance_Directive|1.0.0"/>
+        </meta>
+        <status value="active"/>
+        <scope>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/consentscope"/>
+            <version value="4.0.1"/>
+            <code value="patient-privacy"/>
+            <display value="Privacy Consent"/>
+          </coding>
+        </scope>
+        <category>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.71"/>
+            <code value="59284-0"/>
+            <display value="Consent Document"/>
+          </coding>
+        </category>
+        <patient>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </patient>
+        <dateTime value="{{today}}"/>
+        <sourceReference>
+          <display value="">
+            <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_NFDxDPE_Consent_Description_File_Location">
+              <valueAddress>
+                <line value="{{organization.address.line}}">
+                  <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+                    <valueString value=""/>
+                  </extension>
+                  <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+                    <valueString value=""/>
+                  </extension>
+                </line>
+                <city value="{{organization.address.city}}"/>
+                <postalCode value="{{organization.address.postalCode}}"/>
+                <country value="D"/>
+              </valueAddress>
+            </extension>
+          </display>
+        </sourceReference>
+        <policyRule>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.71"/>
+            <code value="57016-8"/>
+            <display value="Patient Consent">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Einwilligung"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </policyRule>
+        <provision>
+          <actor>
+            <role>
+              <coding>
+                <system value="http://terminology.hl7.org/CodeSystem/v3-RoleClass"/>
+                <version value="2018-08-12"/>
+                <code value="AGNT"/>
+                <display value="agent"/>
+              </coding>
+            </role>
+            <reference>
+              <display value="{{#practitioner.name.prefix}}{{practitioner.name.prefix}} {{/practitioner.name.prefix}}{{practitioner.name.given}} {{practitioner.name.family}}"/>
+            </reference>
+          </actor>
+        </provision>
+      </Consent>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:note}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:note}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Observation_Note|1.0.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.71"/>
+            <code value="34878-9"/>
+            <display value="Emergency medicine Note">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Hinweis"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </subject>
+        <valueString value=""/>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:additionalInformation}}"/>
+    <resource>
+      <Observation>
+        <id value="{{uuid:additionalInformation}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Observation_Voluntary_Additional_Information|1.0.0"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.71"/>
+            <code value="77599-9"/>
+            <display value="Additional documentation">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Freiwillige Zusatzinformationen"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:{{uuid:patient}}"/>
+        </subject>
+        <effectiveDateTime value="{{today}}"/>
+        <valueString value=""/>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:patient}}"/>
+    <resource>
+      <Patient>
+        <id value="{{uuid:patient}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Patient_NFD|1.0.0"/>
+        </meta>
+        <identifier>
+          <use value="official"/>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="GKV"/>
+              <display value="Gesetzliche Krankenversicherung"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/gkv/kvid-10"/>
+          <value value="{{patient.identifier.kvid10}}"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="{{patient.name.family}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="{{patient.name.family}}"/>
+            </extension>
+          </family>
+          <given value="{{patient.name.given}}"/>
+          <prefix value="{{patient.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <telecom>
+          <system value="phone">
+            <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+              <extension url="content">
+                <valueString value="Telefonnummer"/>
+              </extension>
+            </extension>
+          </system>
+          <value value=""/>
+        </telecom>
+        <gender value="{{patient.gender}}"/>
+        <birthDate value="{{patient.birthDate}}"/>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:practitionerRole}}"/>
+    <resource>
+      <PractitionerRole>
+        <id value="{{uuid:practitionerRole}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Practitioner_Role|1.0.0"/>
+        </meta>
+        <practitioner>
+          <reference value="urn:uuid:{{uuid:practitioner}}"/>
+        </practitioner>
+        <organization>
+          <display value="{{organization.name}}"/>
+        </organization>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+            <code value="158965000"/>
+            <display value="Medical practitioner (occupation)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Behandelnde Person"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+        </code>
+      </PractitionerRole>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:{{uuid:practitioner}}"/>
+    <resource>
+      <Practitioner>
+        <id value="{{uuid:practitioner}}"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Practitioner|1.0.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="PRN"/>
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id"/>
+          <value value="{{practitioner.identifier.telematikId}}"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="{{practitioner.name.family}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="{{practitioner.name.family}}"/>
+            </extension>
+          </family>
+          <given value="{{practitioner.name.given}}"/>
+          <prefix value="{{practitioner.name.prefix}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <telecom>
+          <system value="phone">
+            <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+              <extension url="content">
+                <valueString value="Telefonnummer"/>
+              </extension>
+            </extension>
+          </system>
+          <value value=""/>
+        </telecom>
+        <address>
+          <type value="both"/>
+          <line value="{{organization.address.line}}">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+              <valueString value=""/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+              <valueString value=""/>
+            </extension>
+          </line>
+          <city value="{{organization.address.city}}"/>
+          <postalCode value="{{organization.address.postalCode}}"/>
+          <country value="D"/>
+        </address>
+      </Practitioner>
+    </resource>
+  </entry>
+</Bundle>

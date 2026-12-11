@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  eArztbrief (KBV Richtlinie eArztbrief, § 383 SGB V): CDA R2 part of example eab-discharge.xml.
+  Origin: VHitG Implementierungsleitfaden Arztbrief 1.50 (Dokumenten-OID 1.2.276.0.76.3.1.13.7.5), example
+  vhitg-POCD_EX000006.xml (storyboard POCD_SN000006DE, Entlassbrief Krankenhaus an Hausarzt und Dermatologen), as
+  published in the ART-DECOR repository hl7/CDAr2/examples/DE_Arztbrief.
+  Changes: patient replaced by the test insured person Erika Musterfrau-Test (KVNR X110485291, OID 1.2.276.0.76.4.8),
+  insurance participant in the form of KBV Anforderungskatalog eArztbrief P41-02, section codes "????" of the original
+  removed, empty sections ("-") removed, encompassingEncounter (stationary stay) added following the example of
+  chapter "componentOf" of the guide. All persons are fictitious.
+-->
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+  <id extension="60250,2565" root="1.2.276.0.58.3"/>
+  <code code="34106-5" codeSystem="2.16.840.1.113883.6.1" displayName="Zusammenfassung bei Entlassung aus Krankenhaus"/>
+  <title>Entlassbrief</title>
+  <effectiveTime value="200512160042"/>
+  <confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25"/>
+  <languageCode code="de-DE"/>
+  <setId extension="D2" root="2.16.840.1.113883.3.933"/>
+  <versionNumber value="1"/>
+  <recordTarget>
+    <patientRole>
+      <id extension="185" root="2.16.840.1.113883.3.935"/>
+      <id extension="X110485291" root="1.2.276.0.76.4.8"/>
+      <addr>
+        <streetName>Kölnerstr.</streetName>
+        <houseNumber>95</houseNumber>
+        <postalCode>52351</postalCode>
+        <city>Düren</city>
+      </addr>
+      <patient>
+        <name>
+          <given>Erika</given>
+          <family>Musterfrau-Test</family>
+        </name>
+        <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1"/>
+        <birthTime value="19871123"/>
+      </patient>
+      <providerOrganization>
+        <telecom use="WP" value="tel:0241.37070"/>
+        <telecom use="WP" value="fax:0241.3707120"/>
+        <addr>
+          <streetName>Pauwelstr.</streetName>
+          <houseNumber>30</houseNumber>
+          <postalCode>52074</postalCode>
+          <city>Aachen</city>
+        </addr>
+      </providerOrganization>
+    </patientRole>
+  </recordTarget>
+  <author>
+    <time value="20051216"/>
+    <assignedAuthor>
+      <id extension="4112345" root="2.16.840.1.113883.3.935"/>
+      <assignedPerson>
+        <name>
+          <prefix qualifier="AC">Prof. Dr. med.</prefix>
+          <given>Hasso</given>
+          <family>Ernst</family>
+        </name>
+      </assignedPerson>
+      <representedOrganization>
+        <name>Krankenhaus Aachen</name>
+        <telecom use="WP" value="tel:0241.37070"/>
+        <telecom use="WP" value="fax:0241.3707120"/>
+        <addr>
+          <streetName>Pauwelstr.</streetName>
+          <houseNumber>30</houseNumber>
+          <postalCode>52074</postalCode>
+          <city>Aachen</city>
+        </addr>
+      </representedOrganization>
+    </assignedAuthor>
+  </author>
+  <custodian>
+    <assignedCustodian>
+      <representedCustodianOrganization>
+        <id extension="M345" root="1.2.276.0.58.3"/>
+        <name>Krankenhaus Aachen</name>
+        <telecom use="WP" value="tel:0241.37070"/>
+        <addr>
+          <streetName>Pauwelstr.</streetName>
+          <houseNumber>30</houseNumber>
+          <postalCode>52074</postalCode>
+          <city>Aachen</city>
+        </addr>
+      </representedCustodianOrganization>
+    </assignedCustodian>
+  </custodian>
+  <informationRecipient typeCode="PRCP">
+    <intendedRecipient>
+      <id extension="9812345" root="2.16.840.1.113883.3.934"/>
+      <informationRecipient>
+        <name>
+          <prefix qualifier="AC">Dr. med.</prefix>
+          <given>Theo</given>
+          <family>Huber</family>
+        </name>
+      </informationRecipient>
+      <receivedOrganization>
+        <name>Praxis Dr. Huber</name>
+        <addr>
+          <streetName>Kölner Landstr.</streetName>
+          <houseNumber>240</houseNumber>
+          <postalCode>52351</postalCode>
+          <city>Düren</city>
+        </addr>
+      </receivedOrganization>
+    </intendedRecipient>
+  </informationRecipient>
+  <informationRecipient typeCode="TRC">
+    <intendedRecipient>
+      <id extension="1234567" root="2.16.840.1.113883.3.935"/>
+      <informationRecipient>
+        <name>
+          <prefix qualifier="AC">Dr. med.</prefix>
+          <given>Herbert</given>
+          <family>Derma</family>
+        </name>
+      </informationRecipient>
+      <receivedOrganization>
+        <addr>
+          <streetName>Buchenweg</streetName>
+          <houseNumber>1</houseNumber>
+          <postalCode>52351</postalCode>
+          <city>Düren</city>
+        </addr>
+      </receivedOrganization>
+    </intendedRecipient>
+  </informationRecipient>
+  <legalAuthenticator>
+    <time value="20051216"/>
+    <signatureCode code="S"/>
+    <assignedEntity>
+      <id extension="4112345" root="2.16.840.1.113883.3.935"/>
+      <assignedPerson>
+        <name>
+          <prefix qualifier="AC">Prof. Dr. med.</prefix>
+          <given>Hasso</given>
+          <family>Ernst</family>
+        </name>
+      </assignedPerson>
+      <representedOrganization>
+        <name>Krankenhaus Aachen</name>
+        <telecom use="WP" value="fax:0241.3707120"/>
+        <addr>
+          <streetName>Pauwelstr.</streetName>
+          <houseNumber>30</houseNumber>
+          <postalCode>52074</postalCode>
+          <city>Aachen</city>
+        </addr>
+      </representedOrganization>
+    </assignedEntity>
+  </legalAuthenticator>
+  <participant typeCode="HLD">
+    <time>
+      <low value="20051001"/>
+      <high value="20051231" inclusive="true"/>
+    </time>
+    <associatedEntity classCode="POLHOLD">
+      <code code="SELF" codeSystem="2.16.840.1.113883.5.111">
+        <translation code="1" codeSystem="2.16.840.1.113883.3.7.1.1"/>
+      </code>
+      <associatedPerson>
+        <name>
+          <given>Erika</given>
+          <family>Musterfrau-Test</family>
+        </name>
+      </associatedPerson>
+      <scopingOrganization>
+        <id extension="987654321" root="1.2.276.0.76.4.5"/>
+        <name>Test-Krankenkasse</name>
+        <addr>
+          <postalCode>22305</postalCode>
+          <city>Hamburg</city>
+        </addr>
+      </scopingOrganization>
+    </associatedEntity>
+  </participant>
+  <componentOf>
+    <encompassingEncounter>
+      <code code="IMP" codeSystem="2.16.840.1.113883.5.4"/>
+      <effectiveTime>
+        <low value="20051212"/>
+        <high value="20051216" inclusive="true"/>
+      </effectiveTime>
+    </encompassingEncounter>
+  </componentOf>
+  <component>
+    <structuredBody>
+      <component>
+        <section>
+          <code code="10164-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC"/>
+          <title>14.12.2005: Anamnese</title>
+          <text>bekannt</text>
+        </section>
+      </component>
+      <component>
+        <section>
+          <code code="10210-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC"/>
+          <title>14.12.2005: Befund</title>
+          <text>Unklarer Befund bei Abdomensonographie zur Detektion viszeraler Metastasen</text>
+        </section>
+      </component>
+      <component>
+        <section>
+          <code code="27754-1" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC"/>
+          <title>14.12.2005: Diagnosen mit ICD 10</title>
+          <text>
+            <table border="1">
+              <thead>
+                <tr>
+                  <th>Diagnose</th>
+                  <th>ICD Code</th>
+                  <th>Lokalisation</th>
+                  <th>Zusatz</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <content ID="DIAG200512141">Melanom</content>
+                  </td>
+                  <td>C43.4</td>
+                  <td>--</td>
+                  <td>A</td>
+                </tr>
+                <tr>
+                  <td>
+                    <content ID="DIAG200512142">Melanom benigne</content>
+                  </td>
+                  <td>D36.9</td>
+                  <td>--</td>
+                  <td>G</td>
+                </tr>
+              </tbody>
+            </table>
+          </text>
+          <entry>
+            <observation classCode="OBS" moodCode="EVN" negationInd="true">
+              <code code="ADMDX" codeSystem="2.16.840.1.113883.3.7.1.16" displayName="Aufnahmediagnosen"/>
+              <statusCode code="completed"/>
+              <effectiveTime>
+                <low value="20051214"/>
+              </effectiveTime>
+              <value xsi:type="CD" code="C43.4" codeSystem="1.2.276.0.76.5.311" codeSystemName="ICD10gm2006"
+                displayName="Melanom">
+                <originalText>
+                  <reference value="#DIAG200512141"/>
+                </originalText>
+                <qualifier>
+                  <name code="8" codeSystem="2.16.840.1.113883.3.7.1" displayName="Diagnosesicherheit"/>
+                  <value code="A" codeSystem="2.16.840.1.113883.3.7.1.8" displayName="Ausschlussdiagnose"/>
+                </qualifier>
+              </value>
+            </observation>
+          </entry>
+          <entry>
+            <observation classCode="OBS" moodCode="EVN">
+              <code code="DISDX" codeSystem="2.16.840.1.113883.3.7.1.16" displayName="Entlassdiagnosen"/>
+              <statusCode code="completed"/>
+              <effectiveTime>
+                <low value="20051214"/>
+              </effectiveTime>
+              <value xsi:type="CD" code="D36.9" codeSystem="1.2.276.0.76.5.311" codeSystemName="ICD10gm2006"
+                displayName="Melanom benigne">
+                <originalText>
+                  <reference value="#DIAG200512142"/>
+                </originalText>
+                <qualifier>
+                  <name code="8" codeSystem="2.16.840.1.113883.3.7.1" displayName="Diagnosesicherheit"/>
+                  <value code="G" codeSystem="2.16.840.1.113883.3.7.1.8" displayName="gesicherte Diagnose"/>
+                </qualifier>
+              </value>
+            </observation>
+          </entry>
+        </section>
+      </component>
+      <component>
+        <section>
+          <code code="11522-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC"/>
+          <title>14.12.2005: Röntgenbefund</title>
+          <text>Ein CT hat keinen Metastasenbefund ergeben.</text>
+        </section>
+      </component>
+      <component>
+        <section>
+          <code code="29554-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC"/>
+          <title>14.12.2005: Entlassbefund</title>
+          <text>Bei der uns zum operativen Eingriff eingewiesenen Patientin konnte der Verdacht auf ein malignes Melanom
+            ausgeschlossen werden. Die Patientin wurde darauf hingewiesen, bei weiteren Hautveränderungen sofort einen Arzt
+            aufzusuchen.</text>
+        </section>
+      </component>
+      <component>
+        <section>
+          <title>14.12.2005: Therapien</title>
+          <text>Entfernung des Hautbereiches ohne Komplikationen, Einsendung zur histologischen Befundung.</text>
+        </section>
+      </component>
+      <component>
+        <section>
+          <code code="18776-5" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC"/>
+          <title>14.12.2005: Empfehlung</title>
+          <text>Nachversorgung des Eingriffs mit Bepanthen Heilsalbe nach Bedarf.</text>
+        </section>
+      </component>
+      <component>
+        <section>
+          <title>16.12.2005: Histologie</title>
+          <text>Kein Hinweis auf ein malignes Melanom bei der eingesendeten Körpersubstanz.</text>
+        </section>
+      </component>
+    </structuredBody>
+  </component>
+</ClinicalDocument>

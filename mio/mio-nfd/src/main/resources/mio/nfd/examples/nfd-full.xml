@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Notfalldatensatz (NFD) 1.4.0, gematik NFD_Document_v1_4.xsd (gemSpec_InfoNFDM), ePA IG "nfd" (formatCode
+  urn:gematik:ig:Notfalldatensatz:r3.1, application/xml).
+  Origin: NFD example "NFD_sample_1.4.xml" (github.com/spilikin/koap-python, tests/; the same data is used in
+  github.com/med-united/nfdm-quarkus, testdata/nfd-variante-2.xml). Changed: all persons, institutions and products
+  are fictitious, insured person is the test patient X110485291, dates updated, broken umlauts repaired.
+  Unsigned: SignatureArzt is empty, as handed to the Konnektor before the QES (gemSpec_InfoNFDM, 4.2).
+-->
+<ns2:NFD_Document xmlns="http://ws.gematik.de/fa/nfds/common/NFDM_Common/v1.1" xmlns:ns2="http://ws.gematik.de/fa/nfds/NFD_Document/v1.4" xmlns:ns3="http://www.w3.org/2000/09/xmldsig#" NFD_Version="1.4.0">
+    <ns2:Notfalldaten ID="ID1" ID_NFD="1.2.276.0.76.7.8" NFD_letzte_Aktualisierung_date="2026-11-20" NFD_letzte_Aktualisierung_time="10:15:00">
+        <ns2:NFD_Versicherter>
+            <Versicherter>
+                <Versicherten_ID>X110485291</Versicherten_ID>
+                <Geburtsdatum>19871123</Geburtsdatum>
+                <Vorname>Erika</Vorname>
+                <Nachname>Musterfrau-Test</Nachname>
+                <Titel>Dr.</Titel>
+                <Geschlecht>W</Geschlecht>
+            </Versicherter>
+            <ns2:NFD_Behandelnder_Arzt_Institution BAI_Art="Arzt">
+                <ns2:NFD_BAI_Arzt_Nachname>Topp-Glücklich</ns2:NFD_BAI_Arzt_Nachname>
+                <ns2:NFD_BAI_Arzt_Vorname>Hans</ns2:NFD_BAI_Arzt_Vorname>
+                <ns2:NFD_BAI_Institution_Bezeichnung>Praxis Dr. med. Hans Topp-Glücklich</ns2:NFD_BAI_Institution_Bezeichnung>
+                <ns2:NFD_BAI_Arzt_Bezeichnung>Hausarzt</ns2:NFD_BAI_Arzt_Bezeichnung>
+                <ns2:NFD_BAI_Adresse>
+                    <Adresse>
+                        <Postleitzahl>64283</Postleitzahl>
+                        <Ort>Darmstadt</Ort>
+                        <Strasse>Musterstr.</Strasse>
+                        <Hausnummer>1</Hausnummer>
+                        <Anschriftenzusatz>2. OG</Anschriftenzusatz>
+                        <Wohnsitzlaendercode>D</Wohnsitzlaendercode>
+                    </Adresse>
+                </ns2:NFD_BAI_Adresse>
+                <ns2:NFD_BAI_Kommunikation>
+                    <Kommunikationsdaten>
+                        <Telefonnummer>06151 1111111</Telefonnummer>
+                        <Faxnummer>06151 1111112</Faxnummer>
+                        <E-Mail>praxis@topp-gluecklich.example</E-Mail>
+                    </Kommunikationsdaten>
+                </ns2:NFD_BAI_Kommunikation>
+            </ns2:NFD_Behandelnder_Arzt_Institution>
+            <ns2:NFD_Behandelnder_Arzt_Institution BAI_Art="Institution">
+                <ns2:NFD_BAI_Arzt_Nachname>Herzlich</ns2:NFD_BAI_Arzt_Nachname>
+                <ns2:NFD_BAI_Arzt_Vorname>Klara</ns2:NFD_BAI_Arzt_Vorname>
+                <ns2:NFD_BAI_Institution_Bezeichnung>Herzzentrum Musterstadt</ns2:NFD_BAI_Institution_Bezeichnung>
+                <ns2:NFD_BAI_Arzt_Bezeichnung>Oberärztin Kardiologie</ns2:NFD_BAI_Arzt_Bezeichnung>
+                <ns2:NFD_BAI_Kommunikation>
+                    <Kommunikationsdaten>
+                        <Telefonnummer>0123 4567890</Telefonnummer>
+                    </Kommunikationsdaten>
+                </ns2:NFD_BAI_Kommunikation>
+            </ns2:NFD_Behandelnder_Arzt_Institution>
+            <ns2:NFD_Benachrichtigungskontakt>
+                <ns2:NFD_BK_Bezeichnung>Ehemann</ns2:NFD_BK_Bezeichnung>
+                <ns2:NFD_BK_Nachname>Musterfrau-Test</ns2:NFD_BK_Nachname>
+                <ns2:NFD_BK_Vorname>Max</ns2:NFD_BK_Vorname>
+                <ns2:NFD_BK_Kommunikation>
+                    <Kommunikationsdaten>
+                        <Telefonnummer>0170 1234567</Telefonnummer>
+                        <E-Mail>max.musterfrau@example.org</E-Mail>
+                    </Kommunikationsdaten>
+                </ns2:NFD_BK_Kommunikation>
+            </ns2:NFD_Benachrichtigungskontakt>
+            <ns2:NFD_Versicherter_Kommunikation>
+                <Kommunikationsdaten>
+                    <Telefonnummer>0170 7654321</Telefonnummer>
+                    <E-Mail>erika.musterfrau@example.org</E-Mail>
+                </Kommunikationsdaten>
+            </ns2:NFD_Versicherter_Kommunikation>
+        </ns2:NFD_Versicherter>
+        <ns2:NFD_Versicherter_Einwilligung>
+            <ns2:NFD_VE_Arzt_Nachname>Topp-Glücklich</ns2:NFD_VE_Arzt_Nachname>
+            <ns2:NFD_VE_Arzt_Vorname>Hans</ns2:NFD_VE_Arzt_Vorname>
+            <ns2:NFD_VE_Adresse>
+                <Adresse>
+                    <Postleitzahl>64283</Postleitzahl>
+                    <Ort>Darmstadt</Ort>
+                    <Strasse>Musterstr.</Strasse>
+                    <Hausnummer>1</Hausnummer>
+                    <Wohnsitzlaendercode>D</Wohnsitzlaendercode>
+                </Adresse>
+            </ns2:NFD_VE_Adresse>
+        </ns2:NFD_Versicherter_Einwilligung>
+        <ns2:NFD_Befunddaten>
+            <ns2:Besondere_Hinweise>
+                <ns2:Schwangerschaft>
+                    <ns2:Entbindungstermin_Errechnet>2027-04-14</ns2:Entbindungstermin_Errechnet>
+                    <ns2:Schwangerschaft>1</ns2:Schwangerschaft>
+                    <ns2:diagnostiziert_indiziert DI_Art="Arzt">
+                        <ns2:DI_Arzt>
+                            <ns2:DI_Arzt_Name>Dr. Gyna Musterärztin</ns2:DI_Arzt_Name>
+                            <ns2:DI_Arzt_Fachgebiet>Frauenheilkunde</ns2:DI_Arzt_Fachgebiet>
+                            <ns2:DI_Arzt_Ort>Darmstadt</ns2:DI_Arzt_Ort>
+                        </ns2:DI_Arzt>
+                    </ns2:diagnostiziert_indiziert>
+                </ns2:Schwangerschaft>
+                <ns2:Implantate>
+                    <ns2:Datum_Implantation>20191102</ns2:Datum_Implantation>
+                    <ns2:Implantate>Implantierbarer Defibrillator (ICD)</ns2:Implantate>
+                    <ns2:Typenbezeichnung>Musterhersteller ICD Typ M-100</ns2:Typenbezeichnung>
+                    <ns2:diagnostiziert_indiziert DI_Art="Institution">
+                        <ns2:DI_Institution>
+                            <ns2:DI_Institution_Name>Herzzentrum Musterstadt</ns2:DI_Institution_Name>
+                            <ns2:DI_Institution_Fachabteilung>Kardiologie</ns2:DI_Institution_Fachabteilung>
+                            <ns2:DI_Institution_Ort>Musterstadt</ns2:DI_Institution_Ort>
+                        </ns2:DI_Institution>
+                    </ns2:diagnostiziert_indiziert>
+                </ns2:Implantate>
+                <ns2:Kommunikationsstoerungen>
+                    <ns2:Kommunikationsstoerung>Ausgeprägte Schwerhörigkeit links</ns2:Kommunikationsstoerung>
+                    <ns2:diagnostiziert_indiziert DI_Art="Arzt">
+                        <ns2:DI_Arzt>
+                            <ns2:DI_Arzt_Name>Dr. Hans Topp-Glücklich</ns2:DI_Arzt_Name>
+                            <ns2:DI_Arzt_Fachgebiet>Allgemeinmedizin</ns2:DI_Arzt_Fachgebiet>
+                            <ns2:DI_Arzt_Ort>Darmstadt</ns2:DI_Arzt_Ort>
+                        </ns2:DI_Arzt>
+                    </ns2:diagnostiziert_indiziert>
+                </ns2:Kommunikationsstoerungen>
+                <ns2:Weglaufgefaehrdung>
+                    <ns2:Weglaufgefaehrdung>1</ns2:Weglaufgefaehrdung>
+                    <ns2:Weglaufgefaehrdung_Erlaeuterung>Bei Unterzuckerung Desorientiertheit mit Weglauftendenz möglich.</ns2:Weglaufgefaehrdung_Erlaeuterung>
+                    <ns2:diagnostiziert_indiziert DI_Art="Arzt">
+                        <ns2:DI_Arzt>
+                            <ns2:DI_Arzt_Name>Dr. Hans Topp-Glücklich</ns2:DI_Arzt_Name>
+                            <ns2:DI_Arzt_Fachgebiet>Allgemeinmedizin</ns2:DI_Arzt_Fachgebiet>
+                            <ns2:DI_Arzt_Ort>Darmstadt</ns2:DI_Arzt_Ort>
+                        </ns2:DI_Arzt>
+                    </ns2:diagnostiziert_indiziert>
+                </ns2:Weglaufgefaehrdung>
+                <ns2:Sonstige_Hinweise>
+                    <ns2:sonstige_Hinweise>ICD wird telemedizinisch überwacht. Kontakt: Herzzentrum Musterstadt, Rhythmusambulanz (0123 4567890).</ns2:sonstige_Hinweise>
+                    <ns2:diagnostiziert_indiziert DI_Art="Arzt">
+                        <ns2:DI_Arzt>
+                            <ns2:DI_Arzt_Name>Dr. Hans Topp-Glücklich</ns2:DI_Arzt_Name>
+                            <ns2:DI_Arzt_Fachgebiet>Allgemeinmedizin</ns2:DI_Arzt_Fachgebiet>
+                            <ns2:DI_Arzt_Ort>Darmstadt</ns2:DI_Arzt_Ort>
+                        </ns2:DI_Arzt>
+                    </ns2:diagnostiziert_indiziert>
+                </ns2:Sonstige_Hinweise>
+            </ns2:Besondere_Hinweise>
+            <ns2:Allergien_Unvertraeglichkeiten>
+                <ns2:Substanz>Latex</ns2:Substanz>
+                <ns2:Reaktion>Kontaktallergie</ns2:Reaktion>
+                <ns2:diagnostiziert_indiziert DI_Art="Arzt">
+                    <ns2:DI_Arzt>
+                        <ns2:DI_Arzt_Name>Dr. Hans Topp-Glücklich</ns2:DI_Arzt_Name>
+                        <ns2:DI_Arzt_Fachgebiet>Allgemeinmedizin</ns2:DI_Arzt_Fachgebiet>
+                        <ns2:DI_Arzt_Ort>Darmstadt</ns2:DI_Arzt_Ort>
+                    </ns2:DI_Arzt>
+                </ns2:diagnostiziert_indiziert>
+            </ns2:Allergien_Unvertraeglichkeiten>
+            <ns2:Allergien_Unvertraeglichkeiten>
+                <ns2:Substanz>Nüsse</ns2:Substanz>
+                <ns2:Reaktion>Asthmaanfall, einmalig (09/2019) bis zur Intubationspflicht</ns2:Reaktion>
+                <ns2:diagnostiziert_indiziert DI_Art="Arzt">
+                    <ns2:DI_Arzt>
+                        <ns2:DI_Arzt_Name>Dr. Hans Topp-Glücklich</ns2:DI_Arzt_Name>
+                        <ns2:DI_Arzt_Fachgebiet>Allgemeinmedizin</ns2:DI_Arzt_Fachgebiet>
+                        <ns2:DI_Arzt_Ort>Darmstadt</ns2:DI_Arzt_Ort>
+                    </ns2:DI_Arzt>
+                </ns2:diagnostiziert_indiziert>
+            </ns2:Allergien_Unvertraeglichkeiten>
+            <ns2:Diagnosen>
+                <ns2:Diagnose_Code>E10.74</ns2:Diagnose_Code>
+                <ns2:Diagnose_Text>Diabetes mellitus, Typ 1: Mit multiplen Komplikationen: Mit diabetischem Fußsyndrom, nicht als entgleist bezeichnet</ns2:Diagnose_Text>
+                <ns2:Diagnose_Zeitpunkt>20101101</ns2:Diagnose_Zeitpunkt>
+                <ns2:Diagnosesicherheit>G</ns2:Diagnosesicherheit>
+                <ns2:Seitenlokalisation/>
+                <ns2:Diagnose_Code_System DC_Version="2026">
+                    <ns2:Kennzeichen_Code_System>ICD-10-GM</ns2:Kennzeichen_Code_System>
+                </ns2:Diagnose_Code_System>
+                <ns2:diagnostiziert_indiziert DI_Art="Arzt">
+                    <ns2:DI_Arzt>
+                        <ns2:DI_Arzt_Name>Dr. Hans Topp-Glücklich</ns2:DI_Arzt_Name>
+                        <ns2:DI_Arzt_Fachgebiet>Allgemeinmedizin</ns2:DI_Arzt_Fachgebiet>
+                        <ns2:DI_Arzt_Ort>Darmstadt</ns2:DI_Arzt_Ort>
+                    </ns2:DI_Arzt>
+                </ns2:diagnostiziert_indiziert>
+            </ns2:Diagnosen>
+            <ns2:Diagnosen>
+                <ns2:Diagnose_Code>I47.2</ns2:Diagnose_Code>
+                <ns2:Diagnose_Text>Ventrikuläre Tachykardie</ns2:Diagnose_Text>
+                <ns2:Diagnose_Zeitpunkt>201910</ns2:Diagnose_Zeitpunkt>
+                <ns2:Diagnosesicherheit>G</ns2:Diagnosesicherheit>
+                <ns2:Diagnose_Code_System DC_Version="2026">
+                    <ns2:Kennzeichen_Code_System>ICD-10-GM</ns2:Kennzeichen_Code_System>
+                </ns2:Diagnose_Code_System>
+                <ns2:diagnostiziert_indiziert DI_Art="Institution">
+                    <ns2:DI_Institution>
+                        <ns2:DI_Institution_Name>Herzzentrum Musterstadt</ns2:DI_Institution_Name>
+                        <ns2:DI_Institution_Fachabteilung>Kardiologie</ns2:DI_Institution_Fachabteilung>
+                        <ns2:DI_Institution_Ort>Musterstadt</ns2:DI_Institution_Ort>
+                    </ns2:DI_Institution>
+                </ns2:diagnostiziert_indiziert>
+            </ns2:Diagnosen>
+            <ns2:Diagnosen>
+                <ns2:Diagnose_Code>G70.9</ns2:Diagnose_Code>
+                <ns2:Diagnose_Text>Neuromuskuläre Krankheit, nicht näher bezeichnet</ns2:Diagnose_Text>
+                <ns2:Diagnose_Zeitpunkt>2021</ns2:Diagnose_Zeitpunkt>
+                <ns2:Diagnosesicherheit>V</ns2:Diagnosesicherheit>
+                <ns2:Seitenlokalisation>B</ns2:Seitenlokalisation>
+                <ns2:Diagnose_Code_System DC_Version="2026">
+                    <ns2:Kennzeichen_Code_System>ICD-10-GM</ns2:Kennzeichen_Code_System>
+                </ns2:Diagnose_Code_System>
+                <ns2:diagnostiziert_indiziert DI_Art="Arzt">
+                    <ns2:DI_Arzt>
+                        <ns2:DI_Arzt_Name>Dr. Nora Neuron</ns2:DI_Arzt_Name>
+                        <ns2:DI_Arzt_Fachgebiet>Neurologie</ns2:DI_Arzt_Fachgebiet>
+                        <ns2:DI_Arzt_Ort>Musterstadt</ns2:DI_Arzt_Ort>
+                    </ns2:DI_Arzt>
+                </ns2:diagnostiziert_indiziert>
+            </ns2:Diagnosen>
+        </ns2:NFD_Befunddaten>
+        <ns2:NFD_Medikationseintrag>
+            <ns2:diagnostiziert_indiziert DI_Art="Arzt">
+                <ns2:DI_Arzt>
+                    <ns2:DI_Arzt_Name>Dr. Hans Topp-Glücklich</ns2:DI_Arzt_Name>
+                    <ns2:DI_Arzt_Fachgebiet>Allgemeinmedizin</ns2:DI_Arzt_Fachgebiet>
+                    <ns2:DI_Arzt_Ort>Darmstadt</ns2:DI_Arzt_Ort>
+                </ns2:DI_Arzt>
+            </ns2:diagnostiziert_indiziert>
+            <ns2:M a="L-THYROX HEXAL 112 Tabletten" d="1" dud="Stück" f="TAB" fs="1.2.276.0.76.3.1.1.5.2.40" i="morgens nüchtern 1/2 Stunde vor dem Frühstück" m="1" p="4677685" ps="BMP v2.5, Kap 8.3.1, Tab 3">
+                <ns2:W s="0,112 mg" w="Levothyroxin"/>
+            </ns2:M>
+        </ns2:NFD_Medikationseintrag>
+        <ns2:NFD_Medikationseintrag>
+            <ns2:diagnostiziert_indiziert DI_Art="Institution">
+                <ns2:DI_Institution>
+                    <ns2:DI_Institution_Name>Herzzentrum Musterstadt</ns2:DI_Institution_Name>
+                    <ns2:DI_Institution_Fachabteilung>Kardiologie</ns2:DI_Institution_Fachabteilung>
+                    <ns2:DI_Institution_Ort>Musterstadt</ns2:DI_Institution_Ort>
+                </ns2:DI_Institution>
+            </ns2:diagnostiziert_indiziert>
+            <ns2:M a="EXFORGE HCT 10 mg/160 mg/12,5 mg Filmtabletten" fd="Film" i="Einnahme unabhängig von den Mahlzeiten" m="1" v="1" p="5111359" ps="BMP v2.5, Kap 8.3.1, Tab 3">
+                <ns2:W s="10 mg" w="Amlodipin"/>
+                <ns2:W s="160 mg" w="Valsartan"/>
+                <ns2:W s="12,5 mg" w="Hydrochlorothiazid"/>
+            </ns2:M>
+        </ns2:NFD_Medikationseintrag>
+        <ns2:NFD_Medikationseintrag>
+            <ns2:M a="Insulin glargin Fertigpen" t="nach BZ-Schema" dud="IE" i="abends s.c.">
+                <ns2:W w="Insulin glargin" gwe="100IE/1ml"/>
+            </ns2:M>
+        </ns2:NFD_Medikationseintrag>
+        <ns2:NFD_Freiwillige_Zusatzinformationen>
+            <ns2:Freiwillige_Zusatzinformationen>Blutgruppe AB Rh negativ; Organspendeausweis vorhanden</ns2:Freiwillige_Zusatzinformationen>
+        </ns2:NFD_Freiwillige_Zusatzinformationen>
+    </ns2:Notfalldaten>
+    <ns2:SignatureArzt/>
+</ns2:NFD_Document>

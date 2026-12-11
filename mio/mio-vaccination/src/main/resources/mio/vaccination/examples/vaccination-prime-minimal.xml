@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Abgeleitet aus dem offiziellen KBV-Beispiel kbv.mio.impfpass 1.1.0 examples/bundle-example-01.json; Patientendaten fiktiv (Testversicherte X110485291) -->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="a99bcf44-6e64-413f-87ff-38de4e8e62b8"/>
+  <meta>
+    <lastUpdated value="2021-02-02T12:30:02Z"/>
+    <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Bundle_Entry|1.1.0"/>
+  </meta>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:uuid:a99bcf44-6e64-413f-87ff-38de4e8e62b8"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="2021-02-02T12:30:02Z"/>
+  <entry>
+    <fullUrl value="urn:uuid:dcdeee3f-63b2-4df7-ad27-7d8b7f68981a"/>
+    <resource>
+      <Composition>
+        <id value="dcdeee3f-63b2-4df7-ad27-7d8b7f68981a"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Composition_Prime|1.1.0"/>
+        </meta>
+        <status value="final"/>
+        <type>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="11369-6"/>
+            <display value="History of Immunization Narrative"/>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:9774f67f-a238-4daf-b4e6-679deeef3811"/>
+        </subject>
+        <date value="2018-07-01T12:30:02Z"/>
+        <author>
+          <reference value="urn:uuid:a24c9cd2-c55e-4859-8d41-db419fc9f6b1"/>
+        </author>
+        <title value="Impfeintrag-/einträge"/>
+        <section>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+              <code value="713404003"/>
+              <display value="Vaccination given (situation)"/>
+            </coding>
+          </code>
+          <entry>
+            <reference value="urn:uuid:ff258b30-915f-4561-b356-7b30e7a9393a"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:2d2a0ad2-1d60-44fa-82a4-28c55635857a"/>
+          </entry>
+        </section>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:a24c9cd2-c55e-4859-8d41-db419fc9f6b1"/>
+    <resource>
+      <PractitionerRole>
+        <id value="a24c9cd2-c55e-4859-8d41-db419fc9f6b1"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Practitionerrole|1.1.0"/>
+        </meta>
+        <practitioner>
+          <reference value="urn:uuid:20597e0e-cb2a-45b3-95f0-dc3dbdb617c3"/>
+        </practitioner>
+        <organization>
+          <reference value="urn:uuid:cf042e44-086a-4d51-9c77-172f9a972e3b"/>
+        </organization>
+      </PractitionerRole>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:20597e0e-cb2a-45b3-95f0-dc3dbdb617c3"/>
+    <resource>
+      <Practitioner>
+        <id value="20597e0e-cb2a-45b3-95f0-dc3dbdb617c3"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Practitioner|1.1.0"/>
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+              <code value="LANR"/>
+            </coding>
+          </type>
+          <system value="https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR"/>
+          <value value="838382202"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <family value="Topp-Glücklich">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="Topp-Glücklich"/>
+            </extension>
+          </family>
+          <given value="Hans"/>
+          <prefix value="Dr. med.">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC"/>
+            </extension>
+          </prefix>
+        </name>
+        <telecom>
+          <system value="phone"/>
+          <value value="06151 / 1111 111"/>
+        </telecom>
+        <telecom>
+          <system value="sms"/>
+          <value value="+49 176 1234 5678"/>
+        </telecom>
+        <telecom>
+          <system value="url"/>
+          <value value="www.doktor-topp-gluecklich.com"/>
+        </telecom>
+        <telecom>
+          <system value="email"/>
+          <value value="hans@doktor-topp-gluecklich.com"/>
+        </telecom>
+        <qualification>
+          <code>
+            <coding>
+              <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BAR2_WBO"/>
+              <code value="010"/>
+              <display value="FA Allgemeinmedizin">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="FA Allgemeinmedizin"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+            <text value="FA Allgemeinmedizin"/>
+          </code>
+        </qualification>
+      </Practitioner>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:9774f67f-a238-4daf-b4e6-679deeef3811"/>
+    <resource>
+      <Patient>
+        <id value="9774f67f-a238-4daf-b4e6-679deeef3811"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Patient|1.1.0"/>
+        </meta>
+        <text>
+          <status value="generated"/>
+          <div xmlns="http://www.w3.org/1999/xhtml"><p>Patient: Erika Musterfrau-Test</p></div>
+        </text>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="GKV"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/NamingSystem/gkv/kvid-10"/>
+          <value value="X110485291"/>
+        </identifier>
+        <name>
+          <use value="official"/>
+          <text value="Erika Musterfrau-Test"/>
+          <family value="Musterfrau-Test">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="Musterfrau-Test"/>
+            </extension>
+          </family>
+          <given value="Erika"/>
+        </name>
+        <birthDate value="1987-11-23"/>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:cf042e44-086a-4d51-9c77-172f9a972e3b"/>
+    <resource>
+      <Organization>
+        <id value="cf042e44-086a-4d51-9c77-172f9a972e3b"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Organization|1.1.0"/>
+        </meta>
+        <name value="Praxis Topp-Glücklich"/>
+        <telecom>
+          <system value="url"/>
+          <value value="www.doktor-topp-gluecklich.com"/>
+        </telecom>
+        <address>
+          <type value="both"/>
+          <line value="Musterstr. 1">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+              <valueString value="1"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+              <valueString value="Musterstr."/>
+            </extension>
+          </line>
+          <city value="Darmstadt"/>
+          <postalCode value="64283"/>
+          <country value="D"/>
+        </address>
+      </Organization>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:ff258b30-915f-4561-b356-7b30e7a9393a"/>
+    <resource>
+      <Immunization>
+        <id value="ff258b30-915f-4561-b356-7b30e7a9393a"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Record_Prime|1.1.0"/>
+        </meta>
+        <text>
+          <status value="extensions"/>
+          <div xmlns="http://www.w3.org/1999/xhtml"><p>Impfeintrag</p></div>
+        </text>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_Vaccination_Entry_Type">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_Vaccination_Technical_Entry_Type"/>
+              <code value="End"/>
+              <display value="Eintrag nur digital"/>
+            </coding>
+          </valueCodeableConcept>
+        </extension>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_Vaccination_Attester">
+          <extension url="mode">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/composition-attestation-mode"/>
+                <code value="legal"/>
+              </coding>
+            </valueCodeableConcept>
+          </extension>
+          <extension url="party">
+            <valueReference>
+              <reference value="urn:uuid:a24c9cd2-c55e-4859-8d41-db419fc9f6b1"/>
+            </valueReference>
+          </extension>
+        </extension>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_Vaccination_Enterer">
+          <extension url="mode">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
+                <code value="ENT"/>
+              </coding>
+            </valueCodeableConcept>
+          </extension>
+          <extension url="party">
+            <valueReference>
+              <reference value="urn:uuid:a24c9cd2-c55e-4859-8d41-db419fc9f6b1"/>
+            </valueReference>
+          </extension>
+        </extension>
+        <status value="completed"/>
+        <vaccineCode>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="836384003"/>
+            <display value="Vaccine product containing Bacillus anthracis antigen (medicinal product)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Milzbrandimpfstoff"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+          <coding>
+            <system value="http://fhir.de/CodeSystem/dimdi/atc"/>
+            <version value="atcgm2021"/>
+            <code value="J07AC01"/>
+            <display value="Milzbrand-Impfstoffe"/>
+          </coding>
+          <text value="Milzbrandimpfstoff"/>
+        </vaccineCode>
+        <patient>
+          <reference value="urn:uuid:9774f67f-a238-4daf-b4e6-679deeef3811"/>
+        </patient>
+        <occurrenceDateTime value="2020-02-02"/>
+        <primarySource value="true"/>
+        <lotNumber value="ABCD123419"/>
+        <note>
+          <text value="Bei einer ungewöhnlichen Impfreaktion sollte die impfende ärztliche Person benachrichtigt werden. Die ärztlich tätige Person hat, wenn der Verdacht einer gesundheitlichen Schädigung besteht, die über das übliche Ausmaß einer Impfreaktion hinaus geht verpflichtet, den Verdacht dem zuständigen Gesundheitsamt namentlich zu melden (§ 6 Absatz 1 Nr 3 des lnfektionsschutzgesetzes • lfSG) Im Falle eines Impfschadens besteht unter den Voraussetzungen des § 60 Absatz 1 lfSG ein Anspruch auf Entschädigung in entsprechender Anwendung der Vorschriften des Bundesversorgungsgesetzes. Der Antrag ist bei der für die Durchführung des Bundesversorgungsgesetzes zuständigen Behörde (§ 64 Absatz 1 lfSG, i.d.R. 'Versorgungsamt') zu stellen. Weitere Auskünfte erteilt das zuständige Gesundheitsamt."/>
+        </note>
+        <protocolApplied>
+          <targetDisease>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+              <code value="409498004"/>
+              <display value="Anthrax (disorder)">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="Milzbrandimpfstoff"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+          </targetDisease>
+          <doseNumberString value="unknown">
+            <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+              <valueCode value="unknown"/>
+            </extension>
+          </doseNumberString>
+        </protocolApplied>
+      </Immunization>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:2d2a0ad2-1d60-44fa-82a4-28c55635857a"/>
+    <resource>
+      <Immunization>
+        <id value="2d2a0ad2-1d60-44fa-82a4-28c55635857a"/>
+        <meta>
+          <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Record_Prime|1.1.0"/>
+        </meta>
+        <text>
+          <status value="extensions"/>
+          <div xmlns="http://www.w3.org/1999/xhtml"><p>Impfeintrag</p></div>
+        </text>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_Vaccination_Entry_Type">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_Vaccination_Technical_Entry_Type"/>
+              <code value="End"/>
+              <display value="Eintrag nur digital"/>
+            </coding>
+          </valueCodeableConcept>
+        </extension>
+        <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_Vaccination_Attester">
+          <extension url="mode">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/composition-attestation-mode"/>
+                <code value="legal"/>
+              </coding>
+            </valueCodeableConcept>
+          </extension>
+          <extension url="party">
+            <valueReference>
+              <reference value="urn:uuid:a24c9cd2-c55e-4859-8d41-db419fc9f6b1"/>
+            </valueReference>
+          </extension>
+        </extension>
+        <status value="completed"/>
+        <vaccineCode>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+            <code value="871896006"/>
+            <display value="Vaccine product containing Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae and Haemophilus influenzae type B and Hepatitis B virus and Human poliovirus antigens (medicinal product)">
+              <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                <extension url="content">
+                  <valueString value="Diphtherie-Haemophilus influenzae B-Pertussis, Poliomyelitis, Tetanus, Hepatitis B-Impfstoff"/>
+                </extension>
+              </extension>
+            </display>
+          </coding>
+          <coding>
+            <system value="http://fhir.de/CodeSystem/dimdi/atc"/>
+            <version value="09/2019|4.23.124"/>
+            <code value="J07CA09"/>
+            <display value="Diphtherie-Haemophilus influenzae B-Pertussis-Poliomyelitis-Tetanus-Hepatitis B"/>
+          </coding>
+          <text value="Diphtherie, Tetanus, etc."/>
+        </vaccineCode>
+        <patient>
+          <reference value="urn:uuid:9774f67f-a238-4daf-b4e6-679deeef3811"/>
+        </patient>
+        <occurrenceDateTime value="1956-05-21"/>
+        <primarySource value="true"/>
+        <manufacturer>
+          <display value="Sanofi Pasteur"/>
+        </manufacturer>
+        <lotNumber value="ABCD123419"/>
+        <note>
+          <text value="Bei einer ungewöhnlichen Impfreaktion sollte die impfende ärztliche Person benachrichtigt werden. Die ärztlich tätige Person hat, wenn der Verdacht einer gesundheitlichen Schädigung besteht, die über das übliche Ausmaß einer Impfreaktion hinaus geht verpflichtet, den Verdacht dem zuständigen Gesundheitsamt namentlich zu melden (§ 6 Absatz 1 Nr 3 des lnfektionsschutzgesetzes • lfSG) Im Falle eines Impfschadens besteht unter den Voraussetzungen des § 60 Absatz 1 lfSG ein Anspruch auf Entschädigung in entsprechender Anwendung der Vorschriften des Bundesversorgungsgesetzes. Der Antrag ist bei der für die Durchführung des Bundesversorgungsgesetzes zuständigen Behörde (§ 64 Absatz 1 lfSG, i.d.R. 'Versorgungsamt') zu stellen. Weitere Auskünfte erteilt das zuständige Gesundheitsamt."/>
+        </note>
+        <protocolApplied>
+          <targetDisease>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+              <code value="397430003"/>
+              <display value="Diphtheria caused by Corynebacterium diphtheriae (disorder)">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="Diphtherie"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+          </targetDisease>
+          <targetDisease>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+              <code value="709410003"/>
+              <display value="Haemophilus influenzae type b infection (disorder)">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="Haemophilus-influenzae-Typ-B-Infektion"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+          </targetDisease>
+          <targetDisease>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+              <code value="27836007"/>
+              <display value="Pertussis (disorder)">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="Pertussis"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+          </targetDisease>
+          <targetDisease>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+              <code value="76902006"/>
+              <display value="Tetanus (disorder)">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="Tetanus-Infektion"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+          </targetDisease>
+          <targetDisease>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+              <code value="66071002"/>
+              <display value="Viral hepatitis type B (disorder)">
+                <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+                  <extension url="content">
+                    <valueString value="Hepatitis B"/>
+                  </extension>
+                </extension>
+              </display>
+            </coding>
+          </targetDisease>
+          <doseNumberString>
+            <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+              <valueCode value="unknown"/>
+            </extension>
+          </doseNumberString>
+        </protocolApplied>
+      </Immunization>
+    </resource>
+  </entry>
+</Bundle>

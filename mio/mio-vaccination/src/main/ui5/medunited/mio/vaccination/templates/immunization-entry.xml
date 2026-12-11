@@ -1,0 +1,103 @@
+<!--
+  Template of one administered vaccination (Record_Prime), filled by FhirXml.fill() with
+  { patient, practitionerRole } (fullUrls) and appended to the Bundle; the reference goes into Composition.section.
+  The first note is the note of the user (bound as note/text), the second the standard notice of the Impfpass.
+-->
+<entry xmlns="http://hl7.org/fhir">
+  <fullUrl value="urn:uuid:{{uuid:immunization}}"/>
+  <resource>
+    <Immunization>
+      <id value="{{uuid:immunization}}"/>
+      <meta>
+        <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_Vaccination_Record_Prime|1.1.0"/>
+      </meta>
+      <text>
+        <status value="generated"/>
+        <div xmlns="http://www.w3.org/1999/xhtml"><p>Impfeintrag</p></div>
+      </text>
+      <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_Vaccination_Entry_Type">
+        <valueCodeableConcept>
+          <coding>
+            <system value="https://fhir.kbv.de/CodeSystem/KBV_CS_MIO_Vaccination_Technical_Entry_Type"/>
+            <code value="End"/>
+            <display value="Eintrag nur digital"/>
+          </coding>
+        </valueCodeableConcept>
+      </extension>
+      <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_Vaccination_Attester">
+        <extension url="mode">
+          <valueCodeableConcept>
+            <coding>
+              <system value="http://hl7.org/fhir/composition-attestation-mode"/>
+              <code value="legal"/>
+            </coding>
+          </valueCodeableConcept>
+        </extension>
+        <extension url="party">
+          <valueReference>
+            <reference value="{{practitionerRole}}"/>
+          </valueReference>
+        </extension>
+      </extension>
+      <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_Vaccination_Enterer">
+        <extension url="mode">
+          <valueCodeableConcept>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
+              <code value="ENT"/>
+            </coding>
+          </valueCodeableConcept>
+        </extension>
+        <extension url="party">
+          <valueReference>
+            <reference value="{{practitionerRole}}"/>
+          </valueReference>
+        </extension>
+      </extension>
+      <status value="completed"/>
+      <vaccineCode>
+        <coding>
+          <system value="http://snomed.info/sct"/>
+          <version value="http://snomed.info/sct/900000000000207008/version/20210131"/>
+          <code value=""/>
+          <display value="">
+            <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+              <extension url="content">
+                <valueString value=""/>
+              </extension>
+            </extension>
+          </display>
+        </coding>
+        <coding>
+          <system value="http://fhir.de/CodeSystem/dimdi/atc"/>
+          <version value="atcgm2021"/>
+          <code value=""/>
+          <display value=""/>
+        </coding>
+        <text value=""/>
+      </vaccineCode>
+      <patient>
+        <reference value="{{patient}}"/>
+      </patient>
+      <occurrenceDateTime value="{{today}}"/>
+      <primarySource value="true"/>
+      <manufacturer>
+        <display value=""/>
+      </manufacturer>
+      <lotNumber value=""/>
+      <note>
+        <text value=""/>
+      </note>
+      <note>
+        <text value="Bei einer ungewöhnlichen Impfreaktion sollte die impfende ärztliche Person benachrichtigt werden. Die ärztlich tätige Person hat, wenn der Verdacht einer gesundheitlichen Schädigung besteht, die über das übliche Ausmaß einer Impfreaktion hinaus geht verpflichtet, den Verdacht dem zuständigen Gesundheitsamt namentlich zu melden (§ 6 Absatz 1 Nr 3 des Infektionsschutzgesetzes - IfSG). Im Falle eines Impfschadens besteht unter den Voraussetzungen des § 60 Absatz 1 IfSG ein Anspruch auf Entschädigung in entsprechender Anwendung der Vorschriften des Bundesversorgungsgesetzes. Der Antrag ist bei der für die Durchführung des Bundesversorgungsgesetzes zuständigen Behörde (§ 64 Absatz 1 IfSG, i.d.R. 'Versorgungsamt') zu stellen. Weitere Auskünfte erteilt das zuständige Gesundheitsamt."/>
+      </note>
+      <protocolApplied>
+        <doseNumberString value="">
+          <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+            <valueCode value="unknown"/>
+          </extension>
+        </doseNumberString>
+      </protocolApplied>
+    </Immunization>
+  </resource>
+</entry>

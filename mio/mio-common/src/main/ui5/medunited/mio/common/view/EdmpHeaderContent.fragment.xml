@@ -1,0 +1,18 @@
+<!--
+  Header content of every eDMP Object Page: messages and the key facts every eDMP has (documentation date,
+  physician, insurer, DMP case number). Indication-specific key facts follow in the library's view.
+-->
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:layout="sap.ui.layout">
+	<MessageStrip text="{mioCommonI18n>errorTitle}: {view>/error}" type="Error" showIcon="true" visible="{= !!${view>/error} }" class="sapUiSmallMarginBottom" />
+	<MessageStrip text="{cdaI18n>createHintEdmp}" type="Information" showIcon="true" visible="{view>/editMode}" />
+	<FlexBox wrap="Wrap" alignItems="Start" visible="{= !${view>/error} &amp;&amp; !${view>/editMode} }">
+		<layout:VerticalLayout class="sapUiMediumMarginEnd">
+			<ObjectAttribute title="{cdaI18n>documentDate}" text="{path: 'mio>/clinical_document_header/origination_dttm/@V', formatter: '.fmtDate'}" />
+			<ObjectAttribute title="{cdaI18n>caseNumber}" text="{mio>/clinical_document_header/patient/person/id/@EX}" />
+		</layout:VerticalLayout>
+		<layout:VerticalLayout class="sapUiMediumMarginEnd">
+			<ObjectAttribute title="{cdaI18n>documentAuthor}" text="{mio>/clinical_document_header/provider/person/person_name/nm/PFX/@V} {mio>/clinical_document_header/provider/person/person_name/nm/GIV/@V} {mio>/clinical_document_header/provider/person/person_name/nm/FAM/@V}" />
+			<ObjectAttribute title="{cdaI18n>payorName}" text="{mio>/clinical_document_header/patient/local_header/sciphox:sciphox-ssu/sciphox:GesetzlicheKrankenversicherung/sciphox:Kostentraegerbezeichnung/@V}" />
+		</layout:VerticalLayout>
+	</FlexBox>
+</core:FragmentDefinition>

@@ -1,0 +1,21 @@
+{
+ "source": "kbv.mio.zaeb 1.1.0 (ValueSet KBV_VS_MIO_ZAEB_Preventive_Check_Up_Type, ConceptMap KBV_CM_MIO_ZAEB_Preventive_Check_Up_German, Observation_Gapless_Documentation, EX_Disclaimer)",
+ "checkUpTypes": [
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210131",
+   "code": "2115003",
+   "display": "Dental prophylaxis, children (procedure)",
+   "german": "Individualprophylaxe (Kind)"
+  },
+  {
+   "system": "http://snomed.info/sct",
+   "version": "http://snomed.info/sct/900000000000207008/version/20210131",
+   "code": "63963009",
+   "display": "Dental prophylaxis, adult (procedure)",
+   "german": "Zahnärztliche Untersuchung (Erwachsen)"
+  }
+ ],
+ "gaplessDocumentationCodeText": "Datum, seit dem eine lückenlose Dokumentation in dem Papier-Zahnbonusheft nachweislich vorliegt.",
+ "disclaimer": "Die Vertragsparteien sind sich einig, dass der Zahnarzt im Nachhinein für eine falsche Jahresangabe nicht haftbar gemacht werden kann, wenn die Krankenkasse bei der Prüfung eines Heil- und Kostenplanes keinen Bonus oder eine andere Bonusstufe feststellt."
+}

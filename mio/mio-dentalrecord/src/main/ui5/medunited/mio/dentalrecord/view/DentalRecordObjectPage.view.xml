@@ -1,0 +1,245 @@
+<!--
+  Object Page of the KBV MIO Zahnbonusheft (mio/mio-dentalrecord/SPEC.md, chapters 3 and 5).
+  Model "mio" is the FHIR XML document itself (XMLModel): lists bind to /entry filtered by resource type or
+  profile, fields to FHIR paths. In the create mode ({view>/editMode}) the same document, filled from templates/,
+  is edited. Patient and dental practice are prefilled from the context (VSD, SMC-B) and editable; the fields the
+  SMC-B does not carry are kept per card in the browser (Zusatzdaten).
+-->
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	xmlns:uxap="sap.uxap"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:layout="sap.ui.layout"
+	controllerName="medunited.mio.dentalrecord.controller.DentalRecordObjectPage"
+	height="100%">
+	<uxap:ObjectPageLayout
+		id="dentalRecordObjectPage"
+		upperCaseAnchorBar="false"
+		useIconTabBar="false"
+		showFooter="{view>/editMode}"
+		headerContentPinnable="true"
+		toggleHeaderOnTitleClick="true">
+
+		<uxap:headerTitle>
+			<uxap:ObjectPageDynamicHeaderTitle>
+				<uxap:heading>
+					<Title text="{= ${view>/editMode} ? ${mioI18n>createTitle} : ${mioI18n>title} }" wrapping="true" />
+				</uxap:heading>
+				<uxap:expandedContent>
+					<HBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+						<Text text="{mio>resource/Patient/name/given/@value} {mio>resource/Patient/name/family/@value} · {path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtDate'} · {mio>resource/Patient/identifier/value/@value}" />
+					</HBox>
+				</uxap:expandedContent>
+				<uxap:snappedContent>
+					<HBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+						<Text text="{mio>resource/Patient/name/given/@value} {mio>resource/Patient/name/family/@value}" />
+					</HBox>
+				</uxap:snappedContent>
+				<uxap:navigationActions>
+					<ObjectStatus
+						text="{path: 'mio>/type/@value', formatter: '.fmtKind'}"
+						state="{path: 'mio>/type/@value', formatter: '.fmtKindState'}"
+						inverted="true"
+						visible="{= !${view>/editMode} &amp;&amp; !${view>/error} }" />
+				</uxap:navigationActions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+
+		<uxap:headerContent>
+			<MessageStrip text="{mioCommonI18n>errorTitle}: {view>/error}" type="Error" showIcon="true" visible="{= !!${view>/error} }" class="sapUiSmallMarginBottom" />
+			<MessageStrip text="{mioI18n>createHint}" type="Information" showIcon="true" visible="{view>/editMode}" />
+			<FlexBox wrap="Wrap" alignItems="Start" visible="{= !${view>/error} &amp;&amp; !${view>/editMode} }">
+				<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/id/@value', operator: 'NE', value1: ''}], templateShareable: false}" class="sapUiMediumMarginEnd">
+					<VBox>
+						<ObjectAttribute title="{mioI18n>patientKvnr}" text="{mio>resource/Patient/identifier/value/@value}" />
+						<ObjectAttribute title="{mioI18n>patientAge}" text="{path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtAge'}" />
+					</VBox>
+				</VBox>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyCheckUp}" />
+					<ObjectStatus text="{path: 'mio>/type/@value', formatter: '.fmtCheckUpDate'}" state="Success" icon="sap-icon://appointment-2" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyCheckUpType}" />
+					<Text text="{path: 'mio>/type/@value', formatter: '.fmtCheckUpType'}" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyGapless}" />
+					<Text text="{path: 'mio>/type/@value', formatter: '.fmtGaplessSince'}" />
+				</layout:VerticalLayout>
+				<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Composition/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+					<VBox>
+						<ObjectAttribute title="{mioI18n>documentDate}" text="{path: 'mio>resource/Composition/date/@value', formatter: '.fmtDate'}" />
+						<ObjectAttribute title="{mioI18n>documentAuthor}" text="{path: 'mio>resource/Composition/author/reference/@value', formatter: '.fmtReference'}" />
+					</VBox>
+				</VBox>
+			</FlexBox>
+		</uxap:headerContent>
+
+		<uxap:sections>
+			<!-- 1 Vorsorgeuntersuchung (Observation_Dental_Check_Up, 0..1) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionCheckUp}"
+				visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtShowCheckUp'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionCheckUp}">
+						<uxap:actions>
+							<Button text="{mioI18n>btnAddCheckUp}" icon="sap-icon://add" press=".onAddCheckUp"
+								visible="{parts: ['view>/editMode', 'mio>/type/@value'], formatter: '.fmtCanAddCheckUp'}" />
+						</uxap:actions>
+						<uxap:blocks>
+							<VBox>
+								<Text text="{mioI18n>noCheckUp}" visible="{parts: ['view>/editMode', 'mio>/type/@value'], formatter: '.fmtCanAddCheckUp'}" />
+								<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_ZAEB_Observation_Dental_Check_Up'}], templateShareable: false}">
+									<VBox>
+										<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+											<Label text="{mioI18n>checkUpDate}" required="{view>/editMode}" />
+											<Text text="{path: 'mio>resource/Observation/effectiveDateTime/@value', formatter: '.fmtDate'}" visible="{= !${view>/editMode} }" />
+											<DatePicker value="{mio>resource/Observation/effectiveDateTime/@value}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy"
+												visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+											<Label text="{mioI18n>checkUpType}" required="{view>/editMode}" />
+											<Text text="{parts: ['mio>resource/Observation/code/coding/display/extension/extension/valueString/@value', 'mio>resource/Observation/code/coding/display/@value'], formatter: '.fmtCodingText'}"
+												visible="{= !${view>/editMode} }" />
+											<ComboBox selectedKey="{mio>resource/Observation/code/coding/code/@value}" visible="{view>/editMode}" width="100%"
+												fieldGroupIds="mioRequired" change=".onCheckUpTypeChange"
+												items="{path: 'terminology>/checkUpTypes', templateShareable: false}">
+												<core:ListItem key="{terminology>code}" text="{terminology>german}" additionalText="SNOMED CT {terminology>code}" />
+											</ComboBox>
+											<Label text="{mioI18n>checkUpDone}" />
+											<Text text="{= ${mio>resource/Observation/valueBoolean/@value} === 'true' ? ${mioI18n>yes} : '' }" />
+										</form:SimpleForm>
+										<Button text="{mioI18n>btnDeleteCheckUp}" icon="sap-icon://delete" type="Transparent" press=".onDeleteEntry" visible="{view>/editMode}" />
+									</VBox>
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 2 Lückenlose Dokumentation (Observation_Gapless_Documentation, 0..1): transfer from the paper booklet -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionGapless}"
+				visible="{parts: ['view>/editMode', 'view>/error', 'mio>/type/@value'], formatter: '.fmtShowGapless'}">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionGapless}">
+						<uxap:actions>
+							<Button text="{mioI18n>btnAddGapless}" icon="sap-icon://add" press=".onAddGapless"
+								visible="{parts: ['view>/editMode', 'mio>/type/@value'], formatter: '.fmtCanAddGapless'}" />
+						</uxap:actions>
+						<uxap:blocks>
+							<VBox>
+								<Text text="{mioI18n>noGapless}" visible="{parts: ['view>/editMode', 'mio>/type/@value'], formatter: '.fmtCanAddGapless'}" />
+								<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Observation/meta/profile/@value', operator: 'Contains', value1: 'KBV_PR_MIO_ZAEB_Observation_Gapless_Documentation'}], templateShareable: false}">
+									<VBox>
+										<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="1" columnsL="1" columnsXL="1">
+											<Label text="{mioI18n>gaplessSince}" required="{view>/editMode}" />
+											<Text text="{path: 'mio>resource/Observation/valueDateTime/@value', formatter: '.fmtDate'}" visible="{= !${view>/editMode} }" />
+											<DatePicker value="{mio>resource/Observation/valueDateTime/@value}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy"
+												visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+											<Label text="{mioI18n>gaplessMeaning}" />
+											<Text text="{mio>resource/Observation/code/text/@value}" />
+										</form:SimpleForm>
+										<VBox items="{path: 'mio>resource/Observation/extension', filters: [{path: '@url', operator: 'EQ', value1: 'https://fhir.kbv.de/StructureDefinition/KBV_EX_MIO_ZAEB_Disclaimer'}], templateShareable: false}">
+											<MessageStrip text="{mioI18n>disclaimer}: {mio>valueString/@value}" type="Information" class="sapUiSmallMarginTop" />
+										</VBox>
+										<Button text="{mioI18n>btnDeleteGapless}" icon="sap-icon://delete" type="Transparent" press=".onDeleteEntry" visible="{view>/editMode}" />
+									</VBox>
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 3 Patient: from the VSD, editable in the create mode -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionPatient}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionPatient}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Patient/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+									<Label text="{mioI18n>patientName}" visible="{= !${view>/editMode} }" />
+									<Text text="{= ${mio>resource/Patient/name/text/@value} || ((${mio>resource/Patient/name/prefix/@value} ? ${mio>resource/Patient/name/prefix/@value} + ' ' : '') + ${mio>resource/Patient/name/given/@value} + ' ' + ${mio>resource/Patient/name/family/@value}) }"
+										visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>namePrefix}" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/name/prefix/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>nameGiven}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/name/given/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>nameFamily}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/name/family/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>patientBirthDate}" required="{view>/editMode}" />
+									<Text text="{path: 'mio>resource/Patient/birthDate/@value', formatter: '.fmtDate'}" visible="{= !${view>/editMode} }" />
+									<DatePicker value="{mio>resource/Patient/birthDate/@value}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy"
+										visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>patientKvnr}" required="{view>/editMode}" />
+									<Text text="{mio>resource/Patient/identifier/value/@value}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>resource/Patient/identifier/value/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>patientAddress}" visible="{= !${view>/editMode} }" />
+									<Text text="{parts: ['mio>fullUrl/@value', 'mio>/type/@value'], formatter: '.fmtAddress'}" renderWhitespace="true" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>street}" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/address/line/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>postalCode}" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/address/postalCode/@value}" visible="{view>/editMode}" />
+									<Label text="{mioI18n>city}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>resource/Patient/address/city/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 4 Zahnarztpraxis (Organization, author): SMC-B data and Zusatzdaten, editable in the create mode.
+			     The identifiers are a list (one form per identifier: ColumnLayout accepts no VBox as form content);
+			     the create mode shows both template identifiers, beforeSave keeps one. -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionOrganization}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionOrganization}">
+						<uxap:blocks>
+							<VBox items="{path: 'mio>/entry', filters: [{path: 'resource/Organization/id/@value', operator: 'NE', value1: ''}], templateShareable: false}">
+								<VBox>
+									<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="1" columnsL="1" columnsXL="1">
+										<Label text="{mioI18n>organizationName}" required="{view>/editMode}" />
+										<Text text="{mio>resource/Organization/name/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Organization/name/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									</form:SimpleForm>
+									<VBox items="{path: 'mio>resource/Organization/identifier', templateShareable: false}">
+										<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="1" columnsL="1" columnsXL="1">
+											<Label text="{path: 'mio>system/@value', formatter: '.fmtIdentifierLabel'}" />
+											<Text text="{mio>value/@value}" visible="{= !${view>/editMode} }" />
+											<Input value="{mio>value/@value}" visible="{view>/editMode}"
+												placeholder="{= ${mio>system/@value} === 'http://fhir.de/NamingSystem/kzbv/kzvabrechnungsnummer' ? ${mioI18n>hintKzva} : '' }"
+												tooltip="{= ${mio>system/@value} === 'http://fhir.de/NamingSystem/kzbv/kzvabrechnungsnummer' ? ${mioI18n>hintKzva} : '' }" />
+										</form:SimpleForm>
+									</VBox>
+									<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="1" columnsL="1" columnsXL="1">
+										<Label text="{mioI18n>street}" required="{view>/editMode}" />
+										<Text text="{mio>resource/Organization/address/line/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Organization/address/line/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+										<Label text="{mioI18n>postalCode}" required="{view>/editMode}" />
+										<Text text="{mio>resource/Organization/address/postalCode/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Organization/address/postalCode/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+										<Label text="{mioI18n>city}" required="{view>/editMode}" />
+										<Text text="{mio>resource/Organization/address/city/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Organization/address/city/@value}" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+										<Label text="{mioI18n>phone}" />
+										<Text text="{mio>resource/Organization/telecom/value/@value}" visible="{= !${view>/editMode} }" />
+										<Input value="{mio>resource/Organization/telecom/value/@value}" visible="{view>/editMode}" type="Tel" />
+									</form:SimpleForm>
+								</VBox>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 5 Quelldokument (shared) -->
+			<core:Fragment fragmentName="medunited.mio.common.view.SourceSection" type="XML" />
+		</uxap:sections>
+
+		<uxap:footer>
+			<core:Fragment fragmentName="medunited.mio.common.view.CreateFooter" type="XML" />
+		</uxap:footer>
+	</uxap:ObjectPageLayout>
+</mvc:View>

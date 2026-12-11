@@ -1,0 +1,37 @@
+<!--
+  Template of one diagnosis (KBV_PR_MIO_NFD_Condition), filled by FhirXml.fill() with { patient } (fullUrl) and appended
+  to the Bundle; the reference goes into the Composition section "Diagnose". The diagnosis is entered as text
+  (Condition.code.text, 1..1); onsetDateTime is optional.
+-->
+<entry xmlns="http://hl7.org/fhir">
+  <fullUrl value="urn:uuid:{{uuid:condition}}"/>
+  <resource>
+    <Condition>
+      <id value="{{uuid:condition}}"/>
+      <meta>
+        <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_NFD_Condition|1.0.0"/>
+      </meta>
+      <category>
+        <coding>
+          <system value="http://snomed.info/sct"/>
+          <version value="http://snomed.info/sct/900000000000207008/version/20210731"/>
+          <code value="439401001"/>
+          <display value="Diagnosis (observable entity)">
+            <extension url="https://fhir.kbv.de/StructureDefinition/KBV_EX_Base_Terminology_German">
+              <extension url="content">
+                <valueString value="Diagnose"/>
+              </extension>
+            </extension>
+          </display>
+        </coding>
+      </category>
+      <code>
+        <text value=""/>
+      </code>
+      <subject>
+        <reference value="{{patient}}"/>
+      </subject>
+      <onsetDateTime value=""/>
+    </Condition>
+  </resource>
+</entry>

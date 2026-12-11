@@ -1,22 +1,17 @@
 package de.servicehealth.epa4all.integration.base;
 
-import de.servicehealth.epa4all.server.filetracker.FileEventSender;
 import de.servicehealth.epa4all.server.filetracker.FolderService;
-import de.servicehealth.epa4all.server.jcr.JcrConfig;
 import de.servicehealth.epa4all.server.jmx.TelematikMXBeanRegistry;
 import de.servicehealth.folder.WebdavConfig;
 import io.quarkus.test.junit.QuarkusMock;
 import jakarta.inject.Inject;
 
-import javax.jcr.SimpleCredentials;
 import java.io.File;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import static de.servicehealth.epa4all.server.jcr.webdav.JCRParams.DEFAULT_AUTHENTICATE_HEADER;
-import static java.io.File.separator;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -24,39 +19,12 @@ import static org.mockito.Mockito.when;
 @SuppressWarnings("UnusedReturnValue")
 public class AbstractWebdavIT {
 
-    @Inject
-    FileEventSender fileEventSender;
 
     @Inject
     TelematikMXBeanRegistry telematikMXBeanRegistry;
 
 
-    protected JcrConfig mockJcrConfig(File tempDir, Map<String, List<String>> mixinMap) {
-        JcrConfig jcrConfig = mock(JcrConfig.class);
-        File repository = new File(tempDir, "repository");
-        repository.mkdirs();
-        when(jcrConfig.getRepositoryHome()).thenReturn(repository);
-        when(jcrConfig.getWorkspacesHome()).thenReturn(repository.getAbsolutePath() + separator + "workspaces");
-        when(jcrConfig.getMissingAuthMapping()).thenReturn("admin:admin");
-        when(jcrConfig.getResourcePathPrefix()).thenReturn("/webdav2");
-        when(jcrConfig.getAuthenticateHeader()).thenReturn(DEFAULT_AUTHENTICATE_HEADER);
-        when(jcrConfig.isCreateAbsoluteURI()).thenReturn(true);
-        when(jcrConfig.getCredentials()).thenReturn(new SimpleCredentials("admin", "admin".toCharArray()));
-        when(jcrConfig.getMixinMap()).thenReturn(mixinMap);
-        when(jcrConfig.getReInitAttempts()).thenReturn(1);
-        return jcrConfig;
-    }
-
-    protected WebdavConfig mockWebdavConfig(
-        File tempDir,
-        Map<String, List<String>> mixinMap,
-        Duration additionalRetainPeriod
-    ) {
-        Map<String, List<String>> map = Map.of(
-            "nt:folder", List.of("epa:custom"),
-            "nt:file", List.of("epa:custom")
-        );
-        JcrConfig jcrConfig = mockJcrConfig(tempDir, mixinMap == null ? map : mixinMap);
+    protected WebdavConfig mockWebdavConfig(File tempDir, Duration additionalRetainPeriod) {
         WebdavConfig webdavConfig = mock(WebdavConfig.class);
 
         File webdav = new File(tempDir, "webdav");
@@ -87,11 +55,10 @@ public class AbstractWebdavIT {
             )
         );
 
-        FolderService folderService = new FolderService(webdavConfig, fileEventSender, telematikMXBeanRegistry);
+        FolderService folderService = new FolderService(webdavConfig, telematikMXBeanRegistry);
 
         QuarkusMock.installMockForType(folderService, FolderService.class);
         QuarkusMock.installMockForType(webdavConfig, WebdavConfig.class);
-        QuarkusMock.installMockForType(jcrConfig, JcrConfig.class);
         return webdavConfig;
     }
 }

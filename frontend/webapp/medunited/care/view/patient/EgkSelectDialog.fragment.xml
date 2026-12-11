@@ -1,0 +1,17 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<Dialog id="egkSelectDialog" title="{i18n>dialogTitleSelectEgk}" contentWidth="40rem">
+		<List items="{egkCards>/cards}" mode="SingleSelectMaster" selectionChange="onEgkCardSelected">
+			<ObjectListItem title="{egkCards>CardHolderName}" number="{egkCards>Kvnr}">
+				<attributes>
+					<ObjectAttribute title="ICCSN" text="{egkCards>Iccsn}" />
+					<ObjectAttribute title="{i18n>egkCardTerminalSlot}" text="{egkCards>CtId} / {egkCards>SlotId}" />
+					<ObjectAttribute title="CardHandle" text="{egkCards>CardHandle}" />
+				</attributes>
+			</ObjectListItem>
+		</List>
+		<endButton>
+			<Button text="{i18n>buttonCancel}" press="onCloseEgkSelectDialog" />
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,104 @@
+<!--
+  Template of one reading Blutdruck (mm[Hg]) (KBV_PR_MIO_DIGA_Observation_Blood_Pressure), codes as in the mio42 technical minimal example.
+  Filled by FhirXml.fill() with { patient } (fullUrl) and appended to the Bundle and to the Composition section
+  "Vitalzeichen und Körpermaße". The value (and the note) are bound to the view.
+-->
+<entry xmlns="http://hl7.org/fhir">
+  <fullUrl value="urn:uuid:{{uuid:observation}}"/>
+  <resource>
+    <Observation>
+      <id value="{{uuid:observation}}"/>
+      <meta>
+        <versionId value="1"/>
+        <lastUpdated value="{{now}}"/>
+        <profile value="https://fhir.kbv.de/StructureDefinition/KBV_PR_MIO_DIGA_Observation_Blood_Pressure|1.1.0"/>
+      </meta>
+      <identifier>
+        <type>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+            <version value="2.9"/>
+            <code value="RI"/>
+            <display value="Resource identifier"/>
+          </coding>
+        </type>
+        <system value="urn:ietf:rfc:3986"/>
+        <value value="urn:uuid:{{uuid:observation}}"/>
+      </identifier>
+      <status value="final"/>
+      <category>
+        <coding>
+          <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+          <version value="4.0.1"/>
+          <code value="vital-signs"/>
+          <display value="Vital Signs"/>
+        </coding>
+      </category>
+      <code>
+        <coding>
+          <system value="http://snomed.info/sct"/>
+          <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+          <code value="75367002"/>
+          <display value="Blood pressure (observable entity)"/>
+        </coding>
+        <coding>
+          <system value="http://loinc.org"/>
+          <version value="2.72"/>
+          <code value="85354-9"/>
+          <display value="Blood pressure panel with all children optional"/>
+        </coding>
+      </code>
+      <subject>
+        <reference value="{{patient}}"/>
+      </subject>
+      <effectiveDateTime value="{{now}}"/>
+      <note>
+        <text value=""/>
+      </note>
+      <component>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+            <code value="271649006"/>
+            <display value="Systolic blood pressure (observable entity)"/>
+          </coding>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.72"/>
+            <code value="8480-6"/>
+            <display value="Systolic blood pressure"/>
+          </coding>
+        </code>
+        <valueQuantity>
+          <value value=""/>
+          <unit value="mm Hg"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="mm[Hg]"/>
+        </valueQuantity>
+      </component>
+      <component>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <version value="http://snomed.info/sct/900000000000207008/version/20220331"/>
+            <code value="271650006"/>
+            <display value="Diastolic blood pressure (observable entity)"/>
+          </coding>
+          <coding>
+            <system value="http://loinc.org"/>
+            <version value="2.72"/>
+            <code value="8462-4"/>
+            <display value="Diastolic blood pressure"/>
+          </coding>
+        </code>
+        <valueQuantity>
+          <value value=""/>
+          <unit value="mm Hg"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="mm[Hg]"/>
+        </valueQuantity>
+      </component>
+    </Observation>
+  </resource>
+</entry>

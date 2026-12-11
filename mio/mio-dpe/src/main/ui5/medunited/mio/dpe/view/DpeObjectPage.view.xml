@@ -1,0 +1,298 @@
+<!--
+  Object Page of the Datensatz Persoenliche Erklaerungen (mio/mio-dpe/SPEC.md, chapters 3 to 5).
+  Model "mio" is the DPE_Document itself (XMLModel with the namespace prefixes DPE and NFDM registered by the
+  controller): sections are element bindings on the declarations, fields bind to the element text or attribute.
+  Paths never use numeric indices, so missing optional elements only yield empty values.
+  In the create mode ({view>/editMode}) the same document, filled from templates/, is edited; a switch per
+  declaration adds or removes the element. Insured person, physician and practice are prefilled from the context.
+-->
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	xmlns:uxap="sap.uxap"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:layout="sap.ui.layout"
+	controllerName="medunited.mio.dpe.controller.DpeObjectPage"
+	height="100%">
+	<uxap:ObjectPageLayout
+		id="dpeObjectPage"
+		upperCaseAnchorBar="false"
+		useIconTabBar="false"
+		showFooter="{view>/editMode}"
+		headerContentPinnable="true"
+		toggleHeaderOnTitleClick="true">
+
+		<uxap:headerTitle>
+			<uxap:ObjectPageDynamicHeaderTitle>
+				<uxap:heading>
+					<Title text="{= ${view>/editMode} ? ${mioI18n>createTitle} : ${mioI18n>title} }" wrapping="true" />
+				</uxap:heading>
+				<uxap:expandedContent>
+					<Text binding="{mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Versicherter/NFDM:Versicherter}"
+						text="{mio>NFDM:Titel} {mio>NFDM:Vorname} {mio>NFDM:Vorsatzwort} {mio>NFDM:Nachname} · {path: 'mio>NFDM:Geburtsdatum', formatter: '.fmtNfdmDate'} · {mio>NFDM:Versicherten_ID}" />
+				</uxap:expandedContent>
+				<uxap:snappedContent>
+					<Text binding="{mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Versicherter/NFDM:Versicherter}"
+						text="{mio>NFDM:Vorname} {mio>NFDM:Nachname}" />
+				</uxap:snappedContent>
+				<uxap:navigationActions>
+					<ObjectStatus
+						text="{= ${mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Versicherter_Einwilligung/DPE:DPE_VE_Arzt_Nachname} ? ${mioI18n>withConsent} : ${mioI18n>withoutConsent} }"
+						state="{= ${mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Versicherter_Einwilligung/DPE:DPE_VE_Arzt_Nachname} ? 'Success' : 'Warning' }"
+						inverted="true"
+						visible="{= !${view>/editMode} &amp;&amp; !${view>/error} }" />
+				</uxap:navigationActions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+
+		<uxap:headerContent>
+			<MessageStrip text="{mioCommonI18n>errorTitle}: {view>/error}" type="Error" showIcon="true" visible="{= !!${view>/error} }" class="sapUiSmallMarginBottom" />
+			<MessageStrip text="{mioI18n>createHint}" type="Information" showIcon="true" visible="{view>/editMode}" />
+			<FlexBox wrap="Wrap" alignItems="Start" visible="{= !${view>/error} &amp;&amp; !${view>/editMode} }">
+				<VBox binding="{mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Versicherter/NFDM:Versicherter}" class="sapUiMediumMarginEnd">
+					<ObjectAttribute title="{mioI18n>patientKvnr}" text="{mio>NFDM:Versicherten_ID}" />
+					<ObjectAttribute title="{mioI18n>patientAge}" text="{path: 'mio>NFDM:Geburtsdatum', formatter: '.fmtNfdmAge'}" />
+				</VBox>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyDeclarations}" />
+					<ObjectNumber number="{path: 'mio>/@DPE_Version', formatter: '.fmtDeclarationCount'}" unit="/ 3" emphasized="true" />
+				</layout:VerticalLayout>
+				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+					<Label text="{mioI18n>keyDeclarationList}" />
+					<ObjectStatus text="{path: 'mio>/@DPE_Version', formatter: '.fmtDeclarationList'}" />
+				</layout:VerticalLayout>
+				<VBox binding="{mio>/DPE:Persoenliche_Erklaerungen}">
+					<ObjectAttribute title="{mioI18n>keyLastUpdate}"
+						text="{parts: ['mio>@DPE_letzte_Aktualisierung_date', 'mio>@DPE_letzte_Aktualisierung_time'], formatter: '.fmtDateTime'}" />
+					<ObjectAttribute title="{mioI18n>keyConsentPhysician}"
+						text="{mio>DPE:DPE_Versicherter_Einwilligung/DPE:DPE_VE_Arzt_Vorname} {mio>DPE:DPE_Versicherter_Einwilligung/DPE:DPE_VE_Arzt_Nachname}"
+						visible="{= !!${mio>DPE:DPE_Versicherter_Einwilligung/DPE:DPE_VE_Arzt_Nachname} }" />
+				</VBox>
+			</FlexBox>
+		</uxap:headerContent>
+
+		<uxap:sections>
+			<!-- 1 Organ- und Gewebespende -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionOrganDonation}"
+				binding="{mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Gewebe_Organspendeerklaerung}"
+				visible="{= !${view>/error} &amp;&amp; (${view>/editMode} || !!${mio>@DPE_GO_letzte_Aktualisierung}) }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionOrganDonation}">
+						<uxap:blocks>
+							<VBox>
+								<HBox alignItems="Center" visible="{view>/editMode}">
+									<Switch state="{= !!${mio>@DPE_GO_letzte_Aktualisierung} }" change=".onToggleDeclaration">
+										<customData><core:CustomData key="declaration" value="DPE_Gewebe_Organspendeerklaerung" /></customData>
+									</Switch>
+									<Label text="{mioI18n>declarationPresent}" class="sapUiTinyMarginBegin" />
+								</HBox>
+								<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2"
+									visible="{= !!${mio>@DPE_GO_letzte_Aktualisierung} }">
+									<Label text="{mioI18n>description}" required="{view>/editMode}" />
+									<Text text="{mio>DPE:DPE_GO_Beschreibung}" visible="{= !${view>/editMode} }" />
+									<TextArea value="{mio>DPE:DPE_GO_Beschreibung}" maxLength="200" rows="3" width="100%" placeholder="{mioI18n>descriptionPlaceholder}"
+										visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>storageLocation}" visible="{= !${view>/editMode} &amp;&amp; !!${mio>DPE:DPE_GO_Ablageort/NFDM:Adresse/NFDM:Ort} }" />
+									<Text visible="{= !${view>/editMode} &amp;&amp; !!${mio>DPE:DPE_GO_Ablageort/NFDM:Adresse/NFDM:Ort} }"
+										text="{parts: ['mio>DPE:DPE_GO_Ablageort/NFDM:Adresse/NFDM:Strasse', 'mio>DPE:DPE_GO_Ablageort/NFDM:Adresse/NFDM:Hausnummer', 'mio>DPE:DPE_GO_Ablageort/NFDM:Adresse/NFDM:Anschriftenzusatz', 'mio>DPE:DPE_GO_Ablageort/NFDM:Adresse/NFDM:Postleitzahl', 'mio>DPE:DPE_GO_Ablageort/NFDM:Adresse/NFDM:Ort', 'mio>DPE:DPE_GO_Ablageort/NFDM:Adresse/NFDM:Wohnsitzlaendercode'], formatter: '.fmtAddress'}" />
+									<Label text="{mioI18n>lastUpdate}" required="{view>/editMode}" />
+									<Text text="{path: 'mio>@DPE_GO_letzte_Aktualisierung', formatter: '.fmtDate'}" visible="{= !${view>/editMode} }" />
+									<DatePicker value="{mio>@DPE_GO_letzte_Aktualisierung}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy"
+										visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+								</form:SimpleForm>
+								<form:SimpleForm binding="{mio>DPE:DPE_GO_Ablageort/NFDM:Adresse}" editable="true" layout="ColumnLayout" columnsM="2" columnsL="3" columnsXL="3"
+									title="{mioI18n>storageLocationOptional}" visible="{= ${view>/editMode} &amp;&amp; !!${mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Gewebe_Organspendeerklaerung/@DPE_GO_letzte_Aktualisierung} }">
+									<core:Fragment fragmentName="medunited.mio.dpe.view.Address" type="XML" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 2 Vorsorgevollmacht with the attorney -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionPowerOfAttorney}"
+				binding="{mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Vorsorgevollmacht}"
+				visible="{= !${view>/error} &amp;&amp; (${view>/editMode} || !!${mio>@DPE_VV_letzte_Aktualisierung}) }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionPowerOfAttorney}">
+						<uxap:blocks>
+							<VBox>
+								<HBox alignItems="Center" visible="{view>/editMode}">
+									<Switch state="{= !!${mio>@DPE_VV_letzte_Aktualisierung} }" change=".onToggleDeclaration">
+										<customData><core:CustomData key="declaration" value="DPE_Vorsorgevollmacht" /></customData>
+									</Switch>
+									<Label text="{mioI18n>declarationPresent}" class="sapUiTinyMarginBegin" />
+								</HBox>
+								<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2"
+									visible="{= !!${mio>@DPE_VV_letzte_Aktualisierung} }">
+									<Label text="{mioI18n>description}" required="{view>/editMode}" />
+									<Text text="{mio>DPE:DPE_VV_Beschreibung}" visible="{= !${view>/editMode} }" />
+									<TextArea value="{mio>DPE:DPE_VV_Beschreibung}" maxLength="200" rows="3" width="100%" placeholder="{mioI18n>descriptionPlaceholder}"
+										visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>storageLocation}" visible="{= !${view>/editMode} &amp;&amp; !!${mio>DPE:DPE_VV_Ablageort/NFDM:Adresse/NFDM:Ort} }" />
+									<Text visible="{= !${view>/editMode} &amp;&amp; !!${mio>DPE:DPE_VV_Ablageort/NFDM:Adresse/NFDM:Ort} }"
+										text="{parts: ['mio>DPE:DPE_VV_Ablageort/NFDM:Adresse/NFDM:Strasse', 'mio>DPE:DPE_VV_Ablageort/NFDM:Adresse/NFDM:Hausnummer', 'mio>DPE:DPE_VV_Ablageort/NFDM:Adresse/NFDM:Anschriftenzusatz', 'mio>DPE:DPE_VV_Ablageort/NFDM:Adresse/NFDM:Postleitzahl', 'mio>DPE:DPE_VV_Ablageort/NFDM:Adresse/NFDM:Ort', 'mio>DPE:DPE_VV_Ablageort/NFDM:Adresse/NFDM:Wohnsitzlaendercode'], formatter: '.fmtAddress'}" />
+									<Label text="{mioI18n>lastUpdate}" required="{view>/editMode}" />
+									<Text text="{path: 'mio>@DPE_VV_letzte_Aktualisierung', formatter: '.fmtDate'}" visible="{= !${view>/editMode} }" />
+									<DatePicker value="{mio>@DPE_VV_letzte_Aktualisierung}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy"
+										visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+								</form:SimpleForm>
+								<form:SimpleForm binding="{mio>DPE:DPE_VV_Ablageort/NFDM:Adresse}" editable="true" layout="ColumnLayout" columnsM="2" columnsL="3" columnsXL="3"
+									title="{mioI18n>storageLocationOptional}" visible="{= ${view>/editMode} &amp;&amp; !!${mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Vorsorgevollmacht/@DPE_VV_letzte_Aktualisierung} }">
+									<core:Fragment fragmentName="medunited.mio.dpe.view.Address" type="XML" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionAttorney}" visible="{= !!${mio>@DPE_VV_letzte_Aktualisierung} }">
+						<uxap:blocks>
+							<VBox binding="{mio>DPE:DPE_VV_Bevollmaechtigter}">
+								<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+									<Label text="{mioI18n>patientName}" visible="{= !${view>/editMode} }" />
+									<Text text="{mio>DPE:DPE_VV_Vorname_Bevollmaechtigter} {mio>DPE:DPE_VV_Name_Bevollmaechtigter}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>nameGiven}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>DPE:DPE_VV_Vorname_Bevollmaechtigter}" maxLength="45" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>nameFamily}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>DPE:DPE_VV_Name_Bevollmaechtigter}" maxLength="45" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>phone}" required="{view>/editMode}" />
+									<Text text="{mio>DPE:DPE_VV_Telefon_Bevollmaechtigter}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>DPE:DPE_VV_Telefon_Bevollmaechtigter}" maxLength="25" type="Tel" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>fax}" />
+									<Text text="{mio>DPE:DPE_VV_Faxnummer}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>DPE:DPE_VV_Faxnummer}" maxLength="25" type="Tel" visible="{view>/editMode}" />
+									<Label text="{mioI18n>email}" />
+									<Text text="{mio>DPE:DPE_VV_E-Mail}" visible="{= !${view>/editMode} }" />
+									<Input value="{mio>DPE:DPE_VV_E-Mail}" maxLength="40" type="Email" visible="{view>/editMode}" />
+									<Label text="{mioI18n>attorneyAddress}" visible="{= !${view>/editMode} }" />
+									<Text visible="{= !${view>/editMode} }"
+										text="{parts: ['mio>DPE:DPE_VV_Adresse_Bevollmaechtigter/NFDM:Adresse/NFDM:Strasse', 'mio>DPE:DPE_VV_Adresse_Bevollmaechtigter/NFDM:Adresse/NFDM:Hausnummer', 'mio>DPE:DPE_VV_Adresse_Bevollmaechtigter/NFDM:Adresse/NFDM:Anschriftenzusatz', 'mio>DPE:DPE_VV_Adresse_Bevollmaechtigter/NFDM:Adresse/NFDM:Postleitzahl', 'mio>DPE:DPE_VV_Adresse_Bevollmaechtigter/NFDM:Adresse/NFDM:Ort', 'mio>DPE:DPE_VV_Adresse_Bevollmaechtigter/NFDM:Adresse/NFDM:Wohnsitzlaendercode'], formatter: '.fmtAddress'}" />
+								</form:SimpleForm>
+								<form:SimpleForm binding="{mio>DPE:DPE_VV_Adresse_Bevollmaechtigter/NFDM:Adresse}" editable="true" layout="ColumnLayout" columnsM="2" columnsL="3" columnsXL="3"
+									title="{mioI18n>attorneyAddress}" visible="{view>/editMode}">
+									<core:Fragment fragmentName="medunited.mio.dpe.view.Address" type="XML" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 3 Patientenverfuegung -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionAdvanceDirective}"
+				binding="{mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Patientenverfuegung}"
+				visible="{= !${view>/error} &amp;&amp; (${view>/editMode} || !!${mio>@DPE_PV_letzte_Aktualisierung}) }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionAdvanceDirective}">
+						<uxap:blocks>
+							<VBox>
+								<HBox alignItems="Center" visible="{view>/editMode}">
+									<Switch state="{= !!${mio>@DPE_PV_letzte_Aktualisierung} }" change=".onToggleDeclaration">
+										<customData><core:CustomData key="declaration" value="DPE_Patientenverfuegung" /></customData>
+									</Switch>
+									<Label text="{mioI18n>declarationPresent}" class="sapUiTinyMarginBegin" />
+								</HBox>
+								<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2"
+									visible="{= !!${mio>@DPE_PV_letzte_Aktualisierung} }">
+									<Label text="{mioI18n>description}" required="{view>/editMode}" />
+									<Text text="{mio>DPE:DPE_PV_Beschreibung}" visible="{= !${view>/editMode} }" />
+									<TextArea value="{mio>DPE:DPE_PV_Beschreibung}" maxLength="200" rows="3" width="100%" placeholder="{mioI18n>descriptionPlaceholder}"
+										visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>storageLocation}" visible="{= !${view>/editMode} &amp;&amp; !!${mio>DPE:DPE_PV_Ablageort/NFDM:Adresse/NFDM:Ort} }" />
+									<Text visible="{= !${view>/editMode} &amp;&amp; !!${mio>DPE:DPE_PV_Ablageort/NFDM:Adresse/NFDM:Ort} }"
+										text="{parts: ['mio>DPE:DPE_PV_Ablageort/NFDM:Adresse/NFDM:Strasse', 'mio>DPE:DPE_PV_Ablageort/NFDM:Adresse/NFDM:Hausnummer', 'mio>DPE:DPE_PV_Ablageort/NFDM:Adresse/NFDM:Anschriftenzusatz', 'mio>DPE:DPE_PV_Ablageort/NFDM:Adresse/NFDM:Postleitzahl', 'mio>DPE:DPE_PV_Ablageort/NFDM:Adresse/NFDM:Ort', 'mio>DPE:DPE_PV_Ablageort/NFDM:Adresse/NFDM:Wohnsitzlaendercode'], formatter: '.fmtAddress'}" />
+									<Label text="{mioI18n>lastUpdate}" required="{view>/editMode}" />
+									<Text text="{path: 'mio>@DPE_PV_letzte_Aktualisierung', formatter: '.fmtDate'}" visible="{= !${view>/editMode} }" />
+									<DatePicker value="{mio>@DPE_PV_letzte_Aktualisierung}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy"
+										visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+								</form:SimpleForm>
+								<form:SimpleForm binding="{mio>DPE:DPE_PV_Ablageort/NFDM:Adresse}" editable="true" layout="ColumnLayout" columnsM="2" columnsL="3" columnsXL="3"
+									title="{mioI18n>storageLocationOptional}" visible="{= ${view>/editMode} &amp;&amp; !!${mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Patientenverfuegung/@DPE_PV_letzte_Aktualisierung} }">
+									<core:Fragment fragmentName="medunited.mio.dpe.view.Address" type="XML" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 4 Einwilligung: physician (eHBA) and where the consent is kept (practice of the SMC-B) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionConsent}"
+				binding="{mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Versicherter_Einwilligung}"
+				visible="{= !${view>/error} &amp;&amp; (${view>/editMode} || !!${mio>DPE:DPE_VE_Arzt_Nachname}) }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionConsent}">
+						<uxap:blocks>
+							<VBox>
+								<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+									<Label text="{mioI18n>consentPhysician}" visible="{= !${view>/editMode} }" />
+									<Text text="{mio>DPE:DPE_VE_Arzt_Vorname} {mio>DPE:DPE_VE_Arzt_Nachname}" visible="{= !${view>/editMode} }" />
+									<Label text="{mioI18n>nameGiven}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>DPE:DPE_VE_Arzt_Vorname}" maxLength="45" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>nameFamily}" required="true" visible="{view>/editMode}" />
+									<Input value="{mio>DPE:DPE_VE_Arzt_Nachname}" maxLength="45" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+									<Label text="{mioI18n>consentLocation}" visible="{= !${view>/editMode} }" />
+									<Text visible="{= !${view>/editMode} }"
+										text="{parts: ['mio>DPE:DPE_VE_Ablageort/NFDM:Adresse/NFDM:Strasse', 'mio>DPE:DPE_VE_Ablageort/NFDM:Adresse/NFDM:Hausnummer', 'mio>DPE:DPE_VE_Ablageort/NFDM:Adresse/NFDM:Anschriftenzusatz', 'mio>DPE:DPE_VE_Ablageort/NFDM:Adresse/NFDM:Postleitzahl', 'mio>DPE:DPE_VE_Ablageort/NFDM:Adresse/NFDM:Ort', 'mio>DPE:DPE_VE_Ablageort/NFDM:Adresse/NFDM:Wohnsitzlaendercode'], formatter: '.fmtAddress'}" />
+								</form:SimpleForm>
+								<form:SimpleForm binding="{mio>DPE:DPE_VE_Ablageort/NFDM:Adresse}" editable="true" layout="ColumnLayout" columnsM="2" columnsL="3" columnsXL="3"
+									title="{mioI18n>consentLocation}" visible="{view>/editMode}">
+									<core:Fragment fragmentName="medunited.mio.dpe.view.Address" type="XML" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 5 Versicherte Person (NFDM:Versicherter) -->
+			<uxap:ObjectPageSection titleUppercase="false" title="{mioI18n>sectionPatient}"
+				binding="{mio>/DPE:Persoenliche_Erklaerungen/DPE:DPE_Versicherter/NFDM:Versicherter}" visible="{= !${view>/error} }">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection title="{mioI18n>sectionPatient}">
+						<uxap:blocks>
+							<form:SimpleForm editable="{view>/editMode}" layout="ColumnLayout" columnsM="2" columnsL="2" columnsXL="2">
+								<Label text="{mioI18n>patientName}" visible="{= !${view>/editMode} }" />
+								<Text text="{mio>NFDM:Titel} {mio>NFDM:Vorname} {mio>NFDM:Namenszusatz} {mio>NFDM:Vorsatzwort} {mio>NFDM:Nachname}" visible="{= !${view>/editMode} }" />
+								<Label text="{mioI18n>namePrefix}" visible="{view>/editMode}" />
+								<Input value="{mio>NFDM:Titel}" maxLength="20" visible="{view>/editMode}" />
+								<Label text="{mioI18n>nameGiven}" required="true" visible="{view>/editMode}" />
+								<Input value="{mio>NFDM:Vorname}" maxLength="45" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+								<Label text="{mioI18n>nameVorsatzwort}" visible="{view>/editMode}" />
+								<Input value="{mio>NFDM:Vorsatzwort}" maxLength="20" visible="{view>/editMode}" />
+								<Label text="{mioI18n>nameFamily}" required="true" visible="{view>/editMode}" />
+								<Input value="{mio>NFDM:Nachname}" maxLength="45" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+								<Label text="{mioI18n>nameZusatz}" visible="{view>/editMode}" />
+								<Input value="{mio>NFDM:Namenszusatz}" maxLength="20" visible="{view>/editMode}" />
+								<Label text="{mioI18n>patientBirthDate}" required="{view>/editMode}" />
+								<Text text="{path: 'mio>NFDM:Geburtsdatum', formatter: '.fmtNfdmDate'}" visible="{= !${view>/editMode} }" />
+								<Input value="{mio>NFDM:Geburtsdatum}" maxLength="8" placeholder="{mioI18n>birthDatePlaceholder}"
+									visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+								<Label text="{mioI18n>patientGender}" required="{view>/editMode}" />
+								<Text text="{path: 'mio>NFDM:Geschlecht', formatter: '.fmtNfdmGender'}" visible="{= !${view>/editMode} }" />
+								<Select selectedKey="{mio>NFDM:Geschlecht}" forceSelection="false" visible="{view>/editMode}" fieldGroupIds="mioRequired">
+									<core:Item key="" text="" />
+									<core:Item key="W" text="{mioI18n>gender_W}" />
+									<core:Item key="M" text="{mioI18n>gender_M}" />
+									<core:Item key="D" text="{mioI18n>gender_D}" />
+									<core:Item key="X" text="{mioI18n>gender_X}" />
+								</Select>
+								<Label text="{mioI18n>patientKvnr}" required="{view>/editMode}" />
+								<Text text="{mio>NFDM:Versicherten_ID}" visible="{= !${view>/editMode} }" />
+								<Input value="{mio>NFDM:Versicherten_ID}" maxLength="10" visible="{view>/editMode}" fieldGroupIds="mioRequired" />
+							</form:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<!-- 6 Quelldokument (shared) -->
+			<core:Fragment fragmentName="medunited.mio.common.view.SourceSection" type="XML" />
+		</uxap:sections>
+
+		<uxap:footer>
+			<core:Fragment fragmentName="medunited.mio.common.view.CreateFooter" type="XML" />
+		</uxap:footer>
+	</uxap:ObjectPageLayout>
+</mvc:View>

@@ -77,15 +77,11 @@
             <artifactId>resteasy-multipart-provider</artifactId>
         </dependency>
 
+        <!-- JAX-RS WebDAV elements for the file server under /webdav -->
         <dependency>
-            <groupId>de.servicehealth.epa4all</groupId>
-            <artifactId>jcr-runtime</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <!-- POI (via jcr-runtime) logs through the Log4j 2 API; route it to the Quarkus logger -->
-        <dependency>
-            <groupId>org.jboss.logmanager</groupId>
-            <artifactId>log4j2-jboss-logmanager</artifactId>
+            <groupId>org.jugs.webdav</groupId>
+            <artifactId>webdav-jaxrs</artifactId>
+            <version>3.3.1</version>
         </dependency>
 
         <dependency>
@@ -97,17 +93,14 @@
         <dependency>
             <groupId>ca.uhn.hapi.fhir</groupId>
             <artifactId>org.hl7.fhir.r4</artifactId>
-            <version>6.10.4</version>
         </dependency>
         <dependency>
             <groupId>ca.uhn.hapi.fhir</groupId>
             <artifactId>org.hl7.fhir.utilities</artifactId>
-            <version>6.10.4</version>
         </dependency>
         <dependency>
             <groupId>ca.uhn.hapi.fhir</groupId>
             <artifactId>hapi-fhir-structures-r4</artifactId>
-            <version>7.6.1</version>
         </dependency>
 
         <dependency>

@@ -18,7 +18,6 @@ RUN apk add --no-cache bash tini ca-certificates libc6-compat socat \
     && mkdir /opt/epa4all/secret \
     && mkdir /opt/epa4all/tls \
     && mkdir /opt/epa4all/ig-schema \
-    && mkdir /opt/epa4all/jcr \
     && mkdir /opt/epa4all/config/konnektoren \
     && mkdir /opt/epa4all/config/konnektoren/8588 \
     && chown -R 1001:root /opt/epa4all \
@@ -54,7 +53,6 @@ COPY --chown=1001 rest-server/target/quarkus-app/quarkus/* /opt/epa4all/quarkus/
 COPY --chown=1001 rest-server/target/quarkus-app/quarkus-run.jar /opt/epa4all/
 COPY --chown=1001 rest-server/src/main/resources/application.properties /opt/epa4all/config/application.properties
 COPY --chown=1001 rest-server/src/main/resources/prometheus.yaml /opt/epa4all/prometheus.yaml
-COPY --chown=1001 rest-server/src/main/resources/jcr/ /opt/epa4all/jcr/
 COPY --chown=1001 rest-server/config/konnektoren/8588/user.properties /opt/epa4all/config/konnektoren/8588/user.properties
 COPY --chown=1001 production_deployment/promtail.yaml /opt/epa4all/promtail
 

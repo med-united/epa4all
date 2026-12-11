@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Origin: produced by the create mode of medunited.mio.dmpkhk (DmpKhkObjectPage, startCreate -> onMioSave -> submit) in headless
+  Chrome on 2026-12-10, driven like a user (scratchpad script, see SPEC.md "Beispieldaten"); context as in the frontend preview:
+  test patient X110485291, test eHBA/SMC-B data; DMP-Fallnummer, BSNR, LANR, phone and findings entered in the form
+  (LDL-Cholesterin in mmol/l). The document id is a random UUID of the create mode. All persons are fictitious.
+-->
+<levelone xmlns="urn::hl7-org/cda" xmlns:sciphox="urn::sciphox-org/sciphox">
+	<clinical_document_header>
+		<id EX="5bffc858-556f-4c41-abd8-e22b8b7b87a9" RT="123456700"/>
+		<set_id EX="5bffc858-556f-4c41-abd8-e22b8b7b87a9" RT="123456700"/>
+		<version_nbr V="1"/>
+		<document_type_cd V="EDMP_KHK_EE" S="1.2.276.0.76.5.100" SN="KBV" DN="Erstmalige Dokumentation Koronare Herzkrankheit"/>
+		<service_tmr V="2026-12-10"/>
+		<origination_dttm V="2026-12-10"/>
+		<provider>
+			<provider.type_cd V="PRF"/>
+			<person>
+				<id EX="123456700" RT="BSNR"/>
+				<id EX="123456701" RT="LANR"/>
+				<person_name>
+					<nm>
+						<GIV V="Hans"/>
+						<FAM V="Topp-Glücklich"/>
+						<PFX V="Dr. med." QUAL="AC"/>
+					</nm>
+				</person_name>
+				<addr>
+					<STR V="Musterstr."/>
+					<HNR V="1"/>
+					<ZIP V="64283"/>
+					<CTY V="Darmstadt"/>
+				</addr>
+				<telecom V="tel:06151 1234567" USE="WP"/>
+			</person>
+		</provider>
+		<patient>
+			<patient.type_cd V="PATSBJ"/>
+			<person>
+				<id EX="4711" RT="123456700"/>
+				<person_name>
+					<nm>
+						<GIV V="Erika"/>
+						<FAM V="Musterfrau-Test"/>
+					</nm>
+				</person_name>
+				<addr>
+					<STR V="Teststraße"/>
+					<HNR V="1"/>
+					<ZIP V="10117"/>
+					<CTY V="Berlin"/>
+				</addr>
+			</person>
+			<birth_dttm V="1987-11-23"/>
+			<administrative_gender_cd V="F"/>
+			<local_header ignore="all" descriptor="sciphox">
+				<sciphox:sciphox-ssu type="insurance" country="de" version="v3">
+					<sciphox:GesetzlicheKrankenversicherung>
+						<sciphox:Kostentraegerbezeichnung V="Test GKV-SV"/>
+						<sciphox:Kostentraegerkennung V="109500969"/>
+						<sciphox:KostentraegerAbrechnungsbereich V="00" S="2.16.840.1.113883.3.7.1.16"/>
+						<sciphox:Versichertennummer V="X110485291"/>
+						<sciphox:Versichertenart V="1" S="2.16.840.1.113883.3.7.1.1"/>
+						<sciphox:BesonderePersonengruppe V="00" S="1.2.276.0.76.5.222"/>
+						<sciphox:DMP_Kennzeichnung V="03" S="1.2.276.0.76.5.223"/>
+					</sciphox:GesetzlicheKrankenversicherung>
+				</sciphox:sciphox-ssu>
+			</local_header>
+		</patient>
+		<local_header ignore="all" descriptor="sciphox">
+			<sciphox:sciphox-ssu type="software" country="de" version="v1">
+				<sciphox:Software>
+					<!-- epa4all has no KBV-Prüfnummer: placeholder matching the schema pattern (see SPEC.md, Offene Punkte) -->
+					<sciphox:id EX="X/102/0001/00/000" RT="KBV-Prüfnummer"/>
+					<sciphox:SoftwareName V="epa4all"/>
+					<sciphox:SoftwareVersion V="1.0"/>
+					<sciphox:SoftwareTyp V="PVS"/>
+					<sciphox:Kontakt>
+						<sciphox:Kontakttyp V="SOFTV" S="1.2.276.0.76.3.1.1.5.2.3" DN="Softwareverantwortlicher"/>
+						<organization.nm V="epa4all"/>
+						<addr>
+							<CTY V="Berlin"/>
+						</addr>
+						<telecom V="http://github.com/med-united/epa4all" USE="WP"/>
+					</sciphox:Kontakt>
+					<sciphox:Software>
+						<sciphox:SoftwareName V="XSD_EKHK"/>
+						<sciphox:SoftwareVersion V="4.17"/>
+						<sciphox:SoftwareTyp V="XSD"/>
+					</sciphox:Software>
+				</sciphox:Software>
+			</sciphox:sciphox-ssu>
+		</local_header>
+	</clinical_document_header>
+	<body>
+		<section>
+			<paragraph>
+				<caption>
+					<caption_cd DN="Administrative Daten"/>
+				</caption>
+				<content>
+					<local_markup ignore="all" descriptor="sciphox">
+						<sciphox:sciphox-ssu type="observation" country="de" version="v1">
+							<sciphox:Beobachtungen>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Einschreibung wegen"/>
+									<sciphox:Ergebnistext V="KHK"/>
+									<sciphox:Ergebnistext V="Diabetes mellitus Typ 2"/>
+								</sciphox:Beobachtung>
+							</sciphox:Beobachtungen>
+						</sciphox:sciphox-ssu>
+					</local_markup>
+				</content>
+			</paragraph>
+			<paragraph>
+				<caption>
+					<caption_cd DN="Anamnese- und Befunddaten"/>
+				</caption>
+				<content>
+					<local_markup ignore="all" descriptor="sciphox">
+						<sciphox:sciphox-ssu type="observation" country="de" version="v1">
+							<sciphox:Beobachtungen>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Körpergröße"/>
+									<sciphox:Ergebniswert V="1.68" U="m"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Körpergewicht"/>
+									<sciphox:Ergebniswert V="074" U="kg"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Blutdruck systolisch"/>
+									<sciphox:Ergebniswert V="135" U="mmHg"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Blutdruck diastolisch"/>
+									<sciphox:Ergebniswert V="85" U="mmHg"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Raucher"/>
+									<sciphox:Ergebnistext V="Nein"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Begleiterkrankungen"/>
+									<sciphox:Ergebnistext V="Arterielle Hypertonie"/>
+									<sciphox:Ergebnistext V="Diabetes mellitus"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Angina pectoris"/>
+									<sciphox:Ergebnistext V="CCS I"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="LDL-Cholesterin"/>
+									<sciphox:Ergebniswert V="2.4" U="mmol/l"/>
+								</sciphox:Beobachtung>
+							</sciphox:Beobachtungen>
+						</sciphox:sciphox-ssu>
+					</local_markup>
+				</content>
+			</paragraph>
+			<paragraph>
+				<caption>
+					<caption_cd DN="Relevante Ereignisse"/>
+				</caption>
+				<content>
+					<local_markup ignore="all" descriptor="sciphox">
+						<sciphox:sciphox-ssu type="observation" country="de" version="v1">
+							<sciphox:Beobachtungen>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Relevante Ereignisse"/>
+									<sciphox:Ergebnistext V="Herzinfarkt"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Herzinfarkt innerhalb der letzten 12 Monate"/>
+									<sciphox:Ergebnistext V="Ja"/>
+								</sciphox:Beobachtung>
+							</sciphox:Beobachtungen>
+						</sciphox:sciphox-ssu>
+					</local_markup>
+				</content>
+			</paragraph>
+			<paragraph>
+				<caption>
+					<caption_cd DN="Medikamente"/>
+				</caption>
+				<content>
+					<local_markup ignore="all" descriptor="sciphox">
+						<sciphox:sciphox-ssu type="observation" country="de" version="v1">
+							<sciphox:Beobachtungen>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Thrombozytenaggregationshemmer"/>
+									<sciphox:Ergebnistext V="Ja"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Betablocker"/>
+									<sciphox:Ergebnistext V="Ja"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="ACE-Hemmer"/>
+									<sciphox:Ergebnistext V="Ja"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Aktuelle Statin-Dosis"/>
+									<sciphox:Ergebnistext V="Hoch"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Aktuelle Therapiestrategie Statin"/>
+									<sciphox:Ergebnistext V="Strategie der festen Dosis (hoch oder moderat)"/>
+								</sciphox:Beobachtung>
+							</sciphox:Beobachtungen>
+						</sciphox:sciphox-ssu>
+					</local_markup>
+				</content>
+			</paragraph>
+			<paragraph>
+				<caption>
+					<caption_cd DN="Schulung"/>
+				</caption>
+				<content>
+					<local_markup ignore="all" descriptor="sciphox">
+						<sciphox:sciphox-ssu type="observation" country="de" version="v1">
+							<sciphox:Beobachtungen>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Schulung bereits vor Einschreibung in DMP wahrgenommen"/>
+									<sciphox:Ergebnistext V="Nein"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Schulung empfohlen (bei aktueller Dokumentation)"/>
+									<sciphox:Ergebnistext V="Ja"/>
+								</sciphox:Beobachtung>
+							</sciphox:Beobachtungen>
+						</sciphox:sciphox-ssu>
+					</local_markup>
+				</content>
+			</paragraph>
+			<paragraph>
+				<caption>
+					<caption_cd DN="Behandlungsplanung"/>
+				</caption>
+				<content>
+					<local_markup ignore="all" descriptor="sciphox">
+						<sciphox:sciphox-ssu type="observation" country="de" version="v1">
+							<sciphox:Beobachtungen>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Vom Patienten gewünschte Informationsangebote der Krankenkasse"/>
+									<sciphox:Ergebnistext V="Ernährungsberatung"/>
+									<sciphox:Ergebnistext V="Körperliches Training"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Dokumentationsintervall"/>
+									<sciphox:Ergebnistext V="Quartalsweise"/>
+								</sciphox:Beobachtung>
+								<sciphox:Beobachtung>
+									<sciphox:Parameter DN="Regelmäßiges sportliches Training"/>
+									<sciphox:Ergebnistext V="Nein"/>
+								</sciphox:Beobachtung>
+							</sciphox:Beobachtungen>
+						</sciphox:sciphox-ssu>
+					</local_markup>
+				</content>
+			</paragraph>
+		</section>
+	</body>
+</levelone>

@@ -9,13 +9,11 @@ import com.unboundid.ldap.sdk.Entry;
 import de.servicehealth.epa4all.common.TestTrustStore;
 import de.servicehealth.epa4all.common.profile.WireMockProfile;
 import de.servicehealth.epa4all.integration.base.AbstractWiremockTest;
-import de.servicehealth.epa4all.server.filetracker.FileEventSender;
 import de.servicehealth.epa4all.server.kim.KimLdapConfig;
 import de.servicehealth.epa4all.server.kim.KimSmtpConfig;
 import de.servicehealth.epa4all.server.kim.SmtpConfig;
 import de.servicehealth.epa4all.server.rest.EquipmentPrescription;
 import de.servicehealth.utils.SSLUtils;
-import io.quarkus.test.InjectMock;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
 import jakarta.inject.Inject;
@@ -47,8 +45,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @TestProfile(WireMockProfile.class)
 public class KimPrescriptionIT extends AbstractWiremockTest {
 
-    @InjectMock
-    FileEventSender suppressJcrHandling;
 
     @Inject
     KimLdapConfig ldapConfig;

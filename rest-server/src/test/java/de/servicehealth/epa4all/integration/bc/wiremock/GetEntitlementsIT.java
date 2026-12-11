@@ -3,8 +3,6 @@ package de.servicehealth.epa4all.integration.bc.wiremock;
 import de.servicehealth.epa4all.common.profile.WireMockProfile;
 import de.servicehealth.epa4all.integration.base.AbstractWiremockTest;
 import de.servicehealth.epa4all.integration.bc.wiremock.setup.CallInfo;
-import de.servicehealth.epa4all.server.filetracker.FileEventSender;
-import io.quarkus.test.InjectMock;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
 import io.restassured.response.ValidatableResponse;
@@ -28,8 +26,6 @@ public class GetEntitlementsIT extends AbstractWiremockTest {
 
     public static final String ENTITLEMENTS_PATH = "/entitlements";
 
-    @InjectMock
-    FileEventSender suppressJcrHandling;
 
     @Test
     public void getEntitlementsWorks() throws Exception {

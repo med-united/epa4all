@@ -32,7 +32,6 @@ import de.servicehealth.epa4all.server.idp.IdpClient;
 import de.servicehealth.epa4all.server.idp.vaunp.VauNpProvider;
 import de.servicehealth.epa4all.server.insurance.InsuranceData;
 import de.servicehealth.epa4all.server.insurance.InsuranceDataService;
-import de.servicehealth.epa4all.server.jcr.JcrService;
 import de.servicehealth.epa4all.server.rest.consent.ConsentFunction;
 import de.servicehealth.epa4all.server.serviceport.ServicePortProvider;
 import de.servicehealth.epa4all.server.vsd.VsdService;
@@ -103,9 +102,6 @@ public abstract class AbstractWiremockTest extends AbstractWebdavIT {
 
     @Inject
     IdpClient idpClient;
-
-    @Inject
-    JcrService jcrService;
 
     @Inject
     protected VsdService vsdService;
@@ -240,12 +236,11 @@ public abstract class AbstractWiremockTest extends AbstractWebdavIT {
         clientFactory.doStart();
         prepareIdpStubs();
         prepareKonnektorStubs();
-        mockWebdavConfig(tempDir.toFile(), null, null);
+        mockWebdavConfig(tempDir.toFile(), null);
     }
 
     @AfterEach
     public void afterEach() {
-        jcrService.shutdown();
         registry.getInstances(VauFacade.class).forEach(registry::unregister);
         deleteFiles(tempDir.toFile().listFiles());
         epaMultiService.getEpaBackendMap().values().forEach(epaAPI ->
@@ -320,7 +315,6 @@ public abstract class AbstractWiremockTest extends AbstractWebdavIT {
         responseFuncs.forEach(p -> vauMessage3Transformer.registerResponseFunc(p.getKey(), p.getValue()));
 
         vauNpProvider.doStart();
-        jcrService.doStart();
     }
 
     protected void prepareInformationStubs(int status) {

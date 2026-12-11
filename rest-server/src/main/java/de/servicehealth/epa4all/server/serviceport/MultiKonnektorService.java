@@ -3,6 +3,7 @@ package de.servicehealth.epa4all.server.serviceport;
 import de.gematik.ws.conn.authsignatureservice.wsdl.v7_4.AuthSignatureServicePortType;
 import de.gematik.ws.conn.cardservice.wsdl.v8_1.CardServicePortType;
 import de.gematik.ws.conn.cardterminalservice.wsdl.v1_1.CardTerminalServicePortType;
+import de.gematik.ws.conn.signatureservice.wsdl.v7_4.SignatureServicePortType;
 import de.gematik.ws.conn.certificateservice.wsdl.v6_0.CertificateServicePortType;
 import de.gematik.ws.conn.connectorcontext.v2.ContextType;
 import de.gematik.ws.conn.eventservice.wsdl.v7_2.EventServicePortType;
@@ -37,6 +38,7 @@ public class MultiKonnektorService {
             VSDServicePortType vsdServicePortType = servicePortProvider.getVSDServicePortType(userConfigurations);
             CertificateServicePortType certificateService = servicePortProvider.getCertificateServicePort(userConfigurations);
             AuthSignatureServicePortType authSignatureService = servicePortProvider.getAuthSignatureServicePortType(userConfigurations);
+            SignatureServicePortType signatureService = servicePortProvider.getSignatureServicePortType(userConfigurations);
 
             servicePortProvider.saveEndpointsConfiguration();
 
@@ -48,7 +50,8 @@ public class MultiKonnektorService {
                 vsdServicePortType,
                 certificateService,
                 authSignatureService,
-                cardTerminalServicePortType
+                cardTerminalServicePortType,
+                signatureService
             );
         });
     }

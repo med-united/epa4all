@@ -1,0 +1,305 @@
+{
+	"source": "KBV Schnittstelle eDMP Chronischer Rückenschmerz V1.02 (Schnittstelle_CR_V1.02.zip)",
+	"documentTypes": [
+		{
+			"code": "EDMP_CR_EE",
+			"display": "Erstmalige Dokumentation Chronischer Rückenschmerz",
+			"kind": "EE"
+		},
+		{
+			"code": "EDMP_CR_EV",
+			"display": "Verlaufsdokumentation Chronischer Rückenschmerz",
+			"kind": "EV"
+		}
+	],
+	"paragraphs": [
+		{
+			"caption": "Administrative Daten",
+			"parameters": [
+				{
+					"parameter": "Einschreibung wegen",
+					"kind": "text",
+					"values": [
+						"KHK",
+						"Diabetes mellitus Typ 1",
+						"Diabetes mellitus Typ 2",
+						"Asthma bronchiale",
+						"COPD",
+						"Chronische Herzinsuffizienz",
+						"Depression",
+						"chronischer Rückenschmerz",
+						"Osteoporose",
+						"rheumatoide Arthritis",
+						"Adipositas - Erwachsene",
+						"Adipositas - Kinder und Jugendliche"
+					],
+					"multiple": true,
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Anamnese- und Befunddaten",
+			"parameters": [
+				{
+					"parameter": "Körpergröße",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "m",
+							"decimals": 2,
+							"min": 0,
+							"max": 2.5
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Körpergewicht",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "kg",
+							"decimals": 0,
+							"min": 0,
+							"max": 500,
+							"pad": 3
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Blutdruck systolisch",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "mmHg",
+							"decimals": 0,
+							"min": 50,
+							"max": 300
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Blutdruck diastolisch",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "mmHg",
+							"decimals": 0,
+							"min": 30,
+							"max": 180
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Raucher",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Begleiterkrankungen",
+					"kind": "text",
+					"values": [
+						"Keine der genannten Erkrankungen",
+						"Arterielle Hypertonie",
+						"Fettstoffwechselstörung",
+						"Diabetes mellitus",
+						"KHK",
+						"AVK",
+						"Chronische Herzinsuffizienz",
+						"Asthma bronchiale",
+						"COPD"
+					],
+					"multiple": true,
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Relevante Ereignisse",
+			"parameters": [
+				{
+					"parameter": "Ungeplante ambulante oder stationäre kreuzschmerzbedingte Akutbehandlung seit der letzten Dokumentation",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "Anzahl",
+							"decimals": 0,
+							"min": 0,
+							"max": 99
+						}
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				}
+			]
+		},
+		{
+			"caption": "Medikamente",
+			"parameters": [
+				{
+					"parameter": "Aktuelle kreuzschmerzbedingte Schmerzmedikation: Opioidanalgetika",
+					"kind": "text",
+					"values": [
+						"Ja, länger als 12 Wochen",
+						"Ja, weniger als 12 Wochen",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Aktuelle kreuzschmerzbedingte Schmerzmedikation: Nicht-Opioidanalgetika",
+					"kind": "text",
+					"values": [
+						"Dauerhaft",
+						"Bei Bedarf",
+						"Nein"
+					],
+					"required": true
+				}
+			]
+		},
+		{
+			"caption": "Schulung",
+			"parameters": [
+				{
+					"parameter": "Bereits vor Einschreibung in das DMP an einer multimodalen Schulung teilgenommen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true,
+					"documentKinds": [
+						"EE"
+					]
+				},
+				{
+					"parameter": "Kreuzschmerz-spezifische Schulung empfohlen (bei aktueller Dokumentation)",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true
+				},
+				{
+					"parameter": "Kreuzschmerz-spezifische Schulung wahrgenommen",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"War aktuell nicht möglich",
+						"Bei letzter Dokumentation keine Schulung empfohlen"
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				}
+			]
+		},
+		{
+			"caption": "Sonstige Behandlung",
+			"parameters": [
+				{
+					"parameter": "Regelmäßig körperlich aktiv",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein",
+						"Nicht möglich"
+					],
+					"multiple": true,
+					"required": true
+				},
+				{
+					"parameter": "Erreichung mindestens eines der individuell vereinbarten Ziele seit der letzten Dokumentation",
+					"kind": "text",
+					"values": [
+						"Mindestens ein Ziel erreicht",
+						"Noch kein Ziel erreicht",
+						"Kein Ziel überprüft",
+						"Kein Ziel vereinbart"
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				},
+				{
+					"parameter": "CPG Item 3: Durchschnittliche Stärke der Kreuzschmerzen in den letzten drei Monaten (0 = \"Keine\" bis 10 = \"Stärkster Schmerz\")",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "{Punktzahl}",
+							"decimals": 0,
+							"min": 0,
+							"max": 10
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "CPG Item 5: Kreuzschmerzbedingte Beeinträchtigung der alltäglichen Aktivitäten (Ankleiden, Waschen, Essen, Einkaufen etc.) in den letzten drei Monaten (0 = \"Keine\" bis 10 = \"Maximale Beeinträchtigung\")",
+					"kind": "value",
+					"units": [
+						{
+							"unit": "{Punktzahl}",
+							"decimals": 0,
+							"min": 0,
+							"max": 10
+						}
+					],
+					"required": true
+				},
+				{
+					"parameter": "Beendigung der DMP-Teilnahme vereinbart",
+					"kind": "text",
+					"values": [
+						"Ja",
+						"Nein"
+					],
+					"required": true,
+					"documentKinds": [
+						"EV"
+					]
+				}
+			]
+		},
+		{
+			"caption": "Behandlungsplanung",
+			"parameters": [
+				{
+					"parameter": "Vom Patienten gewünschte Informationsangebote der Krankenkasse",
+					"kind": "text",
+					"values": [
+						"Tabakverzicht",
+						"Ernährungsberatung",
+						"Körperliches Training"
+					],
+					"multiple": true,
+					"required": false
+				},
+				{
+					"parameter": "Dokumentationsintervall",
+					"kind": "text",
+					"values": [
+						"Quartalsweise",
+						"Jedes zweite Quartal"
+					],
+					"required": true
+				}
+			]
+		}
+	]
+}

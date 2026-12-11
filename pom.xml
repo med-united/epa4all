@@ -26,8 +26,10 @@
         <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <cxf-version>4.1.9</cxf-version>
-        <quarkus.platform.version>3.33.4.2</quarkus.platform.version>
+        <cxf-version>4.2.4</cxf-version>
+        <quarkus.platform.version>3.40.2</quarkus.platform.version>
+        <bouncycastle.version>1.87</bouncycastle.version>
+        <hapi-fhir.version>9.0.0</hapi-fhir.version>
     </properties>
 
     <packaging>pom</packaging>
@@ -35,7 +37,6 @@
     <modules>
       <module>common</module>
       <module>common-test</module>
-      <module>lib-jcr</module>
       <module>lib-vau</module>
       <module>cxf-rt-transports-http-vau</module>
       <module>api-xds</module>
@@ -47,11 +48,28 @@
       <module>authorization-service</module>
       <module>lib-cetp</module>
       <module>frontend</module>
+      <module>mio</module>
       <module>rest-server</module>
     </modules>
 
     <dependencyManagement>
         <dependencies>
+            <!-- Before the Quarkus BOM so it wins: opentelemetry-api <= 1.66.0 has
+                 CVEs in W3C tracestate/baggage parsing (Dependabot). Drop once Quarkus manages >= 1.67. -->
+            <dependency>
+                <groupId>io.opentelemetry</groupId>
+                <artifactId>opentelemetry-bom</artifactId>
+                <version>1.68.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.opentelemetry</groupId>
+                <artifactId>opentelemetry-bom-alpha</artifactId>
+                <version>1.68.0-alpha</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <dependency>
                 <groupId>io.quarkus.platform</groupId>
                 <artifactId>quarkus-bom</artifactId>
@@ -73,28 +91,37 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            <!-- Pin BouncyCastle to 1.78.1 across all transitive pulls (gemLibPki, xades4j,
-                 xmlsec, etc.). Two conflicting constraints force the version:
-                   - lib-vau hardcodes the legacy Kyber OID 1.3.6.1.4.1.22554.5.6.2 (OQS),
-                     which BC 1.80 dropped in favor of NIST ML-KEM. So bcprov MUST be 1.78.x.
-                   - Newer bcpkix (1.79+) calls X509ObjectIdentifiers.pkix_algorithms which
-                     only exists in bcprov 1.79+. So bcpkix MUST also stay at 1.78.x to match.
-                 Both must be the same version. Without these dependencyManagement entries,
-                 some transitive dep (likely gemLibPki) pulls bcpkix 1.79+ and crashes. -->
+            <!-- Pin BouncyCastle across all transitive pulls (gemLibPki, xades4j, xmlsec, etc.).
+                 bcprov, bcpkix and bcutil must have the same version: newer bcpkix calls classes
+                 that exist only in the matching bcprov. lib-vau uses ML-KEM-768 since gematik
+                 lib-vau 1.0.17, so Bouncy Castle is no longer held at 1.78.x for Kyber. -->
             <dependency>
                 <groupId>org.bouncycastle</groupId>
                 <artifactId>bcprov-jdk18on</artifactId>
-                <version>1.78.1</version>
+                <version>${bouncycastle.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.bouncycastle</groupId>
                 <artifactId>bcpkix-jdk18on</artifactId>
-                <version>1.78.1</version>
+                <version>${bouncycastle.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.bouncycastle</groupId>
                 <artifactId>bcutil-jdk18on</artifactId>
-                <version>1.78.1</version>
+                <version>${bouncycastle.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>ca.uhn.hapi.fhir</groupId>
+                <artifactId>hapi-fhir-bom</artifactId>
+                <version>${hapi-fhir.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- No longer managed by the Quarkus BOM since 3.40 -->
+            <dependency>
+                <groupId>org.eclipse</groupId>
+                <artifactId>yasson</artifactId>
+                <version>3.0.5</version>
             </dependency>
             <!-- Security overrides of versions managed by the Quarkus BOM. Re-check on every
                  Quarkus upgrade and drop an entry once the BOM manages the same or a newer version. -->
@@ -163,17 +190,17 @@
         <dependency>
             <groupId>org.bouncycastle</groupId>
             <artifactId>bcpkix-jdk18on</artifactId>
-            <version>1.78.1</version>
+            <version>${bouncycastle.version}</version>
         </dependency>
         <dependency>
             <groupId>org.bouncycastle</groupId>
             <artifactId>bcprov-jdk18on</artifactId>
-            <version>1.78.1</version>
+            <version>${bouncycastle.version}</version>
         </dependency>
         <dependency>
             <groupId>org.bouncycastle</groupId>
             <artifactId>bcutil-jdk18on</artifactId>
-            <version>1.78.1</version>
+            <version>${bouncycastle.version}</version>
         </dependency>
 
         <dependency>
