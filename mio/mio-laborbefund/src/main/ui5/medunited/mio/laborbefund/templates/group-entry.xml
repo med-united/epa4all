@@ -1,0 +1,76 @@
+<!--
+  Template of a group of results (profile mio-lab-observation-laboratory-study-group): one per group of the catalog
+  of prioritized analyses, filled by FhirXml.fill() with { patient: { reference, kvid10 }, performer, group, studyType }.
+  The controller adds hasMember when a result of the group is chosen and removes the group without members;
+  beforeSave sorts hasMember and DiagnosticReport.result in the order of the catalog (sorting-number-extension).
+-->
+<entry xmlns="http://hl7.org/fhir">
+  <fullUrl value="urn:uuid:{{uuid:group}}"/>
+  <resource>
+    <Observation>
+      <id value="{{uuid:group}}"/>
+      <meta>
+        <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study-group"/>
+      </meta>
+      <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+        <valueCodeableConcept>
+          <coding>
+            <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile"/>
+            <version value="1.1.0"/>
+            <code value="{{group.code}}"/>
+            <display value="{{group.display}}"/>
+          </coding>
+          <text value="{{group.display}}"/>
+        </valueCodeableConcept>
+      </extension>
+      <status value="final"/>
+      <category>
+        <coding>
+          <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+          <version value="2.0.0"/>
+          <code value="laboratory"/>
+          <display value="Laboratory"/>
+        </coding>
+      </category>
+      <category>
+        <coding>
+          <system value="http://loinc.org"/>
+          <version value="2.83"/>
+          <code value="{{group.studyType.code}}"/>
+          <display value="{{group.studyType.display}}"/>
+        </coding>
+        <text value="{{group.studyType.display}}"/>
+      </category>
+      <code>
+        <coding>
+          <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-study-group"/>
+          <version value="1.1.0"/>
+          <code value="laboruntersuchungsgruppe"/>
+          <display value="Laboruntersuchungsgruppe"/>
+        </coding>
+      </code>
+      <subject>
+        <reference value="{{patient.reference}}"/>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="KVZ10"/>
+              <display value="Krankenversichertennummer"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/sid/gkv/kvid-10"/>
+          <value value="{{patient.kvid10}}"/>
+        </identifier>
+      </subject>
+      <effectiveDateTime>
+        <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+          <valueCode value="not-permitted"/>
+        </extension>
+      </effectiveDateTime>
+      <performer>
+        <reference value="{{performer}}"/>
+      </performer>
+    </Observation>
+  </resource>
+</entry>

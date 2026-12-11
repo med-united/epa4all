@@ -1,0 +1,2180 @@
+{
+	"_source": "Katalog priorisierter Untersuchungsgruppen und Analysen 1.0.0 (gematik), de.gematik.ti.terminology 1.1.0",
+	"loincVersion": "2.83",
+	"snomedVersion": "http://snomed.info/sct/11000274103/version/20261115",
+	"testProfileSystem": "https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile",
+	"groups": [
+		{
+			"code": "haemato",
+			"display": "Hämatologie",
+			"sort": 10000,
+			"studyType": {
+				"code": "18723-7",
+				"display": "Hämatologie"
+			}
+		},
+		{
+			"code": "baselec",
+			"display": "Basisanalytik - Elektrolyte",
+			"sort": 20000,
+			"studyType": {
+				"code": "18719-5",
+				"display": "Klinische Chemie"
+			}
+		},
+		{
+			"code": "baskidn",
+			"display": "Basisanalytik - Nierenfunktion",
+			"sort": 30000,
+			"studyType": {
+				"code": "18719-5",
+				"display": "Klinische Chemie"
+			}
+		},
+		{
+			"code": "baslivr",
+			"display": "Basisanalytik - Leberfunktion",
+			"sort": 40000,
+			"studyType": {
+				"code": "18719-5",
+				"display": "Klinische Chemie"
+			}
+		},
+		{
+			"code": "basenzy",
+			"display": "Basisanalytik - Enzyme",
+			"sort": 50000,
+			"studyType": {
+				"code": "18719-5",
+				"display": "Klinische Chemie"
+			}
+		},
+		{
+			"code": "endocr",
+			"display": "Endokrinologie",
+			"sort": 60000,
+			"studyType": {
+				"code": "18719-5",
+				"display": "Klinische Chemie"
+			}
+		},
+		{
+			"code": "cardio",
+			"display": "Kardiologie",
+			"sort": 70000,
+			"studyType": {
+				"code": "18719-5",
+				"display": "Klinische Chemie"
+			}
+		},
+		{
+			"code": "lipmetb",
+			"display": "Fettstoffwechsel",
+			"sort": 80000,
+			"studyType": {
+				"code": "18719-5",
+				"display": "Klinische Chemie"
+			}
+		},
+		{
+			"code": "diabdiag",
+			"display": "Diabetesdiagnostik",
+			"sort": 90000,
+			"studyType": {
+				"code": "18719-5",
+				"display": "Klinische Chemie"
+			}
+		},
+		{
+			"code": "vitdiag",
+			"display": "Vitamindiagnostik",
+			"sort": 100000,
+			"studyType": {
+				"code": "18719-5",
+				"display": "Klinische Chemie"
+			}
+		},
+		{
+			"code": "inflmark",
+			"display": "Entzündungsmarker",
+			"sort": 110000,
+			"studyType": {
+				"code": "18719-5",
+				"display": "Klinische Chemie"
+			}
+		},
+		{
+			"code": "proteins",
+			"display": "Proteine",
+			"sort": 120000,
+			"studyType": {
+				"code": "18719-5",
+				"display": "Klinische Chemie"
+			}
+		},
+		{
+			"code": "hemostas",
+			"display": "Hämostaseologie",
+			"sort": 130000,
+			"studyType": {
+				"code": "18720-3",
+				"display": "Gerinnungsdiagnostik"
+			}
+		},
+		{
+			"code": "ironmetb",
+			"display": "Eisen-/Hämoglobinstoffwechsel",
+			"sort": 140000,
+			"studyType": {
+				"code": "18719-5",
+				"display": "Klinische Chemie"
+			}
+		},
+		{
+			"code": "uridiag",
+			"display": "Urindiagnostik",
+			"sort": 150000,
+			"studyType": {
+				"code": "18729-4",
+				"display": "Urindiagnostik"
+			}
+		}
+	],
+	"analyses": [
+		{
+			"key": "59260-0|mmol/L",
+			"sort": 10100,
+			"name": "Hämoglobin (Hb)",
+			"code": "59260-0",
+			"display": "Hämoglobin [Mol/Volumen] in Blut",
+			"displayEn": "Hemoglobin [Moles/volume] in Blood",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": {
+				"code": "718-7",
+				"unit": "g/dL",
+				"display": "Hämoglobin [Masse/Volumen] in Blut",
+				"displayEn": "Hemoglobin [Mass/volume] in Blood"
+			}
+		},
+		{
+			"key": "20570-8|L/L",
+			"sort": 10200,
+			"name": "Hämatokrit",
+			"code": "20570-8",
+			"display": "Hämatokrit [Volumenfraktion] von Blut mittels Berechnung",
+			"displayEn": "Hematocrit [Volume Fraction] of Blood by calculation",
+			"unit": "L/L",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "28539-5|pg",
+			"sort": 10300,
+			"name": "Mittleres korpuskuläres Hämoglobin (MCH)",
+			"code": "28539-5",
+			"display": "Mittleres korpuskuläres Hämoglobin (MCH) [Entitische Masse]",
+			"displayEn": "MCH [Entitic mass]",
+			"unit": "pg",
+			"qualitative": false,
+			"material": "RBC",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": {
+				"code": "59468-9",
+				"unit": "fmol",
+				"display": "Mittleres korpuskuläres Hämoglobin (MCH) [Entitische Substanz]",
+				"displayEn": "MCH [Entitic substance]"
+			}
+		},
+		{
+			"key": "28540-3|g/L",
+			"sort": 10400,
+			"name": "Mittlere korpuskuläre Hämoglobinkonzentration (MCHC)",
+			"code": "28540-3",
+			"display": "Mittlere korpuskuläre Hämoglobinkonzentration eines Erythrozyten (MCHC) [Entitische Masse/Volumen]",
+			"displayEn": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+			"unit": "g/L",
+			"qualitative": false,
+			"material": "RBC",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": {
+				"code": "59467-1",
+				"unit": "mmol/L",
+				"display": "Mittlere korpuskuläre Hämoglobinkonzentration eines Erythrozyten (MCHC) [Entitische Mol/Volumen]",
+				"displayEn": "MCHC [Entitic Moles/volume] in Red Blood Cells"
+			}
+		},
+		{
+			"key": "30428-7|fL",
+			"sort": 10500,
+			"name": "Mittleres korpuskuläres Zellvolumen (MCV)",
+			"code": "30428-7",
+			"display": "Mittleres korpuskuläres Zellvolumen eines Erythrozyten (MCV) [Entitisches mittleres Volumen]",
+			"displayEn": "MCV [Entitic mean volume] in Red Blood Cells",
+			"unit": "fL",
+			"qualitative": false,
+			"material": "RBC",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26453-1|10*12/L",
+			"sort": 10600,
+			"name": "Erythrozyten",
+			"code": "26453-1",
+			"display": "Erythrozyten [#/Volumen] in Blut",
+			"displayEn": "Erythrocytes [#/volume] in Blood",
+			"unit": "10*12/L",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26515-7|10*9/L",
+			"sort": 10700,
+			"name": "Thrombozyten",
+			"code": "26515-7",
+			"display": "Thrombozyten [#/Volumen] in Blut",
+			"displayEn": "Platelets [#/volume] in Blood",
+			"unit": "10*9/L",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26464-8|10*9/L",
+			"sort": 10800,
+			"name": "Leukozyten",
+			"code": "26464-8",
+			"display": "Leukozyten [#/Volumen] in Blut",
+			"displayEn": "Leukocytes [#/volume] in Blood",
+			"unit": "10*9/L",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26478-8|%",
+			"sort": 10900,
+			"name": "Lymphozyten %",
+			"code": "26478-8",
+			"display": "Lymphozyten/Leukozyten in Blut",
+			"displayEn": "Lymphocytes/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26485-3|%",
+			"sort": 11000,
+			"name": "Monozyten %",
+			"code": "26485-3",
+			"display": "Monozyten/Leukozyten in Blut",
+			"displayEn": "Monocytes/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "30180-4|%",
+			"sort": 11100,
+			"name": "Basophile %",
+			"code": "30180-4",
+			"display": "Basophile/Leukozyten in Blut",
+			"displayEn": "Basophils/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26450-7|%",
+			"sort": 11200,
+			"name": "Eosinophile %",
+			"code": "26450-7",
+			"display": "Eosinophile/Leukozyten in Blut",
+			"displayEn": "Eosinophils/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26511-6|%",
+			"sort": 11300,
+			"name": "Neutrophile %",
+			"code": "26511-6",
+			"display": "Neutrophile/Leukozyten in Blut",
+			"displayEn": "Neutrophils/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26474-7|10*9/L",
+			"sort": 11400,
+			"name": "Lymphozyten abs.",
+			"code": "26474-7",
+			"display": "Lymphozyten [#/Volumen] in Blut",
+			"displayEn": "Lymphocytes [#/volume] in Blood",
+			"unit": "10*9/L",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26484-6|10*9/L",
+			"sort": 11500,
+			"name": "Monozyten abs.",
+			"code": "26484-6",
+			"display": "Monozyten [#/Volumen] in Blut",
+			"displayEn": "Monocytes [#/volume] in Blood",
+			"unit": "10*9/L",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26444-0|10*9/L",
+			"sort": 11600,
+			"name": "Basophile abs.",
+			"code": "26444-0",
+			"display": "Basophile [#/Volumen] in Blut",
+			"displayEn": "Basophils [#/volume] in Blood",
+			"unit": "10*9/L",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26449-9|10*9/L",
+			"sort": 11700,
+			"name": "Eosinophile abs.",
+			"code": "26449-9",
+			"display": "Eosinophile [#/Volumen] in Blut",
+			"displayEn": "Eosinophils [#/volume] in Blood",
+			"unit": "10*9/L",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26499-4|10*9/L",
+			"sort": 11800,
+			"name": "Neutrophile abs.",
+			"code": "26499-4",
+			"display": "Neutrophile [#/Volumen] in Blut",
+			"displayEn": "Neutrophils [#/volume] in Blood",
+			"unit": "10*9/L",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "14196-0|10*9/L",
+			"sort": 12000,
+			"name": "Retikulozyten abs.",
+			"code": "14196-0",
+			"display": "Retikulozyten [#/Volumen] in Blut",
+			"displayEn": "Reticulocytes [#/volume] in Blood",
+			"unit": "10*9/L",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "4679-7|%",
+			"sort": 12100,
+			"name": "Retikulozyten %",
+			"code": "4679-7",
+			"display": "Retikulozyten/Erythrozyten in Blut",
+			"displayEn": "Reticulocytes/Erythrocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "42810-2|pg",
+			"sort": 12200,
+			"name": "Retikulozyten-Hb",
+			"code": "42810-2",
+			"display": "Hämoglobin [Entitische Masse] in Retikulozyten",
+			"displayEn": "Hemoglobin [Entitic mass] in Reticulocytes",
+			"unit": "pg",
+			"qualitative": false,
+			"material": "Retic",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "33516-6|%",
+			"sort": 12300,
+			"name": "Anteil unreifer Retikulozyten (IRF)",
+			"code": "33516-6",
+			"display": "Retikulozyten.unreif/Retikulozyten.gesamt in Blut",
+			"displayEn": "Immature reticulocytes/Reticulocytes.total in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26505-8|%",
+			"sort": 13000,
+			"name": "Segmentkernige %",
+			"code": "26505-8",
+			"display": "Segmentierte Neutrophile/Leukozyten in Blut",
+			"displayEn": "Segmented neutrophils/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26508-2|%",
+			"sort": 13100,
+			"name": "Stabkernige %",
+			"code": "26508-2",
+			"display": "Stabkernige Neutrophile/Leukozyten in Blut",
+			"displayEn": "Band form neutrophils/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "13046-8|%",
+			"sort": 13200,
+			"name": "Lymphozyten atypisch reaktiv %",
+			"code": "13046-8",
+			"display": "Atypische Lymphozyten, vermutlich reaktiv/Leukozyten in Blut",
+			"displayEn": "Variant lymphocytes/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "30423-8|%",
+			"sort": 13300,
+			"name": "Lymphozyten atypisch neoplastisch %",
+			"code": "30423-8",
+			"display": "Atypische Lymphozyten, vermutlich neoplastisch/Leukozyten in Blut",
+			"displayEn": "Lymphoma cells/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26524-9|%",
+			"sort": 13400,
+			"name": "Promyelozyten %",
+			"code": "26524-9",
+			"display": "Promyelozyten/Leukozyten in Blut",
+			"displayEn": "Promyelocytes/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26498-6|%",
+			"sort": 13500,
+			"name": "Myelozyten %",
+			"code": "26498-6",
+			"display": "Myelozyten/Leukozyten in Blut",
+			"displayEn": "Myelocytes/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "28541-1|%",
+			"sort": 13600,
+			"name": "Metamyelozyten %",
+			"code": "28541-1",
+			"display": "Metamyelozyten/Leukozyten in Blut",
+			"displayEn": "Metamyelocytes/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26446-5|%",
+			"sort": 13700,
+			"name": "Blasten %",
+			"code": "26446-5",
+			"display": "Blasten/Leukozyten in Blut",
+			"displayEn": "Blasts/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "35058-7|%",
+			"sort": 13800,
+			"name": "Haarzellen %",
+			"code": "35058-7",
+			"display": "Haarzellen/Leukozyten in Blut",
+			"displayEn": "Hairy cells/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "13047-6|%",
+			"sort": 13900,
+			"name": "Plasmazellen %",
+			"code": "13047-6",
+			"display": "Plasmazellen/Leukozyten in Blut",
+			"displayEn": "Plasma cells/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "26471-3|%",
+			"sort": 14000,
+			"name": "sonstige Zellen %",
+			"code": "26471-3",
+			"display": "Leukozyten andere/Leukozyten in Blut",
+			"displayEn": "Leukocytes other/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "34992-8|%",
+			"sort": 14100,
+			"name": "Kernschatten %",
+			"code": "34992-8",
+			"display": "Gumprecht-Kernschatten/Leukozyten in Blut",
+			"displayEn": "Smudge cells/Leukocytes in Blood",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "19048-8|/100{WBC}",
+			"sort": 14200,
+			"name": "Normoblasten",
+			"code": "19048-8",
+			"display": "Kernhaltige Erythrozyten/Leukozyten [Verhältnis] in Blut",
+			"displayEn": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+			"unit": "/100{WBC}",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "haemato",
+			"alternative": null
+		},
+		{
+			"key": "2823-3|mmol/L",
+			"sort": 20100,
+			"name": "Kalium",
+			"code": "2823-3",
+			"display": "Kalium [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Potassium [Moles/volume] in Serum or Plasma",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baselec",
+			"alternative": null
+		},
+		{
+			"key": "2951-2|mmol/L",
+			"sort": 20200,
+			"name": "Natrium",
+			"code": "2951-2",
+			"display": "Natrium [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Sodium [Moles/volume] in Serum or Plasma",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baselec",
+			"alternative": null
+		},
+		{
+			"key": "2000-8|mmol/L",
+			"sort": 20300,
+			"name": "Calcium",
+			"code": "2000-8",
+			"display": "Calcium [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Calcium [Moles/volume] in Serum or Plasma",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baselec",
+			"alternative": {
+				"code": "17861-6",
+				"unit": "mg/dL",
+				"display": "Calcium [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Calcium [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "2601-3|mmol/L",
+			"sort": 20400,
+			"name": "Magnesium",
+			"code": "2601-3",
+			"display": "Magnesium [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Magnesium [Moles/volume] in Serum or Plasma",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baselec",
+			"alternative": {
+				"code": "19123-9",
+				"unit": "mg/dL",
+				"display": "Magnesium [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Magnesium [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "14879-1|mmol/L",
+			"sort": 20500,
+			"name": "Phosphat",
+			"code": "14879-1",
+			"display": "Phosphat [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Phosphate [Moles/volume] in Serum or Plasma",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baselec",
+			"alternative": {
+				"code": "2777-1",
+				"unit": "mg/dL",
+				"display": "Phosphat [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Phosphate [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "2075-0|mmol/L",
+			"sort": 20600,
+			"name": "Chlorid",
+			"code": "2075-0",
+			"display": "Chlorid [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Chloride [Moles/volume] in Serum or Plasma",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baselec",
+			"alternative": null
+		},
+		{
+			"key": "14682-9|umol/L",
+			"sort": 30100,
+			"name": "Kreatinin im Serum",
+			"code": "14682-9",
+			"display": "Creatinin [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Creatinine [Moles/volume] in Serum or Plasma",
+			"unit": "umol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baskidn",
+			"alternative": {
+				"code": "2160-0",
+				"unit": "mg/dL",
+				"display": "Creatinin [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Creatinine [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "98979-8|mL/min/{1.73_m2}",
+			"sort": 30200,
+			"name": "eGFRcr (CKD-EPI-Formel 2021)",
+			"code": "98979-8",
+			"display": "Glomeruläre Filtrationsrate [Volumenrate/Fläche] in Serum, Plasma oder Blut mittels Creatinin-basierter Formel (CKD-EPI 2021)/1,73 m²",
+			"displayEn": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M",
+			"unit": "mL/min/{1.73_m2}",
+			"qualitative": false,
+			"material": "Ser/Plas/Bld",
+			"specimenType": "122590004",
+			"group": "baskidn",
+			"alternative": null
+		},
+		{
+			"key": "14933-6|umol/L",
+			"sort": 30300,
+			"name": "Harnsäure im Serum",
+			"code": "14933-6",
+			"display": "Harnsäure [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Urate [Moles/volume] in Serum or Plasma",
+			"unit": "umol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baskidn",
+			"alternative": {
+				"code": "3084-1",
+				"unit": "mg/dL",
+				"display": "Harnsäure [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Urate [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "22664-7|mmol/L",
+			"sort": 30400,
+			"name": "Harnstoff im Serum",
+			"code": "22664-7",
+			"display": "Harnstoff [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Urea [Moles/volume] in Serum or Plasma",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baskidn",
+			"alternative": {
+				"code": "3091-6",
+				"unit": "mg/dL",
+				"display": "Harnstoff [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Urea [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "33863-2|mg/L",
+			"sort": 30500,
+			"name": "Cystatin C im Serum",
+			"code": "33863-2",
+			"display": "Cystatin C [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "Cystatin C [Mass/volume] in Serum or Plasma",
+			"unit": "mg/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baskidn",
+			"alternative": null
+		},
+		{
+			"key": "50210-4|mL/min/{1.73_m2}",
+			"sort": 30600,
+			"name": "eGFR aus Cystatin C",
+			"code": "50210-4",
+			"display": "Glomeruläre Filtrationsrate [Volumenrate/Fläche] in Serum, Plasma oder Blut mittels Cystatin-C-basierter Formel/1,73 m²",
+			"displayEn": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M",
+			"unit": "mL/min/{1.73_m2}",
+			"qualitative": false,
+			"material": "Ser/Plas/Bld",
+			"specimenType": "122590004",
+			"group": "baskidn",
+			"alternative": null
+		},
+		{
+			"key": "98980-6|mL/min/{1.73_m2}",
+			"sort": 30700,
+			"name": "eGFRcr+cys (CKD-EPI-Formel 2021)",
+			"code": "98980-6",
+			"display": "Glomeruläre Filtrationsrate [Volumenrate/Fläche] in Serum, Plasma oder Blut mittels Creatinin- und Cystatin-C-basierter Formel (CKD-EPI 2021)/1,73 m²",
+			"displayEn": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI 2021)/1.73 sq M",
+			"unit": "mL/min/{1.73_m2}",
+			"qualitative": false,
+			"material": "Ser/Plas/Bld",
+			"specimenType": "122590004",
+			"group": "baskidn",
+			"alternative": null
+		},
+		{
+			"key": "6768-6|U/L",
+			"sort": 40100,
+			"name": "Alkalische Phosphatase",
+			"code": "6768-6",
+			"display": "Alkalische Phosphatase [Enzymaktivität/Volumen] in Serum oder Plasma",
+			"displayEn": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+			"unit": "U/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baslivr",
+			"alternative": null
+		},
+		{
+			"key": "14629-0|umol/L",
+			"sort": 40200,
+			"name": "Bilirubin direkt",
+			"code": "14629-0",
+			"display": "Bilirubin.direkt [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Bilirubin.direct [Moles/volume] in Serum or Plasma",
+			"unit": "umol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baslivr",
+			"alternative": {
+				"code": "1968-7",
+				"unit": "mg/dL",
+				"display": "Bilirubin.direkt [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Bilirubin.direct [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "14631-6|umol/L",
+			"sort": 40300,
+			"name": "Bilirubin, gesamt im Serum",
+			"code": "14631-6",
+			"display": "Bilirubin.gesamt [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+			"unit": "umol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baslivr",
+			"alternative": {
+				"code": "1975-2",
+				"unit": "mg/dL",
+				"display": "Bilirubin.gesamt [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Bilirubin.total [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "2098-2|U/L",
+			"sort": 40400,
+			"name": "Cholinesterase",
+			"code": "2098-2",
+			"display": "Cholinesterase [Enzymaktivität/Volumen] in Serum oder Plasma",
+			"displayEn": "Cholinesterase [Enzymatic activity/volume] in Serum or Plasma",
+			"unit": "U/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baslivr",
+			"alternative": null
+		},
+		{
+			"key": "2324-2|U/L",
+			"sort": 40500,
+			"name": "Gamma-glutamyl transferase (γ-GT)",
+			"code": "2324-2",
+			"display": "Gamma-Glutamyl-Transferase [Enzymaktivität/Volumen] in Serum oder Plasma",
+			"displayEn": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+			"unit": "U/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baslivr",
+			"alternative": null
+		},
+		{
+			"key": "1920-8|U/L",
+			"sort": 40600,
+			"name": "Aspartate aminotransferase (AST oder GOT)",
+			"code": "1920-8",
+			"display": "Aspartat-Aminotransferase [Enzymaktivität/Volumen] in Serum oder Plasma",
+			"displayEn": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+			"unit": "U/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baslivr",
+			"alternative": null
+		},
+		{
+			"key": "1742-6|U/L",
+			"sort": 40700,
+			"name": "Alanine aminotransferase (ALT oder GPT)",
+			"code": "1742-6",
+			"display": "Alanin-Aminotransferase [Enzymaktivität/Volumen] in Serum oder Plasma",
+			"displayEn": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+			"unit": "U/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "baslivr",
+			"alternative": null
+		},
+		{
+			"key": "1798-8|U/L",
+			"sort": 50100,
+			"name": "Amylase",
+			"code": "1798-8",
+			"display": "Amylase [Enzymaktivität/Volumen] in Serum oder Plasma",
+			"displayEn": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+			"unit": "U/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "basenzy",
+			"alternative": null
+		},
+		{
+			"key": "3040-3|U/L",
+			"sort": 50200,
+			"name": "Lipase",
+			"code": "3040-3",
+			"display": "Triacylglycerid-Lipase [Enzymaktivität/Volumen] in Serum oder Plasma",
+			"displayEn": "Lipase [Enzymatic activity/volume] in Serum or Plasma",
+			"unit": "U/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "basenzy",
+			"alternative": null
+		},
+		{
+			"key": "2157-6|U/L",
+			"sort": 50300,
+			"name": "Creatinkinase (CK)",
+			"code": "2157-6",
+			"display": "Creatinkinase [Enzymaktivität/Volumen] in Serum oder Plasma",
+			"displayEn": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+			"unit": "U/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "basenzy",
+			"alternative": null
+		},
+		{
+			"key": "32673-6|U/L",
+			"sort": 50400,
+			"name": "Creatinkinase-MB (CK-MB)",
+			"code": "32673-6",
+			"display": "Creatinkinase.MB-Typ [Enzymaktivität/Volumen] in Serum oder Plasma",
+			"displayEn": "Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma",
+			"unit": "U/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "basenzy",
+			"alternative": null
+		},
+		{
+			"key": "20569-0|%",
+			"sort": 50500,
+			"name": "CK-MB Anteil",
+			"code": "20569-0",
+			"display": "Creatinkinase.MB-Typ/Creatinkinase.gesamt in Serum oder Plasma",
+			"displayEn": "Creatine kinase.MB/Creatine kinase.total in Serum or Plasma",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "basenzy",
+			"alternative": null
+		},
+		{
+			"key": "14804-9|U/L",
+			"sort": 50600,
+			"name": "Lactatdehydrogenase (LDH)",
+			"code": "14804-9",
+			"display": "Lactatdehydrogenase [Enzymaktivität/Volumen] in Serum oder Plasma mittels Lactat zu Pyruvat-Reaktion",
+			"displayEn": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate reaction",
+			"unit": "U/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "basenzy",
+			"alternative": null
+		},
+		{
+			"key": "3016-3|m[iU]/L",
+			"sort": 60100,
+			"name": "Thyreoidea stimul. Hormon (TSH)",
+			"code": "3016-3",
+			"display": "Thyreotropin [Einheiten/Volumen] in Serum oder Plasma",
+			"displayEn": "Thyrotropin [Units/volume] in Serum or Plasma",
+			"unit": "m[iU]/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "endocr",
+			"alternative": null
+		},
+		{
+			"key": "14920-3|pmol/L",
+			"sort": 60200,
+			"name": "Freies Thyroxin (fT4)",
+			"code": "14920-3",
+			"display": "Thyroxin (T4) frei [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+			"unit": "pmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "endocr",
+			"alternative": {
+				"code": "3024-7",
+				"unit": "ng/dL",
+				"display": "Thyroxin (T4) frei [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Thyroxine (T4) free [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "14928-6|pmol/L",
+			"sort": 60300,
+			"name": "Freies Trijodthyronin (fT3)",
+			"code": "14928-6",
+			"display": "Trijodthyronin (T3) frei [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma",
+			"unit": "pmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "endocr",
+			"alternative": {
+				"code": "3051-0",
+				"unit": "pg/mL",
+				"display": "Trijodthyronin (T3) frei [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Triiodothyronine (T3) Free [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "33762-6|ng/L",
+			"sort": 70100,
+			"name": "N-terminal pro-B-type natriuretic peptide (NT-pro BNP)",
+			"code": "33762-6",
+			"display": "Natriuretisches Peptid.B Prohormon N-Terminal [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+			"unit": "ng/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "cardio",
+			"alternative": {
+				"code": "33763-4",
+				"unit": "pmol/L",
+				"display": "Natriuretisches Peptid.B Prohormon N-Terminal [Mol/Volumen] in Serum oder Plasma",
+				"displayEn": "Natriuretic peptide.B prohormone N-Terminal [Moles/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "10839-9|ng/L",
+			"sort": 70200,
+			"name": "Troponin I",
+			"code": "10839-9",
+			"display": "Troponin I.kardial [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+			"unit": "ng/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "cardio",
+			"alternative": null
+		},
+		{
+			"key": "6598-7|ng/L",
+			"sort": 70300,
+			"name": "Troponin T",
+			"code": "6598-7",
+			"display": "Troponin T.kardial [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+			"unit": "ng/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "cardio",
+			"alternative": null
+		},
+		{
+			"key": "14647-2|mmol/L",
+			"sort": 80100,
+			"name": "Cholesterin",
+			"code": "14647-2",
+			"display": "Cholesterol [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Cholesterol [Moles/volume] in Serum or Plasma",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "lipmetb",
+			"alternative": {
+				"code": "2093-3",
+				"unit": "mg/dL",
+				"display": "Cholesterol [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Cholesterol [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "22748-8|mmol/L",
+			"sort": 80200,
+			"name": "LDL-Cholesterin",
+			"code": "22748-8",
+			"display": "Cholesterol in LDL [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "lipmetb",
+			"alternative": {
+				"code": "2089-1",
+				"unit": "mg/dL",
+				"display": "Cholesterol in LDL [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Cholesterol in LDL [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "14646-4|mmol/L",
+			"sort": 80300,
+			"name": "HDL-Cholesterin",
+			"code": "14646-4",
+			"display": "Cholesterol in HDL [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "lipmetb",
+			"alternative": {
+				"code": "2085-9",
+				"unit": "mg/dL",
+				"display": "Cholesterol in HDL [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Cholesterol in HDL [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "14927-8|mmol/L",
+			"sort": 80400,
+			"name": "Triglyceride",
+			"code": "14927-8",
+			"display": "Triglycerid [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Triglyceride [Moles/volume] in Serum or Plasma",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "lipmetb",
+			"alternative": {
+				"code": "2571-8",
+				"unit": "mg/dL",
+				"display": "Triglycerid [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Triglyceride [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "14749-6|mmol/L",
+			"sort": 90100,
+			"name": "Glucose",
+			"code": "14749-6",
+			"display": "Glucose [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Glucose [Moles/volume] in Serum or Plasma",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "diabdiag",
+			"alternative": {
+				"code": "2345-7",
+				"unit": "mg/dL",
+				"display": "Glucose [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Glucose [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "4548-4|mmol/mol{hb}",
+			"sort": 90200,
+			"name": "Hämoglobin A1c (HbA1c)",
+			"code": "4548-4",
+			"display": "Hämoglobin A1c/Hämoglobin.gesamt in Blut",
+			"displayEn": "Hemoglobin A1c/Hemoglobin.total in Blood",
+			"unit": "mmol/mol{hb}",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "diabdiag",
+			"alternative": null
+		},
+		{
+			"key": "68438-1|nmol/L",
+			"sort": 100100,
+			"name": "Vitamin D (gesamt)",
+			"code": "68438-1",
+			"display": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+			"unit": "nmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "vitdiag",
+			"alternative": {
+				"code": "62292-8",
+				"unit": "ng/mL",
+				"display": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "14685-2|pmol/L",
+			"sort": 100200,
+			"name": "Vitamin B12",
+			"code": "14685-2",
+			"display": "Cobalamin (Vitamin B12) [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
+			"unit": "pmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "vitdiag",
+			"alternative": {
+				"code": "2132-9",
+				"unit": "pg/mL",
+				"display": "Cobalamin (Vitamin B12) [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "14732-2|nmol/L",
+			"sort": 100300,
+			"name": "Folsäure",
+			"code": "14732-2",
+			"display": "Folat [Mol/Volumen] in Serum oder Plasma",
+			"displayEn": "Folate [Moles/volume] in Serum or Plasma",
+			"unit": "nmol/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "vitdiag",
+			"alternative": {
+				"code": "2284-8",
+				"unit": "ng/mL",
+				"display": "Folat [Masse/Volumen] in Serum oder Plasma",
+				"displayEn": "Folate [Mass/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "1988-5|mg/L",
+			"sort": 110100,
+			"name": "C-reaktives Protein (CRP)",
+			"code": "1988-5",
+			"display": "C-reaktives Protein [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "C reactive protein [Mass/volume] in Serum or Plasma",
+			"unit": "mg/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "inflmark",
+			"alternative": {
+				"code": "76485-2",
+				"unit": "nmol/L",
+				"display": "C-reaktives Protein [Mol/Volumen] in Serum oder Plasma",
+				"displayEn": "C reactive protein [Moles/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "30341-2|mm/h",
+			"sort": 110200,
+			"name": "Blutsenkung (BSG)",
+			"code": "30341-2",
+			"display": "Erythrozyten [Sedimentationsrate] in Blut",
+			"displayEn": "Erythrocyte [Sedimentation Rate] in Blood",
+			"unit": "mm/h",
+			"qualitative": false,
+			"material": "Bld",
+			"specimenType": "445295009",
+			"group": "inflmark",
+			"alternative": null
+		},
+		{
+			"key": "33959-8|ug/L",
+			"sort": 110300,
+			"name": "Procalcitonin (PCT)",
+			"code": "33959-8",
+			"display": "Procalcitonin [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "Procalcitonin [Mass/volume] in Serum or Plasma",
+			"unit": "ug/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "inflmark",
+			"alternative": {
+				"code": "99099-4",
+				"unit": "nmol/L",
+				"display": "Procalcitonin [Mol/Volumen] in Serum oder Plasma",
+				"displayEn": "Procalcitonin [Moles/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "11572-5|[iU]/mL",
+			"sort": 110400,
+			"name": "Rheumafaktor (RF)",
+			"code": "11572-5",
+			"display": "Rheumafaktor [Einheiten/Volumen] in Serum oder Plasma",
+			"displayEn": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+			"unit": "[iU]/mL",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "inflmark",
+			"alternative": null
+		},
+		{
+			"key": "33935-8|[arb'U]/mL",
+			"sort": 110500,
+			"name": "Zyklisches citrulliniertes Peptid (CCP)",
+			"code": "33935-8",
+			"display": "Cyclisches-Citrullin-Peptid-IgG-Antikörper [Einheiten/Volumen] in Serum oder Plasma",
+			"displayEn": "Cyclic citrullinated peptide IgG Ab [Units/volume] in Serum or Plasma",
+			"unit": "[arb'U]/mL",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "inflmark",
+			"alternative": null
+		},
+		{
+			"key": "2465-3|g/L",
+			"sort": 120100,
+			"name": "Immunoglobulin G (IgG)",
+			"code": "2465-3",
+			"display": "IgG [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "IgG [Mass/volume] in Serum or Plasma",
+			"unit": "g/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": {
+				"code": "77177-4",
+				"unit": "umol/L",
+				"display": "IgG [Mol/Volumen] in Serum oder Plasma",
+				"displayEn": "IgG [Moles/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "2458-8|g/L",
+			"sort": 120200,
+			"name": "Immunoglobulin A (IgA)",
+			"code": "2458-8",
+			"display": "IgA [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "IgA [Mass/volume] in Serum or Plasma",
+			"unit": "g/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": {
+				"code": "76487-8",
+				"unit": "umol/L",
+				"display": "IgA [Mol/Volumen] in Serum oder Plasma",
+				"displayEn": "IgA [Moles/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "2472-9|g/L",
+			"sort": 120300,
+			"name": "Immunoglobulin M (IgM)",
+			"code": "2472-9",
+			"display": "IgM [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "IgM [Mass/volume] in Serum or Plasma",
+			"unit": "g/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": {
+				"code": "76491-0",
+				"unit": "umol/L",
+				"display": "IgM [Mol/Volumen] in Serum oder Plasma",
+				"displayEn": "IgM [Moles/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "19113-0|k[iU]/L",
+			"sort": 120400,
+			"name": "Immunoglobulin E (IgE, total)",
+			"code": "19113-0",
+			"display": "IgE [Einheiten/Volumen] in Serum oder Plasma",
+			"displayEn": "IgE [Units/volume] in Serum or Plasma",
+			"unit": "k[iU]/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": {
+				"code": "14292-7",
+				"unit": "umol/L",
+				"display": "IgE [Mol/Volumen] in Serum",
+				"displayEn": "IgE [Moles/volume] in Serum"
+			}
+		},
+		{
+			"key": "1751-7|g/L",
+			"sort": 120500,
+			"name": "Albumin",
+			"code": "1751-7",
+			"display": "Albumin [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "Albumin [Mass/volume] in Serum or Plasma",
+			"unit": "g/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": {
+				"code": "54347-0",
+				"unit": "umol/L",
+				"display": "Albumin [Mol/Volumen] in Serum oder Plasma",
+				"displayEn": "Albumin [Moles/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "2885-2|g/L",
+			"sort": 120600,
+			"name": "Gesamteiweiß",
+			"code": "2885-2",
+			"display": "Protein [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "Protein [Mass/volume] in Serum or Plasma",
+			"unit": "g/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": null
+		},
+		{
+			"key": "13980-8|%",
+			"sort": 120700,
+			"name": "Albuminfraktion",
+			"code": "13980-8",
+			"display": "Albumin/Protein.gesamt in Serum oder Plasma mittels Elektrophorese",
+			"displayEn": "Albumin/Protein.total in Serum or Plasma by Electrophoresis",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Ser",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": null
+		},
+		{
+			"key": "13978-2|%",
+			"sort": 120800,
+			"name": "Alpha1-Globulin",
+			"code": "13978-2",
+			"display": "Alpha-1-Globulin/Protein.gesamt in Serum oder Plasma mittels Elektrophorese",
+			"displayEn": "Alpha 1 globulin/Protein.total in Serum or Plasma by Electrophoresis",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Ser",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": null
+		},
+		{
+			"key": "13981-6|%",
+			"sort": 120900,
+			"name": "Alpha2-Globulin",
+			"code": "13981-6",
+			"display": "Alpha-2-Globulin/Protein.gesamt in Serum oder Plasma mittels Elektrophorese",
+			"displayEn": "Alpha 2 globulin/Protein.total in Serum or Plasma by Electrophoresis",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Ser",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": null
+		},
+		{
+			"key": "13982-4|%",
+			"sort": 121000,
+			"name": "Beta-Globulin",
+			"code": "13982-4",
+			"display": "Beta-Globulin/Protein.gesamt in Serum oder Plasma mittels Elektrophorese",
+			"displayEn": "Beta globulin/Protein.total in Serum or Plasma by Electrophoresis",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Ser",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": null
+		},
+		{
+			"key": "32732-0|%",
+			"sort": 121100,
+			"name": "Beta1-Globulin",
+			"code": "32732-0",
+			"display": "Beta-1-Globulin/Protein.gesamt in Serum oder Plasma mittels Elektrophorese",
+			"displayEn": "Beta 1 globulin/Protein.total in Serum or Plasma by Electrophoresis",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Ser",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": null
+		},
+		{
+			"key": "32733-8|%",
+			"sort": 121200,
+			"name": "Beta2-Globulin",
+			"code": "32733-8",
+			"display": "Beta-2-Globulin/Protein.gesamt in Serum oder Plasma mittels Elektrophorese",
+			"displayEn": "Beta 2 globulin/Protein.total in Serum or Plasma by Electrophoresis",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Ser",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": null
+		},
+		{
+			"key": "13983-2|%",
+			"sort": 121300,
+			"name": "Gamma-Globulin",
+			"code": "13983-2",
+			"display": "Gamma-Globulin/Protein.gesamt in Serum oder Plasma mittels Elektrophorese",
+			"displayEn": "Gamma globulin/Protein.total in Serum or Plasma by Electrophoresis",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Ser",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": null
+		},
+		{
+			"key": "33358-3|g/dL",
+			"sort": 121400,
+			"name": "M-Gradient (total)",
+			"code": "33358-3",
+			"display": "Protein.monoklonal [Masse/Volumen] in Serum oder Plasma mittels Elektrophorese",
+			"displayEn": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis",
+			"unit": "g/dL",
+			"qualitative": false,
+			"material": "Ser",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": null
+		},
+		{
+			"key": "33647-9|%",
+			"sort": 121500,
+			"name": "M-Gradient",
+			"code": "33647-9",
+			"display": "Protein.monoklonal/Protein.gesamt in Serum oder Plasma mittels Elektrophorese",
+			"displayEn": "Protein.monoclonal/Protein.total in Serum or Plasma by Electrophoresis",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Ser",
+			"specimenType": "122590004",
+			"group": "proteins",
+			"alternative": null
+		},
+		{
+			"key": "5894-1|%",
+			"sort": 130100,
+			"name": "Quick",
+			"code": "5894-1",
+			"display": "Prothrombinzeit (PT) Messwert/Normalwert",
+			"displayEn": "Prothrombin time (PT) actual/Normal",
+			"unit": "%",
+			"qualitative": false,
+			"material": "PPP",
+			"specimenType": "119361006",
+			"group": "hemostas",
+			"alternative": null
+		},
+		{
+			"key": "6301-6|{INR}",
+			"sort": 130200,
+			"name": "International normalized ratio (INR)",
+			"code": "6301-6",
+			"display": "International Normalized Ratio (INR) in thrombozytenarmem Plasma mittels Gerinnungstest",
+			"displayEn": "INR in Platelet poor plasma by Coagulation assay",
+			"unit": "{INR}",
+			"qualitative": false,
+			"material": "PPP",
+			"specimenType": "119361006",
+			"group": "hemostas",
+			"alternative": null
+		},
+		{
+			"key": "14979-9|s",
+			"sort": 130300,
+			"name": "Activated partial thromboplastin time (aPTT)",
+			"code": "14979-9",
+			"display": "aPTT in thrombozytenarmem Plasma mittels Gerinnungstest",
+			"displayEn": "aPTT in Platelet poor plasma by Coagulation assay",
+			"unit": "s",
+			"qualitative": false,
+			"material": "PPP",
+			"specimenType": "119361006",
+			"group": "hemostas",
+			"alternative": null
+		},
+		{
+			"key": "3255-7|g/L",
+			"sort": 130400,
+			"name": "Fibrinogen",
+			"code": "3255-7",
+			"display": "Fibrinogen [Masse/Volumen] in thrombozytenarmem Plasma mittels Gerinnungstest",
+			"displayEn": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay",
+			"unit": "g/L",
+			"qualitative": false,
+			"material": "PPP",
+			"specimenType": "119361006",
+			"group": "hemostas",
+			"alternative": null
+		},
+		{
+			"key": "48065-7|mg/L",
+			"sort": 130500,
+			"name": "D-Dimer (FEU)",
+			"code": "48065-7",
+			"display": "Fibrin D-Dimer FEU [Masse/Volumen] in thrombozytenarmem Plasma",
+			"displayEn": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+			"unit": "mg/L",
+			"qualitative": false,
+			"material": "PPP",
+			"specimenType": "119361006",
+			"group": "hemostas",
+			"alternative": null
+		},
+		{
+			"key": "32684-3|[iU]/mL",
+			"sort": 130600,
+			"name": "Anti-Xa-Aktivität (NMH)",
+			"code": "32684-3",
+			"display": "Niedermolekulares Heparin [Einheiten/Volumen] in thrombozytenarmem Plasma",
+			"displayEn": "LMW Heparin [Units/volume] in Platelet poor plasma",
+			"unit": "[iU]/mL",
+			"qualitative": false,
+			"material": "PPP",
+			"specimenType": "119361006",
+			"group": "hemostas",
+			"alternative": null
+		},
+		{
+			"key": "2498-4|ug/dL",
+			"sort": 140100,
+			"name": "Eisen",
+			"code": "2498-4",
+			"display": "Eisen [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "Iron [Mass/volume] in Serum or Plasma",
+			"unit": "ug/dL",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "ironmetb",
+			"alternative": {
+				"code": "14798-3",
+				"unit": "umol/L",
+				"display": "Eisen [Mol/Volumen] in Serum oder Plasma",
+				"displayEn": "Iron [Moles/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "2276-4|ug/L",
+			"sort": 140200,
+			"name": "Ferritin",
+			"code": "2276-4",
+			"display": "Ferritin [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "Ferritin [Mass/volume] in Serum or Plasma",
+			"unit": "ug/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "ironmetb",
+			"alternative": {
+				"code": "14723-1",
+				"unit": "pmol/L",
+				"display": "Ferritin [Mol/Volumen] in Serum oder Plasma",
+				"displayEn": "Ferritin [Moles/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "3034-6|g/L",
+			"sort": 140300,
+			"name": "Transferrin",
+			"code": "3034-6",
+			"display": "Transferrin [Masse/Volumen] in Serum oder Plasma",
+			"displayEn": "Transferrin [Mass/volume] in Serum or Plasma",
+			"unit": "g/L",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "ironmetb",
+			"alternative": {
+				"code": "22674-6",
+				"unit": "umol/L",
+				"display": "Transferrin [Mol/Volumen] in Serum oder Plasma",
+				"displayEn": "Transferrin [Moles/volume] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "2502-3|%",
+			"sort": 140400,
+			"name": "Transferrin-Sättigung",
+			"code": "2502-3",
+			"display": "Eisensättigung [Massenfraktion] in Serum oder Plasma",
+			"displayEn": "Iron saturation [Mass Fraction] in Serum or Plasma",
+			"unit": "%",
+			"qualitative": false,
+			"material": "Ser/Plas",
+			"specimenType": "122590004",
+			"group": "ironmetb",
+			"alternative": {
+				"code": "14801-5",
+				"unit": "%",
+				"display": "Eisensättigung [Molare Fraktion] in Serum oder Plasma",
+				"displayEn": "Iron saturation [Molar fraction] in Serum or Plasma"
+			}
+		},
+		{
+			"key": "50560-2|[pH]",
+			"sort": 150100,
+			"name": "pH",
+			"code": "50560-2",
+			"display": "pH von Urin mittels automatisiertem Teststreifen",
+			"displayEn": "pH of Urine by Automated test strip",
+			"unit": "[pH]",
+			"qualitative": false,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "50551-1|",
+			"sort": 150200,
+			"name": "Bilirubin vorh.",
+			"code": "50551-1",
+			"display": "Bilirubin.gesamt [Nachweis] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Bilirubin.total [Presence] in Urine by Automated test strip",
+			"unit": "",
+			"qualitative": true,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "53327-3|mg/dL",
+			"sort": 150300,
+			"name": "Bilirubin",
+			"code": "53327-3",
+			"display": "Bilirubin.gesamt [Masse/Volumen] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Bilirubin.total [Mass/volume] in Urine by Automated test strip",
+			"unit": "mg/dL",
+			"qualitative": false,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "57751-0|",
+			"sort": 150400,
+			"name": "Blut vorh.",
+			"code": "57751-0",
+			"display": "Hämoglobin [Nachweis] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Hemoglobin [Presence] in Urine by Automated test strip",
+			"unit": "",
+			"qualitative": true,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "50559-4|mg/L",
+			"sort": 150500,
+			"name": "Blut",
+			"code": "50559-4",
+			"display": "Hämoglobin [Masse/Volumen] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Hemoglobin [Mass/volume] in Urine by Automated test strip",
+			"unit": "mg/L",
+			"qualitative": false,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "57747-8|/uL",
+			"sort": 150600,
+			"name": "Erythrozyten",
+			"code": "57747-8",
+			"display": "Erythrozyten [#/Volumen] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Erythrocytes [#/volume] in Urine by Automated test strip",
+			"unit": "/uL",
+			"qualitative": false,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "57735-3|",
+			"sort": 150700,
+			"name": "Eiweiß vorh.",
+			"code": "57735-3",
+			"display": "Protein [Nachweis] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Protein [Presence] in Urine by Automated test strip",
+			"unit": "",
+			"qualitative": true,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "50561-0|mg/dL",
+			"sort": 150800,
+			"name": "Eiweiß",
+			"code": "50561-0",
+			"display": "Protein [Masse/Volumen] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Protein [Mass/volume] in Urine by Automated test strip",
+			"unit": "mg/dL",
+			"qualitative": false,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "59156-0|mmol/L",
+			"sort": 150900,
+			"name": "Glucose",
+			"code": "59156-0",
+			"display": "Glucose [Mol/Volumen] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Glucose [Moles/volume] in Urine by Automated test strip",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": {
+				"code": "53328-1",
+				"unit": "mg/dL",
+				"display": "Glucose [Masse/Volumen] in Urin mittels automatisiertem Teststreifen",
+				"displayEn": "Glucose [Mass/volume] in Urine by Automated test strip"
+			}
+		},
+		{
+			"key": "59158-6|mmol/L",
+			"sort": 151000,
+			"name": "Keton",
+			"code": "59158-6",
+			"display": "Ketone [Mol/Volumen] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Ketones [Moles/volume] in Urine by Automated test strip",
+			"unit": "mmol/L",
+			"qualitative": false,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": {
+				"code": "50557-8",
+				"unit": "mg/dL",
+				"display": "Ketone [Masse/Volumen] in Urin mittels automatisiertem Teststreifen",
+				"displayEn": "Ketones [Mass/volume] in Urine by Automated test strip"
+			}
+		},
+		{
+			"key": "60026-2|",
+			"sort": 151100,
+			"name": "Leukozyten vorh.",
+			"code": "60026-2",
+			"display": "Leukozytenesterase [Nachweis] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Leukocyte esterase [Presence] in Urine by Automated test strip",
+			"unit": "",
+			"qualitative": true,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "58805-3|/uL",
+			"sort": 151200,
+			"name": "Leukozyten",
+			"code": "58805-3",
+			"display": "Leukozyten [#/Volumen] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Leukocytes [#/volume] in Urine by Automated test strip",
+			"unit": "/uL",
+			"qualitative": false,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "50558-6|",
+			"sort": 151300,
+			"name": "Nitrit vorh.",
+			"code": "50558-6",
+			"display": "Nitrit [Nachweis] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Nitrite [Presence] in Urine by Automated test strip",
+			"unit": "",
+			"qualitative": true,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "53326-5|",
+			"sort": 151400,
+			"name": "Spez. Gewicht",
+			"code": "53326-5",
+			"display": "Spezifisches Gewicht von Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Specific gravity of Urine by Automated test strip",
+			"unit": "",
+			"qualitative": true,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "60025-4|umol/L",
+			"sort": 151500,
+			"name": "Urobilinogen",
+			"code": "60025-4",
+			"display": "Urobilinogen [Mol/Volumen] in Urin mittels automatisiertem Teststreifen",
+			"displayEn": "Urobilinogen [Moles/volume] in Urine by Automated test strip",
+			"unit": "umol/L",
+			"qualitative": false,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": {
+				"code": "50563-6",
+				"unit": "mg/dL",
+				"display": "Urobilinogen [Masse/Volumen] in Urin mittels automatisiertem Teststreifen",
+				"displayEn": "Urobilinogen [Mass/volume] in Urine by Automated test strip"
+			}
+		},
+		{
+			"key": "1754-1|g/L",
+			"sort": 151600,
+			"name": "Albumin",
+			"code": "1754-1",
+			"display": "Albumin [Masse/Volumen] in Urin",
+			"displayEn": "Albumin [Mass/volume] in Urine",
+			"unit": "g/L",
+			"qualitative": false,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": null
+		},
+		{
+			"key": "14683-7|umol/L",
+			"sort": 151700,
+			"name": "Kreatinin",
+			"code": "14683-7",
+			"display": "Creatinin [Mol/Volumen] in Urin",
+			"displayEn": "Creatinine [Moles/volume] in Urine",
+			"unit": "umol/L",
+			"qualitative": false,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": {
+				"code": "2161-8",
+				"unit": "mg/dL",
+				"display": "Creatinin [Masse/Volumen] in Urin",
+				"displayEn": "Creatinine [Mass/volume] in Urine"
+			}
+		},
+		{
+			"key": "32294-1|g/mol{creat}",
+			"sort": 151800,
+			"name": "Albumin-Kreatinin-Quotient",
+			"code": "32294-1",
+			"display": "Albumin/Creatinin [Verhältnis] in Urin",
+			"displayEn": "Albumin/Creatinine [Ratio] in Urine",
+			"unit": "g/mol{creat}",
+			"qualitative": false,
+			"material": "Urine",
+			"specimenType": "122575003",
+			"group": "uridiag",
+			"alternative": {
+				"code": "9318-7",
+				"unit": "mg/g",
+				"display": "Albumin/Creatinin [Massenverhältnis] in Urin",
+				"displayEn": "Albumin/Creatinine [Mass Ratio] in Urine"
+			}
+		}
+	],
+	"specimenTypes": [
+		{
+			"code": "119361006",
+			"display": "Plasma specimen",
+			"text": "Citratplasma"
+		},
+		{
+			"code": "445295009",
+			"display": "Blood specimen with EDTA",
+			"text": "EDTA-Blut"
+		},
+		{
+			"code": "122590004",
+			"display": "Serum specimen from patient",
+			"text": "Serum/Plasma"
+		},
+		{
+			"code": "122575003",
+			"display": "Urine specimen from patient",
+			"text": "Urin"
+		}
+	],
+	"interpretations": [
+		{
+			"code": "N",
+			"display": "Normal",
+			"text": "Normal",
+			"state": "None"
+		},
+		{
+			"code": "L",
+			"display": "Low",
+			"text": "Erniedrigt",
+			"state": "Warning"
+		},
+		{
+			"code": "H",
+			"display": "High",
+			"text": "Erhöht",
+			"state": "Warning"
+		},
+		{
+			"code": "LL",
+			"display": "Critical low",
+			"text": "Kritisch erniedrigt",
+			"state": "Error"
+		},
+		{
+			"code": "HH",
+			"display": "Critical high",
+			"text": "Kritisch erhöht",
+			"state": "Error"
+		},
+		{
+			"code": "A",
+			"display": "Abnormal",
+			"text": "Auffällig",
+			"state": "Warning"
+		},
+		{
+			"code": "POS",
+			"display": "Positive",
+			"text": "Positiv",
+			"state": "Warning"
+		},
+		{
+			"code": "NEG",
+			"display": "Negative",
+			"text": "Negativ",
+			"state": "None"
+		}
+	],
+	"qualitativeValues": [
+		{
+			"code": "260385009",
+			"display": "Negative",
+			"text": "Negativ"
+		},
+		{
+			"code": "10828004",
+			"display": "Positive",
+			"text": "Positiv"
+		},
+		{
+			"code": "260415000",
+			"display": "Not detected",
+			"text": "Nicht nachgewiesen"
+		},
+		{
+			"code": "260373001",
+			"display": "Detected",
+			"text": "Nachgewiesen"
+		},
+		{
+			"code": "260347006",
+			"display": "+",
+			"text": "+ aus ++++ vorhanden"
+		},
+		{
+			"code": "260348001",
+			"display": "++",
+			"text": "++ aus ++++ vorhanden"
+		},
+		{
+			"code": "260349009",
+			"display": "+++",
+			"text": "+++ aus ++++ vorhanden"
+		}
+	]
+}

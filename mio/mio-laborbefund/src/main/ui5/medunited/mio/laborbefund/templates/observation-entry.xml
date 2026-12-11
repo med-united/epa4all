@@ -1,0 +1,173 @@
+<!--
+  Template of one result (profile mio-lab-observation-laboratory-study), filled by FhirXml.fill() with
+  { patient: { reference, kvid10 }, performer, identifier } and appended to the Bundle. Choosing the analysis
+  (catalog of prioritized analyses, model/terminology.json) sets testProfile, studyType, code and the units; the
+  controller links it to its group (group-entry.xml) and specimen (specimen-entry.xml). Empty quantities, the
+  alternative result without value and empty interpretations are removed on save; effectiveDateTime is the
+  collection time of the specimen.
+-->
+<entry xmlns="http://hl7.org/fhir">
+  <fullUrl value="urn:uuid:{{uuid:observation}}"/>
+  <resource>
+    <Observation>
+      <id value="{{uuid:observation}}"/>
+      <meta>
+        <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study"/>
+      </meta>
+      <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+        <valueCodeableConcept>
+          <coding>
+            <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile"/>
+            <version value="1.1.0"/>
+            <code value=""/>
+            <display value=""/>
+          </coding>
+          <text value=""/>
+        </valueCodeableConcept>
+      </extension>
+      <extension url="https://gematik.de/fhir/ti/StructureDefinition/alternative-result-laboratory-extension">
+        <extension url="code">
+          <valueCodeableConcept>
+            <coding>
+              <system value="http://loinc.org"/>
+              <version value="2.83"/>
+              <code value=""/>
+              <display value=""/>
+            </coding>
+          </valueCodeableConcept>
+        </extension>
+        <extension url="value">
+          <valueQuantity>
+            <value value=""/>
+            <unit value=""/>
+            <system value="http://unitsofmeasure.org"/>
+            <code value=""/>
+          </valueQuantity>
+        </extension>
+        <extension url="referenceRange">
+          <extension url="low">
+            <valueQuantity>
+              <value value=""/>
+              <unit value=""/>
+              <system value="http://unitsofmeasure.org"/>
+              <code value=""/>
+            </valueQuantity>
+          </extension>
+          <extension url="high">
+            <valueQuantity>
+              <value value=""/>
+              <unit value=""/>
+              <system value="http://unitsofmeasure.org"/>
+              <code value=""/>
+            </valueQuantity>
+          </extension>
+        </extension>
+      </extension>
+      <identifier>
+        <type>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v2-0203"/>
+            <version value="5.0.0"/>
+            <code value="OBI"/>
+            <display value="Observation Instance Identifier"/>
+          </coding>
+        </type>
+        <value value="{{identifier}}"/>
+      </identifier>
+      <status value="final"/>
+      <category>
+        <coding>
+          <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+          <version value="2.0.0"/>
+          <code value="laboratory"/>
+          <display value="Laboratory"/>
+        </coding>
+      </category>
+      <category>
+        <coding>
+          <system value="http://loinc.org"/>
+          <version value="2.83"/>
+          <code value=""/>
+          <display value=""/>
+        </coding>
+        <text value=""/>
+      </category>
+      <code>
+        <coding>
+          <system value="http://loinc.org"/>
+          <version value="2.83"/>
+          <code value=""/>
+          <display value=""/>
+        </coding>
+        <text value=""/>
+      </code>
+      <subject>
+        <reference value="{{patient.reference}}"/>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="KVZ10"/>
+              <display value="Krankenversichertennummer"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/sid/gkv/kvid-10"/>
+          <value value="{{patient.kvid10}}"/>
+        </identifier>
+      </subject>
+      <effectiveDateTime value=""/>
+      <issued value="{{now}}"/>
+      <performer>
+        <reference value="{{performer}}"/>
+      </performer>
+      <valueQuantity>
+        <value value=""/>
+        <unit value=""/>
+        <system value=""/>
+        <code value=""/>
+      </valueQuantity>
+      <valueCodeableConcept>
+        <coding>
+          <system value=""/>
+          <version value=""/>
+          <code value=""/>
+          <display value=""/>
+        </coding>
+        <text value=""/>
+      </valueCodeableConcept>
+      <interpretation>
+        <coding>
+          <system value=""/>
+          <version value=""/>
+          <code value=""/>
+          <display value=""/>
+        </coding>
+        <text value=""/>
+      </interpretation>
+      <specimen>
+        <reference value=""/>
+      </specimen>
+      <referenceRange>
+        <low>
+          <value value=""/>
+          <unit value=""/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value=""/>
+        </low>
+        <high>
+          <value value=""/>
+          <unit value=""/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value=""/>
+        </high>
+        <type>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning"/>
+            <code value="normal"/>
+            <display value="Normal Range"/>
+          </coding>
+        </type>
+      </referenceRange>
+    </Observation>
+  </resource>
+</entry>

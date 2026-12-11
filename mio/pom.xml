@@ -43,6 +43,7 @@
         <module>mio-dmp-khk</module>
         <module>mio-dmp-ost</module>
         <module>mio-dmp-rheuma</module>
+        <module>mio-laborbefund</module>
     </modules>
 
     <properties>

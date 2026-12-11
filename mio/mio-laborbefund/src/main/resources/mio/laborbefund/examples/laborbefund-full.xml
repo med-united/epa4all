@@ -1,0 +1,4514 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MIO Laborbefund, complete example. Source: official example Bundle-ex1-1 of the gematik IG MIO Laborbefund 1.0.0
+  (https://gemspec.gematik.de/ig/fhir/mio-lab/1.0.0/de/Bundle-Bundle-ex1-1.html, examples.xml.zip).
+  Changed: KVNR A123456789 -> X110485291 (test insured person); DiagnosticReport.presentedForm carries a real PDF
+  (tools/build_examples.py) instead of the placeholder "test". Narratives as in the IG example.
+-->
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="Bundle-ex1-1" />
+  <meta>
+    <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-bundle" />
+  </meta>
+  <identifier>
+    <system value="urn:ietf:rfc:3986" />
+    <value value="urn:uuid:cfe82d99-da1a-4256-afd2-1a8d2961b122" />
+  </identifier>
+  <type value="document" />
+  <timestamp value="2026-11-16T16:55:00+01:00" />
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Composition/Composition-ex1-1" />
+    <resource>
+      <Composition>
+        <id value="Composition-ex1-1" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-composition" />
+        </meta>
+        <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-Composition.version">
+          <valueString value="1" />
+        </extension>
+        <extension url="http://hl7.eu/fhir/StructureDefinition/composition-basedOn-order-or-requisition">
+          <valueReference>
+            <reference value="ServiceRequest/ServiceRequest-ex1-1" />
+          </valueReference>
+        </extension>
+        <extension url="http://hl7.eu/fhir/StructureDefinition/information-recipient">
+          <valueReference>
+            <reference value="Practitioner/Practitioner-ex1-2" />
+          </valueReference>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="RI" />
+              <display value="Resource Identifier" />
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986" />
+          <value value="urn:uuid:1995b0d9-e48f-4bf0-9db3-144aab38ec2d" />
+        </identifier>
+        <status value="final" />
+        <type>
+          <coding>
+            <system value="http://snomed.info/sct" />
+            <version value="http://snomed.info/sct/11000274103/version/20261115" />
+            <code value="4241000179101" />
+            <display value="Laboratory report (record artifact)" />
+          </coding>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="11502-2" />
+            <display value="Laborbericht" />
+          </coding>
+        </type>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <date value="2026-11-16T16:55:00+01:00" />
+        <author>
+          <reference value="Practitioner/Practitioner-ex1-1" />
+        </author>
+        <title value="Laboratory Report" />
+        <attester>
+          <mode value="legal" />
+          <time value="2026-11-16T16:55:00+01:00" />
+          <party>
+            <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+          </party>
+        </attester>
+        <section>
+          <title value="Laborgesamtbefund" />
+          <code>
+            <coding>
+              <system value="http://loinc.org" />
+              <version value="2.83" />
+              <code value="11502-2" />
+              <display value="Laborbericht" />
+            </coding>
+          </code>
+          <text>
+            <status value="generated" /><div xmlns="http://www.w3.org/1999/xhtml">Laborgesamtbefund Günther Hansen vom 16.11.2026</div>
+          </text>
+          <entry>
+            <reference value="DiagnosticReport/DiagnosticReport-ex1-1" />
+          </entry>
+        </section>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/DiagnosticReport/DiagnosticReport-ex1-1" />
+    <resource>
+      <DiagnosticReport>
+        <id value="DiagnosticReport-ex1-1" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-diagnostic-report" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/order-entry-time-extension">
+          <valueDateTime value="2026-11-16T14:14:00+01:00" />
+        </extension>
+        <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-DiagnosticReport.composition">
+          <valueReference>
+            <reference value="Composition/Composition-ex1-1" />
+          </valueReference>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="RI" />
+              <display value="Resource Identifier" />
+            </coding>
+          </type>
+          <system value="urn:ietf:rfc:3986" />
+          <value value="urn:uuid:1995b0d9-e48f-4bf0-9db3-144aab38ec2d" />
+        </identifier>
+        <basedOn>
+          <reference value="ServiceRequest/ServiceRequest-ex1-1" />
+        </basedOn>
+        <status value="final" />
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="11502-2" />
+            <display value="Laborbericht" />
+          </coding>
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-2" />
+        </specimen>
+        <result>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="1" />
+          </extension>
+          <reference value="Observation/Observation-ex1-group-chemie" />
+        </result>
+        <result>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="2" />
+          </extension>
+          <reference value="Observation/Observation-ex1-group-vitamin" />
+        </result>
+        <result>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="3" />
+          </extension>
+          <reference value="Observation/Observation-ex1-group-endokrin" />
+        </result>
+        <result>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="4" />
+          </extension>
+          <reference value="Observation/Observation-ex1-group-blutbild" />
+        </result>
+        <conclusion value="Fortbestehender Vitamin-D-Mangel, Therapieempfehlung 1000 IE täglich für 200 Tage; unter Carbamazepin (Enzyminduktion) ist ein erhöhter Bedarf möglich, Kontrolle des 25-OH-Vitamin D in 3 Monaten empfohlen.&#10;Guter Testosteronspiegel: Talspiegel vor der nächsten Injektion im männlichen Referenzbereich, LH und FSH unter der Testosterontherapie erwartungsgemäß supprimiert, Östradiol niedrig – Hormonstatus im Zielbereich; alle 11 Wochen weiter i.m. Substitution mit Testosteronundecanoat 1000 mg.&#10;γGT und GPT erhöht bei normaler GOT und AP, vereinbar mit Enzyminduktion unter Carbamazepin; Verlaufskontrolle empfohlen.&#10;Mikrozytäre, hypochrome Anämie (Hämoglobin 12,8 g/dL nach männlichem Referenzbereich, MCV und MCH erniedrigt) mit Thrombozytose, unter Testosterontherapie untypisch; Verdacht auf Eisenmangel, Bestimmung von Ferritin und Transferrinsättigung empfohlen." />
+        <presentedForm>
+          <contentType value="application/pdf" />
+          <data value="JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs2IDAgUiA4IDAgUl0gL0NvdW50IDIgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvQ291cmllciAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNCAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9Db3VyaWVyLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgPj4KZW5kb2JqCjUgMCBvYmoKPDwgL1RpdGxlIChMYWJvcmJlZnVuZCBH/G50aGVyIEhhbnNlbiAxNi4xMS4yMDI2KSAvUHJvZHVjZXIgKGVwYTRhbGwgbWVkdW5pdGVkLm1pby5sYWJvcmJlZnVuZCkgPj4KZW5kb2JqCjYgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiAvRjIgNCAwIFIgPj4gPj4gL0NvbnRlbnRzIDcgMCBSID4+CmVuZG9iago3IDAgb2JqCjw8IC9MZW5ndGggNTYwNSA+PgpzdHJlYW0KQlQgL0YyIDE0IFRmIDUwIDc4MyBUZCAoTGFib3JiZWZ1bmQpIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDc3MSBUZCAoKSBUaiBFVApCVCAvRjEgOSBUZiA1MCA3NTkgVGQgKFBhdGllbnQ6ICAgICAgIEf8bnRoZXIgSGFuc2VuLCBnZWIuIDMwLjAzLjIwMDIsIEtWTlIgWDExMDQ4NTI5MSkgVGogRVQKQlQgL0YxIDkgVGYgNTAgNzQ3IFRkIChMYWJvcjogICAgICAgICBEci4gQnVya2hhcmQgQnVuZ2Fsb3csIE1WWiBm/HIgTGFib3JhdG9yaXVtc21lZGl6aW4pIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDczNSBUZCAoRWluc2VuZGVyOiAgICAgRHIuIG1lZC4gTGVuYSBNZXllcikgVGogRVQKQlQgL0YxIDkgVGYgNTAgNzIzIFRkIChBdWZ0cmFnOiAgICAgICAyMDI2MTExNi0xMjcpIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDcxMSBUZCAoQmVmdW5kZGF0dW06ICAgMTYuMTEuMjAyNiAxNjo1NSBcKFN0YXR1cyBmaW5hbFwpKSBUaiBFVApCVCAvRjEgOSBUZiA1MCA2OTkgVGQgKCkgVGogRVQKQlQgL0YyIDkgVGYgNTAgNjg3IFRkIChLbGluaXNjaGUgQ2hlbWllKSBUaiBFVApCVCAvRjIgOSBUZiA1MCA2NzUgVGQgKEFuYWx5c2UgICAgICAgICAgICAgICAgICAgICAgICAgICAgRXJnZWJuaXMgICAgIEVpbmhlaXQgICAgICAgIFJlZmVyZW56YmVyZWljaCAgKSBUaiBFVApCVCAvRjEgOSBUZiA1MCA2NjMgVGQgKEhhcm5z5HVyZSAgICAgICAgICAgICAgICAgICAgICAgICAgNiw1ICAgICAgICAgIG1nL2RMICAgICAgICAgIDMsNCCWIDcgICAgICAgICAgKSBUaiBFVApCVCAvRjEgOSBUZiA1MCA2NTEgVGQgKEdQVCBcKEFMQVRcKSAgICAgICAgICAgICAgICAgICAgICAgICA2NiAgICAgICAgICAgVS9MICAgICAgICAgICAgPD0gNTAgICAgICAgICAgICBIKSBUaiBFVApCVCAvRjEgOSBUZiA1MCA2MzkgVGQgKEdPVCBcKEFTQVRcKSAgICAgICAgICAgICAgICAgICAgICAgICAzOSAgICAgICAgICAgVS9MICAgICAgICAgICAgPD0gNTAgICAgICAgICAgICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDYyNyBUZCAoP0dUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAxMjYgICAgICAgICAgVS9MICAgICAgICAgICAgPD0gNjAgICAgICAgICAgICBIKSBUaiBFVApCVCAvRjEgOSBUZiA1MCA2MTUgVGQgKEFsa2FsaXNjaGUgUGhvc3BoYXRhc2UgICAgICAgICAgICAgMTI3ICAgICAgICAgIFUvTCAgICAgICAgICAgIDQwIJYgMTI5ICAgICAgICAgKSBUaiBFVApCVCAvRjEgOSBUZiA1MCA2MDMgVGQgKENyZWF0aW5pbiwgSmFmZmUgTWV0aG9kZSAgICAgICAgICAgMCw5ICAgICAgICAgIG1nL2RMICAgICAgICAgIDw9IDEsMiAgICAgICAgICAgKSBUaiBFVApCVCAvRjEgOSBUZiA1MCA1OTEgVGQgKEdGUiBcKHJlY2huLiBuYWNoIENLRC1FUElcKSAgICAgICAgICAxMjAgICAgICAgICAgbWwvbWluL3sxLDczbTIgPj0gNjAgICAgICAgICAgICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDU3OSBUZCAoSGFybnN0b2ZmICAgICAgICAgICAgICAgICAgICAgICAgICAyNSAgICAgICAgICAgbWcvZEwgICAgICAgICAgMTAgliA1MCAgICAgICAgICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDU2NyBUZCAoTmF0cml1bSAgICAgICAgICAgICAgICAgICAgICAgICAgICAxNDEgICAgICAgICAgbW1vbC9MICAgICAgICAgMTMzIJYgMTUwICAgICAgICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDU1NSBUZCAoS2FsaXVtIFwoU2VydW1cKSAgICAgICAgICAgICAgICAgICAgIDQsNyAgICAgICAgICBtbW9sL0wgICAgICAgICAzLDQgliA1LDEgICAgICAgICkgVGogRVQKQlQgL0YxIDkgVGYgNTAgNTQzIFRkIChDYWxjaXVtICAgICAgICAgICAgICAgICAgICAgICAgICAgIDIsNSAgICAgICAgICBtbW9sL0wgICAgICAgICAyIJYgMiw2ICAgICAgICAgICkgVGogRVQKQlQgL0YxIDkgVGYgNTAgNTMxIFRkIChQaG9zcGhvciwgYW5vcmcuICAgICAgICAgICAgICAgICAgIDEsMSAgICAgICAgICBtbW9sL0wgICAgICAgICAwLDggliAxLDYgICAgICAgICkgVGogRVQKQlQgL0YxIDkgVGYgNTAgNTE5IFRkICgpIFRqIEVUCkJUIC9GMiA5IFRmIDUwIDUwNyBUZCAoVml0YW1pbmRpYWdub3N0aWspIFRqIEVUCkJUIC9GMiA5IFRmIDUwIDQ5NSBUZCAoQW5hbHlzZSAgICAgICAgICAgICAgICAgICAgICAgICAgICBFcmdlYm5pcyAgICAgRWluaGVpdCAgICAgICAgUmVmZXJlbnpiZXJlaWNoICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDQ4MyBUZCAoMjUtT0gtVml0YW1pbiBEICAgICAgICAgICAgICAgICAgICAzMyAgICAgICAgICAgbm1vbC9MICAgICAgICAgVGhlcmFwZXV0aXNjaGVyICBMKSBUaiBFVApCVCAvRjEgOSBUZiA1MCA0NzEgVGQgKCkgVGogRVQKQlQgL0YyIDkgVGYgNTAgNDU5IFRkIChFbmRva3Jpbm9sb2dpc2NoZSBEaWFnbm9zdGlrKSBUaiBFVApCVCAvRjIgOSBUZiA1MCA0NDcgVGQgKEFuYWx5c2UgICAgICAgICAgICAgICAgICAgICAgICAgICAgRXJnZWJuaXMgICAgIEVpbmhlaXQgICAgICAgIFJlZmVyZW56YmVyZWljaCAgKSBUaiBFVApCVCAvRjEgOSBUZiA1MCA0MzUgVGQgKEZTSCwgYmFzYWwgICAgICAgICAgICAgICAgICAgICAgICAgMCw4ICAgICAgICAgIElVL0wgICAgICAgICAgIDEsNSCWIDEyLDQgICAgICAgTCkgVGogRVQKQlQgL0YxIDkgVGYgNTAgNDIzIFRkIChMSCwgYmFzYWwgICAgICAgICAgICAgICAgICAgICAgICAgIDwgMCwzICAgICAgICBJVS9MICAgICAgICAgICAxLDcgliA4LDYgICAgICAgIEwpIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDQxMSBUZCAoMTct3y3Wc3RyYWRpb2wgXChFMlwpICAgICAgICAgICAgICAgIDI2ICAgICAgICAgICBuZy9MICAgICAgICAgICAyNywxIJYgNTIsMiAgICAgIEwpIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDM5OSBUZCAoUHJvbGFrdGluLCAxLiBCYXNhbHdlcnQgICAgICAgICAgICAxODMgICAgICAgICAgbUlVL0wgICAgICAgICAgODAgliA0NTAgICAgICAgICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDM4NyBUZCAoVGVzdG9zdGVyb24sIGdlc2FtdCAgICAgICAgICAgICAgICAzLDA4ICAgICAgICAgdWcvTCAgICAgICAgICAgMiw4IJYgOCw4ICAgICAgICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDM3NSBUZCAoRnJlaWVyIEFuZHJvZ2VuaW5kZXggICAgICAgICAgICAgICA0NyAgICAgICAgICAgMSAgICAgICAgICAgICAgMzYgliAxNTUgICAgICAgICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDM2MyBUZCAoU0hCRyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAyMyAgICAgICAgICAgbm1vbC9MICAgICAgICAgMTggliA1NCAgICAgICAgICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDM1MSBUZCAoKSBUaiBFVApCVCAvRjIgOSBUZiA1MCAzMzkgVGQgKEtsZWluZXMgQmx1dGJpbGQpIFRqIEVUCkJUIC9GMiA5IFRmIDUwIDMyNyBUZCAoQW5hbHlzZSAgICAgICAgICAgICAgICAgICAgICAgICAgICBFcmdlYm5pcyAgICAgRWluaGVpdCAgICAgICAgUmVmZXJlbnpiZXJlaWNoICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDMxNSBUZCAoTGV1a296eXRlbiAgICAgICAgICAgICAgICAgICAgICAgICA2LDMgICAgICAgICAgMTBeOS9MICAgICAgICAgNCCWIDkgICAgICAgICAgICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDMwMyBUZCAoRXJ5dGhyb3p5dGVuICAgICAgICAgICAgICAgICAgICAgICA1LDQyICAgICAgICAgMTBeMTIvTCAgICAgICAgNCwzIJYgNSw5ICAgICAgICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDI5MSBUZCAoSORtb2dsb2JpbiAgICAgICAgICAgICAgICAgICAgICAgICAxMiw4ICAgICAgICAgZy9kTCAgICAgICAgICAgMTQgliAxOCAgICAgICAgICBMKSBUaiBFVApCVCAvRjEgOSBUZiA1MCAyNzkgVGQgKEjkbWF0b2tyaXQgICAgICAgICAgICAgICAgICAgICAgICAgNDAsOSAgICAgICAgICUgICAgICAgICAgICAgIDQwIJYgNTAgICAgICAgICAgKSBUaiBFVApCVCAvRjEgOSBUZiA1MCAyNjcgVGQgKE1DViAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgNzUsNSAgICAgICAgIGZMICAgICAgICAgICAgIDgwIJYgOTYgICAgICAgICAgTCkgVGogRVQKQlQgL0YxIDkgVGYgNTAgMjU1IFRkIChNQ0ggICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDIzLDYgICAgICAgICBwZyAgICAgICAgICAgICAyOCCWIDMyICAgICAgICAgIEwpIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDI0MyBUZCAoTUNIQyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAzMSwzICAgICAgICAgZy9kTCAgICAgICAgICAgMzAgliAzNiAgICAgICAgICApIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDIzMSBUZCAoVGhyb21ib3p5dGVuICAgICAgICAgICAgICAgICAgICAgICA1MTcgICAgICAgICAgMTBeOS9MICAgICAgICAgMTUwIJYgNDAwICAgICAgICBIKSBUaiBFVApCVCAvRjEgOSBUZiA1MCAyMTkgVGQgKCkgVGogRVQKQlQgL0YyIDkgVGYgNTAgMjA3IFRkIChVbnRlcnN1Y2h1bmdzbWF0ZXJpYWwpIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDE5NSBUZCAoU2VydW0vUGxhc21hLCBlbnRub21tZW4gMTYuMTEuMjAyNiAxMTozMCwgRWluZ2FuZyAxNi4xMS4yMDI2IDE0OjE0KSBUaiBFVApCVCAvRjEgOSBUZiA1MCAxODMgVGQgKEJsdXRwcm9iZSBtaXQgRURUQSwgZW50bm9tbWVuIDE2LjExLjIwMjYgMTE6MzAsIEVpbmdhbmcgMTYuMTEuMjAyNiAxNDoxNCkgVGogRVQKQlQgL0YxIDkgVGYgNTAgMTcxIFRkICgpIFRqIEVUCkJUIC9GMiA5IFRmIDUwIDE1OSBUZCAoQmVmdW5kYmVyaWNodCkgVGogRVQKQlQgL0YxIDkgVGYgNTAgMTQ3IFRkIChGb3J0YmVzdGVoZW5kZXIgVml0YW1pbi1ELU1hbmdlbCwgVGhlcmFwaWVlbXBmZWhsdW5nIDEwMDAgSUUgdORnbGljaCBm/HIgMjAwIFRhZ2U7IHVudGVyKSBUaiBFVApCVCAvRjEgOSBUZiA1MCAxMzUgVGQgKENhcmJhbWF6ZXBpbiBcKEVuenltaW5kdWt0aW9uXCkgaXN0IGVpbiBlcmj2aHRlciBCZWRhcmYgbfZnbGljaCwgS29udHJvbGxlIGRlcykgVGogRVQKQlQgL0YxIDkgVGYgNTAgMTIzIFRkICgyNS1PSC1WaXRhbWluIEQgaW4gMyBNb25hdGVuIGVtcGZvaGxlbi4pIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDExMSBUZCAoR3V0ZXIgVGVzdG9zdGVyb25zcGllZ2VsOiBUYWxzcGllZ2VsIHZvciBkZXIgbuRjaHN0ZW4gSW5qZWt0aW9uIGltIG3kbm5saWNoZW4pIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDk5IFRkIChSZWZlcmVuemJlcmVpY2gsIExIIHVuZCBGU0ggdW50ZXIgZGVyIFRlc3Rvc3Rlcm9udGhlcmFwaWUgZXJ3YXJ0dW5nc2dlbeTfIHN1cHByaW1pZXJ0LCkgVGogRVQKQlQgL0YxIDkgVGYgNTAgODcgVGQgKNZzdHJhZGlvbCBuaWVkcmlnIJYgSG9ybW9uc3RhdHVzIGltIFppZWxiZXJlaWNoOyBhbGxlIDExIFdvY2hlbiB3ZWl0ZXIgaS5tLiBTdWJzdGl0dXRpb24pIFRqIEVUCkJUIC9GMSA5IFRmIDUwIDc1IFRkIChtaXQgVGVzdG9zdGVyb251bmRlY2Fub2F0IDEwMDAgbWcuKSBUaiBFVApCVCAvRjEgOSBUZiA1MCA2MyBUZCAoP0dUIHVuZCBHUFQgZXJo9mh0IGJlaSBub3JtYWxlciBHT1QgdW5kIEFQLCB2ZXJlaW5iYXIgbWl0IEVuenltaW5kdWt0aW9uIHVudGVyKSBUaiBFVApCVCAvRjEgOSBUZiA1MCA1MSBUZCAoQ2FyYmFtYXplcGluOyBWZXJsYXVmc2tvbnRyb2xsZSBlbXBmb2hsZW4uKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjggMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiAvRjIgNCAwIFIgPj4gPj4gL0NvbnRlbnRzIDkgMCBSID4+CmVuZG9iago5IDAgb2JqCjw8IC9MZW5ndGggMzQzID4+CnN0cmVhbQpCVCAvRjEgOSBUZiA1MCA3ODggVGQgKE1pa3Jvenl05HJlLCBoeXBvY2hyb21lIEFu5G1pZSBcKEjkbW9nbG9iaW4gMTIsOCBnL2RMIG5hY2ggbeRubmxpY2hlbSBSZWZlcmVuemJlcmVpY2gsIE1DVikgVGogRVQKQlQgL0YxIDkgVGYgNTAgNzc2IFRkICh1bmQgTUNIIGVybmllZHJpZ3RcKSBtaXQgVGhyb21ib3p5dG9zZSwgdW50ZXIgVGVzdG9zdGVyb250aGVyYXBpZSB1bnR5cGlzY2g7IFZlcmRhY2h0IGF1ZikgVGogRVQKQlQgL0YxIDkgVGYgNTAgNzY0IFRkIChFaXNlbm1hbmdlbCwgQmVzdGltbXVuZyB2b24gRmVycml0aW4gdW5kIFRyYW5zZmVycmluc+R0dGlndW5nIGVtcGZvaGxlbi4pIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDEwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAwMDIxNiAwMDAwMCBuIAowMDAwMDAwMzE2IDAwMDAwIG4gCjAwMDAwMDA0MzAgMDAwMDAgbiAKMDAwMDAwMDU2NiAwMDAwMCBuIAowMDAwMDA2MjIzIDAwMDAwIG4gCjAwMDAwMDYzNTkgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSAxMCAvUm9vdCAxIDAgUiAvSW5mbyA1IDAgUiA+PgpzdGFydHhyZWYKNjc1MwolJUVPRgo=" />
+          <title value="Laborbefund Günther Hansen 16.11.2026" />
+          <creation value="2026-11-16T16:55:00+01:00" />
+        </presentedForm>
+      </DiagnosticReport>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Patient/Patient-ex1-1" />
+    <resource>
+      <Patient>
+        <id value="Patient-ex1-1" />
+        <meta>
+          <profile value="https://gematik.de/fhir/ti/StructureDefinition/ti-patient" />
+        </meta>
+        <extension url="http://hl7.org/fhir/StructureDefinition/patient-sexParameterForClinicalUse">
+          <extension url="value">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+                <code value="female-typical" />
+                <display value="Apply female-typical setting or reference range" />
+              </coding>
+            </valueCodeableConcept>
+          </extension>
+          <extension url="comment">
+            <valueString value="Trans-Mann, Geburtsgeschlecht weiblich; unter Testosterontherapie für hormonabhängige Laborwerte männliche Referenzbereiche verwenden." />
+          </extension>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+              <code value="KVZ10" />
+              <display value="Krankenversichertennummer" />
+            </coding>
+          </type>
+          <system value="http://fhir.de/sid/gkv/kvid-10" />
+          <value value="X110485291" />
+        </identifier>
+        <name>
+          <use value="official" />
+          <text value="Günther Hansen" />
+          <family value="Hansen" />
+          <given value="Günther" />
+        </name>
+        <telecom>
+          <system value="phone" />
+          <value value="0511 5566778" />
+        </telecom>
+        <gender value="male" />
+        <birthDate value="2002-03-30" />
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-group-chemie" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-group-chemie" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study-group" />
+        </meta>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-study-group" />
+            <version value="1.1.0" />
+            <code value="laboruntersuchungsgruppe" />
+            <display value="Laboruntersuchungsgruppe" />
+          </coding>
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime>
+          <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+            <valueCode value="not-permitted" />
+          </extension>
+        </effectiveDateTime>
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="1" />
+          </extension>
+          <reference value="Observation/Observation-ex1-harnsaeure" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="2" />
+          </extension>
+          <reference value="Observation/Observation-ex1-alat" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="3" />
+          </extension>
+          <reference value="Observation/Observation-ex1-asat" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="4" />
+          </extension>
+          <reference value="Observation/Observation-ex1-ggt" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="5" />
+          </extension>
+          <reference value="Observation/Observation-ex1-ap" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="6" />
+          </extension>
+          <reference value="Observation/Observation-ex1-creatinin" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="7" />
+          </extension>
+          <reference value="Observation/Observation-ex1-gfr" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="8" />
+          </extension>
+          <reference value="Observation/Observation-ex1-harnstoff" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="9" />
+          </extension>
+          <reference value="Observation/Observation-ex1-natrium" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="10" />
+          </extension>
+          <reference value="Observation/Observation-ex1-kalium" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="11" />
+          </extension>
+          <reference value="Observation/Observation-ex1-calcium" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="12" />
+          </extension>
+          <reference value="Observation/Observation-ex1-phosphor" />
+        </hasMember>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-harnsaeure" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-harnsaeure" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-HARNSAEURE" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="3084-1" />
+            <display value="Harnsäure [Masse/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="Harnsäure" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="6.5" />
+          <unit value="mg/dL" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="mg/dL" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="3.4" />
+            <unit value="mg/dL" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mg/dL" />
+          </low>
+          <high>
+            <value value="7" />
+            <unit value="mg/dL" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mg/dL" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-alat" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-alat" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-ALAT" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="1742-6" />
+            <display value="Alanin-Aminotransferase [Enzymaktivität/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="GPT (ALAT)" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="66" />
+          <unit value="U/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="U/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="H" />
+            <display value="High" />
+          </coding>
+          <text value="Erhöht" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <high>
+            <value value="50" />
+            <unit value="U/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="U/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-asat" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-asat" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-ASAT" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="1920-8" />
+            <display value="Aspartat-Aminotransferase [Enzymaktivität/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="GOT (ASAT)" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="39" />
+          <unit value="U/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="U/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <high>
+            <value value="50" />
+            <unit value="U/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="U/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-ggt" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-ggt" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-GGT" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="2324-2" />
+            <display value="Gamma-Glutamyl-Transferase [Enzymaktivität/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="γGT" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="126" />
+          <unit value="U/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="U/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="H" />
+            <display value="High" />
+          </coding>
+          <text value="Erhöht" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <high>
+            <value value="60" />
+            <unit value="U/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="U/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-ap" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-ap" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-AP" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="6768-6" />
+            <display value="Alkalische Phosphatase [Enzymaktivität/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="Alkalische Phosphatase" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="127" />
+          <unit value="U/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="U/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="40" />
+            <unit value="U/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="U/L" />
+          </low>
+          <high>
+            <value value="129" />
+            <unit value="U/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="U/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-creatinin" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-creatinin" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-CREATININ" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="2160-0" />
+            <display value="Creatinin [Masse/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="Creatinin, Jaffe Methode" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="0.9" />
+          <unit value="mg/dL" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="mg/dL" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <method>
+          <text value="Jaffe-Methode" />
+        </method>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <high>
+            <value value="1.2" />
+            <unit value="mg/dL" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mg/dL" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-gfr" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-gfr" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-GFR" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="62238-1" />
+            <display value="Glomeruläre Filtrationsrate [Volumenrate/Fläche] in Serum, Plasma oder Blut mittels Creatinin-basierter Formel (CKD-EPI)/1,73 m²" />
+          </coding>
+          <text value="GFR (rechn. nach CKD-EPI)" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="120" />
+          <unit value="ml/min/{1,73m2}" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="ml/min/{1.73_m2}" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <note>
+          <text value="Berechnet mit dem Koeffizienten für Männer" />
+        </note>
+        <method>
+          <text value="CKD-EPI" />
+        </method>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="60" />
+            <unit value="ml/min/{1,73m2}" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="ml/min/{1.73_m2}" />
+          </low>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-harnstoff" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-harnstoff" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-HARNSTOFF" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="3091-6" />
+            <display value="Harnstoff [Masse/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="Harnstoff" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="25" />
+          <unit value="mg/dL" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="mg/dL" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="10" />
+            <unit value="mg/dL" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mg/dL" />
+          </low>
+          <high>
+            <value value="50" />
+            <unit value="mg/dL" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mg/dL" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-natrium" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-natrium" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-NATRIUM" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="2951-2" />
+            <display value="Natrium [Mol/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="Natrium" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="141" />
+          <unit value="mmol/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="mmol/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="133" />
+            <unit value="mmol/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mmol/L" />
+          </low>
+          <high>
+            <value value="150" />
+            <unit value="mmol/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mmol/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-kalium" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-kalium" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-KALIUM" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="2823-3" />
+            <display value="Kalium [Mol/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="Kalium (Serum)" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="4.7" />
+          <unit value="mmol/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="mmol/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="3.4" />
+            <unit value="mmol/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mmol/L" />
+          </low>
+          <high>
+            <value value="5.1" />
+            <unit value="mmol/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mmol/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-calcium" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-calcium" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-CALCIUM" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="2000-8" />
+            <display value="Calcium [Mol/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="Calcium" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="2.5" />
+          <unit value="mmol/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="mmol/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="2" />
+            <unit value="mmol/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mmol/L" />
+          </low>
+          <high>
+            <value value="2.6" />
+            <unit value="mmol/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mmol/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-phosphor" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-phosphor" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-PHOSPHOR" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18719-5" />
+            <display value="Klinische Chemie" />
+          </coding>
+          <text value="Klinische Chemie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="14879-1" />
+            <display value="Phosphat [Mol/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="Phosphor, anorg." />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="1.1" />
+          <unit value="mmol/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="mmol/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="0.8" />
+            <unit value="mmol/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mmol/L" />
+          </low>
+          <high>
+            <value value="1.6" />
+            <unit value="mmol/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="mmol/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-group-vitamin" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-group-vitamin" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study-group" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="vitdiag" />
+              <display value="Vitamindiagnostik" />
+            </coding>
+            <text value="Vitamindiagnostik" />
+          </valueCodeableConcept>
+        </extension>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-study-group" />
+            <version value="1.1.0" />
+            <code value="laboruntersuchungsgruppe" />
+            <display value="Laboruntersuchungsgruppe" />
+          </coding>
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime>
+          <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+            <valueCode value="not-permitted" />
+          </extension>
+        </effectiveDateTime>
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <interpretation>
+          <text value="Vitaminmangel, Substitution empfohlen (16.11.2026 16:00, Dr. Burkhard Bungalow)" />
+        </interpretation>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="1" />
+          </extension>
+          <reference value="Observation/Observation-ex1-vitamin-d" />
+        </hasMember>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-vitamin-d" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-vitamin-d" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="vitdiag" />
+              <display value="Vitamindiagnostik" />
+            </coding>
+            <text value="Vitamindiagnostik" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-VITAMIN-D" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="68438-1" />
+            <display value="25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma" />
+          </coding>
+          <text value="25-OH-Vitamin D" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="33" />
+          <unit value="nmol/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="nmol/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="L" />
+            <display value="Low" />
+          </coding>
+          <text value="Erniedrigt" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="75" />
+            <unit value="nmol/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="nmol/L" />
+          </low>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="treatment" />
+              <display value="Treatment Range" />
+            </coding>
+          </type>
+          <text value="Therapeutischer Zielbereich: &gt;= 75 nmol/L. Vitamin-D-Status: Vitamin D-Mangel: &lt; 50 nmol/L, Hypervitaminose: &gt; 240 nmol/L. Circannuale 2,5-97,5 Perzentile: 13-118 nmol/L." />
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-group-endokrin" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-group-endokrin" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study-group" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="endocr" />
+              <display value="Endokrinologie" />
+            </coding>
+            <text value="Endokrinologische Diagnostik" />
+          </valueCodeableConcept>
+        </extension>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-study-group" />
+            <version value="1.1.0" />
+            <code value="laboruntersuchungsgruppe" />
+            <display value="Laboruntersuchungsgruppe" />
+          </coding>
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime>
+          <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+            <valueCode value="not-permitted" />
+          </extension>
+        </effectiveDateTime>
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <interpretation>
+          <text value="Hormonstatus im Zielbereich" />
+        </interpretation>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="1" />
+          </extension>
+          <reference value="Observation/Observation-ex1-fsh" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="2" />
+          </extension>
+          <reference value="Observation/Observation-ex1-lh" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="3" />
+          </extension>
+          <reference value="Observation/Observation-ex1-estradiol" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="4" />
+          </extension>
+          <reference value="Observation/Observation-ex1-prolaktin" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="5" />
+          </extension>
+          <reference value="Observation/Observation-ex1-testosteron" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="6" />
+          </extension>
+          <reference value="Observation/Observation-ex1-fai" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="7" />
+          </extension>
+          <reference value="Observation/Observation-ex1-shbg" />
+        </hasMember>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-fsh" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-fsh" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="endocr" />
+              <display value="Endokrinologie" />
+            </coding>
+            <text value="Endokrinologische Diagnostik" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-FSH" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="15067-2" />
+            <display value="Follitropin [Einheiten/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="FSH, basal" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="0.8" />
+          <unit value="IU/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="[iU]/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="L" />
+            <display value="Low" />
+          </coding>
+          <text value="Erniedrigt" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="1.5" />
+            <unit value="IU/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="[iU]/L" />
+          </low>
+          <high>
+            <value value="12.4" />
+            <unit value="IU/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="[iU]/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-lh" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-lh" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="endocr" />
+              <display value="Endokrinologie" />
+            </coding>
+            <text value="Endokrinologische Diagnostik" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-LH" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="10501-5" />
+            <display value="Lutropin [Einheiten/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="LH, basal" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="0.3" />
+          <comparator value="&lt;" />
+          <unit value="IU/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="[iU]/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="L" />
+            <display value="Low" />
+          </coding>
+          <text value="Erniedrigt" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="1.7" />
+            <unit value="IU/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="[iU]/L" />
+          </low>
+          <high>
+            <value value="8.6" />
+            <unit value="IU/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="[iU]/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-estradiol" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-estradiol" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="endocr" />
+              <display value="Endokrinologie" />
+            </coding>
+            <text value="Endokrinologische Diagnostik" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-ESTRADIOL" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="2243-4" />
+            <display value="Estradiol (E2) [Masse/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="17-ß-Östradiol (E2)" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="26" />
+          <unit value="ng/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="ng/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="L" />
+            <display value="Low" />
+          </coding>
+          <text value="Erniedrigt" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="27.1" />
+            <unit value="ng/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="ng/L" />
+          </low>
+          <high>
+            <value value="52.2" />
+            <unit value="ng/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="ng/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-prolaktin" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-prolaktin" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="endocr" />
+              <display value="Endokrinologie" />
+            </coding>
+            <text value="Endokrinologische Diagnostik" />
+          </valueCodeableConcept>
+        </extension>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/alternative-result-laboratory-extension">
+          <extension url="code">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://loinc.org" />
+                <version value="2.83" />
+                <code value="2842-3" />
+                <display value="Prolaktin [Masse/Volumen] in Serum oder Plasma" />
+              </coding>
+            </valueCodeableConcept>
+          </extension>
+          <extension url="value">
+            <valueQuantity>
+              <value value="8.6" />
+              <unit value="ng/mL" />
+              <system value="http://unitsofmeasure.org" />
+              <code value="ng/mL" />
+            </valueQuantity>
+          </extension>
+          <extension url="referenceRange">
+            <extension url="low">
+              <valueQuantity>
+                <value value="4" />
+                <unit value="ng/mL" />
+                <system value="http://unitsofmeasure.org" />
+                <code value="ng/mL" />
+              </valueQuantity>
+            </extension>
+            <extension url="high">
+              <valueQuantity>
+                <value value="15.2" />
+                <unit value="ng/mL" />
+                <system value="http://unitsofmeasure.org" />
+                <code value="ng/mL" />
+              </valueQuantity>
+            </extension>
+          </extension>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-PROLAKTIN" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="15081-3" />
+            <display value="Prolactin [Units/volume] in Serum or Plasma" />
+          </coding>
+          <text value="Prolaktin, 1. Basalwert" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="183" />
+          <unit value="mIU/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="m[iU]/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="80" />
+            <unit value="mIU/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="m[iU]/L" />
+          </low>
+          <high>
+            <value value="450" />
+            <unit value="mIU/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="m[iU]/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-testosteron" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-testosteron" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="endocr" />
+              <display value="Endokrinologie" />
+            </coding>
+            <text value="Endokrinologische Diagnostik" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-TESTOSTERON" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="2986-8" />
+            <display value="Testosteron [Masse/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="Testosteron, gesamt" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="3.08" />
+          <unit value="ug/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="ug/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <note>
+          <text value="Talspiegel vor der nächsten Injektion (letzte Gabe 31.08.2026)" />
+        </note>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="2.8" />
+            <unit value="ug/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="ug/L" />
+          </low>
+          <high>
+            <value value="8.8" />
+            <unit value="ug/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="ug/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-fai" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-fai" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="endocr" />
+              <display value="Endokrinologie" />
+            </coding>
+            <text value="Endokrinologische Diagnostik" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-FAI" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="24125-7" />
+            <display value="Freier Androgenindex in Serum oder Plasma" />
+          </coding>
+          <text value="Freier Androgenindex" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="47" />
+          <unit value="1" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="1" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="36" />
+            <unit value="1" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="1" />
+          </low>
+          <high>
+            <value value="155" />
+            <unit value="1" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="1" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-shbg" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-shbg" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="endocr" />
+              <display value="Endokrinologie" />
+            </coding>
+            <text value="Endokrinologische Diagnostik" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-SHBG" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="13967-5" />
+            <display value="Sexualhormon-bindendes Globulin [Mol/Volumen] in Serum oder Plasma" />
+          </coding>
+          <text value="SHBG" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="23" />
+          <unit value="nmol/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="nmol/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-1" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="18" />
+            <unit value="nmol/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="nmol/L" />
+          </low>
+          <high>
+            <value value="54" />
+            <unit value="nmol/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="nmol/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-group-blutbild" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-group-blutbild" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study-group" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="haemato" />
+              <display value="Hämatologie" />
+            </coding>
+            <text value="Kleines Blutbild" />
+          </valueCodeableConcept>
+        </extension>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18723-7" />
+            <display value="Hämatologie" />
+          </coding>
+          <text value="Hämatologie" />
+        </category>
+        <code>
+          <coding>
+            <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-study-group" />
+            <version value="1.1.0" />
+            <code value="laboruntersuchungsgruppe" />
+            <display value="Laboruntersuchungsgruppe" />
+          </coding>
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime>
+          <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+            <valueCode value="not-permitted" />
+          </extension>
+        </effectiveDateTime>
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="1" />
+          </extension>
+          <reference value="Observation/Observation-ex1-leukozyten" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="2" />
+          </extension>
+          <reference value="Observation/Observation-ex1-erythrozyten" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="3" />
+          </extension>
+          <reference value="Observation/Observation-ex1-haemoglobin" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="4" />
+          </extension>
+          <reference value="Observation/Observation-ex1-haematokrit" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="5" />
+          </extension>
+          <reference value="Observation/Observation-ex1-mcv" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="6" />
+          </extension>
+          <reference value="Observation/Observation-ex1-mch" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="7" />
+          </extension>
+          <reference value="Observation/Observation-ex1-mchc" />
+        </hasMember>
+        <hasMember>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/sorting-number-extension">
+            <valuePositiveInt value="8" />
+          </extension>
+          <reference value="Observation/Observation-ex1-thrombozyten" />
+        </hasMember>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-leukozyten" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-leukozyten" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="haemato" />
+              <display value="Hämatologie" />
+            </coding>
+            <text value="Kleines Blutbild" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-LEUKOZYTEN" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18723-7" />
+            <display value="Hämatologie" />
+          </coding>
+          <text value="Hämatologie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="6690-2" />
+            <display value="Leukozyten [#/Volumen] in Blut mittels automatisierter Zählung" />
+          </coding>
+          <text value="Leukozyten" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="6.3" />
+          <unit value="10^9/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="10*9/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-2" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="4" />
+            <unit value="10^9/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="10*9/L" />
+          </low>
+          <high>
+            <value value="9" />
+            <unit value="10^9/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="10*9/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-erythrozyten" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-erythrozyten" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="haemato" />
+              <display value="Hämatologie" />
+            </coding>
+            <text value="Kleines Blutbild" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-ERYTHROZYTEN" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18723-7" />
+            <display value="Hämatologie" />
+          </coding>
+          <text value="Hämatologie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="789-8" />
+            <display value="Erythrozyten [#/Volumen] in Blut mittels automatisierter Zählung" />
+          </coding>
+          <text value="Erythrozyten" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="5.42" />
+          <unit value="10^12/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="10*12/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-2" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="4.3" />
+            <unit value="10^12/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="10*12/L" />
+          </low>
+          <high>
+            <value value="5.9" />
+            <unit value="10^12/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="10*12/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-haemoglobin" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-haemoglobin" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="haemato" />
+              <display value="Hämatologie" />
+            </coding>
+            <text value="Kleines Blutbild" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-HAEMOGLOBIN" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18723-7" />
+            <display value="Hämatologie" />
+          </coding>
+          <text value="Hämatologie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="718-7" />
+            <display value="Hämoglobin [Masse/Volumen] in Blut" />
+          </coding>
+          <text value="Hämoglobin" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="12.8" />
+          <unit value="g/dL" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="g/dL" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="L" />
+            <display value="Low" />
+          </coding>
+          <text value="Erniedrigt" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-2" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="14" />
+            <unit value="g/dL" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="g/dL" />
+          </low>
+          <high>
+            <value value="18" />
+            <unit value="g/dL" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="g/dL" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-haematokrit" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-haematokrit" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="haemato" />
+              <display value="Hämatologie" />
+            </coding>
+            <text value="Kleines Blutbild" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-HAEMATOKRIT" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18723-7" />
+            <display value="Hämatologie" />
+          </coding>
+          <text value="Hämatologie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="4544-3" />
+            <display value="Hämatokrit [Volumenfraktion] von Blut mittels automatisierter Zählung" />
+          </coding>
+          <text value="Hämatokrit" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="40.9" />
+          <unit value="%" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="%" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-2" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="40" />
+            <unit value="%" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="%" />
+          </low>
+          <high>
+            <value value="50" />
+            <unit value="%" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="%" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+          <appliesTo>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/sex-parameter-for-clinical-use" />
+              <code value="male-typical" />
+              <display value="Apply male-typical setting or reference range" />
+            </coding>
+            <text value="Männlicher Referenzbereich (Testosterontherapie)" />
+          </appliesTo>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-mcv" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-mcv" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="haemato" />
+              <display value="Hämatologie" />
+            </coding>
+            <text value="Kleines Blutbild" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-MCV" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18723-7" />
+            <display value="Hämatologie" />
+          </coding>
+          <text value="Hämatologie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="787-2" />
+            <display value="Mittleres korpuskuläres Zellvolumen eines Erythrozyten (MCV) [Entitisches mittleres Volumen] mittels automatisierter Zählung" />
+          </coding>
+          <text value="MCV" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="75.5" />
+          <unit value="fL" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="fL" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="L" />
+            <display value="Low" />
+          </coding>
+          <text value="Erniedrigt" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-2" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="80" />
+            <unit value="fL" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="fL" />
+          </low>
+          <high>
+            <value value="96" />
+            <unit value="fL" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="fL" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-mch" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-mch" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="haemato" />
+              <display value="Hämatologie" />
+            </coding>
+            <text value="Kleines Blutbild" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-MCH" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18723-7" />
+            <display value="Hämatologie" />
+          </coding>
+          <text value="Hämatologie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="785-6" />
+            <display value="Mittleres korpuskuläres Hämoglobin (MCH) [Entitische Masse] mittels automatisierter Zählung" />
+          </coding>
+          <text value="MCH" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="23.6" />
+          <unit value="pg" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="pg" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="L" />
+            <display value="Low" />
+          </coding>
+          <text value="Erniedrigt" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-2" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="28" />
+            <unit value="pg" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="pg" />
+          </low>
+          <high>
+            <value value="32" />
+            <unit value="pg" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="pg" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-mchc" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-mchc" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="haemato" />
+              <display value="Hämatologie" />
+            </coding>
+            <text value="Kleines Blutbild" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-MCHC" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18723-7" />
+            <display value="Hämatologie" />
+          </coding>
+          <text value="Hämatologie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="786-4" />
+            <display value="Mittlere korpuskuläre Hämoglobinkonzentration eines Erythrozyten (MCHC) [Entitische Masse/Volumen] mittels automatisierter Zählung" />
+          </coding>
+          <text value="MCHC" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="31.3" />
+          <unit value="g/dL" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="g/dL" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="N" />
+            <display value="Normal" />
+          </coding>
+          <text value="Normal" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-2" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="30" />
+            <unit value="g/dL" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="g/dL" />
+          </low>
+          <high>
+            <value value="36" />
+            <unit value="g/dL" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="g/dL" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Observation/Observation-ex1-thrombozyten" />
+    <resource>
+      <Observation>
+        <id value="Observation-ex1-thrombozyten" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-observation-laboratory-study" />
+        </meta>
+        <extension url="https://gematik.de/fhir/ti/StructureDefinition/test-profile-laboratory-extension">
+          <valueCodeableConcept>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-test-profile" />
+              <version value="1.1.0" />
+              <code value="haemato" />
+              <display value="Hämatologie" />
+            </coding>
+            <text value="Kleines Blutbild" />
+          </valueCodeableConcept>
+        </extension>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="OBI" />
+              <display value="Observation Instance Identifier" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127-THROMBOZYTEN" />
+        </identifier>
+        <status value="final" />
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category" />
+            <version value="2.0.0" />
+            <code value="laboratory" />
+            <display value="Laboratory" />
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="18723-7" />
+            <display value="Hämatologie" />
+          </coding>
+          <text value="Hämatologie" />
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org" />
+            <version value="2.83" />
+            <code value="777-3" />
+            <display value="Thrombozyten [#/Volumen] in Blut mittels automatisierter Zählung" />
+          </coding>
+          <text value="Thrombozyten" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <effectiveDateTime value="2026-11-16T11:30:00+01:00" />
+        <issued value="2026-11-16T16:55:00+01:00" />
+        <performer>
+          <reference value="PractitionerRole/PractitionerRole-ex1-1" />
+        </performer>
+        <valueQuantity>
+          <value value="517" />
+          <unit value="10^9/L" />
+          <system value="http://unitsofmeasure.org" />
+          <code value="10*9/L" />
+        </valueQuantity>
+        <interpretation>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation" />
+            <version value="4.0.0" />
+            <code value="H" />
+            <display value="High" />
+          </coding>
+          <text value="Erhöht" />
+        </interpretation>
+        <specimen>
+          <reference value="Specimen/Specimen-ex1-2" />
+        </specimen>
+        <referenceRange>
+          <low>
+            <value value="150" />
+            <unit value="10^9/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="10*9/L" />
+          </low>
+          <high>
+            <value value="400" />
+            <unit value="10^9/L" />
+            <system value="http://unitsofmeasure.org" />
+            <code value="10*9/L" />
+          </high>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/referencerange-meaning" />
+              <code value="normal" />
+              <display value="Normal Range" />
+            </coding>
+          </type>
+        </referenceRange>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Specimen/Specimen-ex1-1" />
+    <resource>
+      <Specimen>
+        <id value="Specimen-ex1-1" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-specimen" />
+        </meta>
+        <identifier>
+          <value value="20261116-127-1" />
+        </identifier>
+        <status value="available" />
+        <type>
+          <coding>
+            <system value="http://snomed.info/sct" />
+            <version value="http://snomed.info/sct/11000274103/version/20261115" />
+            <code value="122590004" />
+            <display value="Serum specimen from patient" />
+          </coding>
+          <text value="Serum/Plasma" />
+        </type>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <receivedTime value="2026-11-16T14:14:00+01:00" />
+        <collection>
+          <collectedDateTime value="2026-11-16T11:30:00+01:00" />
+        </collection>
+      </Specimen>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Specimen/Specimen-ex1-2" />
+    <resource>
+      <Specimen>
+        <id value="Specimen-ex1-2" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-specimen" />
+        </meta>
+        <identifier>
+          <value value="20261116-127-2" />
+        </identifier>
+        <status value="available" />
+        <type>
+          <coding>
+            <system value="http://snomed.info/sct" />
+            <version value="http://snomed.info/sct/11000274103/version/20261115" />
+            <code value="445295009" />
+            <display value="Blood specimen with EDTA" />
+          </coding>
+          <text value="Blutprobe mit EDTA" />
+        </type>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <receivedTime value="2026-11-16T14:14:00+01:00" />
+        <collection>
+          <collectedDateTime value="2026-11-16T11:30:00+01:00" />
+        </collection>
+      </Specimen>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/ServiceRequest/ServiceRequest-ex1-1" />
+    <resource>
+      <ServiceRequest>
+        <id value="ServiceRequest-ex1-1" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-service-request" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="https://gematik.de/fhir/terminology/CodeSystem/laboratory-identificator" />
+              <version value="1.1.0" />
+              <code value="AE" />
+              <display value="Auftragsnummer des Einsenders" />
+            </coding>
+          </type>
+          <system value="http://testsystem.de" />
+          <value value="20261116-127" />
+        </identifier>
+        <status value="completed" />
+        <intent value="order" />
+        <priority value="routine" />
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct" />
+            <version value="http://snomed.info/sct/11000274103/version/20261115" />
+            <code value="721965002" />
+            <display value="Laboratory order" />
+          </coding>
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+        <authoredOn value="2026-11-16" />
+        <requester>
+          <reference value="Practitioner/Practitioner-ex1-2" />
+        </requester>
+        <reasonCode>
+          <extension url="https://gematik.de/fhir/ti/StructureDefinition/reason-type-laboratory-extension">
+            <valueString value="Anlass" />
+          </extension>
+          <text value="Therapiekontrolle" />
+        </reasonCode>
+        <reasonReference>
+          <reference value="Condition/Condition-ex1-1" />
+        </reasonReference>
+        <reasonReference>
+          <reference value="Condition/Condition-ex1-2" />
+        </reasonReference>
+        <reasonReference>
+          <reference value="Condition/Condition-ex1-3" />
+        </reasonReference>
+        <supportingInfo>
+          <display value="Transidentität (Trans-Mann seit &gt; 2 Jahren), laufende Testosteronsubstitution mit Testosteronundecanoat 1000 mg i.m. alle 11 Wochen; Neurologische Medikation beachten: Carbamazepin retard 400 mg 1-0-1 bei fokaler Epilepsie" />
+        </supportingInfo>
+        <note>
+          <text value="Letzte Testosteroninjektion am 31.08.2026; Blutentnahme vor der nächsten Injektion (Talspiegel)." />
+        </note>
+      </ServiceRequest>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Condition/Condition-ex1-1" />
+    <resource>
+      <Condition>
+        <id value="Condition-ex1-1" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-condition-diagnosis" />
+        </meta>
+        <code>
+          <coding>
+            <system value="http://fhir.de/CodeSystem/bfarm/icd-10-gm" />
+            <version value="2026" />
+            <code value="F64.0" />
+            <display value="Transsexualismus" />
+          </coding>
+          <text value="Transsexualismus: Trans-Mann, geschlechtsangleichende Testosterontherapie" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+      </Condition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Condition/Condition-ex1-2" />
+    <resource>
+      <Condition>
+        <id value="Condition-ex1-2" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-condition-diagnosis" />
+        </meta>
+        <code>
+          <coding>
+            <system value="http://fhir.de/CodeSystem/bfarm/icd-10-gm" />
+            <version value="2026" />
+            <code value="G40.2" />
+            <display value="Lokalisationsbezogene (fokale) (partielle) symptomatische Epilepsie und epileptische Syndrome mit komplexen fokalen Anfällen" />
+          </coding>
+          <text value="Fokale Epilepsie: symptomfrei unter Carbamazepin" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+      </Condition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Condition/Condition-ex1-3" />
+    <resource>
+      <Condition>
+        <id value="Condition-ex1-3" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-condition-diagnosis" />
+        </meta>
+        <code>
+          <coding>
+            <system value="http://fhir.de/CodeSystem/bfarm/icd-10-gm" />
+            <version value="2026" />
+            <code value="E55.9" />
+            <display value="Vitamin-D-Mangel, nicht näher bezeichnet" />
+          </coding>
+          <text value="Vitamin-D-Mangel" />
+        </code>
+        <subject>
+          <reference value="Patient/Patient-ex1-1" />
+          <identifier>
+            <type>
+              <coding>
+                <system value="http://fhir.de/CodeSystem/identifier-type-de-basis" />
+                <code value="KVZ10" />
+                <display value="Krankenversichertennummer" />
+              </coding>
+            </type>
+            <system value="http://fhir.de/sid/gkv/kvid-10" />
+            <value value="X110485291" />
+          </identifier>
+        </subject>
+      </Condition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Organization/Organization-ex1-1" />
+    <resource>
+      <Organization>
+        <id value="Organization-ex1-1" />
+        <meta>
+          <profile value="https://gematik.de/fhir/ti/StructureDefinition/ti-organization" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="BSNR" />
+            </coding>
+          </type>
+          <system value="https://fhir.kbv.de/NamingSystem/KBV_NS_Base_BSNR" />
+          <value value="561234500" />
+        </identifier>
+        <name value="MVZ für Laboratoriumsmedizin" />
+        <telecom>
+          <system value="phone" />
+          <value value="0511-1234567-0" />
+        </telecom>
+        <telecom>
+          <system value="fax" />
+          <value value="0511-1234567-888" />
+        </telecom>
+        <telecom>
+          <system value="email" />
+          <value value="kontakt@Hannover-MVZ-Musterlabor.de" />
+        </telecom>
+        <address>
+          <type value="both" />
+          <line value="Hauptstr. 66">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+              <valueString value="Hauptstr." />
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+              <valueString value="66" />
+            </extension>
+          </line>
+          <city value="Hannover" />
+          <postalCode value="30169" />
+          <country value="DE" />
+        </address>
+      </Organization>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Practitioner/Practitioner-ex1-1" />
+    <resource>
+      <Practitioner>
+        <id value="Practitioner-ex1-1" />
+        <meta>
+          <profile value="https://gematik.de/fhir/ti/StructureDefinition/ti-practitioner" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="LANR" />
+              <display value="Lifelong physician number" />
+            </coding>
+          </type>
+          <system value="https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR" />
+          <value value="123456789" />
+        </identifier>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="PRN" />
+              <display value="Provider number" />
+            </coding>
+          </type>
+          <system value="https://gematik.de/fhir/sid/telematik-id" />
+          <value value="1-1.58.00000056" />
+        </identifier>
+        <name>
+          <use value="official" />
+          <text value="Dr. Burkhard Bungalow" />
+          <family value="Bungalow">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="Bungalow" />
+            </extension>
+          </family>
+          <given value="Burkhard" />
+          <prefix value="Dr.">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC" />
+            </extension>
+          </prefix>
+        </name>
+        <gender value="male" />
+        <qualification>
+          <code>
+            <coding>
+              <system value="http://snomed.info/sct" />
+              <version value="http://snomed.info/sct/11000274103/version/20261115" />
+              <code value="61246008" />
+              <display value="Spezialist/Spezialistin für Labormedizin" />
+            </coding>
+          </code>
+        </qualification>
+      </Practitioner>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Practitioner/Practitioner-ex1-2" />
+    <resource>
+      <Practitioner>
+        <id value="Practitioner-ex1-2" />
+        <meta>
+          <profile value="https://gematik.de/fhir/ti/StructureDefinition/ti-practitioner" />
+        </meta>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v2-0203" />
+              <version value="5.0.0" />
+              <code value="LANR" />
+              <display value="Lifelong physician number" />
+            </coding>
+          </type>
+          <system value="https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR" />
+          <value value="987654321" />
+        </identifier>
+        <name>
+          <use value="official" />
+          <text value="Dr. med. Lena Meyer" />
+          <family value="Meyer">
+            <extension url="http://hl7.org/fhir/StructureDefinition/humanname-own-name">
+              <valueString value="Meyer" />
+            </extension>
+          </family>
+          <given value="Lena" />
+          <prefix value="Dr. med.">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier">
+              <valueCode value="AC" />
+            </extension>
+          </prefix>
+        </name>
+        <address>
+          <type value="both" />
+          <line value="Kopernikusstraße 42">
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName">
+              <valueString value="Kopernikusstraße" />
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber">
+              <valueString value="42" />
+            </extension>
+          </line>
+          <city value="Hannover" />
+          <postalCode value="30161" />
+          <country value="DE" />
+        </address>
+        <gender value="female" />
+        <qualification>
+          <code>
+            <coding>
+              <system value="http://ihe-d.de/CodeSystems/FacharzttitelDerAerztekammern" />
+              <code value="141111" />
+              <display value="FA Innere Medizin und Endokrinologie und Diabetologie" />
+            </coding>
+          </code>
+        </qualification>
+      </Practitioner>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/PractitionerRole/PractitionerRole-ex1-1" />
+    <resource>
+      <PractitionerRole>
+        <id value="PractitionerRole-ex1-1" />
+        <meta>
+          <profile value="https://gematik.de/fhir/ti/StructureDefinition/ti-practitioner-role" />
+        </meta>
+        <practitioner>
+          <reference value="Practitioner/Practitioner-ex1-1" />
+        </practitioner>
+        <organization>
+          <reference value="Organization/Organization-ex1-1" />
+        </organization>
+      </PractitionerRole>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.kbv.de/lab-ex1/Provenance/Provenance-ex1-1" />
+    <resource>
+      <Provenance>
+        <id value="Provenance-ex1-1" />
+        <meta>
+          <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-provenance" />
+        </meta>
+        <target>
+          <reference value="Observation/Observation-ex1-harnsaeure" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-alat" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-asat" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-ggt" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-ap" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-creatinin" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-gfr" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-harnstoff" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-natrium" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-kalium" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-calcium" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-phosphor" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-vitamin-d" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-fsh" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-lh" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-estradiol" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-prolaktin" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-testosteron" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-fai" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-shbg" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-leukozyten" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-erythrozyten" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-haemoglobin" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-haematokrit" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-mcv" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-mch" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-mchc" />
+        </target>
+        <target>
+          <reference value="Observation/Observation-ex1-thrombozyten" />
+        </target>
+        <occurredDateTime value="2026-11-16T16:55:00+01:00" />
+        <recorded value="2026-11-16T16:55:00+01:00" />
+        <activity>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType" />
+            <version value="7.0.0" />
+            <code value="VRF" />
+            <display value="verifier" />
+          </coding>
+        </activity>
+        <agent>
+          <who>
+            <reference value="Practitioner/Practitioner-ex1-1" />
+          </who>
+        </agent>
+      </Provenance>
+    </resource>
+  </entry>
+</Bundle>

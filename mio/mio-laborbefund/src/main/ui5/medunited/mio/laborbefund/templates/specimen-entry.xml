@@ -1,0 +1,47 @@
+<!--
+  Template of a specimen (profile mio-lab-specimen): one per specimen type of the chosen analyses, filled by
+  FhirXml.fill() with { patient: { reference, kvid10 }, identifier, specimenType: { code, display, text }, collected }.
+  The collection time is the effectiveDateTime of its results (set in beforeSave); unused specimens are removed.
+-->
+<entry xmlns="http://hl7.org/fhir">
+  <fullUrl value="urn:uuid:{{uuid:specimen}}"/>
+  <resource>
+    <Specimen>
+      <id value="{{uuid:specimen}}"/>
+      <meta>
+        <profile value="https://gematik.de/fhir/mio-lab/StructureDefinition/mio-lab-specimen"/>
+      </meta>
+      <identifier>
+        <value value="{{identifier}}"/>
+      </identifier>
+      <status value="available"/>
+      <type>
+        <coding>
+          <system value="http://snomed.info/sct"/>
+          <version value="http://snomed.info/sct/11000274103/version/20261115"/>
+          <code value="{{specimenType.code}}"/>
+          <display value="{{specimenType.display}}"/>
+        </coding>
+        <text value="{{specimenType.text}}"/>
+      </type>
+      <subject>
+        <reference value="{{patient.reference}}"/>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="KVZ10"/>
+              <display value="Krankenversichertennummer"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/sid/gkv/kvid-10"/>
+          <value value="{{patient.kvid10}}"/>
+        </identifier>
+      </subject>
+      <receivedTime value="{{collected}}"/>
+      <collection>
+        <collectedDateTime value="{{collected}}"/>
+      </collection>
+    </Specimen>
+  </resource>
+</entry>
