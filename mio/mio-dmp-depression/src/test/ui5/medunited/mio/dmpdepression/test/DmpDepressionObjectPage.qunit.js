@@ -195,7 +195,7 @@ sap.ui.define([
 			assert.strictEqual(c.fmtPsychotherapy(), "Ja");
 			assert.strictEqual(c.fmtAntidepressants(), "Aktuell andauernd, seit weniger als 9 Monaten");
 			assert.strictEqual(c.fmtInterval(), "Quartalsweise");
-			assert.strictEqual(c.observationText(FINDINGS, "Körpergewicht"), "080 kg");
+			assert.strictEqual(c.observationText(FINDINGS, "Körpergewicht"), "80 kg");
 			assert.strictEqual(c.fmtCdaValue("8", "{Punktzahl}"), "8 Punkte", "PHQ-9 unit as text");
 			const oNumber = this.oView.findAggregatedObjects(true, (o) => o.isA("sap.m.ObjectNumber") && o.getDomRef() && o.getNumber() === "8 Punkte")[0];
 			assert.ok(oNumber, "PHQ-9 row of the table shows the score with \"Punkte\"");

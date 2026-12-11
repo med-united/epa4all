@@ -207,7 +207,7 @@ sap.ui.define([
 			assert.strictEqual(c.fmtReliever(), "< 1 mal wöchentlich");
 			assert.strictEqual(c.fmtSelfManagement(), "Ja");
 			assert.strictEqual(c.fmtInterval(), "Quartalsweise");
-			assert.strictEqual(c.observationText(FINDINGS, "Körpergewicht"), "080 kg");
+			assert.strictEqual(c.observationText(FINDINGS, "Körpergewicht"), "80 kg");
 			assert.strictEqual(c.observationText("Medikamente", "Inhalative Glukokortikosteroide"), "Bei Bedarf; Dauermedikation");
 			const sText = this.oView.findAggregatedObjects(true, (o) => o.isA("sap.m.Text") && o.getDomRef()).map((o) => o.getText()).join("|");
 			assert.ok(sText.indexOf("Erika Musterfrau-Test") >= 0, "patient name");

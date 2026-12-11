@@ -88,8 +88,9 @@ sap.ui.define([], function () {
 		}
 	}
 
+	/** Display form of a KBV number: decimal comma, without the leading zeros of the fixed-width format ("082" → "82") */
 	function numberText(sValue) {
-		return String(sValue || "").replace(".", ",");
+		return String(sValue || "").replace(/^(-?)0+(?=\d)/, "$1").replace(".", ",");
 	}
 
 	const CdaXml = {

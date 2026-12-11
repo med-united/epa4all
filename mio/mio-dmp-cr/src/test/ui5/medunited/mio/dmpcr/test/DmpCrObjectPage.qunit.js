@@ -209,7 +209,7 @@ sap.ui.define([
 			assert.strictEqual(c.fmtOpioids(), "Nein");
 			assert.strictEqual(c.fmtNonOpioids(), "Dauerhaft");
 			assert.strictEqual(c.fmtInterval(), "Quartalsweise");
-			assert.strictEqual(c.observationText(FINDINGS, "Körpergewicht"), "080 kg");
+			assert.strictEqual(c.observationText(FINDINGS, "Körpergewicht"), "80 kg");
 			assert.strictEqual(c.observationText(EVENTS, EVENT), "", "no events in an Erstdokumentation");
 			const sText = this.oView.findAggregatedObjects(true, (o) => o.isA("sap.m.Text") && o.getDomRef()).map((o) => o.getText()).join("|");
 			assert.ok(sText.indexOf("Erika Musterfrau-Test") >= 0, "patient name");

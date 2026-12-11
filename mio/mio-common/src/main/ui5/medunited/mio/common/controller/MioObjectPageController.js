@@ -41,7 +41,7 @@ sap.ui.define([
 		}).filter(Boolean).join(" ");
 	}
 
-	return Controller.extend("medunited.mio.common.controller.MioObjectPageController", {
+	const MioObjectPageController = Controller.extend("medunited.mio.common.controller.MioObjectPageController", {
 
 		onInit: function () {
 			const oView = this.getView();
@@ -257,10 +257,11 @@ sap.ui.define([
 				if (!oControl.getDomRef() || !oControl.isA(["sap.m.InputBase", "sap.m.Select"])) {
 					return;
 				}
-				const vValue = oControl.isA("sap.m.MultiComboBox") ? oControl.getSelectedKeys() :
-					oControl.isA(["sap.m.ComboBox", "sap.m.Select"]) ? oControl.getSelectedKey() : oControl.getValue();
-				const bEmpty = Array.isArray(vValue) ? !vValue.length : !String(vValue || "").trim();
+				const bEmpty = MioObjectPageController.isEmptyControl(oControl);
 				oControl.setValueState(bEmpty ? "Error" : "None");
+				if (bEmpty) {
+					MioObjectPageController.clearErrorOnInput(oControl);
+				}
 				bMissing = bMissing || bEmpty;
 			});
 			return bMissing;
@@ -270,4 +271,31 @@ sap.ui.define([
 			return this.getView().getModel("mioCommonI18n").getResourceBundle().getText(sKey, aArgs);
 		}
 	});
+
+	/** @returns {boolean} true if a required input control has no value */
+	MioObjectPageController.isEmptyControl = function (oControl) {
+		const vValue = oControl.isA("sap.m.MultiComboBox") ? oControl.getSelectedKeys() :
+			oControl.isA(["sap.m.ComboBox", "sap.m.Select"]) ? oControl.getSelectedKey() : oControl.getValue();
+		return Array.isArray(vValue) ? !vValue.length : !String(vValue || "").trim();
+	};
+
+	/** Removes the Error value state as soon as the user fills the control (once per control). */
+	MioObjectPageController.clearErrorOnInput = function (oControl) {
+		if (oControl.data("mioClearErrorOnInput")) {
+			return;
+		}
+		oControl.data("mioClearErrorOnInput", true);
+		const fnCheck = function () {
+			if (oControl.getValueState() === "Error" && !MioObjectPageController.isEmptyControl(oControl)) {
+				oControl.setValueState("None");
+			}
+		};
+		["change", "liveChange", "selectionChange", "selectionFinish"].forEach(function (sEvent) {
+			if (oControl.getMetadata().hasEvent(sEvent)) {
+				oControl.attachEvent(sEvent, fnCheck);
+			}
+		});
+	};
+
+	return MioObjectPageController;
 });

@@ -188,7 +188,7 @@ sap.ui.define([
 			assert.strictEqual(c.fmtAnginaPectoris(), "CCS II");
 			assert.strictEqual(c.fmtStatinDose(), "Niedrig");
 			assert.strictEqual(c.fmtInterval(), "Quartalsweise");
-			assert.strictEqual(c.observationText(FINDINGS, "Körpergewicht"), "080 kg");
+			assert.strictEqual(c.observationText(FINDINGS, "Körpergewicht"), "80 kg");
 			assert.strictEqual(c.observationText(MEDICATION, "ACE-Hemmer"), "ARB; Kontraindikation", "multiple result texts");
 			const sText = this.oView.findAggregatedObjects(true, (o) => o.isA("sap.m.Text") && o.getDomRef()).map((o) => o.getText()).join("|");
 			assert.ok(sText.indexOf("Erika Musterfrau-Test") >= 0, "patient name");

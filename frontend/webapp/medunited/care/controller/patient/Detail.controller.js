@@ -877,8 +877,9 @@ sap.ui.define([
                     return fetch(`../signature/signdocument?cardHandle=${encodeURIComponent(text(oCard, "CardHandle"))}`, {
                         method: "POST",
                         // the Konnektor recognizes the document format by the MIME type: application/fhir+xml and
-                        // text/xml count as binary ("Ungültiges Dokumentformat (Binär)"), text/plain is accepted
-                        headers: { "Content-Type": /xml$/i.test(sMimeType) ? "text/plain" : sMimeType },
+                        // text/xml count as binary ("Ungültiges Dokumentformat (Binär)"), text/plain is accepted.
+                        // Without charset the Konnektor checks text/plain as ASCII and fails on umlauts.
+                        headers: { "Content-Type": /xml$/i.test(sMimeType) ? "text/plain; charset=UTF-8" : sMimeType },
                         body: vContent
                     });
                 })
@@ -1051,23 +1052,27 @@ sap.ui.define([
                             return ns[prefix] || null;
                         };
 
-                        const xpathResult = xml.evaluate("//rs:RegistryError", xml, nsResolver, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
-                        const errorNode = xpathResult.singleNodeValue;
-
-                        if (errorNode) {
-                            const errorCode = errorNode.getAttribute("errorCode");
-                            const codeContext = errorNode.getAttribute("codeContext");
-
-                            if (errorCode === "XDSDuplicateDocument") {
-                                const userMessage = errorCode || codeContext || "Unbekannter Fehler beim Hochladen.";
-                                oBusyDialog.close();
-                                MessageBox.warning(userMessage);
-                            } else {
-                                finalizeSuccessFlow();
-                            }
+                        // A Failure is never a success: the ePA did not store the document. Show every
+                        // RegistryError (errorCode and codeContext) so the user sees why.
+                        const oErrors = xml.evaluate("//rs:RegistryError", xml, nsResolver, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+                        const aMessages = [];
+                        for (let i = 0; i < oErrors.snapshotLength; i++) {
+                            const oError = oErrors.snapshotItem(i);
+                            const sCode = oError.getAttribute("errorCode") || "";
+                            const sContext = oError.getAttribute("codeContext") || "";
+                            // codeContext: errorText='…' errorDetail='…', apostrophes inside escaped as \'
+                            const field = (sName) => ((new RegExp(sName + "='((?:\\\\'|[^'])*)'").exec(sContext) || [])[1] || "")
+                                .replace(/\\'/g, "'");
+                            const sText = [field("errorText"), field("errorDetail")].filter(Boolean).join(" – ") || sContext;
+                            aMessages.push(sCode ? `${sCode}: ${sText}` : sText);
+                        }
+                        oBusyDialog.close();
+                        const sMessage = `Die ePA hat das Dokument ${fileName} abgelehnt.\n\n`
+                            + (aMessages.length ? aMessages.join("\n") : "Keine RegistryError-Details gefunden.");
+                        if (aMessages.length && aMessages.every(m => m.startsWith("XDSDuplicateDocument"))) {
+                            MessageBox.warning(sMessage);
                         } else {
-                            oBusyDialog.close();
-                            MessageBox.error("Unbekannter Fehler: Keine RegistryError-Details gefunden.");
+                            MessageBox.error(sMessage);
                         }
                     } else {
                         oBusyDialog.close();

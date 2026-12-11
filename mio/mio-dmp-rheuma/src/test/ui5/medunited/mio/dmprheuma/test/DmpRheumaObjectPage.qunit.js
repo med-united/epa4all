@@ -192,7 +192,7 @@ sap.ui.define([
 			assert.strictEqual(c.fmtDmard(), "Ja");
 			assert.strictEqual(c.fmtGlucocorticoid(), "Ja, länger als 6 Monate");
 			assert.strictEqual(c.fmtInterval(), "Quartalsweise");
-			assert.strictEqual(c.observationText(FINDINGS, "Körpergewicht"), "080 kg");
+			assert.strictEqual(c.observationText(FINDINGS, "Körpergewicht"), "80 kg");
 			assert.strictEqual(c.observationText("Schulung", BEFORE), "Ja", "EE field");
 			const sText = texts(this.oView);
 			assert.ok(sText.indexOf("Erika Musterfrau-Test") >= 0, "patient name");

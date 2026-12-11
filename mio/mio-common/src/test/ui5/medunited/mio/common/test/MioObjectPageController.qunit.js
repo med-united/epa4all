@@ -1,6 +1,9 @@
 sap.ui.define([
-	"medunited/mio/common/controller/MioObjectPageController"
-], function (MioObjectPageController) {
+	"medunited/mio/common/controller/MioObjectPageController",
+	"sap/m/Input",
+	"sap/m/ComboBox",
+	"sap/ui/core/Item"
+], function (MioObjectPageController, Input, ComboBox, Item) {
 	"use strict";
 
 	const oController = MioObjectPageController.prototype;
@@ -41,6 +44,7 @@ sap.ui.define([
 				getDomRef: () => ({}),
 				isA: (vTypes) => [].concat(vTypes).indexOf(sType) >= 0 || (sType === "sap.m.Input" && [].concat(vTypes).indexOf("sap.m.InputBase") >= 0),
 				getValue: () => vValue,
+				data: () => true, // clearErrorOnInput already attached
 				setValueState: (sState) => aStates.push(sType + ":" + sState)
 			};
 		}
@@ -50,5 +54,24 @@ sap.ui.define([
 		};
 		assert.strictEqual(oController._markRequired.call(oThis), true, "the empty input is reported");
 		assert.deepEqual(aStates, ["sap.m.Input:Error", "sap.m.Input:None"]);
+	});
+
+	QUnit.test("clearErrorOnInput removes the Error state as soon as the field is filled", function (assert) {
+		const oInput = new Input({ valueState: "Error" });
+		MioObjectPageController.clearErrorOnInput(oInput);
+		MioObjectPageController.clearErrorOnInput(oInput); // attached only once
+		oInput.fireLiveChange({ value: "" });
+		assert.strictEqual(oInput.getValueState(), "Error", "still empty");
+		oInput.setValue("Musterstadt");
+		oInput.fireLiveChange({ value: "Musterstadt" });
+		assert.strictEqual(oInput.getValueState(), "None");
+
+		const oCombo = new ComboBox({ valueState: "Error", items: [new Item({ key: "a", text: "A" })] });
+		MioObjectPageController.clearErrorOnInput(oCombo);
+		oCombo.setSelectedKey("a");
+		oCombo.fireSelectionChange({ selectedItem: oCombo.getSelectedItem() });
+		assert.strictEqual(oCombo.getValueState(), "None");
+		oInput.destroy();
+		oCombo.destroy();
 	});
 });

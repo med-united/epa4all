@@ -183,7 +183,7 @@ sap.ui.define([
 			assert.strictEqual(c.fmtBloodPressure(), "130/80 mmHg");
 			assert.strictEqual(c.fmtInterval(), "Quartalsweise");
 			assert.strictEqual(c.fmtHbA1cTarget(), "Zielwert noch nicht erreicht");
-			assert.strictEqual(c.observationText(FINDINGS, "Körpergewicht"), "080 kg");
+			assert.strictEqual(c.observationText(FINDINGS, "Körpergewicht"), "80 kg");
 			const sText = this.oView.findAggregatedObjects(true, (o) => o.isA("sap.m.Text") && o.getDomRef()).map((o) => o.getText()).join("|");
 			assert.ok(sText.indexOf("Erika Musterfrau-Test") >= 0, "patient name");
 			assert.ok(sText.indexOf("X110485291") >= 0, "insurance number");

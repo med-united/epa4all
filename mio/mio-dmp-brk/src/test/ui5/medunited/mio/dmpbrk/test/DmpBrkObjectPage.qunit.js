@@ -236,7 +236,7 @@ sap.ui.define([
 			assert.strictEqual(c.fmtTnm(), "pTX N3 M0");
 			assert.strictEqual(c.fmtEndocrine(), "Aromataseinhibitoren");
 			assert.strictEqual(c.fmtInterval(), "Halbjährlich oder häufiger");
-			assert.strictEqual(c.observationText(OTHER, "Körpergewicht"), "085 kg");
+			assert.strictEqual(c.observationText(OTHER, "Körpergewicht"), "85 kg");
 			const sText = this.oView.findAggregatedObjects(true, (o) => o.isA("sap.m.Text") && o.getDomRef()).map((o) => o.getText()).join("|");
 			assert.ok(sText.indexOf("Erika Musterfrau-Test") >= 0, "patient name");
 			assert.ok(sText.indexOf("X110485291") >= 0, "insurance number");

@@ -80,6 +80,8 @@ sap.ui.define([
 		assert.strictEqual(CdaXml.observationText(undefined), "");
 		assert.strictEqual(CdaXml.formatValue("1", "Anzahl"), "1", "no unit for counts");
 		assert.strictEqual(CdaXml.formatValue("", "m"), "");
+		assert.ok(CdaXml.formatValue("082", "kg").startsWith("82"), "no leading zeros of the KBV fixed width: " + CdaXml.formatValue("082", "kg"));
+		assert.ok(CdaXml.formatValue("065.4", "%").startsWith("65,4"), "decimal comma: " + CdaXml.formatValue("065.4", "%"));
 	});
 
 	QUnit.test("gender, address parts and create context", function (assert) {
