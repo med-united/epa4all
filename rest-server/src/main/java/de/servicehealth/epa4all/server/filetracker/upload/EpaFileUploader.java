@@ -9,7 +9,13 @@ import ihe.iti.xds_b._2007.IDocumentManagementPortType;
 import ihe.iti.xds_b._2007.ProvideAndRegisterDocumentSetRequestType;
 import jakarta.enterprise.context.ApplicationScoped;
 
+import de.servicehealth.epa4all.xds.registrypackage.DynamicFolderBuilder;
+import jakarta.xml.bind.JAXBElement;
+import oasis.names.tc.ebxml_regrep.xsd.query._3.AdhocQueryResponse;
+import oasis.names.tc.ebxml_regrep.xsd.rim._3.IdentifiableType;
+
 import java.util.Map;
+import java.util.Objects;
 import oasis.names.tc.ebxml_regrep.xsd.rs._3.RegistryResponseType;
 
 @ApplicationScoped
@@ -25,7 +31,7 @@ public class EpaFileUploader extends EpaFileTracker<FileUpload> {
             fileUpload.getTaskId(), fileUpload.getIg(), fileUpload.getExtrinsicContext()
         );
         ProvideAndRegisterDocumentSetRequestType request = prepareProvideAndRegisterDocumentSetRequest(
-            fileUpload, epaContext, structureDefinition
+            fileUpload, epaContext, structureDefinition, documentPortType
         );
         RegistryResponseType response = documentPortType.documentRepositoryProvideAndRegisterDocumentSetB(request);
         handleUploadResponse(fileUpload, fileUpload.getDocumentBytes(), response, structureDefinition);
@@ -35,7 +41,8 @@ public class EpaFileUploader extends EpaFileTracker<FileUpload> {
     private ProvideAndRegisterDocumentSetRequestType prepareProvideAndRegisterDocumentSetRequest(
         FileUpload fileUpload,
         EpaContext epaContext,
-        StructureDefinition structureDefinition
+        StructureDefinition structureDefinition,
+        IDocumentManagementPortType documentPortType
     ) {
         String kvnr = fileUpload.getKvnr();
         UCPersoenlicheVersichertendatenXML.Versicherter.Person person = getPerson(epaContext, kvnr);
@@ -65,8 +72,31 @@ public class EpaFileUploader extends EpaFileTracker<FileUpload> {
             person.getNachname(),
             person.getTitel(),
             (String) folder.get("code"),
-            (String) folder.get("displayName")
+            (String) folder.get("displayName"),
+            findDynamicFolder(kvnr, (String) folder.get("code"), documentPortType)
         );
+    }
+
+    /**
+     * entryUUID of an approved dynamic folder (e.g. pregnancy_childbirth) that already exists in the record, or null.
+     * The ePA accepts only one folder per title, so further documents go into the existing one.
+     */
+    private String findDynamicFolder(String kvnr, String folderCode, IDocumentManagementPortType documentPortType) {
+        if (!DynamicFolderBuilder.isDynamic(folderCode)) {
+            return null;
+        }
+        AdhocQueryResponse response = documentPortType.documentRegistryRegistryStoredQuery(
+            xdsDocumentService.get().prepareFindFoldersRequest(kvnr, folderCode)
+        );
+        if (response == null || response.getRegistryObjectList() == null) {
+            return null;
+        }
+        return response.getRegistryObjectList().getIdentifiable().stream()
+            .map(JAXBElement::getValue)
+            .map(IdentifiableType::getId)
+            .filter(Objects::nonNull)
+            .findFirst()
+            .orElse(null);
     }
 
     private static UCPersoenlicheVersichertendatenXML.Versicherter.Person getPerson(EpaContext epaContext, String kvnr) {

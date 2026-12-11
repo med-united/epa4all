@@ -59,14 +59,25 @@ public class ProvideAndRegisterSingleDocumentTypeBuilder extends ProvideAndRegis
     private String kvnr;
     private String dynamicFolderCode;
     private String dynamicFolderDisplayName;
+    private String existingDynamicFolderId;
 
     /**
      * Mutterpass documents have to be submitted together with a dynamic XDS folder,
      * the ePA does not assign them to a category on its own.
      */
     public ProvideAndRegisterSingleDocumentTypeBuilder withDynamicFolder(String code, String displayName) {
+        return withDynamicFolder(code, displayName, null);
+    }
+
+    /**
+     * @param existingFolderId entryUUID of an approved folder with this code in the record (FindFolders), or null.
+     *                         The ePA rejects a second folder with the same title (XDSDuplicateFolder), so the
+     *                         document is added to the existing folder instead of creating a new one.
+     */
+    public ProvideAndRegisterSingleDocumentTypeBuilder withDynamicFolder(String code, String displayName, String existingFolderId) {
         this.dynamicFolderCode = code;
         this.dynamicFolderDisplayName = displayName;
+        this.existingDynamicFolderId = existingFolderId;
         return this;
     }
 
@@ -106,6 +117,7 @@ public class ProvideAndRegisterSingleDocumentTypeBuilder extends ProvideAndRegis
         this.folderDefinitions = new ArrayList<>(folderDefinitions);
         this.dynamicFolderCode = null;
         this.dynamicFolderDisplayName = null;
+        this.existingDynamicFolderId = null;
     }
 
     @Override
@@ -181,7 +193,13 @@ public class ProvideAndRegisterSingleDocumentTypeBuilder extends ProvideAndRegis
             .withExtrinsicObjectType(extrinsicObjectType)
             .withAssociationType1(associationType1);
 
-        if (DynamicFolderBuilder.isDynamic(dynamicFolderCode)) {
+        if (DynamicFolderBuilder.isDynamic(dynamicFolderCode) && existingDynamicFolderId != null) {
+            String folderDocumentAssociationId = generateUrnUuid();
+            registryObjectListTypeBuilder.withAssociations(
+                membership(folderDocumentAssociationId, existingDynamicFolderId, documentId),
+                membership(generateUrnUuid(), submissionSetId, folderDocumentAssociationId)
+            );
+        } else if (DynamicFolderBuilder.isDynamic(dynamicFolderCode)) {
             String folderId = generateUrnUuid();
             String folderDocumentAssociationId = generateUrnUuid();
             RegistryPackageType folder = new DynamicFolderBuilder()

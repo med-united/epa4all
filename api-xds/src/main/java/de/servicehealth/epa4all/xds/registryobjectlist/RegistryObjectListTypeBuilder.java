@@ -27,6 +27,12 @@ public class RegistryObjectListTypeBuilder {
         return this;
     }
 
+    /** Associations without a new folder, e.g. adding the document to a folder that already exists in the registry. */
+    public RegistryObjectListTypeBuilder withAssociations(AssociationType1... associations) {
+        additionalAssociations.addAll(List.of(associations));
+        return this;
+    }
+
     public RegistryObjectListTypeBuilder withRegistryPackageType(RegistryPackageType registryPackageType) {
         this.registryPackageType = registryPackageType;
         return this;
