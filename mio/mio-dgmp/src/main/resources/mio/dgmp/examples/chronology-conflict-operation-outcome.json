@@ -1,0 +1,24 @@
+{
+ "resourceType": "OperationOutcome",
+ "issue": [
+  {
+   "severity": "error",
+   "code": "conflict",
+   "details": {
+    "coding": [
+     {
+      "system": "https://gematik.de/fhir/epa-medication/CodeSystem/epa-ms-operation-outcome-details",
+      "code": "MEDSVC_EMP_CHRONOLOGY_ID_MISMATCH",
+      "display": "Mismatch between acknowledged and current eMP chronology ID"
+     }
+    ]
+   },
+   "diagnostics": "The provided chronology provenance id does not refer the most recent chronology-provenance"
+  }
+ ],
+ "meta": {
+  "profile": [
+   "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-ms-operation-outcome|1.3.1"
+  ]
+ }
+}

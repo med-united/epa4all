@@ -1,0 +1,667 @@
+{
+ "resourceType": "Bundle",
+ "id": "01a262af-97ca-72af-80e0-d19b5f2f5203",
+ "type": "searchset",
+ "total": 4,
+ "link": [
+  {
+   "relation": "self",
+   "url": "/epa/medication/api/v1/fhir/MedicationStatement?_count=50&_include=MedicationStatement%3Amedication&_total=accurate"
+  },
+  {
+   "relation": "first",
+   "url": "/epa/medication/api/v1/fhir/MedicationStatement?_count=50&_include=MedicationStatement%3Amedication&_total=accurate"
+  }
+ ],
+ "entry": [
+  {
+   "fullUrl": "http://epa4all/epa/medication/api/v1/fhir/MedicationStatement/01a2518f-7380-70d6-8019-c26a20ffca28",
+   "resource": {
+    "dateAsserted": "2026-12-07",
+    "derivedFrom": [
+     {
+      "reference": "MedicationRequest/01a2518f-737f-73e4-800d-f99c3cdbf009"
+     }
+    ],
+    "dosage": [
+     {
+      "text": "1-1-1"
+     }
+    ],
+    "effectivePeriod": {
+     "start": "2026-12-07"
+    },
+    "extension": [
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/rx-prescription-process-identifier-extension",
+      "valueIdentifier": {
+       "system": "https://gematik.de/fhir/epa-medication/sid/rx-prescription-process-identifier",
+       "value": "160.000.278.405.756.28_20261207"
+      }
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/context-extension",
+      "valueCode": "PRESCRIPTION"
+     },
+     {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationStatement.renderedDosageInstruction",
+      "valueMarkdown": "1-1-1"
+     },
+     {
+      "extension": [
+       {
+        "url": "algorithmVersion",
+        "valueString": "1.0.1"
+       },
+       {
+        "url": "language",
+        "valueCode": "de-DE"
+       }
+      ],
+      "url": "http://ig.fhir.de/igs/medication/StructureDefinition/GeneratedDosageInstructionsMeta"
+     }
+    ],
+    "id": "01a2518f-7380-70d6-8019-c26a20ffca28",
+    "medicationReference": {
+     "reference": "Medication/01a2518f-737f-7293-800f-f766993d376c"
+    },
+    "meta": {
+     "lastUpdated": "2026-12-07T17:31:25.436332Z",
+     "profile": [
+      "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-medication-statement|1.3.2"
+     ],
+     "versionId": "1"
+    },
+    "resourceType": "MedicationStatement",
+    "status": "intended",
+    "subject": {
+     "identifier": {
+      "system": "http://fhir.de/sid/gkv/kvid-10",
+      "value": "X110624006"
+     }
+    }
+   },
+   "search": {
+    "mode": "match"
+   }
+  },
+  {
+   "fullUrl": "http://epa4all/epa/medication/api/v1/fhir/MedicationStatement/01a2518f-726f-706a-8099-226e9825689b",
+   "resource": {
+    "dateAsserted": "2026-12-07",
+    "derivedFrom": [
+     {
+      "reference": "MedicationRequest/01a2518f-726e-738b-80b3-b794fa6fd47f"
+     }
+    ],
+    "dosage": [
+     {
+      "text": "1-1-1"
+     }
+    ],
+    "effectivePeriod": {
+     "start": "2026-12-07"
+    },
+    "extension": [
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/rx-prescription-process-identifier-extension",
+      "valueIdentifier": {
+       "system": "https://gematik.de/fhir/epa-medication/sid/rx-prescription-process-identifier",
+       "value": "160.000.278.405.755.31_20261207"
+      }
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/context-extension",
+      "valueCode": "PRESCRIPTION"
+     },
+     {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationStatement.renderedDosageInstruction",
+      "valueMarkdown": "1-1-1"
+     },
+     {
+      "extension": [
+       {
+        "url": "algorithmVersion",
+        "valueString": "1.0.1"
+       },
+       {
+        "url": "language",
+        "valueCode": "de-DE"
+       }
+      ],
+      "url": "http://ig.fhir.de/igs/medication/StructureDefinition/GeneratedDosageInstructionsMeta"
+     }
+    ],
+    "id": "01a2518f-726f-706a-8099-226e9825689b",
+    "medicationReference": {
+     "reference": "Medication/01a2518f-726e-7245-80b9-cc621e730ba5"
+    },
+    "meta": {
+     "lastUpdated": "2026-12-07T17:31:25.163545Z",
+     "profile": [
+      "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-medication-statement|1.3.2"
+     ],
+     "versionId": "1"
+    },
+    "resourceType": "MedicationStatement",
+    "status": "intended",
+    "subject": {
+     "identifier": {
+      "system": "http://fhir.de/sid/gkv/kvid-10",
+      "value": "X110624006"
+     }
+    }
+   },
+   "search": {
+    "mode": "match"
+   }
+  },
+  {
+   "fullUrl": "http://epa4all/epa/medication/api/v1/fhir/MedicationStatement/01a2518f-7129-705a-80ed-a770e6deea70",
+   "resource": {
+    "dateAsserted": "2026-12-07",
+    "derivedFrom": [
+     {
+      "reference": "MedicationRequest/01a2518f-7128-7392-80ba-11db14eb4b54"
+     }
+    ],
+    "dosage": [
+     {
+      "text": "1-1-1"
+     }
+    ],
+    "effectivePeriod": {
+     "start": "2026-12-07"
+    },
+    "extension": [
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/rx-prescription-process-identifier-extension",
+      "valueIdentifier": {
+       "system": "https://gematik.de/fhir/epa-medication/sid/rx-prescription-process-identifier",
+       "value": "160.000.278.405.754.34_20261207"
+      }
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/context-extension",
+      "valueCode": "PRESCRIPTION"
+     },
+     {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationStatement.renderedDosageInstruction",
+      "valueMarkdown": "1-1-1"
+     },
+     {
+      "extension": [
+       {
+        "url": "algorithmVersion",
+        "valueString": "1.0.1"
+       },
+       {
+        "url": "language",
+        "valueCode": "de-DE"
+       }
+      ],
+      "url": "http://ig.fhir.de/igs/medication/StructureDefinition/GeneratedDosageInstructionsMeta"
+     }
+    ],
+    "id": "01a2518f-7129-705a-80ed-a770e6deea70",
+    "medicationReference": {
+     "reference": "Medication/01a2518f-7128-725b-80ce-41c87d2884f2"
+    },
+    "meta": {
+     "lastUpdated": "2026-12-07T17:31:24.837194Z",
+     "profile": [
+      "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-medication-statement|1.3.2"
+     ],
+     "versionId": "1"
+    },
+    "resourceType": "MedicationStatement",
+    "status": "intended",
+    "subject": {
+     "identifier": {
+      "system": "http://fhir.de/sid/gkv/kvid-10",
+      "value": "X110624006"
+     }
+    }
+   },
+   "search": {
+    "mode": "match"
+   }
+  },
+  {
+   "fullUrl": "http://epa4all/epa/medication/api/v1/fhir/MedicationStatement/01a2518a-e299-7322-806b-f90dbf5816dd",
+   "resource": {
+    "dateAsserted": "2026-12-07",
+    "derivedFrom": [
+     {
+      "reference": "MedicationRequest/01a2518a-e299-7257-8084-0056941ab583"
+     }
+    ],
+    "dosage": [
+     {
+      "text": "1-1-1"
+     }
+    ],
+    "effectivePeriod": {
+     "start": "2026-12-07"
+    },
+    "extension": [
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/rx-prescription-process-identifier-extension",
+      "valueIdentifier": {
+       "system": "https://gematik.de/fhir/epa-medication/sid/rx-prescription-process-identifier",
+       "value": "160.000.278.405.753.37_20261207"
+      }
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/context-extension",
+      "valueCode": "PRESCRIPTION"
+     },
+     {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationStatement.renderedDosageInstruction",
+      "valueMarkdown": "1-1-1"
+     },
+     {
+      "extension": [
+       {
+        "url": "algorithmVersion",
+        "valueString": "1.0.1"
+       },
+       {
+        "url": "language",
+        "valueCode": "de-DE"
+       }
+      ],
+      "url": "http://ig.fhir.de/igs/medication/StructureDefinition/GeneratedDosageInstructionsMeta"
+     }
+    ],
+    "id": "01a2518a-e299-7322-806b-f90dbf5816dd",
+    "medicationReference": {
+     "reference": "Medication/01a2518a-e299-70b5-8015-dc672415cc91"
+    },
+    "meta": {
+     "lastUpdated": "2026-12-07T17:26:26.190019Z",
+     "profile": [
+      "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-medication-statement|1.3.2"
+     ],
+     "versionId": "1"
+    },
+    "resourceType": "MedicationStatement",
+    "status": "intended",
+    "subject": {
+     "identifier": {
+      "system": "http://fhir.de/sid/gkv/kvid-10",
+      "value": "X110624006"
+     }
+    }
+   },
+   "search": {
+    "mode": "match"
+   }
+  },
+  {
+   "fullUrl": "http://epa4all/epa/medication/api/v1/fhir/Medication/01a2518f-737f-7293-800f-f766993d376c",
+   "resource": {
+    "amount": {
+     "denominator": {
+      "value": 1
+     },
+     "numerator": {
+      "extension": [
+       {
+        "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/medication-packaging-size-extension",
+        "valueString": "1"
+       }
+      ],
+      "unit": "Tablette"
+     }
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "00027950",
+       "system": "http://fhir.de/CodeSystem/ifa/pzn"
+      }
+     ],
+     "text": "Ibuprofen Atid 600mg 10 ST"
+    },
+    "extension": [
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/drug-category-extension",
+      "valueCoding": {
+       "code": "00",
+       "system": "https://gematik.de/fhir/epa-medication/CodeSystem/epa-drug-category-cs"
+      }
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/medication-id-vaccine-extension",
+      "valueBoolean": false
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-medication-type-extension",
+      "valueCoding": {
+       "code": "781405001",
+       "display": "Medicinal product package (product)",
+       "system": "http://snomed.info/sct"
+      }
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/rx-prescription-process-identifier-extension",
+      "valueIdentifier": {
+       "system": "https://gematik.de/fhir/epa-medication/sid/rx-prescription-process-identifier",
+       "value": "160.000.278.405.756.28_20261207"
+      }
+     }
+    ],
+    "form": {
+     "coding": [
+      {
+       "code": "FTA",
+       "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM"
+      }
+     ]
+    },
+    "id": "01a2518f-737f-7293-800f-f766993d376c",
+    "identifier": [
+     {
+      "system": "https://gematik.de/fhir/epa-medication/sid/epa-medication-unique-identifier",
+      "value": "90BE59094D6F957962C086EBA8717134B07186C65E21BFB1FBEC3D3BDA0C7DCF"
+     },
+     {
+      "system": "https://gematik.de/fhir/epa-medication/sid/rx-originator-process-identifier",
+      "value": "7db4a56e-702d-4ed8-b0a5-e2b0b9fd59b1_160.000.278.405.756.28"
+     }
+    ],
+    "ingredient": [
+     {
+      "itemCodeableConcept": {
+       "extension": [
+        {
+         "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+         "valueCode": "unknown"
+        }
+       ]
+      },
+      "strength": {
+       "extension": [
+        {
+         "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+         "valueCode": "unknown"
+        }
+       ]
+      }
+     }
+    ],
+    "meta": {
+     "lastUpdated": "2026-12-07T17:31:25.436332Z",
+     "profile": [
+      "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-medication|1.3.2"
+     ],
+     "versionId": "1"
+    },
+    "resourceType": "Medication",
+    "status": "inactive"
+   },
+   "search": {
+    "mode": "include"
+   }
+  },
+  {
+   "fullUrl": "http://epa4all/epa/medication/api/v1/fhir/Medication/01a2518a-e299-70b5-8015-dc672415cc91",
+   "resource": {
+    "amount": {
+     "denominator": {
+      "value": 1
+     },
+     "numerator": {
+      "extension": [
+       {
+        "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/medication-packaging-size-extension",
+        "valueString": "1"
+       }
+      ],
+      "unit": "Tablette"
+     }
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "00027950",
+       "system": "http://fhir.de/CodeSystem/ifa/pzn"
+      }
+     ],
+     "text": "Ibuprofen Atid 600mg 10 ST"
+    },
+    "extension": [
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/drug-category-extension",
+      "valueCoding": {
+       "code": "00",
+       "system": "https://gematik.de/fhir/epa-medication/CodeSystem/epa-drug-category-cs"
+      }
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/medication-id-vaccine-extension",
+      "valueBoolean": false
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-medication-type-extension",
+      "valueCoding": {
+       "code": "781405001",
+       "display": "Medicinal product package (product)",
+       "system": "http://snomed.info/sct"
+      }
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/rx-prescription-process-identifier-extension",
+      "valueIdentifier": {
+       "system": "https://gematik.de/fhir/epa-medication/sid/rx-prescription-process-identifier",
+       "value": "160.000.278.405.753.37_20261207"
+      }
+     }
+    ],
+    "form": {
+     "coding": [
+      {
+       "code": "FTA",
+       "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM"
+      }
+     ]
+    },
+    "id": "01a2518a-e299-70b5-8015-dc672415cc91",
+    "identifier": [
+     {
+      "system": "https://gematik.de/fhir/epa-medication/sid/epa-medication-unique-identifier",
+      "value": "90BE59094D6F957962C086EBA8717134B07186C65E21BFB1FBEC3D3BDA0C7DCF"
+     },
+     {
+      "system": "https://gematik.de/fhir/epa-medication/sid/rx-originator-process-identifier",
+      "value": "8b27f762-f16b-41bc-8937-0dab4629ead3_160.000.278.405.753.37"
+     }
+    ],
+    "ingredient": [
+     {
+      "itemCodeableConcept": {
+       "extension": [
+        {
+         "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+         "valueCode": "unknown"
+        }
+       ]
+      },
+      "strength": {
+       "extension": [
+        {
+         "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+         "valueCode": "unknown"
+        }
+       ]
+      }
+     }
+    ],
+    "meta": {
+     "lastUpdated": "2026-12-07T17:26:26.190019Z",
+     "profile": [
+      "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-medication|1.3.2"
+     ],
+     "versionId": "1"
+    },
+    "resourceType": "Medication",
+    "status": "inactive"
+   },
+   "search": {
+    "mode": "include"
+   }
+  },
+  {
+   "fullUrl": "http://epa4all/epa/medication/api/v1/fhir/Medication/01a2518f-726e-7245-80b9-cc621e730ba5",
+   "resource": {
+    "amount": {
+     "denominator": {
+      "value": 1
+     },
+     "numerator": {
+      "extension": [
+       {
+        "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/medication-packaging-size-extension",
+        "valueString": "1"
+       }
+      ],
+      "unit": "Tablette"
+     }
+    },
+    "extension": [
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/drug-category-extension",
+      "valueCoding": {
+       "code": "00",
+       "system": "https://gematik.de/fhir/epa-medication/CodeSystem/epa-drug-category-cs"
+      }
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/medication-id-vaccine-extension",
+      "valueBoolean": false
+     },
+     {
+      "url": "http://fhir.de/StructureDefinition/normgroesse",
+      "valueCode": "N1"
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-medication-type-extension",
+      "valueCoding": {
+       "code": "781405001",
+       "display": "Medicinal product package (product)",
+       "system": "http://snomed.info/sct"
+      }
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/rx-prescription-process-identifier-extension",
+      "valueIdentifier": {
+       "system": "https://gematik.de/fhir/epa-medication/sid/rx-prescription-process-identifier",
+       "value": "160.000.278.405.755.31_20261207"
+      }
+     }
+    ],
+    "form": {
+     "text": "Tabletten"
+    },
+    "id": "01a2518f-726e-7245-80b9-cc621e730ba5",
+    "identifier": [
+     {
+      "system": "https://gematik.de/fhir/epa-medication/sid/epa-medication-unique-identifier",
+      "value": "1A4A1CFBFA16BF89BB3B2376896F4C1524FE33259AC57028AED090F937C21E1E"
+     },
+     {
+      "system": "https://gematik.de/fhir/epa-medication/sid/rx-originator-process-identifier",
+      "value": "7db4a56e-702d-4ed8-b0a5-e2b0b9fd59b1_160.000.278.405.755.31"
+     }
+    ],
+    "ingredient": [
+     {
+      "itemCodeableConcept": {
+       "coding": [
+        {
+         "code": "22686",
+         "system": "http://fhir.de/CodeSystem/ask"
+        }
+       ],
+       "text": "Ramipril"
+      },
+      "strength": {
+       "denominator": {
+        "unit": "Stück",
+        "value": 1
+       },
+       "numerator": {
+        "unit": "Tabletten",
+        "value": 10
+       }
+      }
+     }
+    ],
+    "meta": {
+     "lastUpdated": "2026-12-07T17:31:25.163545Z",
+     "profile": [
+      "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-medication|1.3.2"
+     ],
+     "versionId": "1"
+    },
+    "resourceType": "Medication",
+    "status": "inactive"
+   },
+   "search": {
+    "mode": "include"
+   }
+  },
+  {
+   "fullUrl": "http://epa4all/epa/medication/api/v1/fhir/Medication/01a2518f-7128-725b-80ce-41c87d2884f2",
+   "resource": {
+    "code": {
+     "text": "Penicillin"
+    },
+    "extension": [
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/drug-category-extension",
+      "valueCoding": {
+       "code": "00",
+       "system": "https://gematik.de/fhir/epa-medication/CodeSystem/epa-drug-category-cs"
+      }
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/medication-id-vaccine-extension",
+      "valueBoolean": false
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/rx-prescription-process-identifier-extension",
+      "valueIdentifier": {
+       "system": "https://gematik.de/fhir/epa-medication/sid/rx-prescription-process-identifier",
+       "value": "160.000.278.405.754.34_20261207"
+      }
+     }
+    ],
+    "id": "01a2518f-7128-725b-80ce-41c87d2884f2",
+    "identifier": [
+     {
+      "system": "https://gematik.de/fhir/epa-medication/sid/epa-medication-unique-identifier",
+      "value": "F4AF6A5F622DCF6520410C046111D053B06CA5F90355F841C19D7F13F63B4F72"
+     },
+     {
+      "system": "https://gematik.de/fhir/epa-medication/sid/rx-originator-process-identifier",
+      "value": "f73f93ed-7548-4918-aecf-2361c314a630_160.000.278.405.754.34"
+     }
+    ],
+    "meta": {
+     "lastUpdated": "2026-12-07T17:31:24.837194Z",
+     "profile": [
+      "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-medication|1.3.2"
+     ],
+     "versionId": "1"
+    },
+    "resourceType": "Medication",
+    "status": "inactive"
+   },
+   "search": {
+    "mode": "include"
+   }
+  }
+ ]
+}

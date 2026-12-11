@@ -45,6 +45,7 @@
         <module>mio-dmp-rheuma</module>
         <module>mio-fulltext-search</module>
         <module>mio-laborbefund</module>
+        <module>mio-dgmp</module>
     </modules>
 
     <properties>

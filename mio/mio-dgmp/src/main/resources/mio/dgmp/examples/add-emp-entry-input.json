@@ -1,0 +1,131 @@
+{
+ "resourceType": "Parameters",
+ "parameter": [
+  {
+   "name": "medication",
+   "part": [
+    {
+     "name": "resource",
+     "resource": {
+      "resourceType": "Medication",
+      "meta": {
+       "profile": [
+        "https://gematik.de/fhir/epa-medication/StructureDefinition/emp-medication"
+       ]
+      },
+      "extension": [
+       {
+        "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/context-extension",
+        "valueCode": "EMP"
+       }
+      ],
+      "code": {
+       "text": "Probe Ramipril 5 mg"
+      },
+      "status": "active",
+      "form": {
+       "coding": [
+        {
+         "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM",
+         "code": "TAB"
+        }
+       ]
+      },
+      "ingredient": [
+       {
+        "itemCodeableConcept": {
+         "text": "Ramipril"
+        },
+        "strength": {
+         "numerator": {
+          "value": 5,
+          "unit": "mg"
+         },
+         "denominator": {
+          "value": 1,
+          "unit": "Tbl."
+         }
+        }
+       }
+      ],
+      "id": "14792bf7-d427-4f3e-b43f-6fa220df138c"
+     }
+    }
+   ]
+  },
+  {
+   "name": "empEntry",
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "meta": {
+     "profile": [
+      "https://gematik.de/fhir/epa-medication/StructureDefinition/emp-medication-request"
+     ]
+    },
+    "extension": [
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/context-extension",
+      "valueCode": "EMP"
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/reason-patient-instruction-extension",
+      "valueString": "Bluthochdruck"
+     },
+     {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationRequest.renderedDosageInstruction",
+      "valueMarkdown": "1-0-0-0 Stück"
+     },
+     {
+      "url": "http://ig.fhir.de/igs/medication/StructureDefinition/GeneratedDosageInstructionsMeta",
+      "extension": [
+       {
+        "url": "algorithmVersion",
+        "valueString": "1.0.1"
+       },
+       {
+        "url": "language",
+        "valueCode": "de-DE"
+       }
+      ]
+     }
+    ],
+    "status": "active",
+    "intent": "plan",
+    "subject": {
+     "identifier": {
+      "system": "http://fhir.de/sid/gkv/kvid-10",
+      "value": "X110624006"
+     }
+    },
+    "authoredOn": "2026-12-10",
+    "dosageInstruction": [
+     {
+      "timing": {
+       "repeat": {
+        "frequency": 1,
+        "period": 1,
+        "periodUnit": "d",
+        "when": [
+         "MORN"
+        ]
+       }
+      },
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "value": 1,
+         "unit": "Stück",
+         "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BMP_DOSIEREINHEIT",
+         "code": "1"
+        }
+       }
+      ]
+     }
+    ],
+    "medicationReference": {
+     "reference": "Medication/14792bf7-d427-4f3e-b43f-6fa220df138c"
+    }
+   }
+  }
+ ]
+}

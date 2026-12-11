@@ -1,0 +1,261 @@
+{
+ "resourceType": "Parameters",
+ "meta": {
+  "profile": [
+   "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-op-emp-entry-output-parameters"
+  ]
+ },
+ "id": "01a262b0-2e2a-7104-8051-04a6c17c6aa7",
+ "parameter": [
+  {
+   "name": "empEntry",
+   "resource": {
+    "authoredOn": "2026-12-10",
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "1",
+         "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BMP_DOSIEREINHEIT",
+         "unit": "Stück",
+         "value": 1
+        }
+       }
+      ],
+      "timing": {
+       "repeat": {
+        "frequency": 1,
+        "period": 1,
+        "periodUnit": "d",
+        "when": [
+         "MORN"
+        ]
+       }
+      }
+     }
+    ],
+    "extension": [
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/reason-patient-instruction-extension",
+      "valueString": "Bluthochdruck"
+     },
+     {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationRequest.renderedDosageInstruction",
+      "valueMarkdown": "1-0-0-0 Stück"
+     },
+     {
+      "extension": [
+       {
+        "url": "algorithmVersion",
+        "valueString": "1.0.1"
+       },
+       {
+        "url": "language",
+        "valueCode": "de-DE"
+       }
+      ],
+      "url": "http://ig.fhir.de/igs/medication/StructureDefinition/GeneratedDosageInstructionsMeta"
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/emp-origin-medication-extension",
+      "valueReference": {
+       "reference": "Medication/01a262b0-2e64-70f7-801e-bf9ddf81b1f2"
+      }
+     },
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/context-extension",
+      "valueCode": "EMP"
+     }
+    ],
+    "id": "01a262b0-2e64-7140-80ee-5f2459c996a4",
+    "identifier": [
+     {
+      "system": "https://gematik.de/fhir/sid/emp-identifier",
+      "value": "01a262b0-2e64-7140-80ee-5f2459c996a4"
+     }
+    ],
+    "intent": "plan",
+    "medicationReference": {
+     "reference": "Medication/01a262b0-2e64-70f7-801e-bf9ddf81b1f2"
+    },
+    "meta": {
+     "lastUpdated": "2026-12-11T01:20:43.071134Z",
+     "profile": [
+      "https://gematik.de/fhir/epa-medication/StructureDefinition/emp-medication-request|1.3.2"
+     ],
+     "versionId": "1"
+    },
+    "resourceType": "MedicationRequest",
+    "status": "active",
+    "subject": {
+     "identifier": {
+      "system": "http://fhir.de/sid/gkv/kvid-10",
+      "value": "X110624006"
+     }
+    }
+   }
+  },
+  {
+   "name": "medication",
+   "resource": {
+    "code": {
+     "text": "Probe Ramipril 5 mg"
+    },
+    "extension": [
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/context-extension",
+      "valueCode": "EMP"
+     }
+    ],
+    "form": {
+     "coding": [
+      {
+       "code": "TAB",
+       "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM"
+      }
+     ]
+    },
+    "id": "01a262b0-2e64-70f7-801e-bf9ddf81b1f2",
+    "identifier": [
+     {
+      "system": "https://gematik.de/fhir/epa-medication/sid/epa-medication-unique-identifier",
+      "value": "BC6248A36A3E733A244D9D0B50622FA53A2D4B38DB61E98A3A2C7C62779C6AE9"
+     }
+    ],
+    "ingredient": [
+     {
+      "itemCodeableConcept": {
+       "text": "Ramipril"
+      },
+      "strength": {
+       "denominator": {
+        "unit": "Tbl.",
+        "value": 1
+       },
+       "numerator": {
+        "unit": "mg",
+        "value": 5
+       }
+      }
+     }
+    ],
+    "meta": {
+     "lastUpdated": "2026-12-11T01:20:43.071134Z",
+     "profile": [
+      "https://gematik.de/fhir/epa-medication/StructureDefinition/emp-medication|1.3.2"
+     ],
+     "versionId": "1"
+    },
+    "resourceType": "Medication",
+    "status": "active"
+   }
+  },
+  {
+   "name": "relatedActivity",
+   "resource": {
+    "activity": {
+     "coding": [
+      {
+       "code": "CREATE",
+       "display": "create",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-DataOperation"
+      }
+     ]
+    },
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "code": "author",
+         "display": "Author",
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+        }
+       ]
+      },
+      "who": {
+       "display": "Praxis Lukas Freiherr HünschTEST-ONLY",
+       "identifier": {
+        "system": "https://gematik.de/fhir/sid/telematik-id",
+        "value": "1-SMC-B-Testkarte-883110000141773"
+       },
+       "reference": "Organization/01a2518a-e298-73c7-802c-5c9e738233cb"
+      }
+     }
+    ],
+    "id": "01a262b0-2e64-7163-8049-aa97861d0c17",
+    "meta": {
+     "lastUpdated": "2026-12-11T01:20:43.071134Z",
+     "profile": [
+      "https://gematik.de/fhir/epa/StructureDefinition/epa-activity-provenance|1.3.0"
+     ],
+     "versionId": "1"
+    },
+    "recorded": "2026-12-11T01:20:43.071134Z",
+    "resourceType": "Provenance",
+    "target": [
+     {
+      "reference": "MedicationRequest/01a262b0-2e64-7140-80ee-5f2459c996a4/_history/1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "relatedChronology",
+   "resource": {
+    "activity": {
+     "coding": [
+      {
+       "code": "UPDATE",
+       "display": "revise",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-DataOperation"
+      }
+     ]
+    },
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "code": "author",
+         "display": "Author",
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+        }
+       ]
+      },
+      "who": {
+       "display": "Praxis Lukas Freiherr HünschTEST-ONLY",
+       "identifier": {
+        "system": "https://gematik.de/fhir/sid/telematik-id",
+        "value": "1-SMC-B-Testkarte-883110000141773"
+       },
+       "reference": "Organization/01a2518a-e298-73c7-802c-5c9e738233cb"
+      }
+     }
+    ],
+    "extension": [
+     {
+      "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/is-emp-chronology-extension",
+      "valueBoolean": true
+     }
+    ],
+    "id": "01a262b0-2e64-71c6-80c3-0e7ddb4e0d9a",
+    "meta": {
+     "lastUpdated": "2026-12-11T01:20:43.071134Z",
+     "profile": [
+      "https://gematik.de/fhir/epa-medication/StructureDefinition/emp-chronology-provenance|1.3.2"
+     ],
+     "versionId": "1"
+    },
+    "recorded": "2026-12-11T01:20:43.071134Z",
+    "resourceType": "Provenance",
+    "target": [
+     {
+      "reference": "MedicationRequest/01a262b0-2e64-7140-80ee-5f2459c996a4/_history/1"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,400 @@
+<!--
+  dgMP: medication plan (eMP) and medication list (eML) of the ePA Medication Service (mio/mio-dgmp/SPEC.md, chapter 3).
+  Models: "fhir" = sap.fhir.model.r4.FHIRModel of the host (all reads), "edit" = JSONModel on the resources of an
+  operation (create/change/Nachtrag), "view" = UI state, "term" = model/terminology.json, "dgmpI18n" = texts.
+  Table items are bound in the controller (the request parameters carry the KVNR of the patient).
+-->
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	xmlns:uxap="sap.uxap"
+	xmlns:form="sap.ui.layout.form"
+	controllerName="medunited.mio.dgmp.controller.Dgmp"
+	height="100%">
+	<NavContainer id="nav" height="100%">
+
+		<!-- ============ 3.1 Medikation: eMP, eML, Versionen ============ -->
+		<uxap:ObjectPageLayout id="listPage" upperCaseAnchorBar="false" useIconTabBar="false" toggleHeaderOnTitleClick="true"
+			busy="{view>/busy}" busyIndicatorDelay="0">
+			<uxap:headerTitle>
+				<uxap:ObjectPageDynamicHeaderTitle>
+					<uxap:heading>
+						<Title text="{dgmpI18n>title}" wrapping="true" />
+					</uxap:heading>
+					<uxap:expandedContent>
+						<Text text="{view>/patient/name} · {view>/patient/kvid10}" />
+					</uxap:expandedContent>
+					<uxap:snappedContent>
+						<Text text="{view>/patient/name} · {view>/patient/kvid10}" />
+					</uxap:snappedContent>
+					<uxap:actions>
+						<Button id="createEmpButton" text="{dgmpI18n>createEmp}" type="Emphasized" icon="sap-icon://add" press=".onCreateEmp" />
+						<Button id="addEmlButton" text="{dgmpI18n>addEml}" icon="sap-icon://add-document" press=".onOpenAddEml" />
+						<Button id="refreshButton" icon="sap-icon://refresh" tooltip="{dgmpI18n>refresh}" press=".onRefresh" />
+					</uxap:actions>
+					<uxap:navigationActions>
+						<Button icon="sap-icon://decline" type="Transparent" tooltip="{dgmpI18n>close}" press=".onClose" visible="{view>/closable}" />
+					</uxap:navigationActions>
+				</uxap:ObjectPageDynamicHeaderTitle>
+			</uxap:headerTitle>
+			<uxap:headerContent>
+				<HBox wrap="Wrap">
+					<VBox class="sapUiMediumMarginEnd">
+						<Label text="{dgmpI18n>groupActive}" />
+						<ObjectNumber number="{view>/count/active}" state="Success" />
+					</VBox>
+					<VBox class="sapUiMediumMarginEnd">
+						<Label text="{dgmpI18n>groupOnHold}" />
+						<ObjectNumber number="{view>/count/onHold}" state="Warning" />
+					</VBox>
+					<VBox class="sapUiMediumMarginEnd">
+						<Label text="{dgmpI18n>emlEntries}" />
+						<ObjectNumber number="{view>/count/eml}" />
+					</VBox>
+					<VBox class="sapUiMediumMarginEnd">
+						<Label text="{dgmpI18n>lastChange}" />
+						<Text text="{view>/lastChange}" />
+					</VBox>
+				</HBox>
+			</uxap:headerContent>
+			<uxap:sections>
+				<uxap:ObjectPageSection title="{dgmpI18n>sectionEmp}" titleUppercase="false">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="{dgmpI18n>groupActive}" titleUppercase="false">
+							<Table id="empActiveTable" noDataText="{dgmpI18n>noEmp}">
+								<columns>
+									<Column><Text text="{dgmpI18n>colMedication}" /></Column>
+									<Column><Text text="{dgmpI18n>colDosage}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{dgmpI18n>colReason}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{dgmpI18n>colNotes}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{dgmpI18n>colPeriod}" /></Column>
+									<Column hAlign="End"><Text text="{dgmpI18n>colStatus}" /></Column>
+								</columns>
+							</Table>
+						</uxap:ObjectPageSubSection>
+						<uxap:ObjectPageSubSection title="{dgmpI18n>groupOnHold}" titleUppercase="false">
+							<Table id="empOnHoldTable" noDataText="{dgmpI18n>noEntries}">
+								<columns>
+									<Column><Text text="{dgmpI18n>colMedication}" /></Column>
+									<Column><Text text="{dgmpI18n>colDosage}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{dgmpI18n>colReason}" /></Column>
+									<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{dgmpI18n>colNotes}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{dgmpI18n>colPeriod}" /></Column>
+									<Column hAlign="End"><Text text="{dgmpI18n>colStatus}" /></Column>
+								</columns>
+							</Table>
+						</uxap:ObjectPageSubSection>
+						<uxap:ObjectPageSubSection title="{dgmpI18n>groupHistory}" titleUppercase="false">
+							<VBox>
+								<CheckBox id="showHistory" text="{dgmpI18n>showHistory}" selected="{view>/showHistory}" select=".onShowHistory" />
+								<Table id="empHistoryTable" noDataText="{dgmpI18n>noEntries}" visible="{view>/showHistory}">
+									<columns>
+										<Column><Text text="{dgmpI18n>colMedication}" /></Column>
+										<Column><Text text="{dgmpI18n>colDosage}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{dgmpI18n>colReason}" /></Column>
+										<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{dgmpI18n>colNotes}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{dgmpI18n>colPeriod}" /></Column>
+										<Column hAlign="End"><Text text="{dgmpI18n>colStatus}" /></Column>
+									</columns>
+								</Table>
+							</VBox>
+						</uxap:ObjectPageSubSection>
+					</uxap:subSections>
+				</uxap:ObjectPageSection>
+				<uxap:ObjectPageSection title="{dgmpI18n>sectionEml}" titleUppercase="false">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="{dgmpI18n>sectionEml}" titleUppercase="false">
+							<Table id="emlTable" noDataText="{dgmpI18n>noEml}">
+								<columns>
+									<Column width="7rem"><Text text="{dgmpI18n>colDate}" /></Column>
+									<Column><Text text="{dgmpI18n>colMedication}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{dgmpI18n>colDosage}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{dgmpI18n>colOrigin}" /></Column>
+									<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{dgmpI18n>colOnEmp}" /></Column>
+									<Column hAlign="End"><Text text="{dgmpI18n>colActions}" /></Column>
+								</columns>
+							</Table>
+						</uxap:ObjectPageSubSection>
+					</uxap:subSections>
+				</uxap:ObjectPageSection>
+				<uxap:ObjectPageSection title="{dgmpI18n>sectionVersions}" titleUppercase="false">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="{dgmpI18n>sectionVersions}" titleUppercase="false">
+							<Table id="versionTable" noDataText="{dgmpI18n>noEmp}">
+								<columns>
+									<Column><Text text="{dgmpI18n>colRecorded}" /></Column>
+									<Column><Text text="{dgmpI18n>colOrganization}" /></Column>
+									<Column hAlign="End"><Text text="{dgmpI18n>colChangedEntries}" /></Column>
+								</columns>
+							</Table>
+						</uxap:ObjectPageSubSection>
+					</uxap:subSections>
+				</uxap:ObjectPageSection>
+			</uxap:sections>
+		</uxap:ObjectPageLayout>
+
+		<!-- ============ 3.2 eMP-Eintrag: Anzeige (Kontext fhir>/MedicationRequest/<id>), Bearbeiten, Anlegen ============ -->
+		<uxap:ObjectPageLayout id="entryPage" upperCaseAnchorBar="false" useIconTabBar="false" showFooter="{= ${view>/mode} !== 'display' }"
+			busy="{view>/busy}" busyIndicatorDelay="0">
+			<uxap:headerTitle>
+				<uxap:ObjectPageDynamicHeaderTitle>
+					<uxap:breadcrumbs>
+						<Breadcrumbs>
+							<Link text="{dgmpI18n>title}" press=".onNavBack" />
+						</Breadcrumbs>
+					</uxap:breadcrumbs>
+					<uxap:heading>
+						<Title id="entryTitle" wrapping="true" text="{= ${view>/mode} === 'create' ? ${dgmpI18n>createEmpTitle} : ${view>/entry/name} }" />
+					</uxap:heading>
+					<uxap:expandedContent>
+						<Text text="{view>/entry/ingredient}" />
+					</uxap:expandedContent>
+					<uxap:actions>
+						<ObjectStatus id="entryStatus" text="{view>/entry/statusText}" state="{view>/entry/statusState}" visible="{= ${view>/mode} !== 'create' }" />
+						<Button id="editButton" text="{dgmpI18n>edit}" type="Emphasized" press=".onEdit"
+							visible="{= ${view>/mode} === 'display' &amp;&amp; ${view>/entry/editable} }" />
+						<Button id="pauseButton" text="{dgmpI18n>pause}" press=".onSetStatus" visible="{= ${view>/mode} === 'display' &amp;&amp; ${view>/entry/status} === 'active' }">
+							<customData><core:CustomData key="status" value="on-hold" /></customData>
+						</Button>
+						<Button id="activateButton" text="{dgmpI18n>activate}" press=".onSetStatus" visible="{= ${view>/mode} === 'display' &amp;&amp; ${view>/entry/status} === 'on-hold' }">
+							<customData><core:CustomData key="status" value="active" /></customData>
+						</Button>
+						<Button id="finishButton" text="{dgmpI18n>finish}" press=".onFinish" visible="{= ${view>/mode} === 'display' &amp;&amp; ${view>/entry/editable} }" />
+						<Button id="errorButton" text="{dgmpI18n>enteredInError}" type="Transparent" press=".onEnteredInError" visible="{= ${view>/mode} === 'display' &amp;&amp; ${view>/entry/editable} }" />
+					</uxap:actions>
+					<uxap:navigationActions>
+						<Button icon="sap-icon://nav-back" type="Transparent" tooltip="{dgmpI18n>back}" press=".onNavBack" />
+					</uxap:navigationActions>
+				</uxap:ObjectPageDynamicHeaderTitle>
+			</uxap:headerTitle>
+			<uxap:headerContent>
+				<HBox wrap="Wrap" visible="{= ${view>/mode} !== 'create' }">
+					<VBox class="sapUiMediumMarginEnd">
+						<Label text="{dgmpI18n>colDosage}" />
+						<Text text="{view>/entry/dosage}" />
+					</VBox>
+					<VBox class="sapUiMediumMarginEnd">
+						<Label text="{dgmpI18n>colPeriod}" />
+						<Text text="{view>/entry/period}" />
+					</VBox>
+					<VBox class="sapUiMediumMarginEnd">
+						<Label text="{dgmpI18n>empIdentifier}" />
+						<Text text="{view>/entry/identifier}" />
+					</VBox>
+					<VBox class="sapUiMediumMarginEnd">
+						<Label text="{dgmpI18n>lastChange}" />
+						<Text text="{view>/entry/lastUpdated}" />
+					</VBox>
+				</HBox>
+			</uxap:headerContent>
+			<uxap:sections>
+				<uxap:ObjectPageSection title="{dgmpI18n>sectionMedication}" titleUppercase="false">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="{dgmpI18n>sectionMedication}" titleUppercase="false">
+							<VBox>
+								<form:SimpleForm layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="4" columnsL="1" columnsM="1"
+									visible="{= ${view>/mode} !== 'create' || ${edit>/medicationMode} === 'reference' }">
+									<Label text="{dgmpI18n>medicationName}" />
+									<Text id="medicationNameText" text="{view>/entry/name}" />
+									<Label text="{dgmpI18n>pzn}" />
+									<Text text="{view>/entry/pzn}" />
+									<Label text="{dgmpI18n>ingredient}" />
+									<Text text="{view>/entry/ingredient}" />
+									<Label text="{dgmpI18n>strength}" />
+									<Text text="{view>/entry/strength}" />
+									<Label text="{dgmpI18n>doseForm}" />
+									<Text text="{view>/entry/form}" />
+								</form:SimpleForm>
+								<VBox visible="{= ${view>/mode} === 'create' }">
+									<core:Fragment fragmentName="medunited.mio.dgmp.view.MedicationForm" type="XML" />
+								</VBox>
+							</VBox>
+						</uxap:ObjectPageSubSection>
+					</uxap:subSections>
+				</uxap:ObjectPageSection>
+				<uxap:ObjectPageSection title="{dgmpI18n>sectionDosage}" titleUppercase="false">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="{dgmpI18n>sectionDosage}" titleUppercase="false">
+							<VBox>
+								<form:SimpleForm layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="4" columnsL="1" columnsM="1" visible="{= ${view>/mode} === 'display' }">
+									<Label text="{dgmpI18n>colDosage}" />
+									<Text id="dosageText" text="{view>/entry/dosage}" />
+								</form:SimpleForm>
+								<VBox visible="{= ${view>/mode} !== 'display' }">
+									<core:Fragment fragmentName="medunited.mio.dgmp.view.DosageForm" type="XML" />
+								</VBox>
+							</VBox>
+						</uxap:ObjectPageSubSection>
+					</uxap:subSections>
+				</uxap:ObjectPageSection>
+				<uxap:ObjectPageSection title="{dgmpI18n>sectionPlanning}" titleUppercase="false">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="{dgmpI18n>sectionPlanning}" titleUppercase="false">
+							<VBox>
+								<form:SimpleForm layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="4" columnsL="1" columnsM="1" visible="{= ${view>/mode} === 'display' }">
+									<Label text="{dgmpI18n>colStatus}" />
+									<Text text="{view>/entry/statusText}" />
+									<Label text="{dgmpI18n>colPeriod}" />
+									<Text text="{view>/entry/period}" />
+									<Label text="{dgmpI18n>reason}" />
+									<Text id="reasonText" text="{view>/entry/reason}" />
+									<Label text="{dgmpI18n>reasonCode}" />
+									<Text text="{view>/entry/reasonCode}" />
+									<Label text="{dgmpI18n>patientNote}" />
+									<Text text="{view>/entry/patientNote}" />
+									<Label text="{dgmpI18n>note}" />
+									<Text text="{view>/entry/note}" />
+									<Label text="{dgmpI18n>authoredOn}" />
+									<Text text="{view>/entry/authoredOn}" />
+								</form:SimpleForm>
+								<form:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="4" columnsL="1" columnsM="1"
+									visible="{= ${view>/mode} !== 'display' }">
+									<Label text="{dgmpI18n>colStatus}" />
+									<Select selectedKey="{edit>/medicationRequest/status}" enabled="{= ${view>/mode} === 'create' }">
+										<core:Item key="active" text="{dgmpI18n>status_active}" />
+										<core:Item key="on-hold" text="{dgmpI18n>status_on-hold}" />
+									</Select>
+									<Label text="{dgmpI18n>periodStart}" />
+									<DatePicker value="{edit>/medicationRequest/extension/3/valuePeriod/start}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" width="12rem" />
+									<Label text="{dgmpI18n>periodEnd}" />
+									<DatePicker value="{edit>/medicationRequest/extension/3/valuePeriod/end}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" width="12rem" />
+									<Label text="{dgmpI18n>reason}" />
+									<Input id="reasonInput" value="{edit>/medicationRequest/extension/1/valueString}" placeholder="{dgmpI18n>reasonPlaceholder}" />
+									<Label text="{dgmpI18n>reasonCode}" />
+									<HBox>
+										<Input value="{edit>/medicationRequest/reasonCode/0/coding/0/code}" width="7rem" placeholder="I10.00" />
+										<Input value="{edit>/medicationRequest/reasonCode/0/coding/0/display}" placeholder="{dgmpI18n>reasonCodeDisplay}" class="sapUiTinyMarginBegin" width="100%" />
+									</HBox>
+									<Label text="{dgmpI18n>patientNote}" />
+									<TextArea value="{edit>/medicationRequest/extension/2/valueAnnotation/text}" rows="2" width="100%" />
+									<Label text="{dgmpI18n>note}" />
+									<TextArea value="{edit>/medicationRequest/note/0/text}" rows="2" width="100%" />
+								</form:SimpleForm>
+							</VBox>
+						</uxap:ObjectPageSubSection>
+					</uxap:subSections>
+				</uxap:ObjectPageSection>
+				<uxap:ObjectPageSection title="{dgmpI18n>sectionLinked}" titleUppercase="false" visible="{= ${view>/mode} === 'display' }">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="{dgmpI18n>sectionLinked}" titleUppercase="false">
+							<Table id="linkedTable" noDataText="{dgmpI18n>noLinked}">
+								<columns>
+									<Column width="7rem"><Text text="{dgmpI18n>colDate}" /></Column>
+									<Column><Text text="{dgmpI18n>colMedication}" /></Column>
+									<Column><Text text="{dgmpI18n>colDosage}" /></Column>
+									<Column><Text text="{dgmpI18n>colOrigin}" /></Column>
+								</columns>
+							</Table>
+						</uxap:ObjectPageSubSection>
+					</uxap:subSections>
+				</uxap:ObjectPageSection>
+				<uxap:ObjectPageSection title="{dgmpI18n>sectionHistory}" titleUppercase="false" visible="{= ${view>/mode} === 'display' }">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="{dgmpI18n>sectionHistory}" titleUppercase="false">
+							<Table id="provenanceTable" noDataText="{dgmpI18n>noEntries}">
+								<columns>
+									<Column><Text text="{dgmpI18n>colRecorded}" /></Column>
+									<Column><Text text="{dgmpI18n>colActivity}" /></Column>
+									<Column><Text text="{dgmpI18n>colOrganization}" /></Column>
+									<Column hAlign="End"><Text text="{dgmpI18n>colVersion}" /></Column>
+								</columns>
+							</Table>
+						</uxap:ObjectPageSubSection>
+					</uxap:subSections>
+				</uxap:ObjectPageSection>
+			</uxap:sections>
+			<uxap:footer>
+				<OverflowToolbar>
+					<ToolbarSpacer />
+					<Button id="saveButton" text="{dgmpI18n>saveToEpa}" type="Emphasized" press=".onSave" />
+					<Button id="cancelButton" text="{dgmpI18n>cancel}" press=".onCancelEdit" />
+				</OverflowToolbar>
+			</uxap:footer>
+		</uxap:ObjectPageLayout>
+	</NavContainer>
+
+	<mvc:dependents>
+		<!-- shared row templates (bound in the controller) -->
+		<ColumnListItem id="empTemplate" type="Navigation" press=".onOpenEntry">
+			<cells>
+				<ObjectIdentifier title="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtMedicationName'}"
+					text="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtMedicationDetails'}" />
+				<Text text="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtDosage'}" />
+				<ObjectIdentifier title="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtReason'}"
+					text="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtReasonCode'}" />
+				<Text text="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtNotes'}" />
+				<Text text="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtPeriod'}" />
+				<ObjectStatus text="{parts: ['fhir>id', 'fhir>status'], formatter: '.fmtStatusText'}"
+					state="{parts: ['fhir>id', 'fhir>status'], formatter: '.fmtStatusState'}" />
+			</cells>
+		</ColumnListItem>
+		<ColumnListItem id="emlTemplate">
+			<cells>
+				<Text text="{parts: ['fhir>effectivePeriod/start', 'fhir>dateAsserted'], formatter: '.fmtStatementDate'}" />
+				<ObjectIdentifier title="{parts: ['fhir>medicationReference/reference'], formatter: '.fmtStatementMedicationName'}"
+					text="{parts: ['fhir>medicationReference/reference'], formatter: '.fmtStatementMedicationDetails'}" />
+				<Text text="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtStatementDosage'}" />
+				<ObjectStatus text="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtStatementOrigin'}"
+					state="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtStatementOriginState'}" />
+				<Text text="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtStatementOnEmp'}" />
+				<HBox justifyContent="End">
+					<Button text="{dgmpI18n>takeOverToEmp}" type="Transparent" press=".onTakeOverToEmp"
+						visible="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtCanTakeOver'}" />
+					<Button text="{dgmpI18n>unlinkEmp}" type="Transparent" press=".onUnlinkEmp"
+						visible="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtCanUnlink'}" />
+					<Button text="{dgmpI18n>cancelEml}" type="Reject" press=".onCancelEml"
+						visible="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtCanCancel'}" />
+				</HBox>
+			</cells>
+		</ColumnListItem>
+		<ColumnListItem id="versionTemplate">
+			<cells>
+				<Text text="{path: 'fhir>recorded', formatter: '.fmtDate'}" />
+				<Text text="{fhir>agent/0/who/display}" />
+				<Text text="{path: 'fhir>target', formatter: '.fmtCount'}" />
+			</cells>
+		</ColumnListItem>
+		<ColumnListItem id="linkedTemplate">
+			<cells>
+				<Text text="{parts: ['fhir>effectivePeriod/start', 'fhir>dateAsserted'], formatter: '.fmtStatementDate'}" />
+				<Text text="{parts: ['fhir>medicationReference/reference'], formatter: '.fmtStatementMedicationName'}" />
+				<Text text="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtStatementDosage'}" />
+				<Text text="{parts: ['fhir>id', 'fhir>meta/versionId'], formatter: '.fmtStatementOrigin'}" />
+			</cells>
+		</ColumnListItem>
+		<ColumnListItem id="provenanceTemplate">
+			<cells>
+				<Text text="{path: 'fhir>recorded', formatter: '.fmtDate'}" />
+				<Text text="{fhir>activity/coding/0/code}" />
+				<Text text="{fhir>agent/0/who/display}" />
+				<Text text="{path: 'fhir>target/0/reference', formatter: '.fmtVersion'}" />
+			</cells>
+		</ColumnListItem>
+
+		<!-- 3.3 Medikation nachtragen ($add-eml-entry, optional $add-emp-entry + $link-emp) -->
+		<Dialog id="addEmlDialog" title="{dgmpI18n>addEmlTitle}" contentWidth="44rem" resizable="true" draggable="true" busy="{view>/busy}" busyIndicatorDelay="0">
+			<content>
+				<MessageStrip text="{dgmpI18n>addEmlHint}" showIcon="true" class="sapUiSmallMargin" />
+				<core:Fragment fragmentName="medunited.mio.dgmp.view.MedicationForm" type="XML" />
+				<core:Fragment fragmentName="medunited.mio.dgmp.view.DosageForm" type="XML" />
+				<form:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="4" columnsL="1" columnsM="1">
+					<Label text="{dgmpI18n>periodStart}" />
+					<DatePicker value="{edit>/medicationStatement/effectivePeriod/start}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" width="12rem" />
+					<Label text="{dgmpI18n>periodEnd}" />
+					<DatePicker value="{edit>/medicationStatement/effectivePeriod/end}" valueFormat="yyyy-MM-dd" displayFormat="dd.MM.yyyy" width="12rem" />
+					<Label text="" />
+					<CheckBox id="addToEmpCheckBox" text="{dgmpI18n>addToEmp}" selected="{edit>/addToEmp}" />
+					<Label text="{dgmpI18n>reason}" visible="{edit>/addToEmp}" />
+					<Input value="{edit>/reason}" visible="{edit>/addToEmp}" placeholder="{dgmpI18n>reasonPlaceholder}" />
+				</form:SimpleForm>
+			</content>
+			<beginButton>
+				<Button id="addEmlSaveButton" text="{dgmpI18n>saveToEpa}" type="Emphasized" press=".onAddEml" />
+			</beginButton>
+			<endButton>
+				<Button text="{dgmpI18n>cancel}" press=".onCloseAddEml" />
+			</endButton>
+		</Dialog>
+	</mvc:dependents>
+</mvc:View>

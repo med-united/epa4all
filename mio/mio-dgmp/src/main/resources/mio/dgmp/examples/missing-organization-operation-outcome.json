@@ -1,0 +1,24 @@
+{
+ "resourceType": "OperationOutcome",
+ "issue": [
+  {
+   "severity": "error",
+   "code": "invalid",
+   "details": {
+    "coding": [
+     {
+      "system": "https://gematik.de/fhir/epa/CodeSystem/epa-operation-outcome-details-codes",
+      "code": "SVC_ORG_HEADER_PROFILE_MISMATCH",
+      "display": "Profile mismatch in header X-Requesting-Organization"
+     }
+    ]
+   },
+   "diagnostics": "No organization header is provided."
+  }
+ ],
+ "meta": {
+  "profile": [
+   "https://gematik.de/fhir/epa-medication/StructureDefinition/epa-ms-operation-outcome|1.3.1"
+  ]
+ }
+}
