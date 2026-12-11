@@ -28,6 +28,7 @@ sap.ui.define([
 	var EMP_SEARCH = { context: "EMP", _include: "MedicationRequest:medication", _total: "accurate", _sort: "-authoredon" };
 	var STATE = { active: "Success", "on-hold": "Warning", completed: "None", stopped: "Error", "entered-in-error": "Error" };
 	var iTemporaryId = 0;
+	var PAGE_SIZE = 100;
 
 	/** response text of a failed request (sap.ui.core.message.Message of the FHIRModel) */
 	function errorDescription(oError) {
@@ -104,7 +105,9 @@ sap.ui.define([
 			var oTable = this.byId(sTableId);
 			oTable.bindItems({
 				path: "fhir>" + sPath,
-				parameters: { request: Object.assign({ "x-insurantid": this._kvid10() }, mRequest) },
+				// one page of up to PAGE_SIZE matches: the host FHIRModel cannot follow the relative next links of the
+				// medication service, so the lists do not grow (SPEC.md 9)
+				parameters: { request: Object.assign({ "x-insurantid": this._kvid10(), _count: PAGE_SIZE }, mRequest) },
 				template: this.byId(sTemplateId),
 				templateShareable: true,
 				events: fnCount ? {
@@ -333,7 +336,7 @@ sap.ui.define([
 				"based-on-emp": "MedicationRequest/" + sId, _include: "MedicationStatement:medication", _total: "accurate"
 			});
 			this._bindTable("provenanceTable", "provenanceTemplate", "/Provenance", {
-				target: "MedicationRequest/" + sId, _total: "accurate", _sort: "-recorded"
+				target: "MedicationRequest/" + sId, "is-emp-chronology": "false", _total: "accurate", _sort: "-recorded"
 			});
 		},
 
@@ -624,7 +627,10 @@ sap.ui.define([
 			var sReference = DgmpFhir.empReference(oStatement);
 			var that = this;
 			return this._loadResource("MedicationRequest", DgmpFhir.referenceId(sReference)).then(function (oMedicationRequest) {
-				return that._operation("/MedicationStatement/" + oStatement.id + "/$unlink-emp", DgmpFhir.linkEmpParameters(DgmpFhir.empIdentifier(oMedicationRequest)));
+				return that._withChronology(function (sChronologyId) {
+					return that._operation("/MedicationStatement/" + oStatement.id + "/$unlink-emp",
+						DgmpFhir.linkEmpParameters(DgmpFhir.empIdentifier(oMedicationRequest), sChronologyId));
+				});
 			}).then(function (oResult) {
 				MessageToast.show(that._text("savedUnlink"));
 				that._bindLists();
@@ -637,7 +643,10 @@ sap.ui.define([
 			if (!sStatementId || !oEmpEntry) {
 				return Promise.resolve(oEmpResult);
 			}
-			return this._operation("/MedicationStatement/" + sStatementId + "/$link-emp", DgmpFhir.linkEmpParameters(DgmpFhir.empIdentifier(oEmpEntry)));
+			var that = this;
+			return this._withChronology(function (sChronologyId) {
+				return that._operation("/MedicationStatement/" + sStatementId + "/$link-emp", DgmpFhir.linkEmpParameters(DgmpFhir.empIdentifier(oEmpEntry), sChronologyId));
+			});
 		},
 
 		/* =================== requests =================== */

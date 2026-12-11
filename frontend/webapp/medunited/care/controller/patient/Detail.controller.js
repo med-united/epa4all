@@ -623,6 +623,36 @@ sap.ui.define([
 				"document": encodeURIComponent("/render/v1/emp/pdf?x-insurantid="+sPatientId)
 			});
 		},
+		/**
+		 * Medikationsplan (dgMP, EPA-578): library medunited.mio.dgmp (mio/mio-dgmp/SPEC.md) in the end column.
+		 * It reads and writes through the "fhir" FHIRModel (/fhir/ proxy to the ePA medication service); the
+		 * organization of the SMC-B (X-Requesting-Organization) is only read from the cards on the first write.
+		 */
+		onOpenDgmp: function () {
+			const oFlexibleColumnLayout = this.getOwnerComponent().getRootControl().byId("fcl");
+			const oLayoutModel = this.getOwnerComponent().getModel("Layout");
+			const oView = this.getView();
+			const close = () => {
+				oFlexibleColumnLayout.removeAllEndColumnPages();
+				oLayoutModel.setProperty("/layout", "TwoColumnsMidExpanded");
+			};
+			oView.setBusy(true);
+			new Promise((resolve, reject) => sap.ui.require(["medunited/mio/dgmp/library"], resolve, reject))
+				.then(() => this.getOwnerComponent().runAsOwner(() => XMLView.create({ viewName: "medunited.mio.dgmp.view.Dgmp" })))
+				.then((oDgmpView) => {
+					oFlexibleColumnLayout.removeAllEndColumnPages();
+					oFlexibleColumnLayout.addEndColumnPage(oDgmpView);
+					oLayoutModel.setProperty("/layout", "ThreeColumnsEndExpanded");
+					return oDgmpView.getController().start({
+						patient: this._getPatientContext(),
+						fhirModel: this.getOwnerComponent().getModel("fhir"),
+						loadOrganization: () => this._loadMioContext().then((mContext) => mContext.organization),
+						onClose: close
+					});
+				})
+				.catch((oError) => MessageBox.error("Medikationsplan kann nicht geöffnet werden: " + oError.message))
+				.finally(() => oView.setBusy(false));
+		},
 		onSeeMedicationListXhtml: function(oEvent) {
 			const sPatientId = this.getView().getBindingContext().getProperty("propstat/prop/displayname");
 			window.open("/render/v1/eml/xhtml?x-insurantid=" + encodeURIComponent(sPatientId), "_blank", "noopener");

@@ -88,6 +88,16 @@ sap.ui.define([
 		assert.deepEqual([oRead.mode, oRead.morning, oRead.noon, oRead.evening, oRead.night, oRead.unitCode], ["schema", "1", "", "0,5", "", "1"]);
 	});
 
+	QUnit.test("same dose at several times: one Dosage (TimingSingleDosageForWhen)", function (assert) {
+		var oBuilt = DgmpFhir.buildDosage({ mode: "schema", morning: "1", noon: "0", evening: "1", night: "2", unitCode: "1" }, TERMINOLOGY);
+		assert.strictEqual(oBuilt.rendered, "1-0-1-2 Stück");
+		assert.strictEqual(oBuilt.dosage.length, 2, "dose 1 and dose 2");
+		assert.deepEqual(oBuilt.dosage[0].timing.repeat, { frequency: 2, period: 1, periodUnit: "d", when: ["MORN", "EVE"] });
+		assert.deepEqual(oBuilt.dosage[1].timing.repeat.when, ["NIGHT"]);
+		var oRead = DgmpFhir.readDosage(oBuilt.dosage);
+		assert.deepEqual([oRead.mode, oRead.morning, oRead.noon, oRead.evening, oRead.night], ["schema", "1", "", "1", "2"]);
+	});
+
 	QUnit.test("free text, validation and other schemas", function (assert) {
 		var oBuilt = DgmpFhir.buildDosage({ mode: "text", text: " bei Bedarf 1 Tablette " });
 		assert.deepEqual(oBuilt, { dosage: [{ text: "bei Bedarf 1 Tablette" }], rendered: "bei Bedarf 1 Tablette" }, "rendered text = free text");

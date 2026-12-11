@@ -292,6 +292,7 @@ sap.ui.define([
 			assert.strictEqual(oMr.dosageInstruction.length, 2);
 			assert.strictEqual(DgmpFhir.dosageText(oMr), "1-0-0,5-0 Stück");
 			assert.strictEqual(DgmpFhir.reasonCodeText(oMr), "I25.9 Chronische ischämische Herzkrankheit");
+			assert.strictEqual(oMr.reasonCode[0].coding[0].version, String(new Date().getFullYear()), "CodingICD10GM.version is mandatory");
 			assert.strictEqual(DgmpFhir.noteText(oMr), "Puls kontrollieren");
 			assert.strictEqual(that.oView.getModel("view").getProperty("/mode"), "display", "entry page shows the saved entry");
 			assert.strictEqual(that.oView.getModel("view").getProperty("/entry/name"), "Metoprolol 47,5 mg Retardtabletten");
@@ -409,7 +410,9 @@ sap.ui.define([
 			var oAdd = that.oService.posts[1].body;
 			assert.deepEqual(oAdd.parameter[1].part[0].valueReference, { reference: "Medication/eml-med-1" }, "reference to the new Medication");
 			assert.strictEqual(DgmpFhir.reasonText(oAdd.parameter[2].resource), "Kopfschmerzen");
-			assert.strictEqual(that.oService.posts[2].body.parameter[0].valueIdentifier.value, "emp-2");
+			var oLink = that.oService.posts[2].body;
+			assert.strictEqual(oLink.parameter[0].name, "acknowledgedChronologyId", "the link changes the eMP: chronology id required");
+			assert.strictEqual(oLink.parameter[1].valueIdentifier.value, "emp-2");
 			return until(function () {
 				return !that.oView.byId("addEmlDialog").isOpen();
 			}, "dialog closed");

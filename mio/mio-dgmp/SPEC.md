@@ -53,6 +53,10 @@ pausiert, beendet, abgebrochen, inkorrekt), **Dosierung** (Pflicht), **Indikatio
 | Pflege des eMP aus der eML – Anlage eines eMP-Eintrags | Operation `$add-emp-entry` mit Referenz auf die `Medication` des eML-Eintrags, danach `MedicationStatement/{id}/$link-emp` |
 | Aufheben einer Verknüpfung | Operation `MedicationStatement/{id}/$unlink-emp` |
 
+Hinweis: Der Server der RU (v-4.32, Profile `|1.3.2`) verlangt `acknowledgedChronologyId` auch bei `$link-emp`
+und `$unlink-emp` (sonst HTTP 409 `MEDSVC_EMP_CHRONOLOGY_ID_MISMATCH`), obwohl das Eingabeprofil 1.3.0 nur
+`medicationPlanIdentifier` kennt: die Verknüpfung erzeugt eine neue Version des eMP-Eintrags.
+
 ### 2.2 Nicht umgesetzt (bewusst)
 
 - Verschreibungs-/Dispensier-Operationen (`$provide-*`, `$cancel-*-erp`): nur für den E-Rezept-Fachdienst.
@@ -112,7 +116,7 @@ Footer (Bearbeiten/Anlegen): [In ePA speichern] [Abbrechen]
 | 2 | Dosierung | Art (Tageszeiten-Schema / Freitext), morgens-mittags-abends-nachts + Dosiereinheit (KBV_CS_SFHIR_BMP_DOSIEREINHEIT) oder Freitext; Anzeige des gerenderten Textes | ja |
 | 3 | Planung und Hinweise | Status, Beginn, Ende (`effectiveDosePeriod`), Grund (`reason-patient-instruction`), ICD-10-GM Code + Bezeichnung (`reasonCode`), Hinweis für Versicherte (`patient-note`), Hinweis für Mitbehandelnde (`note`) | ja (Status über Aktionen bzw. beim Anlegen „aktiv“) |
 | 4 | Verordnungen und Abgaben | verknüpfte eML-Einträge (`MedicationStatement?based-on-emp=MedicationRequest/{id}`) | nein |
-| 5 | Änderungshistorie | Zeitpunkt, Art (CREATE/UPDATE), Einrichtung, Version (`Provenance?target=MedicationRequest/{id}`) | nein |
+| 5 | Änderungshistorie | Zeitpunkt, Art (CREATE/UPDATE), Einrichtung, Version (`Provenance?target=MedicationRequest/{id}&is-emp-chronology=false`) | nein |
 
 ### 3.3 Dialog „Medikation nachtragen“ (eML-Nachtrag)
 
@@ -147,10 +151,14 @@ rest-server Fhir.java (1:1-Proxy) → VAU → ePA Medication Service (medication
   Das FHIRModel kann Operationen senden, aber keine Bindings darauf; deshalb bearbeitet der Anlege-/Bearbeiten-Modus
   das Operations-Dokument (`Parameters` mit `Medication`/`MedicationRequest`/`MedicationStatement`) in einem
   `JSONModel` „edit“ und schickt es so, wie es ist (nach Entfernen leerer Werte).
-- **Optimistische Sperre**: `$add-emp-entry` und `$update-emp-entry` verlangen `acknowledgedChronologyId` = id der
-  aktuellen `EMPChronologyProvenance` (sonst HTTP 409 `MEDSVC_EMP_CHRONOLOGY_ID_MISMATCH`). Die Library liest sie
-  unmittelbar vor jedem Schreiben über `GET $medication-plan` (`Provenance` mit `is-emp-chronology = true`;
-  404 `MEDSVC_EMP_NO_EXIST` = noch kein eMP, dann ohne Parameter).
+- **Optimistische Sperre**: `$add-emp-entry`, `$update-emp-entry`, `$link-emp` und `$unlink-emp` verlangen
+  `acknowledgedChronologyId` = id der aktuellen `EMPChronologyProvenance` (sonst HTTP 409
+  `MEDSVC_EMP_CHRONOLOGY_ID_MISMATCH`). Die Library liest sie unmittelbar vor jedem Schreiben über
+  `GET Provenance?is-emp-chronology=true&_sort=-recorded&_count=1` (leer = noch kein eMP, dann ohne Parameter;
+  `$medication-plan` antwortet in diesem Fall mit 404 `MEDSVC_EMP_NO_EXIST`). Meldet der Server trotzdem einen
+  Konflikt (ein anderes System hat den eMP gerade geändert), wird die id einmal neu gelesen und erneut geschrieben.
+- **Listen**: eine Seite mit bis zu 100 Treffern (`_count=100`), Tabellen ohne „Mehr“: das FHIRModel des Frontends
+  kann den relativen `next`-Links des Medication Service nicht folgen (siehe Offene Punkte).
 - **X-Requesting-Organization** (Pflicht für alle schreibenden Operationen, sonst 422 `SVC_ORG_HEADER_PROFILE_MISMATCH`):
   Base64 einer `Organization` (Profil `TIOrganization`) mit Telematik-ID und Name **der SMC-B** (Kapitel 5.6 der
   MIO-Spezifikation: Organisation ausschließlich aus der SMC-B). Der Host liest sie erst beim ersten Schreiben über
@@ -177,10 +185,14 @@ Erfasst werden zwei Formen nach `DosageDgMP` (de.fhir.medication 1.0.3):
 
 - **Freitext**: genau ein `Dosage` mit `text`; `renderedDosageInstruction` = derselbe Text (Constraint
   `FreeTextMatchesRenderedText`).
-- **Tageszeiten-Schema**: je Tageszeit mit Dosis > 0 ein `Dosage` mit `timing.repeat = {frequency 1, period 1,
-  periodUnit d, when [MORN|NOON|EVE|NIGHT]}` und `doseAndRate.doseQuantity` (value, unit, system
-  `KBV_CS_SFHIR_BMP_DOSIEREINHEIT`, code). Gerendert nach dem Algorithmus 1.0.1 des HL7-DE-IG:
+- **Tageszeiten-Schema**: je unterschiedlicher Dosis ein `Dosage` mit `timing.repeat = {frequency <Anzahl
+  Tageszeiten>, period 1, periodUnit d, when [MORN, NOON, EVE, NIGHT – die Tageszeiten mit dieser Dosis]}` und
+  `doseAndRate.doseQuantity` (value, unit, system `KBV_CS_SFHIR_BMP_DOSIEREINHEIT`, code). Gleiche Dosis zu
+  mehreren Tageszeiten steht in **einem** `Dosage` (Invariante `TimingSingleDosageForWhen` von `TimingDgMP`; die
+  RU lehnt `1-0-1-0` als zwei `Dosage` mit 422 ab). Gerendert nach dem Algorithmus 1.0.1 des HL7-DE-IG:
   `<morgens>-<mittags>-<abends>-<nachts> <Einheit>`, Dezimalkomma (z. B. `1-0-0,5-0 Stück`).
+- **ICD-10-GM**: `reasonCode.coding` braucht neben `code` und `display` auch `version` (`CodingICD10GM`, sonst 422);
+  die Library setzt das laufende Jahr.
 
 Lesen nach den Verarbeitungsregeln des IG: angezeigt wird `renderedDosageInstruction`, sonst `dosage.text`.
 
@@ -225,8 +237,12 @@ mio/mio-dgmp/
 └── src/test/ui5/medunited/mio/dgmp/test/          QUnit: DgmpFhir, Controller mit FHIRModel gegen sinon-Fake-Server
 ```
 
-Backend: keine neue Fachlogik. `Fhir.java` leitet GET und POST 1:1 weiter (inkl. Operationen mit `$` im Pfad und
-`X-Requesting-Organization`); dafür ein Test `FhirProxyServiceTest`/`FhirTest` ergänzt.
+Backend: keine Änderung. `Fhir.java`/`FhirProxyService` leiten GET und POST 1:1 weiter, inklusive Operationen mit
+`$` im Pfad, `Content-Type: application/fhir+json` und `X-Requesting-Organization` (seit EPA-550 weitergereicht).
+
+Frontend: Button „Medikationsplan pflegen (dgMP)“ auf der Patientenseite (`Detail.view.xml`,
+`Detail.controller.js#onOpenDgmp`) öffnet die View in der dritten Spalte und übergibt Patient (VSD), das
+`fhir`-Modell und `loadOrganization` (SMC-B über `_loadMioContext`).
 
 ## 8. Tests
 
@@ -247,3 +263,9 @@ Backend: keine neue Fachlogik. `Fhir.java` leitet GET und POST 1:1 weiter (inkl.
 - Widerspruch gegen den dgMP (`consentdecisions`) wird nicht vorab geprüft; der Server antwortet dann mit 403.
 - Das `FHIRModel` des Frontends ist global angepasst (`Component.js`: fehlendes `total`, Paging); die Library setzt
   `_total=accurate` und kommt damit auch ohne diese Anpassungen aus (QUnit läuft mit dem unveränderten FHIRModel).
+  Das Nachladen über `next`-Links scheitert im Frontend (`GET /fhir?_offset=…` → 500): deshalb `_count=100` ohne
+  Nachladen. Bei mehr als 100 eMP-Versionen fehlen in „Versionen des eMP“ die ältesten.
+- Organisation im Header kommt aus dem Zertifikat der SMC-B (`MioRegistry.loadContext`, liest auch den eHBA). Der
+  Name der Test-SMC-B lautet dort „…HünschNOT-VALID“; der Medication Service übernimmt ihn in die `Provenance`.
+- Die alte Tabelle „Medikation“ der Patientenseite (`SharedBlocks/medication`) fragt `/fhir/MedicationRequest`
+  ohne `x-insurantid` ab (400) – sie ist durch diese Library ersetzbar, wurde aber nicht entfernt.

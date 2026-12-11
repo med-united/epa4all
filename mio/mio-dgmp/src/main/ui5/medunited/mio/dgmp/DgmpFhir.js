@@ -278,6 +278,11 @@ sap.ui.define([], function () {
 			return sReference ? sReference.split("/")[1] : undefined;
 		},
 
+		/** ICD-10-GM version of new codes: the current year (BfArM publishes one version per year) */
+		icd10gmVersion: function () {
+			return String(new Date().getFullYear());
+		},
+
 		today: function () {
 			var d = new Date();
 			return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -319,9 +324,10 @@ sap.ui.define([], function () {
 			}
 			var bSchema = aDosage.every(function (d) {
 				var r = d.timing && d.timing.repeat;
-				return r && r.when && r.when.length === 1 && WHEN.indexOf(r.when[0]) >= 0 && (r.frequency || 1) === 1 &&
-					(r.period || 1) === 1 && (r.periodUnit || "d") === "d" && !r.boundsDuration && !d.text &&
-					d.doseAndRate && d.doseAndRate[0].doseQuantity;
+				return r && r.when && r.when.length > 0 && r.when.every(function (w) {
+					return WHEN.indexOf(w) >= 0;
+				}) && (r.frequency || r.when.length) === r.when.length && (r.period || 1) === 1 && (r.periodUnit || "d") === "d" &&
+					!r.boundsDuration && !d.text && d.doseAndRate && d.doseAndRate[0].doseQuantity;
 			});
 			if (!bSchema) {
 				oState.mode = "other";
@@ -329,7 +335,9 @@ sap.ui.define([], function () {
 			}
 			aDosage.forEach(function (d) {
 				var oQuantity = d.doseAndRate[0].doseQuantity;
-				oState[DOSAGE_KEYS[WHEN.indexOf(d.timing.repeat.when[0])]] = decimal(oQuantity.value);
+				d.timing.repeat.when.forEach(function (w) {
+					oState[DOSAGE_KEYS[WHEN.indexOf(w)]] = decimal(oQuantity.value);
+				});
 				oState.unitCode = oQuantity.code || oState.unitCode;
 			});
 			return oState;
@@ -377,15 +385,25 @@ sap.ui.define([], function () {
 				return { dosage: [{ text: sText }], rendered: sText };
 			}
 			var oUnit = concept(oTerminology && oTerminology.doseUnit, oState.unitCode) || { code: oState.unitCode, display: oState.unitCode };
+			// TimingSingleDosageForWhen: one Dosage per distinct dose, listing all times of day with that dose
 			var aDosage = [];
 			DOSAGE_KEYS.forEach(function (k, i) {
 				var n = parseNumber(oState[k]);
-				if (n > 0) {
-					aDosage.push({
-						timing: { repeat: { frequency: 1, period: 1, periodUnit: "d", when: [WHEN[i]] } },
-						doseAndRate: [{ doseQuantity: { value: n, unit: oUnit.display, system: SYSTEM.doseUnit, code: oUnit.code } }]
-					});
+				if (!(n > 0)) {
+					return;
 				}
+				var oSame = aDosage.find(function (d) {
+					return d.doseAndRate[0].doseQuantity.value === n;
+				});
+				if (oSame) {
+					oSame.timing.repeat.when.push(WHEN[i]);
+					oSame.timing.repeat.frequency = oSame.timing.repeat.when.length;
+					return;
+				}
+				aDosage.push({
+					timing: { repeat: { frequency: 1, period: 1, periodUnit: "d", when: [WHEN[i]] } },
+					doseAndRate: [{ doseQuantity: { value: n, unit: oUnit.display, system: SYSTEM.doseUnit, code: oUnit.code } }]
+				});
 			});
 			return { dosage: aDosage, rendered: DgmpFhir.renderSchema(oState, oTerminology) };
 		},
@@ -493,6 +511,10 @@ sap.ui.define([], function () {
 					if (!c.code) {
 						delete c.system;
 						delete c.display;
+						delete c.version;
+					} else if (c.system === SYSTEM.icd10gm && !c.version) {
+						// CodingICD10GM: version (year of the ICD-10-GM) is mandatory
+						c.version = DgmpFhir.icd10gmVersion();
 					}
 				});
 			});
@@ -542,9 +564,15 @@ sap.ui.define([], function () {
 			]);
 		},
 
-		/** $link-emp / $unlink-emp on a medication statement */
-		linkEmpParameters: function (oEmpIdentifier) {
-			return DgmpFhir.parameters([{ name: "medicationPlanIdentifier", valueIdentifier: clone(oEmpIdentifier) }]);
+		/**
+		 * $link-emp / $unlink-emp on a medication statement. The link changes the eMP entry (new version), so the
+		 * medication service (v-4.32, profiles 1.3.2) requires the chronology id here as well (else HTTP 409).
+		 */
+		linkEmpParameters: function (oEmpIdentifier, sChronologyId) {
+			return DgmpFhir.parameters([
+				DgmpFhir.acknowledgedChronologyId(sChronologyId),
+				{ name: "medicationPlanIdentifier", valueIdentifier: clone(oEmpIdentifier) }
+			]);
 		},
 
 		/** New medication statement (Nachtrag, context MANUAL) for $add-eml-entry */

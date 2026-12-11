@@ -62,7 +62,7 @@
 				<uxap:ObjectPageSection title="{dgmpI18n>sectionEmp}" titleUppercase="false">
 					<uxap:subSections>
 						<uxap:ObjectPageSubSection title="{dgmpI18n>groupActive}" titleUppercase="false">
-							<Table id="empActiveTable" noDataText="{dgmpI18n>noEmp}" growing="true" growingThreshold="50">
+							<Table id="empActiveTable" noDataText="{dgmpI18n>noEmp}">
 								<columns>
 									<Column><Text text="{dgmpI18n>colMedication}" /></Column>
 									<Column><Text text="{dgmpI18n>colDosage}" /></Column>
@@ -74,7 +74,7 @@
 							</Table>
 						</uxap:ObjectPageSubSection>
 						<uxap:ObjectPageSubSection title="{dgmpI18n>groupOnHold}" titleUppercase="false">
-							<Table id="empOnHoldTable" noDataText="{dgmpI18n>noEntries}" growing="true" growingThreshold="50">
+							<Table id="empOnHoldTable" noDataText="{dgmpI18n>noEntries}">
 								<columns>
 									<Column><Text text="{dgmpI18n>colMedication}" /></Column>
 									<Column><Text text="{dgmpI18n>colDosage}" /></Column>
@@ -88,7 +88,7 @@
 						<uxap:ObjectPageSubSection title="{dgmpI18n>groupHistory}" titleUppercase="false">
 							<VBox>
 								<CheckBox id="showHistory" text="{dgmpI18n>showHistory}" selected="{view>/showHistory}" select=".onShowHistory" />
-								<Table id="empHistoryTable" noDataText="{dgmpI18n>noEntries}" visible="{view>/showHistory}" growing="true" growingThreshold="50">
+								<Table id="empHistoryTable" noDataText="{dgmpI18n>noEntries}" visible="{view>/showHistory}">
 									<columns>
 										<Column><Text text="{dgmpI18n>colMedication}" /></Column>
 										<Column><Text text="{dgmpI18n>colDosage}" /></Column>
@@ -105,7 +105,7 @@
 				<uxap:ObjectPageSection title="{dgmpI18n>sectionEml}" titleUppercase="false">
 					<uxap:subSections>
 						<uxap:ObjectPageSubSection title="{dgmpI18n>sectionEml}" titleUppercase="false">
-							<Table id="emlTable" noDataText="{dgmpI18n>noEml}" growing="true" growingThreshold="50">
+							<Table id="emlTable" noDataText="{dgmpI18n>noEml}">
 								<columns>
 									<Column width="7rem"><Text text="{dgmpI18n>colDate}" /></Column>
 									<Column><Text text="{dgmpI18n>colMedication}" /></Column>
@@ -121,7 +121,7 @@
 				<uxap:ObjectPageSection title="{dgmpI18n>sectionVersions}" titleUppercase="false">
 					<uxap:subSections>
 						<uxap:ObjectPageSubSection title="{dgmpI18n>sectionVersions}" titleUppercase="false">
-							<Table id="versionTable" noDataText="{dgmpI18n>noEmp}" growing="true" growingThreshold="20">
+							<Table id="versionTable" noDataText="{dgmpI18n>noEmp}">
 								<columns>
 									<Column><Text text="{dgmpI18n>colRecorded}" /></Column>
 									<Column><Text text="{dgmpI18n>colOrganization}" /></Column>
