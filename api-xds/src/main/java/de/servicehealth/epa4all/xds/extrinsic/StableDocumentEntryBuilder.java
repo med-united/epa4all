@@ -141,20 +141,29 @@ public class StableDocumentEntryBuilder extends ExtrinsicObjectTypeBuilder<Stabl
         // requires one: the uploading system then chooses it and sends it as TypeCodeClassification header.
         boolean igHasTypeCode = folderDefinitions.stream().anyMatch(fd -> fd.getName().equals("documentEntry.typeCode"));
         if (!igHasTypeCode) {
-            customCodingSchemes.stream()
+            // Without the header (e.g. a plain REST upload) fall back to a type that fits the classCode of the IG:
+            // Bilddaten for images (classCode BIL), otherwise Arztberichte.
+            boolean images = folderDefinitions.stream()
+                .anyMatch(fd -> fd.getName().equals("documentEntry.classCode") && String.valueOf(fd.getValue()).contains("BIL"));
+            String defaultCode = images ? "BILD" : "BERI";
+            String defaultName = images ? "Bilddaten" : "Arztberichte";
+            CustomCodingScheme typeCode = customCodingSchemes.stream()
                 .filter(cs -> cs.getCodingScheme() == TypeCodeClassification)
                 .findFirst()
-                .ifPresent(cs -> classificationBuilders.stream()
-                    .filter(cb -> cb.getName().equals("documentEntry.typeCode"))
-                    .forEach(b -> classificationTypes.add(
-                        b
-                            .withMimeType(mimeType)
-                            .withClassifiedObject(documentId)
-                            .withNodeRepresentation(cs.getNodeRepresentationOrDefault(null))
-                            .withCodingScheme(TypeCodeClassification.getCode())
-                            .withLocalizedString(createLocalizedString(languageCode, cs.getNameOrDefault(null)))
-                            .build()
-                    )));
+                .orElse(null);
+            String code = typeCode == null ? defaultCode : typeCode.getNodeRepresentationOrDefault(defaultCode);
+            String name = typeCode == null ? defaultName : typeCode.getNameOrDefault(defaultName);
+            classificationBuilders.stream()
+                .filter(cb -> cb.getName().equals("documentEntry.typeCode"))
+                .forEach(b -> classificationTypes.add(
+                    b
+                        .withMimeType(mimeType)
+                        .withClassifiedObject(documentId)
+                        .withNodeRepresentation(code)
+                        .withCodingScheme(TypeCodeClassification.getCode())
+                        .withLocalizedString(createLocalizedString(languageCode, name))
+                        .build()
+                ));
         }
 
         // Without a formatCode in the IG (medizinische Bilder) the registry still needs one: mimeTypeSufficient.

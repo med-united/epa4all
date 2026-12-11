@@ -200,6 +200,12 @@ Pixel, Datum und Beschreibung erhalten).
 
 ## 9. Offene Punkte
 
+- **PDF in der ePA-Referenzumgebung (Stand 11.12.2026):** Jeder PDF-Upload endet mit
+  `XDSRepositoryError: Internal Server Error`, auch ein mit Ghostscript erzeugtes PDF/A-2b und auch über
+  das IG `pdf_fallback_V_1`. Das ist eine Grenze der Umgebung, kein Fehler der Library. Das Aktensystem
+  verlangt PDF/A; das Beispiel `medical-image-mri-knee.pdf` ist kein PDF/A (Umwandlung z. B. mit
+  `gs -dPDFA=2 -dPDFACompatibilityPolicy=1 -sColorConversionStrategy=RGB -sDEVICE=pdfwrite`).
+
 - **Host-Integration fehlt (Änderungen außerhalb dieses Moduls):** `MioRegistry.detect` nimmt nur XML-Text an,
   `Detail.controller.js#_showDocument` dekodiert Dokumente als UTF-8 (zerstört Binärdaten) und schickt PDFs per Name
   direkt in den PdfViewer, `_uploadMioDocument` sendet `descriptor.mimeType` und einen `.xml`-Dateinamen,
