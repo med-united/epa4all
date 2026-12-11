@@ -33,7 +33,9 @@
 					<Label text="{mioI18n>keyFev1}" />
 					<ObjectNumber number="{path: 'view>/source', formatter: '.fmtFev1'}" emphasized="true" />
 				</layout:VerticalLayout>
-				<layout:VerticalLayout class="sapUiMediumMarginEnd">
+				<!-- only filled in the Folgedokumentation (EV); SPEC chapter 3 -->
+				<layout:VerticalLayout class="sapUiMediumMarginEnd"
+					visible="{= !!${path: 'view>/source', formatter: '.fmtExacerbations'} }">
 					<Label text="{mioI18n>keyExacerbations}" />
 					<ObjectNumber number="{path: 'view>/source', formatter: '.fmtExacerbations'}" emphasized="true" />
 				</layout:VerticalLayout>
