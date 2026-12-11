@@ -344,6 +344,9 @@ sap.ui.define([
 					const bEmpty = bRequired && ADDRESS_MANDATORY.indexOf(oControl.getBindingPath("value")) >= 0 &&
 						!String(oControl.getValue() || "").trim();
 					oControl.setValueState(bEmpty ? "Error" : "None");
+					if (bEmpty) {
+						MioObjectPageController.clearErrorOnInput(oControl);
+					}
 					bMissing = bMissing || bEmpty;
 				});
 			});
