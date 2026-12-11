@@ -1,0 +1,80 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.m"
+	controllerName="medunited.mio.fulltextsearch.controller.FulltextSearch">
+	<VBox id="fulltextSearch" width="100%">
+		<Toolbar id="searchToolbar" style="Clear">
+			<SearchField
+				id="searchField"
+				width="100%"
+				value="{search>/query}"
+				placeholder="{fulltextI18n>searchPlaceholder}"
+				tooltip="{fulltextI18n>searchTooltip}"
+				search=".onSearch" />
+			<Button
+				id="helpButton"
+				icon="sap-icon://hint"
+				type="Transparent"
+				tooltip="{fulltextI18n>syntaxHelp}"
+				press=".onShowSyntaxHelp" />
+		</Toolbar>
+		<MessageStrip
+			id="errorStrip"
+			type="Error"
+			showIcon="true"
+			text="{search>/error}"
+			visible="{= !!${search>/error} }"
+			class="sapUiTinyMarginBottom" />
+		<Text
+			id="queryInfo"
+			class="sapUiTinyMarginBottom"
+			text="{parts: ['fulltextI18n>sentQuery', 'search>/sentQuery'], formatter: '.formatMessage'}"
+			visible="{= !!${search>/sentQuery} &amp;&amp; ${search>/sentQuery} !== ${search>/query} }" />
+		<List
+			id="resultList"
+			busyIndicatorDelay="0"
+			noDataText="{= ${search>/searched} ? ${fulltextI18n>noHits} : ${fulltextI18n>notSearched} }"
+			visible="{= ${search>/searched} &amp;&amp; !${search>/error} }"
+			headerText="{parts: ['search>/total', 'search>/offset', 'search>/count'], formatter: '.formatHitCount'}">
+			<dependents>
+				<CustomListItem id="resultItem" type="Navigation" press=".onOpenHit">
+					<VBox class="sapUiSmallMarginBeginEnd sapUiTinyMarginTopBottom">
+						<HBox justifyContent="SpaceBetween" alignItems="Center">
+							<Title
+								text="{parts: ['mhd>content/0/attachment/title', 'mhd>description'], formatter: '.formatTitle'}"
+								level="H4"
+								wrapping="true" />
+							<ObjectStatus
+								text="{parts: ['mhd>id', 'search>/matches'], formatter: '.formatScore'}"
+								tooltip="{fulltextI18n>scoreTooltip}" />
+						</HBox>
+						<Text text="{parts: ['mhd>type/coding/0/display', 'mhd>content/0/format/display', 'mhd>date', 'mhd>content/0/attachment/creation'], formatter: '.formatMeta'}" />
+						<Text text="{path: 'mhd>author', formatter: '.formatAuthors'}" visible="{= !!${mhd>author} }" />
+						<FormattedText
+							htmlText="{parts: ['mhd>id', 'search>/matches'], formatter: '.formatSnippets'}"
+							class="mioFulltextSnippet" />
+					</VBox>
+				</CustomListItem>
+			</dependents>
+		</List>
+		<Toolbar id="pagingToolbar" style="Clear" visible="{= ${search>/total} > ${search>/pageSize} }">
+			<ToolbarSpacer />
+			<Button
+				id="previousPage"
+				icon="sap-icon://navigation-left-arrow"
+				text="{fulltextI18n>previousPage}"
+				enabled="{= ${search>/offset} > 0 }"
+				press=".onPreviousPage" />
+			<Text text="{parts: ['search>/offset', 'search>/pageSize', 'search>/total'], formatter: '.formatPage'}" />
+			<Button
+				id="nextPage"
+				icon="sap-icon://navigation-right-arrow"
+				iconFirst="false"
+				text="{fulltextI18n>nextPage}"
+				enabled="{= ${search>/offset} + ${search>/pageSize} &lt; ${search>/total} }"
+				press=".onNextPage" />
+			<ToolbarSpacer />
+		</Toolbar>
+	</VBox>
+</mvc:View>

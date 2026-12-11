@@ -75,6 +75,16 @@
                             </uxap:ObjectPageSubSection>
                         </uxap:subSections>
                     </uxap:ObjectPageSection>
+                    <!-- full-text search over the ePA (UI5 library medunited.mio.fulltextsearch, mio/mio-fulltext-search) -->
+                    <uxap:ObjectPageSection id="fulltextSearchSection" title="{i18n>titleSectionFulltextSearch}" visible="false">
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection id="fulltextSearchSubSection" title="{i18n>titleSectionFulltextSearch}">
+                                <uxap:blocks>
+                                    <VBox id="fulltextSearchContainer" width="100%" />
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
                     <uxap:ObjectPageSection id="insuranceSection" title="{i18n>titleSectionInsurance}">
                         <uxap:subSections>
                             <uxap:ObjectPageSubSection id="insuranceSubSection" title="{i18n>titleSectionInsurance}">

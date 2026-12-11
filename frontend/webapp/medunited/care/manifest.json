@@ -12,6 +12,10 @@
 				"uri": "/fhir/",
 				"type": "FHIR"
 			},
+			"mhd": {
+				"uri": "/mhd/",
+				"type": "FHIR"
+			},
 			"webdav": {
 				"uri": "/webdav/",
 				"type": "webdav"
@@ -61,6 +65,15 @@
 				"dataSource": "fhir",
 				"settings": {
 					"defaultQueryParameters": {
+					}
+				}
+			},
+			"mhd": {
+				"type": "sap.fhir.model.r4.FHIRModel",
+				"dataSource": "mhd",
+				"settings": {
+					"defaultQueryParameters": {
+						"_total": "accurate"
 					}
 				}
 			},

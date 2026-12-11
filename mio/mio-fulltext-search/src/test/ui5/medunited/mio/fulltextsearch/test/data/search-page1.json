@@ -1,0 +1,263 @@
+{
+	"resourceType": "Bundle",
+	"id": "01a262b0-835a-713a-802b-79b41f9f5ecc",
+	"meta": {
+		"profile": [
+			"https://gematik.de/fhir/epa-mhd/StructureDefinition/epa-document-search-result-bundle"
+		]
+	},
+	"type": "searchset",
+	"total": 12,
+	"link": [
+		{
+			"relation": "self",
+			"url": "/epa/mhd/api/v1/fhir/DocumentReference?_content=Diabetes%20AND%20Insulin&_count=10&patient.identifier=http%3A%2F%2Ffhir.de%2Fsid%2Fgkv%2Fkvid-10%7CX110485291&status=current"
+		},
+		{
+			"relation": "first",
+			"url": "/epa/mhd/api/v1/fhir/DocumentReference?_content=Diabetes%20AND%20Insulin&_count=10&patient.identifier=http%3A%2F%2Ffhir.de%2Fsid%2Fgkv%2Fkvid-10%7CX110485291&status=current"
+		},
+		{
+			"relation": "next",
+			"url": "/epa/mhd/api/v1/fhir/DocumentReference?_content=Diabetes%20AND%20Insulin&_count=10&_offset=10&patient.identifier=http%3A%2F%2Ffhir.de%2Fsid%2Fgkv%2Fkvid-10%7CX110485291&status=current"
+		},
+		{
+			"relation": "last",
+			"url": "/epa/mhd/api/v1/fhir/DocumentReference?_content=Diabetes%20AND%20Insulin&_count=10&_offset=10&patient.identifier=http%3A%2F%2Ffhir.de%2Fsid%2Fgkv%2Fkvid-10%7CX110485291&status=current"
+		}
+	],
+	"entry": [
+		{
+			"fullUrl": "http://epa4all/epa/mhd/api/v1/fhir/DocumentReference/0b7d33fa-95e1-4f04-b638-f8088849aacd",
+			"resource": {
+				"resourceType": "DocumentReference",
+				"id": "0b7d33fa-95e1-4f04-b638-f8088849aacd",
+				"meta": {
+					"profile": [
+						"https://gematik.de/fhir/epa-mhd/StructureDefinition/epa-mhd-document-reference"
+					],
+					"lastUpdated": "2026-12-10T11:50:46Z"
+				},
+				"language": "de-DE",
+				"masterIdentifier": {
+					"use": "usual",
+					"system": "urn:ietf:rfc:3986",
+					"value": "2.25123456789012345678901.1111111111111111111"
+				},
+				"identifier": [
+					{
+						"use": "official",
+						"system": "urn:ietf:rfc:3986",
+						"value": "urn:uuid:0b7d33fa-95e1-4f04-b638-f8088849aacd"
+					},
+					{
+						"use": "usual",
+						"system": "https://gematik.de/fhir/sid/epa-document-unique-id",
+						"value": "2.25123456789012345678901.1111111111111111111"
+					}
+				],
+				"status": "current",
+				"type": {
+					"coding": [
+						{
+							"system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.9",
+							"code": "FPRO",
+							"display": "Therapiedokumentation"
+						}
+					]
+				},
+				"category": [
+					{
+						"coding": [
+							{
+								"system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.8",
+								"code": "BRI",
+								"display": "Brief"
+							}
+						]
+					}
+				],
+				"subject": {
+					"type": "Patient",
+					"identifier": {
+						"system": "http://fhir.de/sid/gkv/kvid-10",
+						"value": "X110485291"
+					}
+				},
+				"date": "2026-12-10T11:50:46Z",
+				"author": [
+					{
+						"type": "Practitioner",
+						"identifier": {
+							"system": "https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR",
+							"value": "123456667"
+						},
+						"display": "Topp-Glücklich, Hans"
+					},
+					{
+						"type": "Organization",
+						"identifier": {
+							"system": "https://gematik.de/fhir/sid/telematik-id",
+							"value": "1-SMC-B-Testkarte-883110000147807"
+						},
+						"display": "null"
+					}
+				],
+				"content": [
+					{
+						"attachment": {
+							"contentType": "application/hl7-v3",
+							"language": "de-DE",
+							"url": "http://epa4all/epa/mhd/retrieve/v1/content/0b7d33fa-95e1-4f04-b638-f8088849aacd.xml",
+							"size": 9445,
+							"title": "dmp-dm2-ee-full.xml",
+							"creation": "2026-12-10T11:50:46Z"
+						},
+						"format": {
+							"system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.6",
+							"code": "urn:gematik:ig:DMP-DM2:v6",
+							"display": "eDMP Diabetes mellitus Typ 2 (gematik)"
+						}
+					}
+				]
+			},
+			"search": {
+				"mode": "match",
+				"score": 6.35,
+				"extension": [
+					{
+						"url": "https://profiles.ihe.net/ITI/MHD/StructureDefinition/ihe-full-text-search-match-total-hits",
+						"valueInteger": 2
+					},
+					{
+						"url": "https://profiles.ihe.net/ITI/MHD/StructureDefinition/ihe-full-text-search-match-snippet",
+						"extension": [
+							{
+								"url": "snippet",
+								"valueString": "Erstmalige Dokumentation <mark>Diabetes</mark> Typ 2"
+							},
+							{
+								"url": "snippet",
+								"valueString": "<mark>Insulin</mark> oder <mark>Insulin</mark>-Analoga & <Tabletten>"
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"fullUrl": "http://epa4all/epa/mhd/api/v1/fhir/DocumentReference/d62b23fc-a99d-4fab-8458-903b4440692a",
+			"resource": {
+				"resourceType": "DocumentReference",
+				"id": "d62b23fc-a99d-4fab-8458-903b4440692a",
+				"meta": {
+					"profile": [
+						"https://gematik.de/fhir/epa-mhd/StructureDefinition/epa-mhd-document-reference"
+					],
+					"lastUpdated": "2026-12-09T08:00:00Z"
+				},
+				"language": "de-DE",
+				"masterIdentifier": {
+					"use": "usual",
+					"system": "urn:ietf:rfc:3986",
+					"value": "2.25987654321098765432109.2222222222222222222"
+				},
+				"identifier": [
+					{
+						"use": "official",
+						"system": "urn:ietf:rfc:3986",
+						"value": "urn:uuid:d62b23fc-a99d-4fab-8458-903b4440692a"
+					},
+					{
+						"use": "usual",
+						"system": "https://gematik.de/fhir/sid/epa-document-unique-id",
+						"value": "2.25987654321098765432109.2222222222222222222"
+					}
+				],
+				"status": "current",
+				"type": {
+					"coding": [
+						{
+							"system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.9",
+							"code": "FPRO",
+							"display": "Therapiedokumentation"
+						}
+					]
+				},
+				"category": [
+					{
+						"coding": [
+							{
+								"system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.8",
+								"code": "BRI",
+								"display": "Brief"
+							}
+						]
+					}
+				],
+				"subject": {
+					"type": "Patient",
+					"identifier": {
+						"system": "http://fhir.de/sid/gkv/kvid-10",
+						"value": "X110485291"
+					}
+				},
+				"date": "2026-12-09T08:00:00Z",
+				"author": [
+					{
+						"type": "Practitioner",
+						"identifier": {
+							"system": "https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR",
+							"value": "123456667"
+						},
+						"display": "Topp-Glücklich, Hans"
+					},
+					{
+						"type": "Organization",
+						"identifier": {
+							"system": "https://gematik.de/fhir/sid/telematik-id",
+							"value": "1-SMC-B-Testkarte-883110000147807"
+						},
+						"display": "null"
+					}
+				],
+				"content": [
+					{
+						"attachment": {
+							"contentType": "application/hl7-v3",
+							"language": "de-DE",
+							"url": "http://epa4all/epa/mhd/retrieve/v1/content/d62b23fc-a99d-4fab-8458-903b4440692a.xml",
+							"size": 9445,
+							"title": "dmp-dm1-ee-full.xml",
+							"creation": "2026-12-09T08:00:00Z"
+						},
+						"format": {
+							"system": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.6",
+							"code": "urn:gematik:ig:DMP-DM2:v6",
+							"display": "eDMP Diabetes mellitus Typ 1 (gematik)"
+						}
+					}
+				]
+			},
+			"search": {
+				"mode": "match",
+				"score": 5.16,
+				"extension": [
+					{
+						"url": "https://profiles.ihe.net/ITI/MHD/StructureDefinition/ihe-full-text-search-match-total-hits",
+						"valueInteger": 1
+					},
+					{
+						"url": "https://profiles.ihe.net/ITI/MHD/StructureDefinition/ihe-full-text-search-match-snippet",
+						"extension": [
+							{
+								"url": "snippet",
+								"valueString": "Injektionsstellen (bei <mark>Insulin</mark>therapie)"
+							}
+						]
+					}
+				]
+			}
+		}
+	]
+}
