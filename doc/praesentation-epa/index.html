@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ePA für alle – MIOs, Volltextsuche, eML, dgMP, dgLP</title>
+<style>
+  :root {
+    --navy: #0b2a5b;
+    --navy-2: #13396f;
+    --blue: #0088cc;
+    --cyan: #00a9e0;
+    --ice: #e8f4fb;
+    --grey: #5b6675;
+    --line: #d5dde6;
+    --bg: #f4f6f9;
+    --ok: #2e8540;
+    --warn: #c77700;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #1d2633; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--navy); }
+  .stage { position: fixed; inset: 0; display: grid; place-items: center; }
+  .slide {
+    position: absolute; width: 1280px; height: 720px; background: #fff;
+    transform-origin: center; display: none; overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,.35);
+  }
+  .slide.active { display: block; }
+
+  /* Kopfband und Fußzeile */
+  .slide .bar { position: absolute; left: 0; top: 0; width: 100%; height: 8px;
+    background: linear-gradient(90deg, var(--navy) 0 60%, var(--blue) 60% 85%, var(--cyan) 85%); }
+  .slide header { position: absolute; left: 72px; right: 72px; top: 46px; }
+  .slide header .kicker { font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+  .slide header h2 { font-size: 38px; font-weight: 700; line-height: 1.15; margin-top: 6px; }
+  .slide .body { position: absolute; left: 72px; right: 72px; top: 168px; bottom: 70px; }
+  .slide footer { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex; justify-content: space-between;
+    font-size: 12.5px; color: var(--grey); border-top: 1px solid var(--line); padding-top: 10px; }
+  .slide footer .brand { font-weight: 700; color: var(--navy); letter-spacing: .04em; }
+
+  /* Titelfolie */
+  .title { background: var(--navy); color: #fff; }
+  .title .bar { display: none; }
+  .title .arc { position: absolute; right: -220px; top: -160px; width: 760px; height: 760px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 40%, var(--cyan), var(--blue) 45%, var(--navy-2) 75%); opacity: .9; }
+  .title .arc2 { position: absolute; right: 120px; bottom: -260px; width: 420px; height: 420px; border-radius: 50%;
+    border: 46px solid rgba(255,255,255,.08); }
+  .title .content { position: absolute; left: 80px; top: 190px; width: 720px; }
+  .title .kicker { color: var(--cyan); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 16px; }
+  .title h1 { font-size: 60px; line-height: 1.08; margin: 16px 0 22px; font-weight: 700; }
+  .title p { font-size: 22px; color: #c9d8ea; line-height: 1.45; }
+  .title .meta { position: absolute; left: 80px; bottom: 56px; font-size: 15px; color: #9fb5d1; }
+  .title .logo-slot { position: absolute; left: 80px; top: 70px; font-size: 13px; color: #9fb5d1;
+    border: 1px dashed rgba(255,255,255,.35); padding: 10px 16px; border-radius: 4px; }
+
+  /* Bausteine */
+  .cols { display: grid; gap: 28px; height: 100%; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .c4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--bg); border-radius: 6px; padding: 20px 22px; border-top: 4px solid var(--blue); }
+  .card.navy { border-top-color: var(--navy); }
+  .card.cyan { border-top-color: var(--cyan); }
+  .card h3 { font-size: 19px; margin-bottom: 10px; }
+  .card p, .card li { font-size: 15.5px; color: #2b3a4e; line-height: 1.45; }
+  ul.dots { list-style: none; }
+  ul.dots li { position: relative; padding-left: 20px; margin-bottom: 9px; font-size: 18px; line-height: 1.4; color: #24344a; }
+  ul.dots li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; background: var(--blue); border-radius: 50%; }
+  .card ul.dots li { font-size: 15.5px; margin-bottom: 6px; }
+  .lead { font-size: 21px; line-height: 1.45; color: #24344a; margin-bottom: 22px; }
+  code, .mono { font-family: "Cascadia Mono", Consolas, "Liberation Mono", monospace; font-size: .88em; background: var(--ice); color: var(--navy-2); padding: 1px 6px; border-radius: 3px; }
+  .big { font-size: 46px; font-weight: 700; color: var(--blue); line-height: 1; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 3px; background: var(--navy); color: #fff; margin-right: 6px; }
+  .tag.b { background: var(--blue); } .tag.c { background: var(--cyan); } .tag.g { background: #7a8698; }
+
+  /* Fluss */
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .flow .step { flex: 1; background: var(--bg); padding: 18px 18px 18px 30px; position: relative; font-size: 15px; line-height: 1.4; color: #2b3a4e;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%); margin-right: -10px; }
+  .flow .step:first-child { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); padding-left: 20px; }
+  .flow .step b { display: block; color: var(--navy); font-size: 16.5px; margin-bottom: 4px; }
+  .flow .step:nth-child(odd) { background: var(--ice); }
+  .flow .step:last-child { margin-right: 0; }
+
+  table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.t th { text-align: left; background: var(--navy); color: #fff; font-weight: 600; padding: 9px 12px; }
+  table.t td { padding: 8px 12px; border-bottom: 1px solid var(--line); color: #24344a; vertical-align: top; }
+  table.t code { white-space: nowrap; }
+  table.t tr:nth-child(even) td { background: #fafbfd; }
+
+  .note { font-size: 14px; color: var(--grey); border-left: 3px solid var(--cyan); padding: 6px 12px; background: #f7fbfe; }
+
+  /* Steuerung */
+  .nav { position: fixed; right: 18px; bottom: 14px; color: #9fb0c6; font-size: 13px; font-family: inherit; user-select: none; }
+  .nav button { background: transparent; border: 1px solid #44536a; color: #cfdbea; padding: 4px 10px; margin-left: 6px; cursor: pointer; border-radius: 3px; }
+  @media print {
+    html, body { background: #fff; }
+    .stage { position: static; display: block; }
+    .slide { display: block !important; position: relative; transform: none !important; box-shadow: none; page-break-after: always; margin: 0 auto; }
+    .nav { display: none; }
+    @page { size: 1280px 720px; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- 1 Titel -->
+<section class="slide title">
+  <div class="arc"></div><div class="arc2"></div>
+  <div class="logo-slot">Logo-Platzhalter</div>
+  <div class="content">
+    <div class="kicker">ePA für alle · Überblick</div>
+    <h1>Die elektronische Patientenakte im Praxisalltag</h1>
+    <p>Dokumente (MIOs), Volltextsuche, elektronische Medikationsliste,<br>dgMP und dgLP – wie es fachlich und technisch funktioniert</p>
+  </div>
+  <div class="meta">Dezember 2026 · Grundlage: Umsetzung in epa4all, getestet gegen die ePA-Referenzumgebung</div>
+</section>
+
+<!-- 2 ePA Überblick -->
+<section class="slide">
+  <div class="bar"></div>
+  <header><div class="kicker">Grundlagen</div><h2>Die ePA für alle auf einen Blick</h2></header>
+  <div class="body">
+    <div class="cols c2">
+      <div>
+        <ul class="dots">
+          <li><b>Opt-out:</b> Jede gesetzlich versicherte Person erhält eine ePA, sofern sie nicht widerspricht.</li>
+          <li><b>Zugriff aus der Praxis:</b> Stecken der eGK erteilt der Einrichtung eine Befugnis (Praxis 90 Tage, Apotheke 3 Tage).</li>
+          <li><b>Transport:</b> Primärsystem → Konnektor / TI → verschlüsselter <b>VAU-Kanal</b> direkt ins Aktensystem.</li>
+          <li><b>Zwei Welten:</b> klassische <b>Dokumente</b> (XDS) und <b>strukturierte FHIR-Daten</b> (Medication Service).</li>
+        </ul>
+      </div>
+      <div class="cols" style="grid-template-rows: repeat(3, 1fr); gap: 14px;">
+        <div class="card navy"><h3>XDS Document Service</h3><p>Ablage und Abruf aller Dokumente (PDF, MIOs, eArztbrief, Bilder) mit Metadaten aus dem Implementation Guide.</p></div>
+        <div class="card"><h3>MHD-Schnittstelle (FHIR)</h3><p>Suche über <code>DocumentReference</code>, inkl. <b>Volltextsuche</b> mit <code>_content</code>.</p></div>
+        <div class="card cyan"><h3>Medication Service (FHIR)</h3><p>Grundlage des <b>dgMP</b>: Medikationsliste (eML) und Medikationsplan (eMP).</p></div>
+      </div>
+    </div>
+  </div>
+  <footer><span class="brand">ePA für alle</span><span>2</span></footer>
+</section>
+
+<!-- 3 MIOs -->
+<section class="slide">
+  <div class="bar"></div>
+  <header><div class="kicker">Dokumente</div><h2>Welche strukturierten Dokumente (MIOs) gibt es?</h2></header>
+  <div class="body">
+    <div class="cols c4" style="height:auto; gap:18px;">
+      <div class="card navy">
+        <h3><span class="tag">FHIR</span>KBV-MIOs</h3>
+        <ul class="dots">
+          <li>Impfpass</li><li>Mutterpass</li><li>Kinder-Untersuchungsheft</li><li>Zahnärztliches Bonusheft</li>
+          <li>Patientenkurzakte</li><li>DiGA-Bericht</li><li>eAU</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag b">CDA</span>Briefe &amp; eDMP</h3>
+        <ul class="dots">
+          <li>eArztbrief</li>
+          <li>11 eDMP: Asthma, COPD, Brustkrebs, Diabetes Typ 1 / 2, KHK, Herzinsuffizienz, Depression, chron. Rückenschmerz, Osteoporose, rheumatoide Arthritis</li>
+        </ul>
+      </div>
+      <div class="card cyan">
+        <h3><span class="tag c">XML</span>gematik</h3>
+        <ul class="dots">
+          <li>Notfalldatensatz (NFD)</li><li>Persönliche Erklärungen (DPE)</li><li>Medikationsplan als Dokument (eMP / AMTS)</li>
+        </ul>
+        <h3 style="margin-top:14px"><span class="tag g">Bild</span>Medien</h3>
+        <ul class="dots"><li>Medizinische Bilder (JPEG, PNG, TIFF, PDF)</li></ul>
+      </div>
+      <div class="card" style="border-top-color: var(--ok); background:#f1f8f3;">
+        <h3><span class="tag" style="background:var(--ok)">Neu</span>MIO Lab 1.0.0</h3>
+        <ul class="dots"><li>Laborbefund der mio42 GmbH als FHIR-Dokument (Grundlage dgLP)</li></ul>
+        <h3 style="margin-top:14px"><span class="tag g">Basis</span>Fallback</h3>
+        <ul class="dots"><li>Unstrukturiertes PDF/A</li></ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:22px">Jedes Dokument wird über seinen <b>Implementation Guide (IG)</b> beschrieben: Der IG legt classCode, typeCode, formatCode und MIME-Typ fest – damit wird das Dokument in der ePA eindeutig erkannt und richtig angezeigt.</p>
+  </div>
+  <footer><span class="brand">ePA für alle</span><span>3</span></footer>
+</section>
+
+<!-- 4 Lebenszyklus MIO -->
+<section class="slide">
+  <div class="bar"></div>
+  <header><div class="kicker">Dokumente</div><h2>So kommt ein MIO in die ePA – und wieder heraus</h2></header>
+  <div class="body">
+    <div class="flow" style="height:170px;">
+      <div class="step"><b>1 · Erfassen</b>Arzt füllt das Formular aus; Arzt, Praxis und Patient kommen aus dem Kontext (eHBA, SMC-B, eGK).</div>
+      <div class="step"><b>2 · IG wählen</b>Das IG-Schema liefert die XDS-Metadaten (class-, type-, formatCode, Ordner).</div>
+      <div class="step"><b>3 · Signieren</b>Wo gefordert (z. B. eAU), Signatur über den Konnektor.</div>
+      <div class="step"><b>4 · Hochladen</b>XDS „Provide &amp; Register“ (ITI-41) über VAU in den Document Service.</div>
+      <div class="step"><b>5 · Anzeigen</b>Download, Erkennung am Profil/formatCode, strukturierte Ansicht.</div>
+    </div>
+    <div class="cols c3" style="height:auto; margin-top:34px;">
+      <div class="card navy"><h3>Ordner</h3><p>Dokumente landen in fachlichen Ordnern, z. B. <code>reports</code> für Befunde oder <code>pregnancy_childbirth</code> für den Mutterpass.</p></div>
+      <div class="card"><h3>Validierung</h3><p>Das Aktensystem prüft die Metadaten gegen die gematik-Vorgaben. Abweichungen führen zu <code>XDSRegistryMetadataError</code>.</p></div>
+      <div class="card cyan"><h3>Darstellung</h3><p>Statt XML-Quelltext sieht die Praxis eine lesbare Ansicht – identisch zur Anlage-Maske.</p></div>
+    </div>
+  </div>
+  <footer><span class="brand">ePA für alle</span><span>4</span></footer>
+</section>
+
+<!-- 5 Volltextsuche -->
+<section class="slide">
+  <div class="bar"></div>
+  <header><div class="kicker">Suchen</div><h2>Volltextsuche über alle Dokumente der Akte</h2></header>
+  <div class="body">
+    <div class="cols c2" style="grid-template-columns: 1.05fr 1fr;">
+      <div>
+        <p class="lead">Das Aktensystem indexiert die Dokumente selbst. Die Praxis sucht per <b>MHD-Schnittstelle</b> mit dem Parameter <code>_content</code> – ohne die Dokumente vorher herunterzuladen.</p>
+        <ul class="dots">
+          <li><b>Indexiert:</b> PDF/A, Text, XML, JSON, FHIR, CDA; Bilder per OCR; deutschsprachige Inhalte</li>
+          <li><b>Treffer:</b> Relevanz (BM25-Score), Anzahl Fundstellen, bis zu 10 Textausschnitte mit Markierung</li>
+          <li><b>Blättern:</b> serverseitig mit <code>_count</code> / <code>_offset</code></li>
+          <li><b>Öffnen:</b> Treffer wird geladen und im passenden MIO-Viewer angezeigt</li>
+        </ul>
+      </div>
+      <div>
+        <table class="t">
+          <tr><th>Eingabe</th><th>Wirkung</th></tr>
+          <tr><td><code>Impfstoff</code></td><td>Begriff, auch Wortteile, Groß-/Kleinschreibung egal</td></tr>
+          <tr><td><code>Diabetes AND Insulin</code></td><td>beide Begriffe</td></tr>
+          <tr><td><code>Asthma OR COPD</code></td><td>einer der Begriffe</td></tr>
+          <tr><td><code>Diabetes NOT Insulin</code></td><td>Ausschluss</td></tr>
+          <tr><td><code>"Diabetes mellitus"</code></td><td>exakte Phrase</td></tr>
+        </table>
+        <p class="note" style="margin-top:16px">Keine Klammer-Verschachtelung (→ <code>MSG_BAD_SYNTAX</code>). Pflicht in jeder Anfrage: KVNR des Patienten und <code>status=current</code>.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span class="brand">ePA für alle</span><span>5</span></footer>
+</section>
+
+<!-- 6 eML -->
+<section class="slide">
+  <div class="bar"></div>
+  <header><div class="kicker">Medikation · Teil 1</div><h2>eML – die elektronische Medikationsliste</h2></header>
+  <div class="body">
+    <div class="cols c2">
+      <div>
+        <p class="lead">Die eML entsteht <b>automatisch</b>: Jede E-Rezept-Verordnung und jede Abgabe in der Apotheke fließt vom E-Rezept-Fachdienst in den Medication Service der ePA.</p>
+        <ul class="dots">
+          <li>Vollständige Übersicht verordneter und abgegebener Arzneimittel</li>
+          <li>Praxis kann <b>Nachträge</b> erfassen (z. B. OTC, Papierrezept)</li>
+          <li>Fehlerhafte Nachträge werden <b>storniert</b>, nicht gelöscht</li>
+          <li>Kein Dokument, sondern FHIR-Ressourcen – immer aktuell</li>
+        </ul>
+      </div>
+      <div>
+        <table class="t">
+          <tr><th>Fachlich</th><th>FHIR / Operation</th></tr>
+          <tr><td>eML-Eintrag</td><td><code>MedicationStatement</code><br>Kontext <code>PRESCRIPTION</code> oder <code>MANUAL</code></td></tr>
+          <tr><td>Verordnung / Abgabe</td><td><code>MedicationRequest</code> (order) / <code>MedicationDispense</code></td></tr>
+          <tr><td>Nachtrag erfassen</td><td><code>$add-eml-entry</code></td></tr>
+          <tr><td>Nachtrag korrigieren</td><td><code>$cancel-eml-entry</code></td></tr>
+          <tr><td>Lesen</td><td>Query API, z. B. <code>MedicationStatement?status=…</code></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer><span class="brand">ePA für alle</span><span>6</span></footer>
+</section>
+
+<!-- 7 dgMP -->
+<section class="slide">
+  <div class="bar"></div>
+  <header><div class="kicker">Medikation · Teil 2</div><h2>dgMP – digital gestützter Medikationsprozess</h2></header>
+  <div class="body">
+    <div class="flow" style="height:140px;">
+      <div class="step"><b>E-Rezept / Abgabe</b>füllt automatisch die eML</div>
+      <div class="step"><b>eML-Eintrag prüfen</b>Arzt sieht alle Arzneimittel inkl. Nachträgen</div>
+      <div class="step"><b>In den eMP übernehmen</b><code>$add-emp-entry</code> + <code>$link-emp</code></div>
+      <div class="step"><b>eMP pflegen</b>Dosierung, Grund, Indikation, Hinweise</div>
+      <div class="step"><b>Neue Version</b>Chronologie dokumentiert jede Änderung</div>
+    </div>
+    <div class="cols c3" style="height:auto; margin-top:30px;">
+      <div class="card navy"><h3>Medikationsplan (eMP)</h3><p><code>MedicationRequest</code> mit <code>intent=plan</code>. Pflicht: Dosierung; dazu Indikation (ICD-10-GM), versichertenverständlicher Grund, Hinweise für Patient und Mitbehandelnde.</p></div>
+      <div class="card"><h3>Status eines Eintrags</h3><p>aktiv · geplant · pausiert · beendet · abgebrochen · inkorrekt. Änderungen nur über <code>$update-emp-entry</code>.</p></div>
+      <div class="card cyan"><h3>Konfliktschutz</h3><p>Jede Schreibaktion bestätigt die zuletzt gesehene eMP-Version (<code>acknowledgedChronologyId</code>). Hat ein anderer zwischenzeitlich geändert, antwortet die ePA mit HTTP 409.</p></div>
+    </div>
+  </div>
+  <footer><span class="brand">ePA für alle</span><span>7</span></footer>
+</section>
+
+<!-- 8 dgLP -->
+<section class="slide">
+  <div class="bar"></div>
+  <header><div class="kicker">Labor</div><h2>dgLP – digitaler Laborprozess</h2></header>
+  <div class="body">
+    <div class="cols c2" style="grid-template-columns: 1fr 1.05fr;">
+      <div>
+        <p class="lead">Grundlage ist das <b>MIO Laborbefund 1.0.0 der mio42 GmbH</b>: ein FHIR-Dokument mit maschinenlesbaren Werten <i>und</i> Pflicht-PDF zum Lesen.</p>
+        <ul class="dots">
+          <li><b>Katalog:</b> 15 priorisierte Untersuchungsgruppen, 124 Analysen, codiert mit <b>LOINC</b></li>
+          <li>Je Wert: Ergebnis, Einheit, Referenzbereich, Bewertung (auffällig / normal)</li>
+          <li>Status vorläufig / endgültig, Freigabe durch das Labor</li>
+          <li>Ablage im Ordner <code>reports</code>, auffindbar auch per Volltextsuche</li>
+        </ul>
+      </div>
+      <div>
+        <div class="card navy" style="margin-bottom:14px;">
+          <h3>Aufbau des Befunds</h3>
+          <p style="font-family: Consolas, monospace; font-size:14px; line-height:1.55;">
+            Bundle (document)<br>
+            ├ Composition „Laborgesamtbefund“<br>
+            └ DiagnosticReport &nbsp;+ PDF (Pflicht)<br>
+            &nbsp;&nbsp;&nbsp;└ Untersuchungsgruppe (Observation)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ Einzelwert (Observation, LOINC)<br>
+            + Probe · Auftrag/Diagnosen · Patient · Labor
+          </p>
+        </div>
+        <table class="t">
+          <tr><th>Metadatum</th><th>Wert</th></tr>
+          <tr><td>classCode / typeCode</td><td><code>LAB</code> / <code>BEFU</code></td></tr>
+          <tr><td>formatCode (Ziel)</td><td><code>urn:gematik:ig:laboratory:v1.0</code></td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="note" style="position:absolute; bottom:0; left:0; right:0;">Stand Referenzumgebung 12/2026: Das Aktensystem akzeptiert den Laborbefund nur mit Übergangs-Metadaten (formatCode <code>mimeTypeSufficient</code>, KDL 2025).</p>
+  </div>
+  <footer><span class="brand">ePA für alle</span><span>8</span></footer>
+</section>
+
+<!-- 9 Fazit -->
+<section class="slide">
+  <div class="bar"></div>
+  <header><div class="kicker">Zusammenfassung</div><h2>Was die Praxis davon hat</h2></header>
+  <div class="body">
+    <div class="cols c4" style="height:auto; gap:20px;">
+      <div class="card navy"><div class="big">25+</div><h3 style="margin-top:10px">MIO-Typen</h3><p>vom Impfpass bis zum eDMP – strukturiert anlegen und lesbar anzeigen</p></div>
+      <div class="card"><div class="big">1</div><h3 style="margin-top:10px">Suchfeld</h3><p>Volltextsuche über alle Dokumente der Akte, direkt im Aktensystem</p></div>
+      <div class="card cyan"><div class="big">0</div><h3 style="margin-top:10px">Abtippen</h3><p>eML entsteht automatisch aus E-Rezept und Abgabe; der eMP baut darauf auf</p></div>
+      <div class="card" style="border-top-color: var(--ok)"><div class="big" style="color:var(--ok)">124</div><h3 style="margin-top:10px">Laboranalysen</h3><p>LOINC-codiert, vergleichbar über Praxen und Labore hinweg</p></div>
+    </div>
+    <ul class="dots" style="margin-top:36px;">
+      <li><b>Dokumente</b> (XDS) und <b>Daten</b> (FHIR-Services) wachsen in der ePA zusammen.</li>
+      <li>Die Medikation wird vom Dokument zum <b>gemeinsam gepflegten Datensatz</b> mit Versionierung.</li>
+      <li>Alle Funktionen sind gegen die <b>ePA-Referenzumgebung</b> mit echtem Konnektor getestet.</li>
+    </ul>
+  </div>
+  <footer><span class="brand">ePA für alle</span><span>9</span></footer>
+</section>
+
+</div>
+<div class="nav"><span id="pos"></span><button onclick="go(-1)">‹</button><button onclick="go(1)">›</button></div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = Math.max(0, Math.min(slides.length - 1, parseInt(location.hash.slice(1) || '1', 10) - 1));
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720) * 0.96;
+    slides.forEach(el => el.style.transform = `scale(${s})`);
+  }
+  function show() {
+    slides.forEach((el, n) => el.classList.toggle('active', n === i));
+    document.getElementById('pos').textContent = `${i + 1} / ${slides.length}`;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  function go(d) { i = Math.max(0, Math.min(slides.length - 1, i + d)); show(); }
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) go(1);
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) go(-1);
+    if (e.key === 'Home') { i = 0; show(); }
+    if (e.key === 'End') { i = slides.length - 1; show(); }
+  });
+  addEventListener('resize', fit);
+  fit(); show();
+</script>
+</body>
+</html>
