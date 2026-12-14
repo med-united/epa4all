@@ -117,3 +117,12 @@ If you want to learn more about building native executables, please consult <htt
 - The former Jackrabbit/JCR repository under `/webdav2` including its full-text search was removed (EPA-576).
 
 - Since the Undertow servlet container was added to the project, It has no longer been able to support the WebJars approach for the frontend module. Its import was removed from the REST server, and the frontend module with UI5-related JavaScript sources was extracted to the static folder. Thus, Quarkus now handles it using the Vert.x StaticHandler. Please check frontend/pom.xml; everything is now extracted to the `/rest-server/frontend` folder. We need to adapt this approach for Docker deployment.
+
+## Publishing the Debian package
+
+The Debian package is published to packages.service-health.de only by the GitHub Actions workflow
+`.github/workflows/debian-package.yml`. Do not publish by hand, and never upload a local copy of the
+repository to the package server.
+
+How the package server works and the rules for publishing to it are described
+in the internal documentation (login required): [Package server packages.service-health.de](https://incentergy.atlassian.net/wiki/spaces/INFRA/pages/2312110081/Package+server+packages.service-health.de).
