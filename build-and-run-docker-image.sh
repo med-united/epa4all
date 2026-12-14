@@ -15,6 +15,7 @@ docker rm epa4all
 docker build --progress=plain --no-cache -t epa4all .
 
 docker run -d --name epa4all \
+  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
   --add-host=host.docker.internal:host-gateway \
   -e SERVICEHEALTH_CLIENT_ID=cardlink_service_health2 \
   -e SHARE_PERSONAL_DATA=false \

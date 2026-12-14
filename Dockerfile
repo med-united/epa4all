@@ -59,6 +59,12 @@ COPY --chown=1001 production_deployment/promtail.yaml /opt/epa4all/promtail
 ENV JAVA_OPTIONS="-Dquarkus.http.host=0.0.0.0 -Djava.util.logging.manager=org.jboss.logmanager.LogManager"
 ENV QUARKUS_CONFIG_LOCATIONS=/opt/epa4all/config
 
+# Docker stores everything written to stdout on the host (<container-id>-json.log) and does not
+# rotate it by default. Therefore only warnings and errors go to the console; the complete log is
+# in /opt/epa4all/logs/quarkus.log, which epa4all rotates and cleans up itself.
+# Set as an environment variable so that it also wins over a mounted application.properties.
+ENV QUARKUS_LOG_CONSOLE_LEVEL=WARN
+
 RUN chmod "+x" /opt/epa4all/run.sh
 
 RUN for cert in /opt/epa4all/certs/*.pem; do \
