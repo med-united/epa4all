@@ -385,6 +385,9 @@ done
 
 if docker run \
 	--detach \
+	--log-driver json-file \
+	--log-opt max-size=10m \
+	--log-opt max-file=3 \
 	--user 1001 \
 	--name epa4all \
 	--publish 8090:8090 \
