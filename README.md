@@ -124,5 +124,4 @@ The Debian package is published to packages.service-health.de only by the GitHub
 `.github/workflows/debian-package.yml`. Do not publish by hand, and never upload a local copy of the
 repository to the package server.
 
-How the package server works and the rules for publishing to it are described
-in the internal documentation (login required): [Package server packages.service-health.de](https://incentergy.atlassian.net/wiki/spaces/INFRA/pages/2312110081/Package+server+packages.service-health.de).
+The rules for publishing are described in the internal documentation.
