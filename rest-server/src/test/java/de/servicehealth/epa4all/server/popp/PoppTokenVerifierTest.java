@@ -11,7 +11,9 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.List;
 
 import static de.servicehealth.epa4all.server.popp.PoppTestService.TOKEN_TYPE;
 import static de.servicehealth.epa4all.server.popp.PoppTestService.newKey;
@@ -28,6 +30,7 @@ public class PoppTokenVerifierTest {
     private PoppTestService service;
     private PoppConfig config;
     private TestClock clock;
+    private final List<Runnable> refreshes = new ArrayList<>();
     private PoppTokenVerifier verifier;
 
     @BeforeEach
@@ -37,7 +40,7 @@ public class PoppTokenVerifierTest {
         config.poppServiceUrl = service.url();
         config.poppTokenMaxAgeSec = 3600;
         clock = new TestClock();
-        verifier = new PoppTokenVerifier(config, new PoppKeyProvider(config, clock));
+        verifier = new PoppTokenVerifier(config, new PoppKeyProvider(config, clock, refreshes::add));
     }
 
     @AfterEach
@@ -106,22 +109,27 @@ public class PoppTokenVerifierTest {
 
     @Test
     public void keysAreCachedForOneDayAtMost() throws Exception {
+        service.validityMinutes = 60 * 72;
         String token = service.token(KVNR, TELEMATIK_ID);
         verifier.verify(token);
         verifier.verify(token);
         assertEquals(2, service.requests);
 
+        // the cached keys are used while the refresh is pending
         clock.advance(PoppKeyProvider.REFRESH_INTERVAL.plusSeconds(1));
         verifier.verify(token);
+        assertEquals(2, service.requests);
+        runRefreshes(1);
         assertEquals(4, service.requests);
 
         service.available = false;
         clock.advance(PoppKeyProvider.REFRESH_INTERVAL.plusSeconds(1));
         verifier.verify(token);
+        runRefreshes(1);
         assertEquals(5, service.requests);
         // no new attempt within the retry interval
         verifier.verify(token);
-        assertEquals(5, service.requests);
+        runRefreshes(0);
 
         clock.advance(PoppKeyProvider.MAX_AGE);
         assertRejected(token);
@@ -129,6 +137,41 @@ public class PoppTokenVerifierTest {
         service.available = true;
         clock.advance(PoppKeyProvider.RETRY_INTERVAL.plusSeconds(1));
         verifier.verify(token);
+    }
+
+    @Test
+    public void newKeyOfTheServiceIsLoaded() throws Exception {
+        verifier.verify(service.token(KVNR, TELEMATIK_ID));
+        service.tokenKey = newKey("new");
+        // at most one attempt per interval
+        assertRejected(service.token(KVNR, TELEMATIK_ID));
+        assertEquals(2, service.requests);
+
+        clock.advance(PoppKeyProvider.RETRY_INTERVAL);
+        verifier.verify(service.token(KVNR, TELEMATIK_ID));
+        assertEquals(4, service.requests);
+    }
+
+    @Test
+    public void unsupportedKeyIsSkipped() throws Exception {
+        service.withUnsupportedKey = true;
+        verifier.verify(service.token(KVNR, TELEMATIK_ID));
+    }
+
+    @Test
+    public void keysAreNotUsedAfterTheExpirationOfTheJwkSet() throws Exception {
+        service.validityMinutes = 30;
+        String token = service.token(KVNR, TELEMATIK_ID);
+        verifier.verify(token);
+        service.available = false;
+        clock.advance(Duration.ofMinutes(31));
+        assertRejected(token);
+    }
+
+    private void runRefreshes(int expected) {
+        assertEquals(expected, refreshes.size());
+        refreshes.forEach(Runnable::run);
+        refreshes.clear();
     }
 
     private void assertRejected(String token) {

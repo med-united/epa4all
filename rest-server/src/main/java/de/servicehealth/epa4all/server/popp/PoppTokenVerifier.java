@@ -3,8 +3,10 @@ package de.servicehealth.epa4all.server.popp;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.jose4j.jwt.JwtClaims;
+import org.jose4j.jwt.consumer.InvalidJwtException;
 import org.jose4j.jwt.consumer.JwtConsumerBuilder;
 import org.jose4j.keys.resolvers.JwksVerificationKeyResolver;
+import org.jose4j.lang.UnresolvableKeyException;
 
 import static org.jose4j.jwa.AlgorithmConstraints.ConstraintType.PERMIT;
 import static org.jose4j.jws.AlgorithmIdentifiers.ECDSA_USING_P256_CURVE_AND_SHA256;
@@ -35,6 +37,18 @@ public class PoppTokenVerifier {
      * @throws Exception if the token is invalid or the keys of the PoPP service are not available
      */
     public JwtClaims verify(String poppToken) throws Exception {
+        try {
+            return verifyWithCachedKeys(poppToken);
+        } catch (InvalidJwtException e) {
+            // The service may have started to use a new key
+            if (e.getCause() instanceof UnresolvableKeyException && keyProvider.reload()) {
+                return verifyWithCachedKeys(poppToken);
+            }
+            throw e;
+        }
+    }
+
+    private JwtClaims verifyWithCachedKeys(String poppToken) throws InvalidJwtException {
         return new JwtConsumerBuilder()
             .setJwsAlgorithmConstraints(PERMIT, ECDSA_USING_P256_CURVE_AND_SHA256)
             .setVerificationKeyResolver(new JwksVerificationKeyResolver(keyProvider.getKeys()))

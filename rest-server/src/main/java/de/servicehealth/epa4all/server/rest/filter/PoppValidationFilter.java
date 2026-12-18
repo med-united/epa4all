@@ -18,6 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.jose4j.jwt.JwtClaims;
 import org.jose4j.jwt.consumer.ErrorCodes;
 import org.jose4j.jwt.consumer.InvalidJwtException;
+import org.jose4j.lang.UnresolvableKeyException;
 
 import java.util.List;
 import java.util.Map;
@@ -57,49 +58,55 @@ public class PoppValidationFilter implements ContainerRequestFilter {
     void onStart(@Observes StartupEvent ev) {
         if (!poppConfig.isPoppAuthorizationFilterEnabled() && !featureConfig.isMutualTlsEnabled()) {
             log.warn("Neither mutual TLS nor the PoPP filter is enabled: the REST interface does not authenticate "
-                + "its clients. Make sure that only trusted systems can reach the HTTP port, see INSTALL.md");
+                + "its clients. Make sure that only trusted systems can reach the HTTP port, see BEST-PRACTICE-SECURITY-CONFIG.md");
         }
     }
 
     @Override
     public void filter(ContainerRequestContext requestContext) {
-        if (poppConfig.isPoppAuthorizationFilterEnabled()) {
-            try {
-                // An endpoint may use any of these parameters, so all of them have to match the token
-                MultivaluedMap<String, String> parameters = requestContext.getUriInfo().getQueryParameters();
-                List<String> insurantIds = Stream.of(X_INSURANT_ID, KVNR, X_SUBJECT)
-                    .flatMap(name -> parameters.getOrDefault(name, List.of()).stream())
-                    .toList();
-                if (insurantIds.isEmpty()) {
-                    return;
-                }
-                String poppToken = extractPoppToken(requestContext);
-                if (poppToken == null) {
-                    throw new AuthenticationFailedException("PoPP token header not present");
-                }
-                JwtClaims claims = poppTokenVerifier.verify(poppToken);
-                String patientId = claims.getStringClaimValue(PATIENT_ID);
-                if (patientId == null || !insurantIds.stream().allMatch(patientId::equalsIgnoreCase)) {
-                    throw new AuthenticationFailedException("Unauthorized");
-                }
-                String telematikId = CDI.current().select(String.class, new TelematikIdLiteral()).get();
-                if (telematikId == null || !telematikId.equals(claims.getStringClaimValue(ACTOR_ID))) {
-                    throw new AuthenticationFailedException("Unauthorized");
-                }
-            } catch (AuthenticationFailedException e) {
-                log.error("Error while client request popp validation", e);
-                throw e;
-            } catch (InvalidJwtException e) {
-                // The message contains the claims of the token, so only the reason is logged
-                log.error("PoPP token rejected: {}", e.getErrorDetails().stream()
+        if (!poppConfig.isPoppAuthorizationFilterEnabled()) {
+            return;
+        }
+        // An endpoint may use any of these parameters, so all of them have to match the token
+        MultivaluedMap<String, String> parameters = requestContext.getUriInfo().getQueryParameters();
+        List<String> insurantIds = Stream.of(X_INSURANT_ID, KVNR, X_SUBJECT)
+            .flatMap(name -> parameters.getOrDefault(name, List.of()).stream())
+            .toList();
+        if (insurantIds.isEmpty()) {
+            return;
+        }
+        String poppToken = extractPoppToken(requestContext);
+        if (poppToken == null) {
+            throw new AuthenticationFailedException("PoPP token header not present");
+        }
+        JwtClaims claims = verify(poppToken);
+        String patientId = claims.getClaimValueAsString(PATIENT_ID);
+        if (patientId == null || !insurantIds.stream().allMatch(patientId::equalsIgnoreCase)) {
+            log.error("PoPP token rejected: issued for another patient");
+            throw new AuthenticationFailedException("Unauthorized");
+        }
+        // A Konnektor error is not an authentication error, so it is passed on
+        String telematikId = CDI.current().select(String.class, new TelematikIdLiteral()).get();
+        if (telematikId == null || !telematikId.equals(claims.getClaimValueAsString(ACTOR_ID))) {
+            log.error("PoPP token rejected: issued for another institution");
+            throw new AuthenticationFailedException("Unauthorized");
+        }
+    }
+
+    private JwtClaims verify(String poppToken) {
+        try {
+            return poppTokenVerifier.verify(poppToken);
+        } catch (InvalidJwtException e) {
+            // The message contains the claims of the token, so only the reason is logged
+            log.error("PoPP token rejected: {}", e.getCause() instanceof UnresolvableKeyException
+                ? "signed with an unknown key"
+                : e.getErrorDetails().stream()
                     .map(error -> REASONS.getOrDefault(error.getErrorCode(), "error code " + error.getErrorCode()))
                     .toList());
-                throw new AuthenticationFailedException("Unauthorized");
-            } catch (Exception e) {
-                log.error("Error while client request popp validation", e);
-                throw new AuthenticationFailedException("Unauthorized");
-            }
+        } catch (Exception e) {
+            log.error("Error while client request popp validation", e);
         }
+        throw new AuthenticationFailedException("Unauthorized");
     }
 
     private String extractPoppToken(ContainerRequestContext requestContext) {

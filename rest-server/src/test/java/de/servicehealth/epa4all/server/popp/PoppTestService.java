@@ -11,6 +11,7 @@ import org.jose4j.keys.EllipticCurves;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -25,10 +26,12 @@ public class PoppTestService implements AutoCloseable {
     public static final String TOKEN_TYPE = "vnd.telematik.popp+jwt";
 
     public final PublicJsonWebKey entityKey = newKey("entity");
-    public final PublicJsonWebKey tokenKey = newKey("token");
+    public PublicJsonWebKey tokenKey = newKey("token");
 
     public PublicJsonWebKey jwksSigningKey = entityKey;
     public boolean available = true;
+    public boolean withUnsupportedKey;
+    public int validityMinutes = 60 * 24;
     public int requests;
 
     private final HttpServer server;
@@ -94,7 +97,11 @@ public class PoppTestService implements AutoCloseable {
 
     private String signedJwks() {
         JwtClaims claims = statementClaims();
-        claims.setClaim("keys", publicKeys(tokenKey));
+        List<Map<String, Object>> keys = new ArrayList<>(publicKeys(tokenKey));
+        if (withUnsupportedKey) {
+            keys.addFirst(Map.of("kty", "NEW", "kid", "unsupported"));
+        }
+        claims.setClaim("keys", keys);
         return sign(claims, jwksSigningKey, "jwk-set+jwt");
     }
 
@@ -103,7 +110,7 @@ public class PoppTestService implements AutoCloseable {
         claims.setIssuer(url());
         claims.setSubject(url());
         claims.setIssuedAtToNow();
-        claims.setExpirationTimeMinutesInTheFuture(60 * 24);
+        claims.setExpirationTimeMinutesInTheFuture(validityMinutes);
         return claims;
     }
 

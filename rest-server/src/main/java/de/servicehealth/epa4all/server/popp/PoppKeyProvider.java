@@ -16,8 +16,12 @@ import java.net.http.HttpResponse;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Executor;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.stream.Stream;
 
 import static org.jose4j.jwa.AlgorithmConstraints.ConstraintType.PERMIT;
 import static org.jose4j.jws.AlgorithmIdentifiers.ECDSA_USING_P256_CURVE_AND_SHA256;
@@ -37,22 +41,27 @@ public class PoppKeyProvider {
     private static final Duration HTTP_TIMEOUT = Duration.ofSeconds(10);
     private static final String ENTITY_STATEMENT_PATH = "/.well-known/openid-federation";
 
+    private record KeySet(List<JsonWebKey> keys, Instant loadedAt, Instant validUntil) {
+    }
+
     private final PoppConfig poppConfig;
     private final Clock clock;
+    private final Executor refreshExecutor;
     private final HttpClient httpClient;
+    private final ReentrantLock loadLock = new ReentrantLock();
 
-    private List<JsonWebKey> keys;
-    private Instant loadedAt = Instant.MIN;
-    private Instant lastAttemptAt = Instant.MIN;
+    private volatile KeySet keySet;
+    private volatile Instant nextAttemptAt = Instant.MIN;
 
     @Inject
     public PoppKeyProvider(PoppConfig poppConfig) {
-        this(poppConfig, Clock.systemUTC());
+        this(poppConfig, Clock.systemUTC(), Thread::startVirtualThread);
     }
 
-    PoppKeyProvider(PoppConfig poppConfig, Clock clock) {
+    PoppKeyProvider(PoppConfig poppConfig, Clock clock, Executor refreshExecutor) {
         this.poppConfig = poppConfig;
         this.clock = clock;
+        this.refreshExecutor = refreshExecutor;
         httpClient = HttpClient.newBuilder()
             .connectTimeout(HTTP_TIMEOUT)
             .followRedirects(HttpClient.Redirect.NEVER)
@@ -60,33 +69,69 @@ public class PoppKeyProvider {
     }
 
     /**
-     * @throws IllegalStateException if there are no keys that are recent enough
+     * Returns the cached keys as long as they may be used and refreshes them in the background.
+     *
+     * @throws IllegalStateException if there are no keys that may be used
      */
-    public synchronized List<JsonWebKey> getKeys() {
-        Instant now = clock.instant();
-        if (now.isAfter(plus(loadedAt, REFRESH_INTERVAL)) && now.isAfter(plus(lastAttemptAt, RETRY_INTERVAL))) {
-            lastAttemptAt = now;
-            try {
-                keys = load();
-                loadedAt = now;
-            } catch (Exception e) {
-                if (e instanceof InterruptedException) {
-                    Thread.currentThread().interrupt();
-                }
-                log.warn("Keys of the PoPP service {} could not be loaded", poppConfig.getPoppServiceUrl(), e);
+    public List<JsonWebKey> getKeys() {
+        KeySet current = keySet;
+        if (isUsable(current)) {
+            if (clock.instant().isAfter(current.loadedAt().plus(REFRESH_INTERVAL)) && isAttemptDue()) {
+                refreshExecutor.execute(this::reload);
             }
+            return current.keys();
         }
-        if (keys == null || now.isAfter(plus(loadedAt, MAX_AGE))) {
+        loadLock.lock();
+        try {
+            if (!isUsable(keySet)) {
+                reload();
+            }
+            current = keySet;
+        } finally {
+            loadLock.unlock();
+        }
+        if (!isUsable(current)) {
             throw new IllegalStateException("Keys of the PoPP service are not available");
         }
-        return keys;
+        return current.keys();
     }
 
-    private static Instant plus(Instant instant, Duration duration) {
-        return instant.equals(Instant.MIN) ? instant : instant.plus(duration);
+    /**
+     * Loads the keys again, at most once per {@link #RETRY_INTERVAL}.
+     *
+     * @return true if the keys were loaded by this call
+     */
+    public boolean reload() {
+        if (!loadLock.tryLock()) {
+            return false;
+        }
+        try {
+            if (!isAttemptDue()) {
+                return false;
+            }
+            nextAttemptAt = clock.instant().plus(RETRY_INTERVAL);
+            keySet = load();
+            return true;
+        } catch (Exception e) {
+            if (e instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+            log.warn("Keys of the PoPP service {} could not be loaded", poppConfig.getPoppServiceUrl(), e);
+            return false;
+        } finally {
+            loadLock.unlock();
+        }
     }
 
-    private List<JsonWebKey> load() throws Exception {
+    private boolean isAttemptDue() {
+        return !clock.instant().isBefore(nextAttemptAt);
+    }
+
+    private boolean isUsable(KeySet keySet) {
+        return keySet != null && clock.instant().isBefore(keySet.validUntil());
+    }
+
+    private KeySet load() throws Exception {
         String issuer = poppConfig.getPoppServiceUrl();
 
         String entityStatement = get(issuer + ENTITY_STATEMENT_PATH, "application/entity-statement+jwt");
@@ -102,7 +147,14 @@ public class PoppKeyProvider {
         if (tokenKeys.isEmpty()) {
             throw new IllegalStateException("JWK set of the PoPP service is empty");
         }
-        return tokenKeys;
+        Instant now = clock.instant();
+        Instant validUntil = Stream.of(now.plus(MAX_AGE), expiration(statement), expiration(jwks))
+            .min(Comparator.naturalOrder()).get();
+        return new KeySet(tokenKeys, now, validUntil);
+    }
+
+    private static Instant expiration(JwtClaims claims) throws Exception {
+        return Instant.ofEpochSecond(claims.getExpirationTime().getValue());
     }
 
     private JwtClaims verify(String jwt, List<JsonWebKey> entityKeys, String issuer, String type) throws Exception {
@@ -120,13 +172,17 @@ public class PoppKeyProvider {
     }
 
     @SuppressWarnings("unchecked")
-    private static List<JsonWebKey> parseKeys(Map<String, Object> jwks) throws Exception {
+    private static List<JsonWebKey> parseKeys(Map<String, Object> jwks) {
         if (jwks == null || !(jwks.get("keys") instanceof List<?> list)) {
             throw new IllegalStateException("JWK set is missing");
         }
         JsonWebKeySet keySet = new JsonWebKeySet();
         for (Object key : list) {
-            keySet.addJsonWebKey(JsonWebKey.Factory.newJwk((Map<String, Object>) key));
+            try {
+                keySet.addJsonWebKey(JsonWebKey.Factory.newJwk((Map<String, Object>) key));
+            } catch (Exception e) {
+                log.warn("Key of the PoPP service is skipped: {}", e.getMessage());
+            }
         }
         return List.copyOf(keySet.getJsonWebKeys());
     }

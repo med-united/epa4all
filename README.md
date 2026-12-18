@@ -42,6 +42,10 @@ This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
 If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
 
+## Secure configuration
+
+Run epa4all only in a secure network. See [BEST-PRACTICE-SECURITY-CONFIG.md](BEST-PRACTICE-SECURITY-CONFIG.md).
+
 ## Running the application in dev mode
 
 You can run your application in dev mode that enables live coding using:
