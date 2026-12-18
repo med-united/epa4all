@@ -80,6 +80,28 @@ existing aliases rather than failing.
 | 20001/tcp | Prometheus JMX exporter metrics |
 | 4560/tcp (localhost) | Internal log socket, written to `/opt/epa4all/promtail/epa4all.log`. Only with `GRAFANA_LOGGING_ENABLED=true` (default: off) |
 
+### Restricting access to the REST interface
+
+Port 8090 does not authenticate its clients by default. Make sure that only trusted systems, e.g. the practice
+management system, can reach it (firewall, separate network), or enable one of these checks:
+
+- **Mutual TLS** (`feature.mutual.tls.enabled=true` and the profile `mTLS-docker`): clients need a certificate. Close
+  port 8090 for other systems, it remains open next to 8443.
+- **PoPP filter** (`POPP_AUTHORIZATION_FILTER_ENABLED=true`): requests with a patient parameter (`x-insurantid`, `kvnr`,
+  `subject`) need a PoPP token in the `popp` header. The token has to be signed by the PoPP service and issued for this
+  patient and for the Telematik-ID of the institution. Requests without a patient parameter, e.g. `/webdav`, are not
+  covered.
+
+| Property | Environment variable | Default |
+|---|---|---|
+| `popp.service.url` | `POPP_SERVICE_URL` | `https://popp.prod.poppservice.de` with the profile `PU`, otherwise `https://popp.ref.poppservice.de` |
+| `popp.token.max-age.sec` | `POPP_TOKEN_MAX_AGE_SEC` | `86400` (one day) |
+
+The filter loads the keys of the PoPP service from `popp.service.url`, so the server needs HTTPS access to this host.
+If no keys could be loaded for 24 hours, requests with a patient parameter are rejected with 401.
+
+epa4all logs a warning at startup if neither check is enabled.
+
 ## Configuring the Konnektor
 
 The package ships a **placeholder** Konnektor configuration (`user.properties`)

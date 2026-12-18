@@ -10,4 +10,10 @@ public class PoppConfig {
 
     @ConfigProperty(name = "popp.authorization.filter.enabled", defaultValue = "false")
     boolean poppAuthorizationFilterEnabled;
+
+    @ConfigProperty(name = "popp.service.url")
+    String poppServiceUrl;
+
+    @ConfigProperty(name = "popp.token.max-age.sec", defaultValue = "86400")
+    int poppTokenMaxAgeSec;
 }
