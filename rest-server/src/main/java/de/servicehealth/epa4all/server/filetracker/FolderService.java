@@ -7,6 +7,7 @@ import de.servicehealth.utils.ServerUtils;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.FilenameUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -16,6 +17,8 @@ import java.nio.file.Files;
 import java.util.Set;
 import java.util.function.Supplier;
 
+import static de.servicehealth.folder.FolderPaths.requireInside;
+import static de.servicehealth.folder.FolderPaths.requireSingleName;
 import static java.io.File.separator;
 
 @ApplicationScoped
@@ -52,6 +55,7 @@ public class FolderService implements IFolderService {
 
     @Override
     public Supplier<File> getTelematikFolderSupplier(String telematikId) {
+        requireSingleName(telematikId);
         var exists = new File(rootFolder, telematikId).exists();
         String path = String.join(separator, rootFolder.getAbsolutePath(), telematikId);
         return () -> {
@@ -64,6 +68,7 @@ public class FolderService implements IFolderService {
     }
 
     public File initInsurantFolders(String telematikId, String insurantId) {
+        requireSingleName(insurantId);
         File telematikFolder = getTelematikFolder(telematikId);
         if (insurantId != null && !insurantId.trim().isEmpty()) {
             String telematikFolderPath = telematikFolder.getAbsolutePath();
@@ -102,7 +107,8 @@ public class FolderService implements IFolderService {
         ChecksumFile checksumFile = new ChecksumFile(getInsurantFolder(telematikId, insurantId));
         if (checksumFile.appendChecksum(documentBytes, insurantId)) {
             File medFolder = getMedFolder(telematikId, insurantId, folderCode);
-            File file = new File(medFolder, fileName.replace(":", "_"));
+            // The name comes from the client or from the document metadata and may contain a path
+            File file = requireInside(medFolder, new File(medFolder, FilenameUtils.getName(fileName.replace(":", "_"))));
             if (!file.exists()) {
                 writeBytesToFile(telematikId, documentBytes, file);
             }

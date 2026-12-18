@@ -22,13 +22,12 @@ import java.io.InputStream;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URLDecoder;
-import java.nio.file.Path;
 import java.util.Date;
 
 import static de.servicehealth.epa4all.server.rest.fileserver.paging.SortBy.Earliest;
 import static de.servicehealth.folder.WebdavConfig.RESOURCE_NAME;
 import static de.servicehealth.utils.MimeHelper.resolveMimeType;
-import static java.io.File.separator;
+import static de.servicehealth.folder.FolderPaths.requireInside;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 @Dependent
@@ -85,18 +84,7 @@ public class FileResource extends AbstractResource {
         destination = URLDecoder.decode(destination, UTF_8);
         destination = destination.replace(host, "");
 
-        File destFile = new File(davFolder + separator + destination);
-
-        // EPA-535 Path Traversal Check
-        Path davPath  = new File(davFolder).toPath().toAbsolutePath().normalize();
-        Path destPath = destFile.toPath().toAbsolutePath().normalize();
-        
-        if (!destPath.startsWith(davPath)) {
-            return Response.status(Response.Status.FORBIDDEN)
-                    .entity("Destination outside of allowed folder")
-                    .build();
-        }
-
+        File destFile = requireInside(new File(davFolder), new File(davFolder, destination));
         boolean overwrite = overwriteStr.equalsIgnoreCase("T");
 
         return logResponse("MOVE", uriInfo, move(originalDestination, destFile, overwrite));

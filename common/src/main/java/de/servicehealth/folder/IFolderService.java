@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
+import static de.servicehealth.folder.FolderPaths.requireSingleName;
 import static java.io.File.separator;
 
 public interface IFolderService {
@@ -23,13 +24,13 @@ public interface IFolderService {
 
     default Supplier<File> getInsurantFolderSupplier(String telematikId, String insurantId) {
         File telematikFolder = getTelematikFolderSupplier(telematikId).get();
-        String path = String.join(separator, telematikFolder.getAbsolutePath(), insurantId);
+        String path = String.join(separator, telematikFolder.getAbsolutePath(), requireSingleName(insurantId));
         return () -> getOrCreateFolder(path);
     }
 
     default Supplier<File> getFolderSupplier(String telematikId, String insurantId, String medFolder) {
         File insurantFolder = getInsurantFolderSupplier(telematikId, insurantId).get();
-        String path = String.join(separator, insurantFolder.getAbsolutePath(), medFolder);
+        String path = String.join(separator, insurantFolder.getAbsolutePath(), requireSingleName(medFolder));
         return () -> getOrCreateFolder(path);
     }
 
