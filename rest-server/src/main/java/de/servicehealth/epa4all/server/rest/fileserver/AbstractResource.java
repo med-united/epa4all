@@ -43,10 +43,10 @@ import java.net.URISyntaxException;
 import java.text.MessageFormat;
 
 import static de.servicehealth.epa4all.server.rest.fileserver.paging.Paginator.X_TOTAL_COUNT;
+import static de.servicehealth.folder.FolderPaths.requireInside;
 import static de.servicehealth.utils.ServerUtils.writeStreamToFile;
 import static jakarta.ws.rs.core.HttpHeaders.CONTENT_TYPE;
 import static jakarta.ws.rs.core.MediaType.APPLICATION_XML_TYPE;
-import static java.io.File.separator;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.jugs.webdav.jaxrs.Headers.DAV;
 
@@ -299,8 +299,7 @@ public class AbstractResource implements WebDavResource {
 
     @Override
     public Object findResource(final String res) {
-        String path = resource.getPath() + separator + res;
-        File newResource = new File(path);
+        File newResource = requireInside(new File(rootFolder), new File(resource, res));
         String newUrl = url + "/" + res;
 
         AbstractResource resource;

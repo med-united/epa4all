@@ -13,7 +13,7 @@ import java.net.URISyntaxException;
 import java.net.URLDecoder;
 
 import static de.servicehealth.folder.WebdavConfig.RESOURCE_NAME;
-import static java.io.File.separator;
+import static de.servicehealth.folder.FolderPaths.requireInside;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 @Dependent
@@ -36,7 +36,7 @@ public class DirectoryResource extends AbstractResource {
         destination = URLDecoder.decode(destination, UTF_8);
         destination = destination.replace(host, "");
 
-        File destFile = new File(davFolder + separator + destination);
+        File destFile = requireInside(new File(davFolder), new File(davFolder, destination));
         boolean overwrite = overwriteStr.equalsIgnoreCase("T");
 
         return logResponse("MOVE", uriInfo, move(originalDestination, destFile, overwrite));

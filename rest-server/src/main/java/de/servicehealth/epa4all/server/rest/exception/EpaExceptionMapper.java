@@ -9,6 +9,7 @@ import de.servicehealth.epa4all.server.pnw.PnwResponse;
 import de.servicehealth.epa4all.server.presription.PrescriptionSendException;
 import de.servicehealth.epa4all.server.tss.TssException;
 import de.servicehealth.epa4all.xds.structure.XdsException;
+import de.servicehealth.folder.PathOutsideFolderException;
 import io.quarkus.security.AuthenticationFailedException;
 import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.core.Response;
@@ -86,6 +87,7 @@ public class EpaExceptionMapper implements ExceptionMapper<Exception> {
             case EpaNotFoundException epaEx -> new ErrorStatus(epaEx.getMessage(), NOT_FOUND);
             case ConsentException consentEx -> new ErrorStatus(consentEx.getMessage(), FORBIDDEN);
             case TssException tssEx -> new ErrorStatus(tssEx.getMessage(), tssEx.getStatus());
+            case PathOutsideFolderException pathEx -> new ErrorStatus(pathEx.getMessage(), FORBIDDEN);
             case BadRequestException badRequestEx -> new ErrorStatus(badRequestEx.getMessage(), BAD_REQUEST);
             case XdsException xdsException -> new ErrorStatus(
                 null, null, xdsException.getMessage(), xdsException.getStatus()

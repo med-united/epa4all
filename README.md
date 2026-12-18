@@ -114,6 +114,7 @@ If you want to learn more about building native executables, please consult <htt
 ## WebDAV file server
 
 - Patient documents are stored as plain files below `webdav.root.folder` (`/<telematikId>/<kvnr>/<category>/...`). The `webdav-jaxrs` based file server in `rest-server` (`de.servicehealth.epa4all.server.rest.fileserver`) serves this folder under `/webdav` (GET, PROPFIND with paging headers `X-Offset`, `X-Limit`, `X-Sort-By`, response header `X-Total-Count`). The additional WebDAV properties (firstname, lastname, birthday, validto, smcb, entryuuid, entries) are configured with the `webdav.prop.*` properties.
+- Requests are limited to the files below `webdav.root.folder`, other paths are answered with 403. Build file paths from request values only with `de.servicehealth.folder.FolderPaths`.
 - The former Jackrabbit/JCR repository under `/webdav2` including its full-text search was removed (EPA-576).
 
 - Since the Undertow servlet container was added to the project, It has no longer been able to support the WebJars approach for the frontend module. Its import was removed from the REST server, and the frontend module with UI5-related JavaScript sources was extracted to the static folder. Thus, Quarkus now handles it using the Vert.x StaticHandler. Please check frontend/pom.xml; everything is now extracted to the `/rest-server/frontend` folder. We need to adapt this approach for Docker deployment.
