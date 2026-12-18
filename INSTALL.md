@@ -80,6 +80,9 @@ existing aliases rather than failing.
 | 20001/tcp | Prometheus JMX exporter metrics |
 | 4560/tcp (localhost) | Internal log socket, written to `/opt/epa4all/promtail/epa4all.log`. Only with `GRAFANA_LOGGING_ENABLED=true` (default: off) |
 
+Port 8090 does not authenticate its clients by default. Restrict the access as described in
+[BEST-PRACTICE-SECURITY-CONFIG.md](BEST-PRACTICE-SECURITY-CONFIG.md).
+
 ## Configuring the Konnektor
 
 The package ships a **placeholder** Konnektor configuration (`user.properties`)
