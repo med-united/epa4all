@@ -28,6 +28,7 @@ jobs:
       mode: ${{ steps.ver.outputs.mode }}
       version: ${{ steps.ver.outputs.version }}
       deb-version: ${{ steps.ver.outputs.deb_version }}
+      deb-name: ${{ steps.artifact.outputs.name }}
 
     steps:
     - name: Checkout (full history + submodules)
@@ -114,8 +115,8 @@ jobs:
       id: artifact
       # dpkg-buildpackage places the .deb in the parent of the checkout
       # (standard convention), but actions/upload-artifact@v4 rejects any
-      # path containing ".." - move it into the workspace first so both
-      # upload steps below can reference a clean, workspace-relative path.
+      # path containing ".." - move it into the workspace first so the
+      # upload step below can reference a clean, workspace-relative path.
       run: |
         set -euo pipefail
         DEB="$(ls ../epa4all_*_all.deb)"
@@ -125,19 +126,14 @@ jobs:
         echo "name=${NAME}" >> "$GITHUB_OUTPUT"
 
     - name: Upload .deb as workflow artifact
+      # Also the input of the publish job. It has to outlive the wait for the
+      # "package-release" approval: GitHub keeps a run waiting for up to 30
+      # days, and a publish approved after the artifact expired cannot work.
       uses: actions/upload-artifact@v4
       with:
         name: ${{ steps.artifact.outputs.name }}
         path: ${{ steps.artifact.outputs.path }}
         retention-days: 30
-
-    - name: Upload .deb for the publish job
-      if: ${{ steps.ver.outputs.mode == 'release' }}
-      uses: actions/upload-artifact@v4
-      with:
-        name: deb-for-publish
-        path: ${{ steps.artifact.outputs.path }}
-        retention-days: 1
 
   # Only runs for real releases (tag push, or workflow_dispatch with an
   # existing tag) - never for ad-hoc manual builds, and never for pull
@@ -157,7 +153,7 @@ jobs:
     - name: Download .deb from build job
       uses: actions/download-artifact@v4
       with:
-        name: deb-for-publish
+        name: ${{ needs.build.outputs.deb-name }}
         path: .
 
     - name: Check out the publish guard script
